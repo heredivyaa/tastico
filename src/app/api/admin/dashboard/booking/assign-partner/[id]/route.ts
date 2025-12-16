@@ -18,6 +18,8 @@ export async function PUT(req: Request, { params }: any) {
       },
     });
 
+    
+
     return NextResponse.json({ success: true, message: "Partner Assigned!" });
   } catch (err: any) {
     return NextResponse.json({ success: false, error: err.message }, { status: 500 });
