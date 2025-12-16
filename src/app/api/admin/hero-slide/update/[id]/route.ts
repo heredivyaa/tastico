@@ -4,20 +4,12 @@ import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
 
-
-
-type RouteContext = {
-  params: Promise<{
-    id: string;
-  }>;
-};
-
-export async function PUT(req: Request, { params }: RouteContext) {
+export async function PUT(req: Request, context: any) {
   try {
     await requireAdmin();
 
      // ✅ await params (Next.js 16)
-    const { id } = await params;
+    const { id } = await context.params;
     const form = await req.formData();
 
     const title = form.get("title") as string;

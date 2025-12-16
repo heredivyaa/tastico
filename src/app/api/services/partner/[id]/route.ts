@@ -3,15 +3,15 @@ import prisma from "@/lib/prisma";
 
 export async function GET(
   _: Request,
-  { params }: { params: { id: string } }
+  context: any 
 ) {
   try {
 
-    const {id}=await params;
+    const {id}=await context.params;
     console.log('id: - ',id);
     const partner = await prisma.partnerProfile.findFirst({
       where: {
-        id: params.id,
+        id: id,
         isPartnerApproved: true,
       },
       select: {

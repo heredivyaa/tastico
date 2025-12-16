@@ -4,13 +4,8 @@ import { getUserFromToken } from "@/lib/getUserFromToken";
 import { uploadImage } from "@/app/utils/uploader";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
-type RouteContext = {
-  params: Promise<{
-    id: string;
-  }>;
-};
 
-export async function PUT(req: Request, { params }: RouteContext) {
+export async function PUT(req: Request,context: any) {
   try {
     // 🔐 Admin check
     const auth = await getUserFromToken();
@@ -22,7 +17,7 @@ export async function PUT(req: Request, { params }: RouteContext) {
     }
 
     // ✅ await params (Next.js 16)
-    const { id } = await params;
+    const { id } = await context.params;
 
     const body = await req.json();
     const { name, price, description, image } = body;

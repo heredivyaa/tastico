@@ -4,18 +4,12 @@ import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 
-type RouteContext = {
-  params: Promise<{
-    profileId: string;
-  }>;
-};
-
 export async function PUT(
-  _req: Request,
-  { params }: RouteContext
+  req: Request,
+   context: any
 ) {
   try {
-    const { profileId } =await  params;
+    const { profileId } =await  context.params;
 
     if (!profileId) {
       return NextResponse.json(
