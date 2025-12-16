@@ -6,11 +6,11 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function GET(
   _: Request,
-  { params }: { params: { profileId: string } }
+  context: any
 ) {
 
   try {
-    const {profileId}=await params;
+    const {profileId}=await context.params;
     if(!profileId){
       return NextResponse.json({ error: "ProfileId not provided" }, { status: 401 });
     }
