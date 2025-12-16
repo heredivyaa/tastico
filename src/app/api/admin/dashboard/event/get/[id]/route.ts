@@ -1,14 +1,28 @@
 import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
+/**
+ * GET /api/admin/dashboard/partner/[profileId]
+ * Next.js 16 App Router
+ */
 export async function GET(
-  req: NextRequest,
-  { params }: { params: Promise<{ profileId: string }> }
+  _req: Request,
+  { params }: { params: { profileId: string } }
 ) {
   try {
-    const { profileId } = await params; // ✅ REQUIRED
+    const { profileId } = params; // ✅ NO await
+
+    if (!profileId) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Profile ID is required",
+          data: {},
+        },
+        { status: 400 }
+      );
+    }
 
     const partner = await prisma.partnerProfile.findUnique({
       where: { id: profileId },
