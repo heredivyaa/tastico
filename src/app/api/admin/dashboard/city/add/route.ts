@@ -7,55 +7,85 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function POST(req: Request) {
   try {
+    // ---------------- AUTH CHECK ----------------
     const authUser = await getUserFromToken();
     if (!authUser || authUser.role !== "ADMIN") {
       return NextResponse.json(
-        { error: "Access Denied: Admins Only" },
+        {
+          success: false,
+          message: "Access denied. Admins only.",
+          data: {},
+        },
         { status: 403 }
       );
     }
 
-    let { state, district, name, image } = await req.json();
+    // ---------------- REQUEST BODY ----------------
+    const { state, district, name, image } = await req.json();
 
-    if (!state || !district || !name){
+    if (!state || !district || !name) {
       return NextResponse.json(
-        { error: "State, district & city name are required" },
+        {
+          success: false,
+          message: "State, district and city name are required.",
+          data: {},
+        },
         { status: 400 }
       );
     }
 
-    // ✅ STRICT ENUM CHECK (NO TRANSFORM)
+    // ---------------- ENUM VALIDATION ----------------
     if (!STATE_NAMES.includes(state)) {
       return NextResponse.json(
-        { error: `Invalid state name: ${state}` },
+        {
+          success: false,
+          message: `Invalid state name: ${state}`,
+          data: {},
+        },
         { status: 400 }
       );
     }
 
     const stateEnum = state as StateName;
 
+    // ---------------- DUPLICATE CHECK ----------------
     const exists = await prisma.city.findFirst({
-      where: { name, district, state: stateEnum },
+      where: {
+        name,
+        district,
+        state: stateEnum,
+      },
     });
 
     if (exists) {
       return NextResponse.json(
-        { error: "City already exists in this district/state" },
-        { status: 400 }
+        {
+          success: false,
+          message: "City already exists in this district and state.",
+          data: {},
+        },
+        { status: 409 }
       );
     }
 
+    // ---------------- IMAGE HANDLING ----------------
     let imageId: string | null = null;
 
     if (image) {
-      const { url, fileId } = await uploadImage(image, null);
-      const created = await prisma.image.create({
-        data: { url, fileId },
+      const uploaded = await uploadImage(image, null);
+
+      const createdImage = await prisma.image.create({
+        data: {
+          url: uploaded.url,
+          fileId: uploaded.fileId,
+        },
       });
-      imageId = created.id;
+
+      imageId = createdImage.id;
     }
 
-    const newCity = await prisma.city.create({
+    // ---------------- CREATE CITY ----------------
+    const city = await prisma.city.create({
       data: {
         name,
         district,
@@ -64,11 +94,18 @@ export async function POST(req: Request) {
       },
     });
 
+    // ---------------- SUCCESS RESPONSE ----------------
     return NextResponse.json(
-      { success: true, city: newCity },
+      {
+        success: true,
+        message: "City created successfully.",
+        data: {
+          city,
+        },
+      },
       { status: 201 }
     );
-  } catch (err) {
-    return handlePrismaError(err, "City Create Route");
+  } catch (error) {
+    return handlePrismaError(error, "City Create Route");
   }
 }

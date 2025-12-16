@@ -6,21 +6,30 @@ export async function GET() {
   try {
     const cities = await prisma.city.findMany({
       select: {
-    id: true,
-    name: true,
-    district: true,
-    state: true,
-    image: true,  // <-- include image
-  },
+        id: true,
+        name: true,
+        district: true,
+        state: true,
+        image: true, // include image relation
+      },
       orderBy: [
         { state: "asc" },
         { district: "asc" },
-        { name: "asc" }
-      ]
+        { name: "asc" },
+      ],
     });
 
-    return NextResponse.json({ success: true, cities });
-  } catch (error: any) {
-   return handlePrismaError(error, "Get All City Route");
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Cities fetched successfully",
+        data: {
+          cities,
+        },
+      },
+      { status: 200 }
+    );
+  } catch (error) {
+    return handlePrismaError(error, "Get All City Route");
   }
 }

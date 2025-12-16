@@ -6,30 +6,57 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function POST(req: Request) {
   try {
-    // Only ADMIN can create menu items
+    // ---------------- AUTH CHECK ----------------
     const authUser = await getUserFromToken();
     if (!authUser || authUser.role !== "ADMIN") {
       return NextResponse.json(
-        { error: "Admin only" },
+        {
+          success: false,
+          message: "Admin access only",
+          data: {},
+        },
         { status: 403 }
       );
     }
 
-    const body = await req.json();
-    const { name, description, price, weight, cuisineId, categoryId, image } = body;
+    // ---------------- REQUEST BODY ----------------
+    const {
+      name,
+      description,
+      price,
+      weight,
+      cuisineId,
+      categoryId,
+      image,
+    } = await req.json();
 
-    // Validation
-    if (!name || !price || !cuisineId || !categoryId) {
+    // ---------------- VALIDATION ----------------
+    if (!name || price === undefined || !cuisineId || !categoryId) {
       return NextResponse.json(
-        { error: "Required fields missing" },
+        {
+          success: false,
+          message: "Name, price, cuisine and category are required",
+          data: {},
+        },
         { status: 400 }
       );
     }
 
-    let imageId = null;
+    if (isNaN(Number(price))) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Price must be a valid number",
+          data: {},
+        },
+        { status: 400 }
+      );
+    }
 
-    // Upload image & create DB record
-    if (image) {
+    // ---------------- IMAGE HANDLING ----------------
+    let imageId: string | null = null;
+
+    if (image && image.startsWith("data:image")) {
       const uploaded = await uploadImage(image, null);
 
       const createdImg = await prisma.image.create({
@@ -42,26 +69,45 @@ export async function POST(req: Request) {
       imageId = createdImg.id;
     }
 
-    // 🔥 Create Menu Item with correct relation: authorId
+    // ---------------- CREATE MENU ITEM ----------------
     const menuItem = await prisma.menuItem.create({
       data: {
-        name,
-        description,
-        price,
+        name: name.trim(),
+        description: description?.trim() || null,
+        price: Number(price),
         weight,
         categoryId,
         cuisineId,
-        authorId: authUser.id,   // 👈 Correct field
+
+        // author relation
+        authorId: authUser.id,
+
         imageId,
+
+        // price history
         priceHistory: {
-          create: { price },
+          create: {
+            price: Number(price),
+          },
         },
       },
-      include: { image: true },
+      include: {
+        image: true,
+      },
     });
 
-    return NextResponse.json({ success: true, menuItem });
-  } catch (err) {
-    return handlePrismaError(err, "Add Menu Item");
+    // ---------------- SUCCESS RESPONSE ----------------
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Menu item created successfully",
+        data: {
+          menuItem,
+        },
+      },
+      { status: 201 }
+    );
+  } catch (error) {
+    return handlePrismaError(error, "Add Menu Item Route");
   }
 }

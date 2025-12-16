@@ -13,7 +13,7 @@ export default function EventListPage() {
     async function loadEvents() {
       try {
         const res = await eventService.list();
-        setEvents(res.events || []);
+        setEvents(res.data.events || []);
       } catch (error) {
         console.error("Failed to load events", error);
       } finally {

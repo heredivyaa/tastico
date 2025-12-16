@@ -1,29 +1,35 @@
 import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { uploadImage } from "@/app/utils/uploader";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
-
-export async function PUT(req: Request,context: any) {
+export async function PUT(
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> } // ✅ CORRECT typing
+) {
   try {
-    // 🔐 Admin check
-    const auth = await getUserFromToken();
-    if (!auth || auth.role !== "ADMIN") {
+    // ---------------- AUTH CHECK ----------------
+    const authUser = await getUserFromToken();
+    if (!authUser || authUser.role !== "ADMIN") {
       return NextResponse.json(
-        { error: "Unauthorized" },
+        {
+          success: false,
+          message: "Access denied. Admins only.",
+          data: {},
+        },
         { status: 403 }
       );
     }
 
-    // ✅ await params (Next.js 16)
-    const { id } = await context.params;
+    // ---------------- PARAMS ----------------
+    const { id } = await params; // ✅ MUST await in Next 15+
 
-    const body = await req.json();
-    const { name, price, description, image } = body;
-    console.log("Body:- ",body);
+    // ---------------- BODY ----------------
+    const { name, price, description, image } = await req.json();
 
-    // 🔎 Fetch existing event
+    // ---------------- FETCH EXISTING ----------------
     const existing = await prisma.eventType.findUnique({
       where: { id },
       include: { image: true },
@@ -31,22 +37,31 @@ export async function PUT(req: Request,context: any) {
 
     if (!existing) {
       return NextResponse.json(
-        { error: "Event not found" },
+        {
+          success: false,
+          message: "Event type not found",
+          data: {},
+        },
         { status: 404 }
       );
     }
 
-    // ✅ Validate price
+    // ---------------- VALIDATION ----------------
     if (price !== undefined && isNaN(Number(price))) {
       return NextResponse.json(
-        { error: "Price must be a number" },
+        {
+          success: false,
+          message: "Price must be a valid number",
+          data: {},
+        },
         { status: 400 }
       );
     }
 
+    // ---------------- IMAGE HANDLING ----------------
     let imageId = existing.imageId;
 
-    // 🖼 ✅ ONLY upload if base64 image
+    // upload ONLY if base64
     if (image && image.startsWith("data:image")) {
       const uploaded = await uploadImage(
         image,
@@ -72,7 +87,7 @@ export async function PUT(req: Request,context: any) {
       }
     }
 
-    // 🚀 Update Event Type
+    // ---------------- UPDATE ----------------
     const finalName = name?.trim() ?? existing.name;
 
     const eventType = await prisma.eventType.update({
@@ -85,7 +100,7 @@ export async function PUT(req: Request,context: any) {
             ? description?.trim() || null
             : existing.description,
 
-        // ✅ iconName always mirrors name
+        // iconName mirrors name
         iconName: finalName,
 
         imageId,
@@ -93,8 +108,18 @@ export async function PUT(req: Request,context: any) {
       include: { image: true },
     });
 
-    return NextResponse.json({ success: true, eventType });
-  } catch (err) {
-    return handlePrismaError(err, "Event Update");
+    // ---------------- SUCCESS ----------------
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Event type updated successfully",
+        data: {
+          eventType,
+        },
+      },
+      { status: 200 }
+    );
+  } catch (error) {
+    return handlePrismaError(error, "Event Update Route");
   }
 }

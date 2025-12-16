@@ -1,31 +1,42 @@
 import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
-
 export async function PUT(
-  req: Request,
-   context: any
+  req: NextRequest,
+  { params }: { params: Promise<{ profileId: string }> } // ✅ Next 15+
 ) {
   try {
-    const { profileId } =await  context.params;
+    // ---------------- PARAMS ----------------
+    const { profileId } = await params;
 
     if (!profileId) {
       return NextResponse.json(
-        { error: "Profile ID missing" },
+        {
+          success: false,
+          message: "Profile ID is required",
+          data: {},
+        },
         { status: 400 }
       );
     }
 
+    // ---------------- AUTH CHECK ----------------
     const admin = await getUserFromToken();
     if (!admin || admin.role !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Unauthorized. Admin access only.",
+          data: {},
+        },
+        { status: 403 }
+      );
     }
 
-    // ===============================
-    // FETCH PARTNER + USER
-    // ===============================
+    // ---------------- FETCH PARTNER ----------------
     const partner = await prisma.partnerProfile.findUnique({
       where: { id: profileId },
       include: { user: true },
@@ -33,16 +44,17 @@ export async function PUT(
 
     if (!partner) {
       return NextResponse.json(
-        { error: "Partner profile not found" },
+        {
+          success: false,
+          message: "Partner profile not found",
+          data: {},
+        },
         { status: 404 }
       );
     }
 
-    // ===============================
-    // TRANSACTION (VERY IMPORTANT)
-    // ===============================
+    // ---------------- TRANSACTION ----------------
     await prisma.$transaction(async (tx) => {
-
       // 1️⃣ Approve Partner Profile
       await tx.partnerProfile.update({
         where: { id: profileId },
@@ -55,22 +67,20 @@ export async function PUT(
         data: { isPartnerApproved: true },
       });
 
-      // 3️⃣ Upgrade User Role → PARTNER
+      // 3️⃣ Upgrade User Role
       await tx.user.update({
         where: { id: partner.userId },
         data: { role: "PARTNER" },
       });
 
-      // 4️⃣ Create Staff entry (only if not exists)
+      // 4️⃣ Create Staff (idempotent)
       const existingStaff = await tx.staff.findFirst({
         where: { profileId },
       });
 
       if (!existingStaff) {
         await tx.staff.create({
-          data: {
-            profileId,
-          },
+          data: { profileId },
         });
       }
 
@@ -86,21 +96,26 @@ export async function PUT(
         },
       });
 
-      // 6️⃣ Optional Notification
+      // 6️⃣ Notification
       await tx.notification.create({
         data: {
           userId: partner.userId,
           title: "Partner Approved 🎉",
-          message: "Your partner profile has been approved. You are now live!",
+          message:
+            "Your partner profile has been approved. You are now live!",
         },
       });
     });
 
-    return NextResponse.json({
-      success: true,
-      message: "Partner approved and staff created successfully",
-    });
-    
+    // ---------------- SUCCESS ----------------
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Partner approved and staff created successfully",
+        data: {},
+      },
+      { status: 200 }
+    );
   } catch (error) {
     return handlePrismaError(error, "Approve Partner Route");
   }

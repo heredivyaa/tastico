@@ -1,22 +1,27 @@
+import { Prisma } from "@/generated/prisma/client";
 import { NextResponse } from "next/server";
 
-export function handlePrismaError(error: any, source: string = "Unknown Route") {
-  console.error(`ERROR in ${source}:`, error);
+export function handlePrismaError(
+  error: unknown,
+  source: string = "Unknown Route"
+) {
+  console.error(`❌ ERROR in ${source}:`, error);
 
-  // ------------------------------
+  // ----------------------------------------
   // Prisma Known Request Errors
-  // ------------------------------
-  if (error.code) {
+  // ----------------------------------------
+  if (error instanceof Prisma.PrismaClientKnownRequestError) {
     switch (error.code) {
       case "P2002":
         return NextResponse.json(
           {
             success: false,
             route: source,
-            message: "A unique field already exists.",
+            message: "Duplicate value. This record already exists.",
+            data: {},
             field: error.meta?.target,
           },
-          { status: 400 }
+          { status: 409 }
         );
 
       case "P2003":
@@ -24,7 +29,8 @@ export function handlePrismaError(error: any, source: string = "Unknown Route") 
           {
             success: false,
             route: source,
-            message: "Invalid relation. Related record does not exist.",
+            message: "Invalid reference. Related record not found.",
+            data: {},
             details: error.meta,
           },
           { status: 400 }
@@ -36,7 +42,7 @@ export function handlePrismaError(error: any, source: string = "Unknown Route") 
             success: false,
             route: source,
             message: "Record not found.",
-            details: error.meta,
+            data: {},
           },
           { status: 404 }
         );
@@ -46,69 +52,85 @@ export function handlePrismaError(error: any, source: string = "Unknown Route") 
           {
             success: false,
             route: source,
-            message: "Database error occurred.",
+            message: "Database operation failed.",
+            data: {},
             code: error.code,
-            details: error.meta,
           },
           { status: 500 }
         );
     }
   }
 
-  // ------------------------------
-  // Validation Errors
-  // ------------------------------
-  if (error.name === "PrismaClientValidationError") {
+  // ----------------------------------------
+  // Prisma Validation Errors
+  // ----------------------------------------
+  if (error instanceof Prisma.PrismaClientValidationError) {
     return NextResponse.json(
       {
         success: false,
         route: source,
-        message: "Validation Error: Invalid data provided.",
+        message: "Validation error. Invalid input data.",
+        data: {},
         details: error.message,
       },
       { status: 400 }
     );
   }
 
-  // ------------------------------
-  // Initialization Errors
-  // ------------------------------
-  if (error.name === "PrismaClientInitializationError") {
+  // ----------------------------------------
+  // Prisma Initialization Errors
+  // ----------------------------------------
+  if (error instanceof Prisma.PrismaClientInitializationError) {
     return NextResponse.json(
       {
         success: false,
         route: source,
-        message: "Database initialization failed.",
-        details: error.message,
+        message: "Database connection failed.",
+        data: {},
       },
       { status: 500 }
     );
   }
 
-  // ------------------------------
-  // Rust Panic Errors
-  // ------------------------------
-  if (error.name === "PrismaClientRustPanicError") {
+  // ----------------------------------------
+  // Prisma Rust Panic Errors
+  // ----------------------------------------
+  if (error instanceof Prisma.PrismaClientRustPanicError) {
     return NextResponse.json(
       {
         success: false,
         route: source,
-        message: "Database engine crashed unexpectedly (Rust panic). Restart server.",
-        details: error.message,
+        message: "Database engine crashed unexpectedly. Restart required.",
+        data: {},
       },
       { status: 500 }
     );
   }
 
-  // ------------------------------
-  // Unknown Errors
-  // ------------------------------
+  // ----------------------------------------
+  // Generic Runtime Errors
+  // ----------------------------------------
+  if (error instanceof Error) {
+    return NextResponse.json(
+      {
+        success: false,
+        route: source,
+        message: error.message || "Unexpected server error",
+        data: {},
+      },
+      { status: 500 }
+    );
+  }
+
+  // ----------------------------------------
+  // Fallback
+  // ----------------------------------------
   return NextResponse.json(
     {
       success: false,
       route: source,
       message: "Internal Server Error",
-      details: error.message || "Unknown error occurred",
+      data: {},
     },
     { status: 500 }
   );

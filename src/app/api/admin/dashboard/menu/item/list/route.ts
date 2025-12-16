@@ -1,13 +1,20 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function GET() {
   try {
-    const items = await prisma.menuItem.findMany({
+    const menuItems = await prisma.menuItem.findMany({
       include: {
         category: true,
         cuisine: true,
-        author: { select: { id: true, name: true, email: true } },
+        author: {
+          select: {
+            id: true,
+            name: true,
+            email: true,
+          },
+        },
         image: true,
         priceHistory: {
           orderBy: { effectiveAt: "desc" },
@@ -17,8 +24,17 @@ export async function GET() {
       orderBy: { name: "asc" },
     });
 
-    return NextResponse.json({ success: true, items });
-  } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message });
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Menu items fetched successfully",
+        data: {
+          menuItems,
+        },
+      },
+      { status: 200 }
+    );
+  } catch (error) {
+    return handlePrismaError(error, "Get Menu Item List Route");
   }
 }

@@ -1,83 +1,143 @@
 import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { uploadImage } from "@/app/utils/uploader";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
-export async function PUT(req: Request, { params }: any) {
+export async function PUT(
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> } // ✅ Next 15+
+) {
   try {
-    const { id } = params;
+    // ---------------- AUTH CHECK ----------------
     const authUser = await getUserFromToken();
-
     if (!authUser || authUser.role !== "ADMIN") {
-      return NextResponse.json({ error: "Access denied" }, { status: 403 });
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Admin access only",
+          data: {},
+        },
+        { status: 403 }
+      );
     }
 
-    const body = await req.json();
+    // ---------------- PARAMS ----------------
+    const { id } = await params; // ✅ must await
 
+    // ---------------- BODY ----------------
+    const {
+      name,
+      description,
+      price,
+      weight,
+      categoryId,
+      cuisineId,
+      image,
+    } = await req.json();
+
+    // ---------------- FETCH EXISTING ----------------
     const existing = await prisma.menuItem.findUnique({
       where: { id },
       include: { image: true },
     });
 
     if (!existing) {
-      return NextResponse.json({ error: "Menu item not found" }, { status: 404 });
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Menu item not found",
+          data: {},
+        },
+        { status: 404 }
+      );
     }
 
+    // ---------------- PRICE VALIDATION ----------------
+    if (price !== undefined && isNaN(Number(price))) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Price must be a valid number",
+          data: {},
+        },
+        { status: 400 }
+      );
+    }
+
+    // ---------------- IMAGE HANDLING ----------------
     let imageId = existing.imageId;
 
-    // ------------------------
-    // Handle Image Update
-    // ------------------------
-    if (body.image) {
-      const uploaded = await uploadImage(body.image, existing.image?.fileId ?? null);
+    if (image && image.startsWith("data:image")) {
+      const uploaded = await uploadImage(
+        image,
+        existing.image?.fileId ?? null
+      );
 
       if (existing.imageId) {
         await prisma.image.update({
           where: { id: existing.imageId },
-          data: { url: uploaded.url, fileId: uploaded.fileId },
+          data: {
+            url: uploaded.url,
+            fileId: uploaded.fileId,
+          },
         });
       } else {
         const newImage = await prisma.image.create({
-          data: { url: uploaded.url, fileId: uploaded.fileId },
+          data: {
+            url: uploaded.url,
+            fileId: uploaded.fileId,
+          },
         });
         imageId = newImage.id;
       }
     }
 
-    // ------------------------
-    // Price Change → Add Price History
-    // ------------------------
-    if (body.price && body.price !== existing.price) {
+    // ---------------- PRICE HISTORY ----------------
+    if (price !== undefined && Number(price) !== existing.price) {
       await prisma.menuItemPriceHistory.create({
-        data: { menuItemId: id, price: body.price },
+        data: {
+          menuItemId: id,
+          price: Number(price),
+        },
       });
     }
 
-    // ------------------------
-    // Update Menu Item
-    // ------------------------
-    const updated = await prisma.menuItem.update({
+    // ---------------- UPDATE MENU ITEM ----------------
+    const updatedMenuItem = await prisma.menuItem.update({
       where: { id },
       data: {
-        name: body.name ?? existing.name,
-        description: body.description ?? existing.description,
-        price: body.price ?? existing.price,
-        weight: body.weight ?? existing.weight,
-        categoryId: body.categoryId ?? existing.categoryId,
-        cuisineId: body.cuisineId ?? existing.cuisineId,
+        name: name ?? existing.name,
+        description:
+          description !== undefined
+            ? description?.trim() || null
+            : existing.description,
+        price: price !== undefined ? Number(price) : existing.price,
+        weight: weight ?? existing.weight,
+        categoryId: categoryId ?? existing.categoryId,
+        cuisineId: cuisineId ?? existing.cuisineId,
 
-        // Removed partnerId (no longer in model)
-        authorId: existing.authorId, // keeps original author
+        // author stays unchanged
+        authorId: existing.authorId,
 
         imageId,
       },
       include: { image: true },
     });
 
-    return NextResponse.json({ success: true, updated });
-
-  } catch (err) {
-    return handlePrismaError(err, "Update Menu Item");
+    // ---------------- SUCCESS ----------------
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Menu item updated successfully",
+        data: {
+          menuItem: updatedMenuItem,
+        },
+      },
+      { status: 200 }
+    );
+  } catch (error) {
+    return handlePrismaError(error, "Update Menu Item Route");
   }
 }

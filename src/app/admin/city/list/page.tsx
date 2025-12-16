@@ -11,7 +11,7 @@ export default function CityListPage() {
   useEffect(() => {
   async function loadCities() {
     const res = await cityService.list();
-    setCities(res.cities); // OK
+    setCities(res.data.cities); // OK
   }
   loadCities();
 }, []);

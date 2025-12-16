@@ -1,30 +1,34 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
+import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function GET(req: Request) {
   try {
-    // 🔐 Admin auth check
+    // ---------------- AUTH CHECK ----------------
     const authUser = await getUserFromToken();
     if (!authUser || authUser.role !== "ADMIN") {
       return NextResponse.json(
-        { success: false, message: "Access denied" },
+        {
+          success: false,
+          message: "Access denied. Admins only.",
+          data: {},
+        },
         { status: 403 }
       );
     }
 
-    // 🔎 Read query params
+    // ---------------- QUERY PARAMS ----------------
     const { searchParams } = new URL(req.url);
     const cuisineId = searchParams.get("cuisineId");
     const categoryId = searchParams.get("categoryId");
 
-    // 🔧 Build dynamic filter for menu items
-    const menuWhere: any = {};
+    // ---------------- FILTER ----------------
+    const where: any = {};
+    if (cuisineId) where.cuisineId = cuisineId;
+    if (categoryId) where.categoryId = categoryId;
 
-    if (cuisineId) menuWhere.cuisineId = cuisineId;
-    if (categoryId) menuWhere.categoryId = categoryId;
-
-    // 🚀 Parallel DB queries (fast)
+    // ---------------- PARALLEL QUERIES ----------------
     const [
       totalCuisines,
       totalCategories,
@@ -32,23 +36,23 @@ export async function GET(req: Request) {
     ] = await Promise.all([
       prisma.cuisine.count(),
       prisma.menuCategory.count(),
-      prisma.menuItem.count({ where: menuWhere }),
+      prisma.menuItem.count({ where }),
     ]);
 
-    return NextResponse.json({
-      success: true,
-      totalCuisines,
-      totalCategories,
-      totalMenuItems,
-    });
-  } catch (error: any) {
-    console.error("Menu stats error:", error);
+    // ---------------- SUCCESS ----------------
     return NextResponse.json(
       {
-        success: false,
-        message: "Failed to load menu stats",
+        success: true,
+        message: "Menu stats fetched successfully",
+        data: {
+          totalCuisines,
+          totalCategories,
+          totalMenuItems,
+        },
       },
-      { status: 500 }
+      { status: 200 }
     );
+  } catch (error) {
+    return handlePrismaError(error, "Get Menu Stats Route");
   }
 }

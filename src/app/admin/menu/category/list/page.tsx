@@ -11,7 +11,7 @@ export default function CategoryListPage() {
   useEffect(() => {
     async function load() {
       const res = await categoryService.list();
-      setCategories(res.categories);
+      setCategories(res.data.categories);
     }
     load();
   }, []);

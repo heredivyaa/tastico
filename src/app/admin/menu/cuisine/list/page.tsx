@@ -11,7 +11,7 @@ export default function CuisineListPage() {
   useEffect(() => {
     async function load() {
       const res = await cuisineService.list();
-      setCuisines(res.cuisines);
+      setCuisines(res.data.cuisines);
     }
     load();
   }, []);
