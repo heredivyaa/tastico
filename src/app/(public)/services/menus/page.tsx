@@ -29,8 +29,8 @@ export default function MenusPage() {
           menuService.getCuisines(),
         ]);
 
-        setCategories(catRes?.categories ?? []);
-        setCuisines(cuiRes?.cuisines ?? []);
+        setCategories(catRes?.data.categories ?? []);
+        setCuisines(cuiRes?.data.cuisines ?? []);
       } catch (err) {
         console.error("Filter load error", err);
       }
