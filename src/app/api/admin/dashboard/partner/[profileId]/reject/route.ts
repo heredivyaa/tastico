@@ -5,9 +5,10 @@ import { getUserFromToken } from "@/lib/getUserFromToken";
 
 export async function POST(
   req: Request,
-  { params }: { params: { profileId: string } }
+  context: any
 ) {
   const admin = await getUserFromToken();
+  const profileId=await context.params;
   if (!admin || admin.role !== "ADMIN") {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -15,14 +16,14 @@ export async function POST(
   const { reason } = await req.json();
 
   await prisma.partnerDocuments.delete({
-    where: { profileId: params.profileId },
+    where: { profileId: profileId },
   });
 
   await prisma.auditLog.create({
     data: {
       userId: admin.id,
       action: "PARTNER_REJECTED",
-      meta: { profileId: params.profileId, reason },
+      meta: { profileId: profileId, reason },
     },
   });
 

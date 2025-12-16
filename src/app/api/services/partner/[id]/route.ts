@@ -38,7 +38,7 @@ export async function GET(
 
         addresses: {
           select: {
-            city: {
+            city: { 
               select: { name: true },
             },
           },
