@@ -4,10 +4,10 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function GET(
   _: Request,
-  { params }: { params: { id: string } }
+  context: any
 ) {
   try {
-    const {id}=await params;
+    const {id}=await context.params;
 
     const menu = await prisma.menuItem.findUnique({
       where: { id: id },
