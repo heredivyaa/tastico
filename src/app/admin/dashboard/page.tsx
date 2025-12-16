@@ -53,7 +53,7 @@ export default function AdminDashboard() {
     async function loadStats() {
       try {
         const res: any = await adminService.getStats();
-        const s = res?.stats ?? {};
+        const s = res?.data.stats ?? {};
 
         setStats({
           totalUsers: s.totalUsers ?? 0,

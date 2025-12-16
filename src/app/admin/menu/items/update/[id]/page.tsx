@@ -36,7 +36,7 @@ export default function EditMenuItemPage() {
         const categoryRes = await menuService.getCategories();
         const cuisineRes = await menuService.getCuisines();
 
-        const item = itemRes.item;
+        const item = itemRes.data.item;
 
         setForm({
           name: item.name,
@@ -48,8 +48,8 @@ export default function EditMenuItemPage() {
           image: item.image?.url || "",
         });
 
-        setCategories(categoryRes.categories);
-        setCuisines(cuisineRes.cuisines);
+        setCategories(categoryRes.data.categories);
+        setCuisines(cuisineRes.data.cuisines);
       } finally {
         setLoading(false);
       }

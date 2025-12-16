@@ -41,7 +41,7 @@ export default function VerifyEmailPage() {
         otp,
       });
 
-      if (res?.success) {
+      if (res?.data.success) {
         router.replace("/user/dashboard");
       }
 

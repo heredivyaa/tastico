@@ -14,8 +14,8 @@ export default function EditCuisinePage() {
     async function load() {
       const res = await cuisineService.get(id);
       setForm({
-        name: res.cuisine.name,
-        image: res.cuisine.image?.url || "",
+        name: res.data.cuisine.name,
+        image: res.data.cuisine.image?.url || "",
       });
     }
     load();

@@ -29,19 +29,19 @@ export default function LoginPage() {
       const res = await authService.login({ email, password });
       console.log(res);
 
-      if (res?.user) {
-        console.log(res.user);
+      if (res?.data.user) {
+        console.log(res.data.user);
 
         // Refresh layout (Navbar will update)
         router.refresh();
 
         // Small delay before redirect
         setTimeout(() => {
-          if (res.user.role === "CUSTOMER") {
+          if (res.data.user.role === "CUSTOMER") {
             router.push("/user/profile/index");
-          } else if (res.user.role === "PARTNER") {
+          } else if (res.data.user.role === "PARTNER") {
             router.push("/partner/dashboard");
-          } else if (res.user.role === "ADMIN") {
+          } else if (res.data.user.role === "ADMIN") {
             router.push("/admin/dashboard");
           } else {
             router.push("/");

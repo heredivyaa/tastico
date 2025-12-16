@@ -29,7 +29,7 @@ export default function UpdateEventPage() {
     async function loadEvent() {
       try {
         const res = await eventService.get(id);
-        const ev = res.eventType; // ✅ FIXED
+        const ev = res.data.eventType; // ✅ FIXED
 
         setForm({
           name: ev.name || "",

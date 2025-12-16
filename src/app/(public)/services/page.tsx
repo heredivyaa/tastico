@@ -16,9 +16,9 @@ export default function ServicesOverviewPage() {
       try {
         const res = await api.get("/services/overview");
 
-        setPartners(res.partners || []);
-        setMenus(res.menus || []);
-        setEvents(res.events || []);
+        setPartners(res.data.partners || []);
+        setMenus(res.data.menus || []);
+        setEvents(res.data.events || []);
       } catch (err) {
         console.error("Overview load error", err);
       } finally {

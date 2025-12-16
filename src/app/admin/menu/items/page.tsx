@@ -12,7 +12,7 @@ export default function MenuItemList() {
     async function loadItems() {
       try {
         const res = await menuService.list();
-        setItems(res.items || []); // ✅ FIXED
+        setItems(res.data.items || []); // ✅ FIXED
       } finally {
         setLoading(false);
       }

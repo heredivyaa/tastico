@@ -19,7 +19,7 @@ export default function PreviewPage() {
     async function loadPreview() {
       try {
         const res = await api.get("/users/apply-for-partner/preview");
-        setProfile(res.profile);
+        setProfile(res.data.profile);
       } catch {
         alert("Failed to load preview details");
       } finally {

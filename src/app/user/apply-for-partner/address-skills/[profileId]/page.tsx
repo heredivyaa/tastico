@@ -28,7 +28,7 @@ export default function AddressSkillsPage() {
     async function loadCities() {
       try {
         const cityRes = await cityService.list();
-        setCities(cityRes.cities || cityRes);
+        setCities(cityRes.data.cities || cityRes);
       } catch {
         alert("Unable to load cities");
       } finally {

@@ -23,7 +23,7 @@ export default function PartnersPage() {
   useEffect(() => {
     async function loadCities() {
       const res = await cityService.list();
-      setCities(res.cities ?? []);
+      setCities(res.data.cities ?? []);
     }
     loadCities();
   }, []);

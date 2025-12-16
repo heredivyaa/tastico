@@ -39,7 +39,7 @@ export default function RegisterPage() {
         password,
       });
 
-      if (res?.success) {
+      if (res?.data.success) {
         // Redirect to email verification page
         router.push(`/auth/verify-email?email=${encodeURIComponent(email)}`);
       }

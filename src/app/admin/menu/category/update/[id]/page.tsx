@@ -14,8 +14,8 @@ export default function EditCategoryPage() {
     async function load() {
       const res = await categoryService.get(id);
       setForm({
-        name: res.category.name,
-        image: res.category.image?.url || "",
+        name: res.data.category.name,
+        image: res.data.category.image?.url || "",
       });
     }
     load();

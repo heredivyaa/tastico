@@ -21,7 +21,7 @@ export default function PaymentPage() {
         type: "PARTNER_REG",
       });
 
-      const { orderId, amount, currency, razorpayKey } = res;
+      const { orderId, amount, currency, razorpayKey } = res.data;
 
       if (!window.Razorpay) {
         alert("Razorpay SDK not loaded");

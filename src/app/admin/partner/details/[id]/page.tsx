@@ -15,7 +15,7 @@ export default function PartnerDetailsPage() {
     async function loadPartner() {
       try {
         const res = await adminService.getPartnerDetails(id);
-        setPartner(res.partner ?? res);
+        setPartner(res.data.partner ?? res);
       } catch (err) {
         console.error("Failed to load partner", err);
       } finally {

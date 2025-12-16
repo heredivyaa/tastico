@@ -20,10 +20,10 @@ export default function EditCityPage() {
   async function loadCity() {
     const res = await cityService.get(id);
     setForm({
-      name: res.city.name,
-      state: res.city.state,
-      district: res.city.district,
-      image: res.city.image?.url || "",
+      name: res.data.city.name,
+      state: res.data.city.state,
+      district: res.data.city.district,
+      image: res.data.city.image?.url || "",
     });
   }
   loadCity();
