@@ -75,7 +75,7 @@ export default function EditMenuItemPage() {
   // SUBMIT UPDATE
   // -----------------------------
   async function handleUpdate() {
-    await menuService.updateItem(id, form);
+    await menuService.update(id, form);
     alert("Menu item updated!");
   }
 

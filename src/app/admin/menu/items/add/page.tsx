@@ -29,8 +29,8 @@ export default function AddMenuItemPage() {
     const cuisineRes = await menuService.getCuisines();
     const categoryRes = await menuService.getCategories();
 
-    setCuisines(cuisineRes?.cuisines || []);
-    setCategories(categoryRes?.categories || []);
+    setCuisines(cuisineRes?.data.cuisines || []);
+    setCategories(categoryRes?.data.categories || []);
   }
 
   // Handle Image upload (Base64)
