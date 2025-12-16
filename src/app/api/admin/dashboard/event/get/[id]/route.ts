@@ -1,13 +1,18 @@
 import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
+/**
+ * GET /api/admin/dashboard/event/get/[id]
+ * ✅ Compatible with Next.js 16 typed routes
+ */
 export async function GET(
-  _req: Request,
-  { params }: { params: { id: string } }
+  _req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = params;
+    const { id } = await params; // ✅ REQUIRED
 
     if (!id) {
       return NextResponse.json(
