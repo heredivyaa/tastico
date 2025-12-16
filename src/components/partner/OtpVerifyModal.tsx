@@ -1,0 +1,61 @@
+"use client";
+
+import React, { useState } from "react";
+import { partnerService } from "@/services/partner.service";
+import { X } from "lucide-react";
+
+export default function OtpVerifyModal({ booking, onClose, onVerified }:
+  { booking: any, onClose: () => void, onVerified?: () => void }) {
+
+  const [otp, setOtp] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function submit() {
+    setError(null);
+    if (!otp) return setError("Enter OTP");
+    try {
+      setLoading(true);
+      const res = await partnerService.verifyOtp(booking.id, { otp });
+      const payload = res.data ?? res;
+      if (payload.success) {
+        onVerified?.();
+      } else {
+        setError(payload.error || "Verification failed");
+      }
+    } catch (e: any) {
+      setError(e.response?.data?.error || e.message || "Failed");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+      <div className="w-full max-w-md bg-white rounded-lg p-6 shadow">
+        <div className="flex justify-between items-center mb-4">
+          <h3 className="font-semibold">Verify Booking OTP</h3>
+          <button onClick={onClose} className="p-1 rounded hover:bg-gray-100"><X /></button>
+        </div>
+
+        <p className="text-sm text-gray-600 mb-4">Booking: <strong>{booking.id}</strong> • {booking.customer?.user?.name}</p>
+
+        <input
+          value={otp}
+          onChange={(e) => setOtp(e.target.value)}
+          placeholder="Enter OTP"
+          className="w-full p-3 border rounded mb-3 text-center text-lg"
+        />
+
+        {error && <p className="text-red-600 text-sm mb-2">{error}</p>}
+
+        <div className="flex gap-2">
+          <button onClick={submit} disabled={loading} className="flex-1 py-2 bg-[#800020] text-white rounded">
+            {loading ? "Verifying..." : "Verify"}
+          </button>
+          <button onClick={onClose} className="flex-1 py-2 border rounded">Cancel</button>
+        </div>
+      </div>
+    </div>
+  );
+}
