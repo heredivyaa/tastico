@@ -2,37 +2,33 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
-/**
- * GET /api/admin/dashboard/partner/[profileId]
- * Next.js 16 App Router
- */
 export async function GET(
   _req: Request,
-  { params }: { params: { profileId: string } }
+  { params }: { params: { id: string } }
 ) {
   try {
-    const { profileId } = params; // ✅ NO await
+    const { id } = params;
 
-    if (!profileId) {
+    if (!id) {
       return NextResponse.json(
         {
           success: false,
-          message: "Profile ID is required",
+          message: "Event ID is required",
           data: {},
         },
         { status: 400 }
       );
     }
 
-    const partner = await prisma.partnerProfile.findUnique({
-      where: { id: profileId },
+    const event = await prisma.eventType.findUnique({
+      where: { id },
     });
 
-    if (!partner) {
+    if (!event) {
       return NextResponse.json(
         {
           success: false,
-          message: "Partner not found",
+          message: "Event not found",
           data: {},
         },
         { status: 404 }
@@ -42,12 +38,12 @@ export async function GET(
     return NextResponse.json(
       {
         success: true,
-        message: "Partner fetched successfully",
-        data: { partner },
+        message: "Event fetched successfully",
+        data: { event },
       },
       { status: 200 }
     );
   } catch (error) {
-    return handlePrismaError(error, "Get Partner By ID Route");
+    return handlePrismaError(error, "Get Event By ID Route");
   }
 }
