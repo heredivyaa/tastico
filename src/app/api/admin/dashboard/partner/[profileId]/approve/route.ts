@@ -3,9 +3,16 @@ import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
+
+type RouteContext = {
+  params: Promise<{
+    profileId: string;
+  }>;
+};
+
 export async function PUT(
   _req: Request,
-  { params }: { params: { profileId: string } }
+  { params }: RouteContext
 ) {
   try {
     const { profileId } =await  params;
