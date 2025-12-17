@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+
+import "swiper/css";
+import "swiper/css/autoplay";
+
 import { CityCard } from "@/data/home-data";
 import { cityService } from "@/services/city.service";
 
@@ -11,7 +17,7 @@ export default function CitiesSection() {
     async function loadCities() {
       try {
         const res: any = await cityService.list();
-        setCities(res?.data.cities || []); // ✅ FIXED
+        setCities(res?.data?.cities || []);
       } catch (error) {
         console.error("Failed to load cities", error);
       }
@@ -29,18 +35,29 @@ export default function CitiesSection() {
           Serving Major Cities
         </h2>
 
-        <div className="relative overflow-hidden">
-          <div className="flex gap-6 slider-track">
-            {cities.map((city) => (
-              <CityCard key={city.id} city={city} />
-            ))}
-
-            {/* duplicate for infinite loop */}
-            {cities.map((city) => (
-              <CityCard key={`dup-${city.id}`} city={city} />
-            ))}
-          </div>
-        </div>
+        <Swiper
+          modules={[Autoplay]}
+          spaceBetween={24}
+          slidesPerView={1.2}
+          loop
+          speed={6000}
+          autoplay={{
+            delay: 0,
+            disableOnInteraction: false,
+          }}
+          breakpoints={{
+            640: { slidesPerView: 2.2 },
+            768: { slidesPerView: 3.2 },
+            1024: { slidesPerView: 4.2 },
+          }}
+          className="!overflow-visible"
+        >
+          {cities.map((city) => (
+            <SwiperSlide key={city.id}>
+              <CityCard city={city} />
+            </SwiperSlide>
+          ))}
+        </Swiper>
       </div>
     </section>
   );
