@@ -18,13 +18,17 @@ const registerSchema = z.object({
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const parsed = registerSchema.safeParse(body);
 
+    // ---------------- VALIDATION ----------------
+    const parsed = registerSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
         {
-          error: "Invalid input",
-          details: parsed.error.flatten().fieldErrors,
+          success: false,
+          message: "Invalid input data",
+          data: {
+            errors: parsed.error.flatten().fieldErrors,
+          },
         },
         { status: 400 }
       );
@@ -32,20 +36,33 @@ export async function POST(req: Request) {
 
     const { name, email, phone, password } = parsed.data;
 
-    // Check existing email
+    // ---------------- DUPLICATE CHECKS ----------------
     if (await prisma.user.findUnique({ where: { email } })) {
-      return NextResponse.json({ error: "Email already exists" }, { status: 400 });
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Email already exists",
+          data: {},
+        },
+        { status: 400 }
+      );
     }
 
-    // Check existing phone
     if (await prisma.user.findUnique({ where: { phone } })) {
-      return NextResponse.json({ error: "Phone already exists" }, { status: 400 });
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Phone already exists",
+          data: {},
+        },
+        { status: 400 }
+      );
     }
 
-    // Hash password
+    // ---------------- PASSWORD HASH ----------------
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Create User + CustomerProfile
+    // ---------------- CREATE USER ----------------
     const newUser = await prisma.user.create({
       data: {
         name,
@@ -59,12 +76,9 @@ export async function POST(req: Request) {
       },
     });
 
-    // Generate OTP
+    // ---------------- OTP GENERATION ----------------
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
 
-    // ---------------------------------------------------
-    // FIXED OTP STORAGE (no unique email needed)
-    // ---------------------------------------------------
     const existingOtp = await prisma.oTP.findFirst({
       where: { email },
     });
@@ -72,7 +86,10 @@ export async function POST(req: Request) {
     if (existingOtp) {
       await prisma.oTP.update({
         where: { id: existingOtp.id },
-        data: { otp, createdAt: new Date() },
+        data: {
+          otp,
+          createdAt: new Date(),
+        },
       });
     } else {
       await prisma.oTP.create({
@@ -80,7 +97,7 @@ export async function POST(req: Request) {
       });
     }
 
-    // Send email
+    // ---------------- SEND EMAIL ----------------
     await transporter.sendMail({
       to: email,
       subject: "Verify your Email - TASTICO",
@@ -91,13 +108,18 @@ export async function POST(req: Request) {
       `,
     });
 
-    return NextResponse.json({
-      success: true,
-      message: "Account created! OTP sent to your email. Please verify.",
-      userId: newUser.id,
-    });
-
-  } catch (err: any) {
-    return handlePrismaError(err, "Register User Route");
+    // ---------------- SUCCESS RESPONSE ----------------
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Account created successfully. OTP sent to your email.",
+        data: {
+          userId: newUser.id,
+        },
+      },
+      { status: 201 }
+    );
+  } catch (error) {
+    return handlePrismaError(error, "Register User Route");
   }
 }

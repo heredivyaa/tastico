@@ -9,53 +9,73 @@ export async function POST(req: Request) {
   try {
     const { email, otp } = await req.json();
 
+    // ---------------- VALIDATION ----------------
     if (!email || !otp) {
       return NextResponse.json(
-        { error: "Email and OTP are required" },
+        {
+          success: false,
+          message: "Email and OTP are required",
+          data: {},
+        },
         { status: 400 }
       );
     }
 
-    // ✔ FIX: Use findFirst (email is NOT unique in your schema)
+    // ---------------- FETCH LATEST OTP ----------------
     const record = await prisma.oTP.findFirst({
       where: { email },
-      orderBy: { createdAt: "desc" }, // always take latest OTP
+      orderBy: { createdAt: "desc" },
     });
 
     if (!record) {
       return NextResponse.json(
-        { error: "OTP not found or expired" },
+        {
+          success: false,
+          message: "OTP not found or expired",
+          data: {},
+        },
         { status: 400 }
       );
     }
 
-    // Check OTP match
+    // ---------------- OTP MATCH ----------------
     if (record.otp !== otp) {
       return NextResponse.json(
-        { error: "Invalid OTP" },
+        {
+          success: false,
+          message: "Invalid OTP",
+          data: {},
+        },
         { status: 400 }
       );
     }
 
-    // Check OTP expiry (10 minutes)
-    const diffSeconds = (Date.now() - record.createdAt.getTime()) / 1000;
+    // ---------------- OTP EXPIRY (10 min) ----------------
+    const diffSeconds =
+      (Date.now() - record.createdAt.getTime()) / 1000;
+
     if (diffSeconds > 600) {
       return NextResponse.json(
-        { error: "OTP expired" },
+        {
+          success: false,
+          message: "OTP expired",
+          data: {},
+        },
         { status: 400 }
       );
     }
 
-    // Mark user email as verified
+    // ---------------- VERIFY USER ----------------
     const user = await prisma.user.update({
       where: { email },
       data: { isEmailVerified: true },
     });
 
-    // Create CustomerProfile if missing
-    const existingCustomerProfile = await prisma.customerProfile.findUnique({
-      where: { userId: user.id },
-    });
+    // ---------------- ENSURE CUSTOMER PROFILE ----------------
+    const existingCustomerProfile =
+      await prisma.customerProfile.findUnique({
+        where: { userId: user.id },
+      });
 
     if (!existingCustomerProfile) {
       await prisma.customerProfile.create({
@@ -63,30 +83,41 @@ export async function POST(req: Request) {
       });
     }
 
-    // Generate auth token
+    // ---------------- CREATE AUTH TOKEN ----------------
     const token = await createToken({
       id: user.id,
       role: user.role,
       email: user.email,
     });
 
-    const res = NextResponse.json({
-      success: true,
-      message: "Email verified successfully",
-      user,
-    });
+    // ---------------- SUCCESS RESPONSE ----------------
+    const res = NextResponse.json(
+      {
+        success: true,
+        message: "Email verified successfully",
+        data: {
+          user: {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            role: user.role,
+          },
+        },
+      },
+      { status: 200 }
+    );
 
-    // Set secure auth cookie
+    // ---------------- AUTH COOKIE ----------------
     res.cookies.set("authToken", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
       path: "/",
       maxAge: 60 * 60 * 24, // 1 day
     });
 
     return res;
-  } catch (err: any) {
-    console.error("Verify Email Error:", err);
-    return handlePrismaError(err, "Verify Email Route");
+  } catch (error) {
+    return handlePrismaError(error, "Verify Email Route");
   }
 }

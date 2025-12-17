@@ -9,9 +9,17 @@ export const runtime = "nodejs";
 
 export async function POST(req: Request) {
   try {
+    // ---------------- AUTH ----------------
     const user = await getUserFromToken();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Unauthorized",
+          data: {},
+        },
+        { status: 401 }
+      );
     }
 
     const {
@@ -22,14 +30,16 @@ export async function POST(req: Request) {
 
     if (!razorpayOrderId || !razorpayPaymentId || !razorpaySignature) {
       return NextResponse.json(
-        { error: "Missing payment fields" },
+        {
+          success: false,
+          message: "Missing payment fields",
+          data: {},
+        },
         { status: 400 }
       );
     }
 
-    // =====================================
-    // VERIFY SIGNATURE
-    // =====================================
+    // ---------------- VERIFY SIGNATURE ----------------
     const secret = process.env.RAZORPAY_KEY_SECRET!;
     const generatedSignature = crypto
       .createHmac("sha256", secret)
@@ -38,14 +48,16 @@ export async function POST(req: Request) {
 
     if (generatedSignature !== razorpaySignature) {
       return NextResponse.json(
-        { error: "Invalid payment signature" },
+        {
+          success: false,
+          message: "Invalid payment signature",
+          data: {},
+        },
         { status: 400 }
       );
     }
 
-    // =====================================
-    // FIND PAYMENT
-    // =====================================
+    // ---------------- FIND PAYMENT ----------------
     const payment = await prisma.payment.findUnique({
       where: { razorpayOrderId },
       include: {
@@ -55,21 +67,28 @@ export async function POST(req: Request) {
 
     if (!payment) {
       return NextResponse.json(
-        { error: "Payment record not found" },
+        {
+          success: false,
+          message: "Payment record not found",
+          data: {},
+        },
         { status: 404 }
       );
     }
 
+    // ---------------- ALREADY VERIFIED ----------------
     if (payment.status === "COMPLETED") {
-      return NextResponse.json({
-        success: true,
-        message: "Payment already verified",
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          message: "Payment already verified",
+          data: {},
+        },
+        { status: 200 }
+      );
     }
 
-    // =====================================
-    // UPDATE PAYMENT + REGISTRATION
-    // =====================================
+    // ---------------- UPDATE PAYMENT ----------------
     await prisma.$transaction([
       prisma.payment.update({
         where: { id: payment.id },
@@ -82,16 +101,20 @@ export async function POST(req: Request) {
       prisma.partnerRegistration.update({
         where: { id: payment.partnerRegId! },
         data: {
-          isPartnerApproved: false, // admin will approve later
+          isPartnerApproved: false, // Admin approval pending
         },
       }),
     ]);
 
-    return NextResponse.json({
-      success: true,
-      message: "Payment verified successfully",
-    });
-
+    // ---------------- SUCCESS RESPONSE ----------------
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Payment verified successfully",
+        data: {},
+      },
+      { status: 200 }
+    );
   } catch (error) {
     return handlePrismaError(error, "Verify Partner Payment Route");
   }

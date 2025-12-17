@@ -1,4 +1,5 @@
 // app/api/payment/create-order/route.ts
+
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
@@ -7,44 +8,69 @@ import razorpay from "@/app/utils/razorpay";
 
 export async function POST(req: Request) {
   try {
+    // ---------------- AUTH ----------------
     const user = await getUserFromToken();
-    if (!user)
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Unauthorized",
+          data: {},
+        },
+        { status: 401 }
+      );
+    }
 
     const { type } = await req.json();
 
     if (type !== "PARTNER_REG") {
       return NextResponse.json(
-        { error: "Invalid payment type" },
+        {
+          success: false,
+          message: "Invalid payment type",
+          data: {},
+        },
         { status: 400 }
       );
     }
 
+    // ---------------- PARTNER PROFILE ----------------
     const profile = await prisma.partnerProfile.findUnique({
       where: { userId: user.id },
-      include: { documents: true, partnerRegistration: true },
+      include: {
+        documents: true,
+        partnerRegistration: true,
+      },
     });
 
     if (!profile || !profile.partnerRegistration) {
       return NextResponse.json(
-        { error: "Partner profile not found" },
+        {
+          success: false,
+          message: "Partner profile not found",
+          data: {},
+        },
         { status: 404 }
       );
     }
 
     if (!profile.documents) {
       return NextResponse.json(
-        { error: "Complete KYC before payment" },
+        {
+          success: false,
+          message: "Complete KYC before payment",
+          data: {},
+        },
         { status: 400 }
       );
     }
 
-    // ✅ SERVER-DEFINED AMOUNT (SECURE)
+    // ---------------- AMOUNT (SERVER CONTROLLED) ----------------
     const amount = Number(process.env.PARTNER_REGISTRATION_FEE ?? 999);
 
-    // Razorpay expects paise
+    // ---------------- RAZORPAY ORDER ----------------
     const order = await razorpay.orders.create({
-      amount: amount * 100,
+      amount: amount * 100, // paise
       currency: "INR",
       receipt: `pr_${profile.id.slice(0, 12)}`,
       notes: {
@@ -54,14 +80,18 @@ export async function POST(req: Request) {
       },
     });
 
-    // SINGLE PAYMENT PER REGISTRATION
+    // ---------------- PAYMENT RECORD ----------------
     let payment = await prisma.payment.findFirst({
       where: { partnerRegId: profile.partnerRegistration.id },
     });
 
     if (payment?.status === "COMPLETED") {
       return NextResponse.json(
-        { error: "Payment already completed" },
+        {
+          success: false,
+          message: "Payment already completed",
+          data: {},
+        },
         { status: 400 }
       );
     }
@@ -85,13 +115,21 @@ export async function POST(req: Request) {
       });
     }
 
-    return NextResponse.json({
-      orderId: order.id,
-      amount: order.amount, // ✅ paise
-      currency: "INR",
-      razorpayKey: process.env.RAZORPAY_KEY_ID,
-      paymentDbId: payment.id,
-    });
+    // ---------------- SUCCESS RESPONSE ----------------
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Payment order created successfully",
+        data: {
+          orderId: order.id,
+          amount: order.amount, // paise
+          currency: "INR",
+          razorpayKey: process.env.RAZORPAY_KEY_ID,
+          paymentDbId: payment.id,
+        },
+      },
+      { status: 200 }
+    );
   } catch (error) {
     return handlePrismaError(error, "Create Partner Payment Order");
   }

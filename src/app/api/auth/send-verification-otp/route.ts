@@ -15,13 +15,16 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
 
-    // Validate Input
+    // ---------------- VALIDATION ----------------
     const parsed = resendOtpSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
         {
-          error: "Invalid input",
-          details: parsed.error.flatten().fieldErrors,
+          success: false,
+          message: "Invalid input data",
+          data: {
+            errors: parsed.error.flatten().fieldErrors,
+          },
         },
         { status: 400 }
       );
@@ -29,44 +32,43 @@ export async function POST(req: Request) {
 
     const { email } = parsed.data;
 
-    // ---------------------------------------------------
-    // Check User Exists
-    // ---------------------------------------------------
-    const user = await prisma.user.findUnique({ where: { email } });
+    // ---------------- USER EXISTS ----------------
+    const user = await prisma.user.findUnique({
+      where: { email },
+    });
 
     if (!user) {
       return NextResponse.json(
-        { error: "User not found!" },
+        {
+          success: false,
+          message: "User not found",
+          data: {},
+        },
         { status: 404 }
       );
     }
 
-    // ---------------------------------------------------
-    // Prevent Resend if Already Verified
-    // ---------------------------------------------------
+    // ---------------- ALREADY VERIFIED ----------------
     if (user.isEmailVerified) {
       return NextResponse.json(
-        { error: "Email is already verified!" },
+        {
+          success: false,
+          message: "Email is already verified",
+          data: {},
+        },
         { status: 400 }
       );
     }
 
-    // ---------------------------------------------------
-    // Generate new OTP
-    // ---------------------------------------------------
+    // ---------------- OTP GENERATION ----------------
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
 
-    // ---------------------------------------------------
-    // FIXED: OTP MODEL HAS NO UNIQUE EMAIL FIELD
-    // So we use findFirst + update or create
-    // ---------------------------------------------------
     const existingOtp = await prisma.oTP.findFirst({
       where: { email },
       orderBy: { createdAt: "desc" },
     });
 
     if (existingOtp) {
-      // update latest OTP
       await prisma.oTP.update({
         where: { id: existingOtp.id },
         data: {
@@ -75,34 +77,32 @@ export async function POST(req: Request) {
         },
       });
     } else {
-      // create new OTP record
       await prisma.oTP.create({
-        data: {
-          email,
-          otp,
-        },
+        data: { email, otp },
       });
     }
 
-    // ---------------------------------------------------
-    // Send OTP Email
-    // ---------------------------------------------------
+    // ---------------- SEND EMAIL ----------------
     await transporter.sendMail({
       to: email,
       subject: "Resend Email Verification OTP",
       html: `
         <h2>Your Verification OTP</h2>
         <p style="font-size:20px; font-weight:bold;">${otp}</p>
-        <p>Valid for 10 minutes.</p>
+        <p>This OTP is valid for 10 minutes.</p>
       `,
     });
 
-    return NextResponse.json({
-      success: true,
-      message: "OTP sent successfully!",
-    });
-
-  } catch (error: any) {
+    // ---------------- SUCCESS RESPONSE ----------------
+    return NextResponse.json(
+      {
+        success: true,
+        message: "OTP sent successfully",
+        data: {},
+      },
+      { status: 200 }
+    );
+  } catch (error) {
     return handlePrismaError(error, "Resend OTP Route");
   }
 }

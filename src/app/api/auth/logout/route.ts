@@ -5,6 +5,7 @@ export async function POST() {
   try {
     const res = NextResponse.json({
       message: "Logged out successfully",
+      data:{},
     });
 
     // ❌ Clear authToken cookie
