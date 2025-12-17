@@ -17,7 +17,7 @@ export default function PartnerApplySuccessPage() {
     async function loadPreview() {
       try {
         const res = await api.get("/users/apply-for-partner/preview");
-        setData(res.profile);
+        setData(res.data.profile);
       } catch {
         alert("Unable to load payment details");
       } finally {
