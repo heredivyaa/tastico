@@ -84,7 +84,7 @@ export default function Step2Page() {
     setLoading(true);
 
     try {
-      await partnerService.saveBasicDetails(profileId, {
+      await userService.saveBasicDetails(profileId, {
         yearsOfExperience: Number(form.yearsOfExperience),
         expertise: form.expertise.trim(),
         serviceCategories: form.serviceCategories,
