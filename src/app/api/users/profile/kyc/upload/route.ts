@@ -10,26 +10,24 @@ export async function POST(req: Request) {
     // AUTH
     // ===============================
     const user = await getUserFromToken();
-    if (!user) {
+    if (!user)
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
 
     const form = await req.formData();
 
     // ===============================
-    // LOAD PROFILE
+    // LOAD PROFILE + DOCUMENTS
     // ===============================
     const profile = await prisma.partnerProfile.findUnique({
       where: { userId: user.id },
       include: { documents: true },
     });
 
-    if (!profile) {
+    if (!profile)
       return NextResponse.json(
         { error: "Partner profile not found" },
         { status: 404 }
       );
-    }
 
     // ===============================
     // FILES
@@ -38,46 +36,49 @@ export async function POST(req: Request) {
     const aadhaarBack = form.get("aadhaarBack") as File | null;
     const certificate = form.get("certificate") as File | null;
 
-    if (!aadhaarFront || !aadhaarBack) {
+    if (!aadhaarFront || !aadhaarBack)
       return NextResponse.json(
-        { error: "Aadhaar front and back are required" },
+        { error: "Aadhaar front & back required" },
         { status: 400 }
       );
+
+    // ===============================
+    // DELETE OLD IMAGES (DB ONLY)
+    // ===============================
+    if (profile.documents) {
+      await prisma.image.deleteMany({
+        where: {
+          id: {
+            in: [
+              profile.documents.aadhaarFrontId,
+              profile.documents.aadhaarBackId,
+              profile.documents.certificationImageId,
+            ].filter(Boolean) as string[],
+          },
+        },
+      });
     }
 
     // ===============================
-    // UPLOAD TO IMAGEKIT (delete old)
+    // UPLOAD NEW IMAGES
     // ===============================
-    const frontUpload = await uploadImage(
-      aadhaarFront,
-      profile.documents?.aadhaarFront?.fileId
-    );
-
-    const backUpload = await uploadImage(
-      aadhaarBack,
-      profile.documents?.aadhaarBack?.fileId
-    );
-
+    const frontUpload = await uploadImage(aadhaarFront);
+    const backUpload = await uploadImage(aadhaarBack);
     const certUpload = certificate
-      ? await uploadImage(
-          certificate,
-          profile.documents?.certificationImage?.fileId
-        )
+      ? await uploadImage(certificate)
       : null;
 
     // ===============================
-    // CREATE IMAGE DB ROWS
+    // CREATE IMAGE ROWS
     // ===============================
     const [frontImage, backImage, certImage] = await Promise.all([
       prisma.image.create({ data: frontUpload }),
       prisma.image.create({ data: backUpload }),
-      certUpload
-        ? prisma.image.create({ data: certUpload })
-        : null,
+      certUpload ? prisma.image.create({ data: certUpload }) : null,
     ]);
 
     // ===============================
-    // UPSERT PARTNER DOCUMENTS
+    // UPSERT DOCUMENTS
     // ===============================
     await prisma.partnerDocuments.upsert({
       where: { profileId: profile.id },
