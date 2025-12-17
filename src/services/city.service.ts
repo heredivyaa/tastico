@@ -3,7 +3,6 @@ import api from "@/lib/api";
 export const cityService = {
   async list() {
     return await api.get("/admin/dashboard/city/list"); 
-    // returns { success, cities }
   },
 
   async create(data: any) {
@@ -12,7 +11,6 @@ export const cityService = {
 
   async get(id: string) {
     return await api.get(`/admin/dashboard/city/get/${id}`); 
-    // returns { success, city }
   },
 
   async update(id: string, data: any) {

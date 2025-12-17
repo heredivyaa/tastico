@@ -33,8 +33,8 @@ export default function MenuDashboard() {
       ]);
 
       // Backend returns { success:true, cuisines:[] }
-      setCuisines(cui.data.cuisines || []);
-      setCategories(cat.data.categories || []);
+      setCuisines(cui.data.data.cuisines || []);
+      setCategories(cat.data.data.categories || []);
     } catch (error) {
       console.error("Filter load error:", error);
     }
@@ -53,12 +53,12 @@ export default function MenuDashboard() {
       const res = await axios.get(
         "/api/admin/dashboard/menu/stats?" + params.toString()
       );
-
+      console.log(res);
       // Backend returns: { totalCuisines, totalCategories, totalMenuItems }
       setStats({
-        totalCuisines: res.data.totalCuisines || 0,
-        totalCategories: res.data.totalCategories || 0,
-        totalMenuItems: res.data.totalMenuItems || 0,
+        totalCuisines: res.data.data.totalCuisines || 0,
+        totalCategories: res.data.data.totalCategories || 0,
+        totalMenuItems: res.data.data.totalMenuItems || 0,
       });
     } catch (error) {
       console.error("Stats load error:", error);

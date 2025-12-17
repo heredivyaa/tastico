@@ -11,7 +11,7 @@ export default function CitiesSection() {
     async function loadCities() {
       try {
         const res: any = await cityService.list();
-        setCities(res?.cities || []); // ✅ FIXED
+        setCities(res?.data.cities || []); // ✅ FIXED
       } catch (error) {
         console.error("Failed to load cities", error);
       }
