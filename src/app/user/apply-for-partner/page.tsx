@@ -13,39 +13,39 @@ export default function ApplyPartnerIndex() {
       console.log("Apply Partner Status:", status);
 
       // STEP-0 → No profile
-      if (!status?.hasProfile || !status.profileId) {
+      if (!status?.data.hasProfile || !status.data.profileId) {
         router.replace("/user/apply-for-partner/step-1");
         return;
       }
 
-      const profileId = status.profileId;
+      const profileId = status.data.profileId;
 
       // STEP-2 → Basic details
-      if (!status.hasDetails) {
+      if (!status.data.hasDetails) {
         router.replace("/user/apply-for-partner/step-2");
         return;
       }
 
       // STEP-3 → Address + Skills
-      if (!status.hasAddress || !status.hasSkills) {
+      if (!status.data.hasAddress || !status.data.hasSkills) {
         router.replace(`/user/apply-for-partner/address-skills/${profileId}`);
         return;
       }
 
       // STEP-4 → KYC
-      if (!status.hasKyc) {
+      if (!status.data.hasKyc) {
         router.replace(`/user/apply-for-partner/kyc/${profileId}`);
         return;
       }
 
       // STEP-6 → Payment
-      if (!status.hasPayment) {
+      if (!status.data.hasPayment) {
         router.replace(`/user/apply-for-partner/payment/${profileId}`);
         return;
       }
 
       // STEP-7 → Success / Waiting for approval
-      router.replace(`/user/apply-for-partner/success/${status.profileId}`);
+      router.replace(`/user/apply-for-partner/success/${status.data.profileId}`);
     }
 
     checkStatus();
