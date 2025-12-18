@@ -5,9 +5,10 @@ import { BookingStatus } from "@/generated/prisma/enums";
 
 export async function POST(
   _: Request,
-  { params }: { params: { id: string } }
+  context:any
 ) {
   const user = await getUserFromToken();
+  const {id}=await context.params;
   if (!user || user.role !== "ADMIN")
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
@@ -15,13 +16,13 @@ export async function POST(
 
   await prisma.bookingPartner.create({
     data: {
-      bookingId: params.id,
+      bookingId: id,
       partnerId,
     },
   });
 
   await prisma.booking.update({
-    where: { id: params.id },
+    where: { id: id },
     data: {
       status: BookingStatus.CONFIRMED,
       assignedById: user.id,
