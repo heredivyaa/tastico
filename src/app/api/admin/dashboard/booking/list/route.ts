@@ -1,19 +1,18 @@
-import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { getUserFromToken } from "@/lib/getUserFromToken";
+import { NextResponse } from "next/server";
 
 export async function GET() {
-  try {
-    const bookings = await prisma.booking.findMany({
-      orderBy: { createdAt: "desc" },
-      include: {
-        customer: { include: { user: true } },
-        city: true,
-        eventType: true,
-      },
-    });
+  const user = await getUserFromToken();
+  if (!user || user.role !== "ADMIN")
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
-    return NextResponse.json({ success: true, bookings });
-  } catch (err: any) {
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
-  }
+  const bookings = await prisma.booking.findMany({
+    where: { status: "PENDING_ASSIGNMENT" },
+    include: {
+      customer: { include: { user: true } },
+    },
+  });
+
+  return NextResponse.json({ bookings });
 }

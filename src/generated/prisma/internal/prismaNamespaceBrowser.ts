@@ -339,11 +339,20 @@ export const BookingScalarFieldEnum = {
   couponId: 'couponId',
   eventTypeId: 'eventTypeId',
   cityId: 'cityId',
-  date: 'date',
+  serviceCategory: 'serviceCategory',
+  bookingDate: 'bookingDate',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  guestCount: 'guestCount',
+  addressLine1: 'addressLine1',
+  addressLine2: 'addressLine2',
+  latitude: 'latitude',
+  longitude: 'longitude',
   totalAmount: 'totalAmount',
   status: 'status',
   bookingNotes: 'bookingNotes',
   specialInstructions: 'specialInstructions',
+  chooseStaff: 'chooseStaff',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -364,7 +373,8 @@ export type BookingStatusHistoryScalarFieldEnum = (typeof BookingStatusHistorySc
 export const BookingPartnerScalarFieldEnum = {
   id: 'id',
   bookingId: 'bookingId',
-  partnerId: 'partnerId'
+  partnerId: 'partnerId',
+  assignedAt: 'assignedAt'
 } as const
 
 export type BookingPartnerScalarFieldEnum = (typeof BookingPartnerScalarFieldEnum)[keyof typeof BookingPartnerScalarFieldEnum]
@@ -472,9 +482,11 @@ export type PartnerRegistrationScalarFieldEnum = (typeof PartnerRegistrationScal
 export const BookingOTPScalarFieldEnum = {
   id: 'id',
   bookingId: 'bookingId',
-  otp: 'otp',
-  createdAt: 'createdAt',
-  verifiedAt: 'verifiedAt'
+  arrivalOTP: 'arrivalOTP',
+  arrivalUsed: 'arrivalUsed',
+  completionOTP: 'completionOTP',
+  completionUsed: 'completionUsed',
+  expiresAt: 'expiresAt'
 } as const
 
 export type BookingOTPScalarFieldEnum = (typeof BookingOTPScalarFieldEnum)[keyof typeof BookingOTPScalarFieldEnum]

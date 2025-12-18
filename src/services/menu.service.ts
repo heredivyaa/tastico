@@ -1,38 +1,41 @@
+// src/services/menu.service.ts
 import api from "@/lib/api";
 
 export const menuService = {
-  // List menu items
+  // List menu items (PUBLIC for booking flow)
   async list() {
-    return await api.get("/admin/dashboard/menu/item/list");
+    const res = await api.get("/services/menus/list");
+    return res.data; // { menus: [...] }
   },
 
-  // Get single menu item
+  // Get single menu item (PUBLIC)
   async get(id: string) {
-    return await api.get(`/admin/dashboard/menu/item/get/${id}`);
+    const res = await api.get(`/services/menus/${id}`);
+    return res.data; // { menu }
   },
 
-  // Alias for clarity (fixes error)
-  async getItem(id: string) {
-    return await api.get(`/admin/dashboard/menu/item/get/${id}`);
-  },
+  // ---------- ADMIN ONLY ----------
 
-  // Add item
   async add(data: any) {
-    return await api.post("/admin/dashboard/menu/item/add", data);
+    const res = await api.post("/admin/dashboard/menu/item/add", data);
+    return res.data;
   },
 
-  // Update item
   async update(id: string, data: any) {
-    return await api.put(`/admin/dashboard/menu/item/update/${id}`, data);
+    const res = await api.put(
+      `/admin/dashboard/menu/item/update/${id}`,
+      data
+    );
+    return res.data;
   },
 
-  // List categories
   async getCategories() {
-    return await api.get("/admin/dashboard/menu/category/list");
+    const res = await api.get("/admin/dashboard/menu/category/list");
+    return res.data;
   },
 
-  // List cuisines
   async getCuisines() {
-    return await api.get("/admin/dashboard/menu/cuisine/list");
-  }
+    const res = await api.get("/admin/dashboard/menu/cuisine/list");
+    return res.data;
+  },
 };

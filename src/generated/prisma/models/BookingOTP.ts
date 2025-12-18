@@ -27,25 +27,31 @@ export type AggregateBookingOTP = {
 export type BookingOTPMinAggregateOutputType = {
   id: string | null
   bookingId: string | null
-  otp: string | null
-  createdAt: Date | null
-  verifiedAt: Date | null
+  arrivalOTP: string | null
+  arrivalUsed: boolean | null
+  completionOTP: string | null
+  completionUsed: boolean | null
+  expiresAt: Date | null
 }
 
 export type BookingOTPMaxAggregateOutputType = {
   id: string | null
   bookingId: string | null
-  otp: string | null
-  createdAt: Date | null
-  verifiedAt: Date | null
+  arrivalOTP: string | null
+  arrivalUsed: boolean | null
+  completionOTP: string | null
+  completionUsed: boolean | null
+  expiresAt: Date | null
 }
 
 export type BookingOTPCountAggregateOutputType = {
   id: number
   bookingId: number
-  otp: number
-  createdAt: number
-  verifiedAt: number
+  arrivalOTP: number
+  arrivalUsed: number
+  completionOTP: number
+  completionUsed: number
+  expiresAt: number
   _all: number
 }
 
@@ -53,25 +59,31 @@ export type BookingOTPCountAggregateOutputType = {
 export type BookingOTPMinAggregateInputType = {
   id?: true
   bookingId?: true
-  otp?: true
-  createdAt?: true
-  verifiedAt?: true
+  arrivalOTP?: true
+  arrivalUsed?: true
+  completionOTP?: true
+  completionUsed?: true
+  expiresAt?: true
 }
 
 export type BookingOTPMaxAggregateInputType = {
   id?: true
   bookingId?: true
-  otp?: true
-  createdAt?: true
-  verifiedAt?: true
+  arrivalOTP?: true
+  arrivalUsed?: true
+  completionOTP?: true
+  completionUsed?: true
+  expiresAt?: true
 }
 
 export type BookingOTPCountAggregateInputType = {
   id?: true
   bookingId?: true
-  otp?: true
-  createdAt?: true
-  verifiedAt?: true
+  arrivalOTP?: true
+  arrivalUsed?: true
+  completionOTP?: true
+  completionUsed?: true
+  expiresAt?: true
   _all?: true
 }
 
@@ -150,9 +162,11 @@ export type BookingOTPGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type BookingOTPGroupByOutputType = {
   id: string
   bookingId: string
-  otp: string
-  createdAt: Date
-  verifiedAt: Date | null
+  arrivalOTP: string
+  arrivalUsed: boolean
+  completionOTP: string | null
+  completionUsed: boolean
+  expiresAt: Date
   _count: BookingOTPCountAggregateOutputType | null
   _min: BookingOTPMinAggregateOutputType | null
   _max: BookingOTPMaxAggregateOutputType | null
@@ -179,18 +193,22 @@ export type BookingOTPWhereInput = {
   NOT?: Prisma.BookingOTPWhereInput | Prisma.BookingOTPWhereInput[]
   id?: Prisma.StringFilter<"BookingOTP"> | string
   bookingId?: Prisma.StringFilter<"BookingOTP"> | string
-  otp?: Prisma.StringFilter<"BookingOTP"> | string
-  createdAt?: Prisma.DateTimeFilter<"BookingOTP"> | Date | string
-  verifiedAt?: Prisma.DateTimeNullableFilter<"BookingOTP"> | Date | string | null
+  arrivalOTP?: Prisma.StringFilter<"BookingOTP"> | string
+  arrivalUsed?: Prisma.BoolFilter<"BookingOTP"> | boolean
+  completionOTP?: Prisma.StringNullableFilter<"BookingOTP"> | string | null
+  completionUsed?: Prisma.BoolFilter<"BookingOTP"> | boolean
+  expiresAt?: Prisma.DateTimeFilter<"BookingOTP"> | Date | string
   booking?: Prisma.XOR<Prisma.BookingScalarRelationFilter, Prisma.BookingWhereInput>
 }
 
 export type BookingOTPOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
-  otp?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  verifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  arrivalOTP?: Prisma.SortOrder
+  arrivalUsed?: Prisma.SortOrder
+  completionOTP?: Prisma.SortOrderInput | Prisma.SortOrder
+  completionUsed?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
   booking?: Prisma.BookingOrderByWithRelationInput
 }
 
@@ -200,18 +218,22 @@ export type BookingOTPWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.BookingOTPWhereInput | Prisma.BookingOTPWhereInput[]
   OR?: Prisma.BookingOTPWhereInput[]
   NOT?: Prisma.BookingOTPWhereInput | Prisma.BookingOTPWhereInput[]
-  otp?: Prisma.StringFilter<"BookingOTP"> | string
-  createdAt?: Prisma.DateTimeFilter<"BookingOTP"> | Date | string
-  verifiedAt?: Prisma.DateTimeNullableFilter<"BookingOTP"> | Date | string | null
+  arrivalOTP?: Prisma.StringFilter<"BookingOTP"> | string
+  arrivalUsed?: Prisma.BoolFilter<"BookingOTP"> | boolean
+  completionOTP?: Prisma.StringNullableFilter<"BookingOTP"> | string | null
+  completionUsed?: Prisma.BoolFilter<"BookingOTP"> | boolean
+  expiresAt?: Prisma.DateTimeFilter<"BookingOTP"> | Date | string
   booking?: Prisma.XOR<Prisma.BookingScalarRelationFilter, Prisma.BookingWhereInput>
 }, "id" | "bookingId">
 
 export type BookingOTPOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
-  otp?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  verifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  arrivalOTP?: Prisma.SortOrder
+  arrivalUsed?: Prisma.SortOrder
+  completionOTP?: Prisma.SortOrderInput | Prisma.SortOrder
+  completionUsed?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
   _count?: Prisma.BookingOTPCountOrderByAggregateInput
   _max?: Prisma.BookingOTPMaxOrderByAggregateInput
   _min?: Prisma.BookingOTPMinOrderByAggregateInput
@@ -223,64 +245,80 @@ export type BookingOTPScalarWhereWithAggregatesInput = {
   NOT?: Prisma.BookingOTPScalarWhereWithAggregatesInput | Prisma.BookingOTPScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"BookingOTP"> | string
   bookingId?: Prisma.StringWithAggregatesFilter<"BookingOTP"> | string
-  otp?: Prisma.StringWithAggregatesFilter<"BookingOTP"> | string
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<"BookingOTP"> | Date | string
-  verifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"BookingOTP"> | Date | string | null
+  arrivalOTP?: Prisma.StringWithAggregatesFilter<"BookingOTP"> | string
+  arrivalUsed?: Prisma.BoolWithAggregatesFilter<"BookingOTP"> | boolean
+  completionOTP?: Prisma.StringNullableWithAggregatesFilter<"BookingOTP"> | string | null
+  completionUsed?: Prisma.BoolWithAggregatesFilter<"BookingOTP"> | boolean
+  expiresAt?: Prisma.DateTimeWithAggregatesFilter<"BookingOTP"> | Date | string
 }
 
 export type BookingOTPCreateInput = {
   id?: string
-  otp: string
-  createdAt?: Date | string
-  verifiedAt?: Date | string | null
+  arrivalOTP: string
+  arrivalUsed?: boolean
+  completionOTP?: string | null
+  completionUsed?: boolean
+  expiresAt: Date | string
   booking: Prisma.BookingCreateNestedOneWithoutBookingOtpInput
 }
 
 export type BookingOTPUncheckedCreateInput = {
   id?: string
   bookingId: string
-  otp: string
-  createdAt?: Date | string
-  verifiedAt?: Date | string | null
+  arrivalOTP: string
+  arrivalUsed?: boolean
+  completionOTP?: string | null
+  completionUsed?: boolean
+  expiresAt: Date | string
 }
 
 export type BookingOTPUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  otp?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  arrivalOTP?: Prisma.StringFieldUpdateOperationsInput | string
+  arrivalUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  completionOTP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completionUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   booking?: Prisma.BookingUpdateOneRequiredWithoutBookingOtpNestedInput
 }
 
 export type BookingOTPUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingId?: Prisma.StringFieldUpdateOperationsInput | string
-  otp?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  arrivalOTP?: Prisma.StringFieldUpdateOperationsInput | string
+  arrivalUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  completionOTP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completionUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingOTPCreateManyInput = {
   id?: string
   bookingId: string
-  otp: string
-  createdAt?: Date | string
-  verifiedAt?: Date | string | null
+  arrivalOTP: string
+  arrivalUsed?: boolean
+  completionOTP?: string | null
+  completionUsed?: boolean
+  expiresAt: Date | string
 }
 
 export type BookingOTPUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  otp?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  arrivalOTP?: Prisma.StringFieldUpdateOperationsInput | string
+  arrivalUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  completionOTP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completionUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingOTPUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingId?: Prisma.StringFieldUpdateOperationsInput | string
-  otp?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  arrivalOTP?: Prisma.StringFieldUpdateOperationsInput | string
+  arrivalUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  completionOTP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completionUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingOTPNullableScalarRelationFilter = {
@@ -291,25 +329,31 @@ export type BookingOTPNullableScalarRelationFilter = {
 export type BookingOTPCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
-  otp?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  verifiedAt?: Prisma.SortOrder
+  arrivalOTP?: Prisma.SortOrder
+  arrivalUsed?: Prisma.SortOrder
+  completionOTP?: Prisma.SortOrder
+  completionUsed?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
 }
 
 export type BookingOTPMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
-  otp?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  verifiedAt?: Prisma.SortOrder
+  arrivalOTP?: Prisma.SortOrder
+  arrivalUsed?: Prisma.SortOrder
+  completionOTP?: Prisma.SortOrder
+  completionUsed?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
 }
 
 export type BookingOTPMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
-  otp?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  verifiedAt?: Prisma.SortOrder
+  arrivalOTP?: Prisma.SortOrder
+  arrivalUsed?: Prisma.SortOrder
+  completionOTP?: Prisma.SortOrder
+  completionUsed?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
 }
 
 export type BookingOTPCreateNestedOneWithoutBookingInput = {
@@ -346,16 +390,20 @@ export type BookingOTPUncheckedUpdateOneWithoutBookingNestedInput = {
 
 export type BookingOTPCreateWithoutBookingInput = {
   id?: string
-  otp: string
-  createdAt?: Date | string
-  verifiedAt?: Date | string | null
+  arrivalOTP: string
+  arrivalUsed?: boolean
+  completionOTP?: string | null
+  completionUsed?: boolean
+  expiresAt: Date | string
 }
 
 export type BookingOTPUncheckedCreateWithoutBookingInput = {
   id?: string
-  otp: string
-  createdAt?: Date | string
-  verifiedAt?: Date | string | null
+  arrivalOTP: string
+  arrivalUsed?: boolean
+  completionOTP?: string | null
+  completionUsed?: boolean
+  expiresAt: Date | string
 }
 
 export type BookingOTPCreateOrConnectWithoutBookingInput = {
@@ -376,16 +424,20 @@ export type BookingOTPUpdateToOneWithWhereWithoutBookingInput = {
 
 export type BookingOTPUpdateWithoutBookingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  otp?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  arrivalOTP?: Prisma.StringFieldUpdateOperationsInput | string
+  arrivalUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  completionOTP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completionUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingOTPUncheckedUpdateWithoutBookingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  otp?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  arrivalOTP?: Prisma.StringFieldUpdateOperationsInput | string
+  arrivalUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  completionOTP?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completionUsed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -393,39 +445,47 @@ export type BookingOTPUncheckedUpdateWithoutBookingInput = {
 export type BookingOTPSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   bookingId?: boolean
-  otp?: boolean
-  createdAt?: boolean
-  verifiedAt?: boolean
+  arrivalOTP?: boolean
+  arrivalUsed?: boolean
+  completionOTP?: boolean
+  completionUsed?: boolean
+  expiresAt?: boolean
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bookingOTP"]>
 
 export type BookingOTPSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   bookingId?: boolean
-  otp?: boolean
-  createdAt?: boolean
-  verifiedAt?: boolean
+  arrivalOTP?: boolean
+  arrivalUsed?: boolean
+  completionOTP?: boolean
+  completionUsed?: boolean
+  expiresAt?: boolean
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bookingOTP"]>
 
 export type BookingOTPSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   bookingId?: boolean
-  otp?: boolean
-  createdAt?: boolean
-  verifiedAt?: boolean
+  arrivalOTP?: boolean
+  arrivalUsed?: boolean
+  completionOTP?: boolean
+  completionUsed?: boolean
+  expiresAt?: boolean
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bookingOTP"]>
 
 export type BookingOTPSelectScalar = {
   id?: boolean
   bookingId?: boolean
-  otp?: boolean
-  createdAt?: boolean
-  verifiedAt?: boolean
+  arrivalOTP?: boolean
+  arrivalUsed?: boolean
+  completionOTP?: boolean
+  completionUsed?: boolean
+  expiresAt?: boolean
 }
 
-export type BookingOTPOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bookingId" | "otp" | "createdAt" | "verifiedAt", ExtArgs["result"]["bookingOTP"]>
+export type BookingOTPOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bookingId" | "arrivalOTP" | "arrivalUsed" | "completionOTP" | "completionUsed" | "expiresAt", ExtArgs["result"]["bookingOTP"]>
 export type BookingOTPInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
 }
@@ -444,9 +504,11 @@ export type $BookingOTPPayload<ExtArgs extends runtime.Types.Extensions.Internal
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     bookingId: string
-    otp: string
-    createdAt: Date
-    verifiedAt: Date | null
+    arrivalOTP: string
+    arrivalUsed: boolean
+    completionOTP: string | null
+    completionUsed: boolean
+    expiresAt: Date
   }, ExtArgs["result"]["bookingOTP"]>
   composites: {}
 }
@@ -873,9 +935,11 @@ export interface Prisma__BookingOTPClient<T, Null = never, ExtArgs extends runti
 export interface BookingOTPFieldRefs {
   readonly id: Prisma.FieldRef<"BookingOTP", 'String'>
   readonly bookingId: Prisma.FieldRef<"BookingOTP", 'String'>
-  readonly otp: Prisma.FieldRef<"BookingOTP", 'String'>
-  readonly createdAt: Prisma.FieldRef<"BookingOTP", 'DateTime'>
-  readonly verifiedAt: Prisma.FieldRef<"BookingOTP", 'DateTime'>
+  readonly arrivalOTP: Prisma.FieldRef<"BookingOTP", 'String'>
+  readonly arrivalUsed: Prisma.FieldRef<"BookingOTP", 'Boolean'>
+  readonly completionOTP: Prisma.FieldRef<"BookingOTP", 'String'>
+  readonly completionUsed: Prisma.FieldRef<"BookingOTP", 'Boolean'>
+  readonly expiresAt: Prisma.FieldRef<"BookingOTP", 'DateTime'>
 }
     
 

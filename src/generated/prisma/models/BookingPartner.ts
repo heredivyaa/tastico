@@ -28,18 +28,21 @@ export type BookingPartnerMinAggregateOutputType = {
   id: string | null
   bookingId: string | null
   partnerId: string | null
+  assignedAt: Date | null
 }
 
 export type BookingPartnerMaxAggregateOutputType = {
   id: string | null
   bookingId: string | null
   partnerId: string | null
+  assignedAt: Date | null
 }
 
 export type BookingPartnerCountAggregateOutputType = {
   id: number
   bookingId: number
   partnerId: number
+  assignedAt: number
   _all: number
 }
 
@@ -48,18 +51,21 @@ export type BookingPartnerMinAggregateInputType = {
   id?: true
   bookingId?: true
   partnerId?: true
+  assignedAt?: true
 }
 
 export type BookingPartnerMaxAggregateInputType = {
   id?: true
   bookingId?: true
   partnerId?: true
+  assignedAt?: true
 }
 
 export type BookingPartnerCountAggregateInputType = {
   id?: true
   bookingId?: true
   partnerId?: true
+  assignedAt?: true
   _all?: true
 }
 
@@ -139,6 +145,7 @@ export type BookingPartnerGroupByOutputType = {
   id: string
   bookingId: string
   partnerId: string
+  assignedAt: Date
   _count: BookingPartnerCountAggregateOutputType | null
   _min: BookingPartnerMinAggregateOutputType | null
   _max: BookingPartnerMaxAggregateOutputType | null
@@ -166,6 +173,7 @@ export type BookingPartnerWhereInput = {
   id?: Prisma.StringFilter<"BookingPartner"> | string
   bookingId?: Prisma.StringFilter<"BookingPartner"> | string
   partnerId?: Prisma.StringFilter<"BookingPartner"> | string
+  assignedAt?: Prisma.DateTimeFilter<"BookingPartner"> | Date | string
   booking?: Prisma.XOR<Prisma.BookingScalarRelationFilter, Prisma.BookingWhereInput>
   partner?: Prisma.XOR<Prisma.PartnerProfileScalarRelationFilter, Prisma.PartnerProfileWhereInput>
 }
@@ -174,25 +182,29 @@ export type BookingPartnerOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
   partnerId?: Prisma.SortOrder
+  assignedAt?: Prisma.SortOrder
   booking?: Prisma.BookingOrderByWithRelationInput
   partner?: Prisma.PartnerProfileOrderByWithRelationInput
 }
 
 export type BookingPartnerWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  bookingId_partnerId?: Prisma.BookingPartnerBookingIdPartnerIdCompoundUniqueInput
   AND?: Prisma.BookingPartnerWhereInput | Prisma.BookingPartnerWhereInput[]
   OR?: Prisma.BookingPartnerWhereInput[]
   NOT?: Prisma.BookingPartnerWhereInput | Prisma.BookingPartnerWhereInput[]
   bookingId?: Prisma.StringFilter<"BookingPartner"> | string
   partnerId?: Prisma.StringFilter<"BookingPartner"> | string
+  assignedAt?: Prisma.DateTimeFilter<"BookingPartner"> | Date | string
   booking?: Prisma.XOR<Prisma.BookingScalarRelationFilter, Prisma.BookingWhereInput>
   partner?: Prisma.XOR<Prisma.PartnerProfileScalarRelationFilter, Prisma.PartnerProfileWhereInput>
-}, "id">
+}, "id" | "bookingId_partnerId">
 
 export type BookingPartnerOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
   partnerId?: Prisma.SortOrder
+  assignedAt?: Prisma.SortOrder
   _count?: Prisma.BookingPartnerCountOrderByAggregateInput
   _max?: Prisma.BookingPartnerMaxOrderByAggregateInput
   _min?: Prisma.BookingPartnerMinOrderByAggregateInput
@@ -205,10 +217,12 @@ export type BookingPartnerScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"BookingPartner"> | string
   bookingId?: Prisma.StringWithAggregatesFilter<"BookingPartner"> | string
   partnerId?: Prisma.StringWithAggregatesFilter<"BookingPartner"> | string
+  assignedAt?: Prisma.DateTimeWithAggregatesFilter<"BookingPartner"> | Date | string
 }
 
 export type BookingPartnerCreateInput = {
   id?: string
+  assignedAt?: Date | string
   booking: Prisma.BookingCreateNestedOneWithoutBookingPartnersInput
   partner: Prisma.PartnerProfileCreateNestedOneWithoutAssignedPartnersInput
 }
@@ -217,10 +231,12 @@ export type BookingPartnerUncheckedCreateInput = {
   id?: string
   bookingId: string
   partnerId: string
+  assignedAt?: Date | string
 }
 
 export type BookingPartnerUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   booking?: Prisma.BookingUpdateOneRequiredWithoutBookingPartnersNestedInput
   partner?: Prisma.PartnerProfileUpdateOneRequiredWithoutAssignedPartnersNestedInput
 }
@@ -229,22 +245,26 @@ export type BookingPartnerUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingId?: Prisma.StringFieldUpdateOperationsInput | string
   partnerId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingPartnerCreateManyInput = {
   id?: string
   bookingId: string
   partnerId: string
+  assignedAt?: Date | string
 }
 
 export type BookingPartnerUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingPartnerUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingId?: Prisma.StringFieldUpdateOperationsInput | string
   partnerId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingPartnerListRelationFilter = {
@@ -257,22 +277,30 @@ export type BookingPartnerOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type BookingPartnerBookingIdPartnerIdCompoundUniqueInput = {
+  bookingId: string
+  partnerId: string
+}
+
 export type BookingPartnerCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
   partnerId?: Prisma.SortOrder
+  assignedAt?: Prisma.SortOrder
 }
 
 export type BookingPartnerMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
   partnerId?: Prisma.SortOrder
+  assignedAt?: Prisma.SortOrder
 }
 
 export type BookingPartnerMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
   partnerId?: Prisma.SortOrder
+  assignedAt?: Prisma.SortOrder
 }
 
 export type BookingPartnerCreateNestedManyWithoutPartnerInput = {
@@ -361,12 +389,14 @@ export type BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput = {
 
 export type BookingPartnerCreateWithoutPartnerInput = {
   id?: string
+  assignedAt?: Date | string
   booking: Prisma.BookingCreateNestedOneWithoutBookingPartnersInput
 }
 
 export type BookingPartnerUncheckedCreateWithoutPartnerInput = {
   id?: string
   bookingId: string
+  assignedAt?: Date | string
 }
 
 export type BookingPartnerCreateOrConnectWithoutPartnerInput = {
@@ -402,16 +432,19 @@ export type BookingPartnerScalarWhereInput = {
   id?: Prisma.StringFilter<"BookingPartner"> | string
   bookingId?: Prisma.StringFilter<"BookingPartner"> | string
   partnerId?: Prisma.StringFilter<"BookingPartner"> | string
+  assignedAt?: Prisma.DateTimeFilter<"BookingPartner"> | Date | string
 }
 
 export type BookingPartnerCreateWithoutBookingInput = {
   id?: string
+  assignedAt?: Date | string
   partner: Prisma.PartnerProfileCreateNestedOneWithoutAssignedPartnersInput
 }
 
 export type BookingPartnerUncheckedCreateWithoutBookingInput = {
   id?: string
   partnerId: string
+  assignedAt?: Date | string
 }
 
 export type BookingPartnerCreateOrConnectWithoutBookingInput = {
@@ -443,41 +476,49 @@ export type BookingPartnerUpdateManyWithWhereWithoutBookingInput = {
 export type BookingPartnerCreateManyPartnerInput = {
   id?: string
   bookingId: string
+  assignedAt?: Date | string
 }
 
 export type BookingPartnerUpdateWithoutPartnerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   booking?: Prisma.BookingUpdateOneRequiredWithoutBookingPartnersNestedInput
 }
 
 export type BookingPartnerUncheckedUpdateWithoutPartnerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingPartnerUncheckedUpdateManyWithoutPartnerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingPartnerCreateManyBookingInput = {
   id?: string
   partnerId: string
+  assignedAt?: Date | string
 }
 
 export type BookingPartnerUpdateWithoutBookingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   partner?: Prisma.PartnerProfileUpdateOneRequiredWithoutAssignedPartnersNestedInput
 }
 
 export type BookingPartnerUncheckedUpdateWithoutBookingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   partnerId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingPartnerUncheckedUpdateManyWithoutBookingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   partnerId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -486,6 +527,7 @@ export type BookingPartnerSelect<ExtArgs extends runtime.Types.Extensions.Intern
   id?: boolean
   bookingId?: boolean
   partnerId?: boolean
+  assignedAt?: boolean
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
   partner?: boolean | Prisma.PartnerProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bookingPartner"]>
@@ -494,6 +536,7 @@ export type BookingPartnerSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   id?: boolean
   bookingId?: boolean
   partnerId?: boolean
+  assignedAt?: boolean
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
   partner?: boolean | Prisma.PartnerProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bookingPartner"]>
@@ -502,6 +545,7 @@ export type BookingPartnerSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   id?: boolean
   bookingId?: boolean
   partnerId?: boolean
+  assignedAt?: boolean
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
   partner?: boolean | Prisma.PartnerProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bookingPartner"]>
@@ -510,9 +554,10 @@ export type BookingPartnerSelectScalar = {
   id?: boolean
   bookingId?: boolean
   partnerId?: boolean
+  assignedAt?: boolean
 }
 
-export type BookingPartnerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bookingId" | "partnerId", ExtArgs["result"]["bookingPartner"]>
+export type BookingPartnerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bookingId" | "partnerId" | "assignedAt", ExtArgs["result"]["bookingPartner"]>
 export type BookingPartnerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
   partner?: boolean | Prisma.PartnerProfileDefaultArgs<ExtArgs>
@@ -536,6 +581,7 @@ export type $BookingPartnerPayload<ExtArgs extends runtime.Types.Extensions.Inte
     id: string
     bookingId: string
     partnerId: string
+    assignedAt: Date
   }, ExtArgs["result"]["bookingPartner"]>
   composites: {}
 }
@@ -964,6 +1010,7 @@ export interface BookingPartnerFieldRefs {
   readonly id: Prisma.FieldRef<"BookingPartner", 'String'>
   readonly bookingId: Prisma.FieldRef<"BookingPartner", 'String'>
   readonly partnerId: Prisma.FieldRef<"BookingPartner", 'String'>
+  readonly assignedAt: Prisma.FieldRef<"BookingPartner", 'DateTime'>
 }
     
 

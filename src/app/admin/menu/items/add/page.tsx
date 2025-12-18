@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,17 +10,14 @@ import {
   SelectItem,
   SelectContent,
 } from "@/components/ui/select";
-import { menuService } from "@/services/menu.service";
 
-interface Cuisine {
-  id: string;
-  name: string;
-}
+import {
+  useCuisines,
+  useCategories,
+  useAddMenu,
+} from "@/hooks/menu";
 
-interface Category {
-  id: string;
-  name: string;
-}
+/* ================= TYPES ================= */
 
 interface MenuForm {
   name: string;
@@ -29,13 +26,18 @@ interface MenuForm {
   weight: number | "";
   cuisineId: string;
   categoryId: string;
-  image: string; // base64
+  image: string; // ✅ STRING ONLY
 }
 
+/* ================= PAGE ================= */
+
 export default function AddMenuItemPage() {
-  const [cuisines, setCuisines] = useState<Cuisine[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(false);
+  const { data: cuisineData, isLoading: cuisineLoading } = useCuisines();
+  const { data: categoryData, isLoading: categoryLoading } = useCategories();
+  const addMenuMutation = useAddMenu();
+
+  const cuisines = cuisineData?.cuisines ?? [];
+  const categories = categoryData?.categories ?? [];
 
   const [form, setForm] = useState<MenuForm>({
     name: "",
@@ -47,117 +49,106 @@ export default function AddMenuItemPage() {
     image: "",
   });
 
-  // ---------------- FETCH DATA ----------------
-  useEffect(() => {
-    loadData();
-  }, []);
+  /* ================= IMAGE HANDLER (FIXED) ================= */
 
-  async function loadData() {
-    const cuisineRes = await menuService.getCuisines();
-    const categoryRes = await menuService.getCategories();
-
-    setCuisines(cuisineRes?.data?.cuisines ?? []);
-    setCategories(categoryRes?.data?.categories ?? []);
-  }
-
-  // ---------------- IMAGE HANDLER ----------------
   const handleImage = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     const reader = new FileReader();
 
-    reader.onloadend = () => {
-      const result = reader.result;
+    reader.onload = () => {
+      const result = reader.result; // 👈 STORE LOCALLY
 
-      // ✅ HARD type guard (this fixes the error)
-      if (typeof result !== "string") return;
+      if (typeof result !== "string") return; // 👈 HARD GUARD
 
       setForm((prev) => ({
         ...prev,
-        image: result, // ✅ string only
+        image: result, // ✅ NOW TS KNOWS IT IS STRING
       }));
     };
 
     reader.readAsDataURL(file);
   };
 
-  // ---------------- SUBMIT ----------------
+  /* ================= SUBMIT ================= */
+
   async function handleSubmit() {
     if (!form.name || form.price === "" || !form.cuisineId || !form.categoryId) {
       alert("Please fill all required fields");
       return;
     }
 
-    try {
-      setLoading(true);
+    await addMenuMutation.mutateAsync({
+      ...form,
+      price: Number(form.price),
+      weight: form.weight === "" ? null : Number(form.weight),
+    });
 
-      await menuService.add({
-        ...form,
-        price: Number(form.price),
-        weight: form.weight === "" ? null : Number(form.weight),
-      });
+    alert("Menu item added successfully!");
 
-      alert("Menu item added successfully!");
-
-      // Reset form
-      setForm({
-        name: "",
-        description: "",
-        price: "",
-        weight: "",
-        cuisineId: "",
-        categoryId: "",
-        image: "",
-      });
-    } finally {
-      setLoading(false);
-    }
+    setForm({
+      name: "",
+      description: "",
+      price: "",
+      weight: "",
+      cuisineId: "",
+      categoryId: "",
+      image: "",
+    });
   }
 
-  // ---------------- UI ----------------
+  if (cuisineLoading || categoryLoading) {
+    return <p className="p-6">Loading form data...</p>;
+  }
+
+  /* ================= UI ================= */
+
   return (
     <div className="p-6 max-w-xl space-y-4 bg-amber-100 rounded-xl">
-      <h2 className="text-xl font-semibold mb-4">Add Menu Item</h2>
+      <h2 className="text-xl font-semibold">Add Menu Item</h2>
 
-      {/* Name */}
       <Input
         placeholder="Name"
         value={form.name}
         onChange={(e) => setForm({ ...form, name: e.target.value })}
       />
 
-      {/* Description */}
       <Input
         placeholder="Description"
         value={form.description}
-        onChange={(e) => setForm({ ...form, description: e.target.value })}
+        onChange={(e) =>
+          setForm({ ...form, description: e.target.value })
+        }
       />
 
-      {/* Price */}
       <Input
-        placeholder="Price"
         type="number"
+        placeholder="Price"
         value={form.price}
         onChange={(e) =>
-          setForm({ ...form, price: e.target.value === "" ? "" : Number(e.target.value) })
+          setForm({
+            ...form,
+            price: e.target.value === "" ? "" : Number(e.target.value),
+          })
         }
       />
 
-      {/* Weight */}
       <Input
-        placeholder="Weight (grams)"
         type="number"
+        placeholder="Weight (grams)"
         value={form.weight}
         onChange={(e) =>
-          setForm({ ...form, weight: e.target.value === "" ? "" : Number(e.target.value) })
+          setForm({
+            ...form,
+            weight: e.target.value === "" ? "" : Number(e.target.value),
+          })
         }
       />
 
-      {/* Cuisine */}
       <Select
         value={form.cuisineId}
-        onValueChange={(value) => setForm({ ...form, cuisineId: value })}
+        onValueChange={(v) => setForm({ ...form, cuisineId: v })}
       >
         <SelectTrigger>
           <SelectValue placeholder="Select Cuisine" />
@@ -171,10 +162,9 @@ export default function AddMenuItemPage() {
         </SelectContent>
       </Select>
 
-      {/* Category */}
       <Select
         value={form.categoryId}
-        onValueChange={(value) => setForm({ ...form, categoryId: value })}
+        onValueChange={(v) => setForm({ ...form, categoryId: v })}
       >
         <SelectTrigger>
           <SelectValue placeholder="Select Category" />
@@ -188,7 +178,6 @@ export default function AddMenuItemPage() {
         </SelectContent>
       </Select>
 
-      {/* Image Upload */}
       <Input type="file" accept="image/*" onChange={handleImage} />
 
       {form.image && (
@@ -199,8 +188,11 @@ export default function AddMenuItemPage() {
         />
       )}
 
-      <Button onClick={handleSubmit} disabled={loading}>
-        {loading ? "Saving..." : "Add Item"}
+      <Button
+        onClick={handleSubmit}
+        disabled={addMenuMutation.isPending}
+      >
+        {addMenuMutation.isPending ? "Saving..." : "Add Item"}
       </Button>
     </div>
   );

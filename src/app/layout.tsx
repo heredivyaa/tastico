@@ -4,6 +4,8 @@ import "./globals.css";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import Script from "next/script";
+import ReduxProvider from "@/store/ReduxProvider";
+import QueryProvider from "@/lib/QueryProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,16 +33,20 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <div>
-          <Navbar/>
-          <div className="bg-[#800020]">
-            {children}
-            {/* ✅ Razorpay Checkout Script */}
-        <Script
-          src="https://checkout.razorpay.com/v1/checkout.js"
-          strategy="afterInteractive"
-        />
-          </div>
-          <Footer/>
+          <ReduxProvider>
+            <QueryProvider>
+              <Navbar />
+              <div className="bg-[#800020]">
+                {children}
+                {/* ✅ Razorpay Checkout Script */}
+                <Script
+                  strategy="afterInteractive"
+                  src="https://checkout.razorpay.com/v1/checkout.js"
+                />
+              </div>
+              <Footer />
+            </QueryProvider>
+          </ReduxProvider>
         </div>
       </body>
     </html>

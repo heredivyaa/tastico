@@ -30,7 +30,7 @@ export async function GET() {
     const menus = await prisma.menuItem.findMany({
       take: 8,
       orderBy: {
-        id: "desc", // safe (createdAt not present)
+        id: "desc",
       },
       select: {
         id: true,
@@ -60,15 +60,25 @@ export async function GET() {
       },
     });
 
-    return NextResponse.json({
-      partners,
-      menus,
-      events,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        data: {
+          partners,
+          menus,
+          events,
+        },
+      },
+      { status: 200 }
+    );
   } catch (error) {
     console.error("Service overview error:", error);
+
     return NextResponse.json(
-      { error: "Failed to load services overview" },
+      {
+        success: false,
+        message: "Failed to load services overview",
+      },
       { status: 500 }
     );
   }

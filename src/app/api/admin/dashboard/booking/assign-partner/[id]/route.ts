@@ -1,27 +1,35 @@
-import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { getUserFromToken } from "@/lib/getUserFromToken";
+import { NextResponse } from "next/server";
+import { BookingStatus } from "@/generated/prisma/enums";
 
-export async function PUT(req: Request, { params }: any) {
-  try {
-    const { id } = params;
-    const body = await req.json();
+export async function POST(
+  _: Request,
+  { params }: { params: { id: string } }
+) {
+  const user = await getUserFromToken();
+  if (!user || user.role !== "ADMIN")
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
-    const { partnerId, adminId } = body;
+  const { partnerId } = await _.json();
 
-    await prisma.booking.update({
-      where: { id },
-      data: {
-        assignedById: adminId,
-        bookingPartners: {
-          create: { partnerId },
-        },
+  await prisma.bookingPartner.create({
+    data: {
+      bookingId: params.id,
+      partnerId,
+    },
+  });
+
+  await prisma.booking.update({
+    where: { id: params.id },
+    data: {
+      status: BookingStatus.CONFIRMED,
+      assignedById: user.id,
+      statusHistory: {
+        create: { status: BookingStatus.CONFIRMED },
       },
-    });
+    },
+  });
 
-    
-
-    return NextResponse.json({ success: true, message: "Partner Assigned!" });
-  } catch (err: any) {
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
-  }
+  return NextResponse.json({ success: true });
 }

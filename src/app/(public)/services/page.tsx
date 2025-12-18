@@ -1,35 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import api from "@/lib/api";
+
+import { useServicesOverview } from "@/hooks/services/useServicesOverview";
 
 export default function ServicesOverviewPage() {
-  const [partners, setPartners] = useState<any[]>([]);
-  const [menus, setMenus] = useState<any[]>([]);
-  const [events, setEvents] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const {
+    data,
+    isLoading,
+    isError,
+  } = useServicesOverview();
 
-  useEffect(() => {
-    async function loadOverview() {
-      try {
-        const res = await api.get("/services/overview");
 
-        setPartners(res.data.partners || []);
-        setMenus(res.data.menus || []);
-        setEvents(res.data.events || []);
-      } catch (err) {
-        console.error("Overview load error", err);
-      } finally {
-        setLoading(false);
-      }
-    }
+  if (isLoading) return <p className="p-6">Loading...</p>;
+  if (isError) return <p className="p-6 text-red-600">Failed to load data</p>;
 
-    loadOverview();
-  }, []);
-
-  if (loading) return <p className="p-6">Loading...</p>;
+  const partners = data?.partners ?? [];
+  const menus = data?.menus ?? [];
+  const events = data?.events ?? [];
 
   return (
     <div className="max-w-7xl mx-auto p-6 space-y-14 bg-white">
@@ -58,10 +47,16 @@ export default function ServicesOverviewPage() {
           >
             Browse Events
           </Link>
+          <Link
+            href="/user/booking/create"
+            className="px-5 py-2 border rounded"
+          >
+            Create Booking
+          </Link>
         </div>
       </section>
 
-      {/* ---------------- PARTNERS PREVIEW ---------------- */}
+      {/* ---------------- PARTNERS ---------------- */}
       <section>
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-bold">Available Staff</h2>
@@ -93,7 +88,7 @@ export default function ServicesOverviewPage() {
         </div>
       </section>
 
-      {/* ---------------- MENUS PREVIEW ---------------- */}
+      {/* ---------------- MENUS ---------------- */}
       <section>
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-bold">Popular Menus</h2>
@@ -126,7 +121,7 @@ export default function ServicesOverviewPage() {
         </div>
       </section>
 
-      {/* ---------------- EVENTS PREVIEW ---------------- */}
+      {/* ---------------- EVENTS ---------------- */}
       <section>
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-bold">Events</h2>

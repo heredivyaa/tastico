@@ -212,7 +212,7 @@ export type MenuItemGroupByOutputType = {
   name: string
   description: string | null
   price: number
-  weight: number
+  weight: number | null
   imageId: string | null
   categoryId: string
   cuisineId: string
@@ -247,7 +247,7 @@ export type MenuItemWhereInput = {
   name?: Prisma.StringFilter<"MenuItem"> | string
   description?: Prisma.StringNullableFilter<"MenuItem"> | string | null
   price?: Prisma.IntFilter<"MenuItem"> | number
-  weight?: Prisma.IntFilter<"MenuItem"> | number
+  weight?: Prisma.IntNullableFilter<"MenuItem"> | number | null
   imageId?: Prisma.StringNullableFilter<"MenuItem"> | string | null
   categoryId?: Prisma.StringFilter<"MenuItem"> | string
   cuisineId?: Prisma.StringFilter<"MenuItem"> | string
@@ -267,7 +267,7 @@ export type MenuItemOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrder
-  weight?: Prisma.SortOrder
+  weight?: Prisma.SortOrderInput | Prisma.SortOrder
   imageId?: Prisma.SortOrderInput | Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   cuisineId?: Prisma.SortOrder
@@ -291,7 +291,7 @@ export type MenuItemWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"MenuItem"> | string
   description?: Prisma.StringNullableFilter<"MenuItem"> | string | null
   price?: Prisma.IntFilter<"MenuItem"> | number
-  weight?: Prisma.IntFilter<"MenuItem"> | number
+  weight?: Prisma.IntNullableFilter<"MenuItem"> | number | null
   categoryId?: Prisma.StringFilter<"MenuItem"> | string
   cuisineId?: Prisma.StringFilter<"MenuItem"> | string
   authorId?: Prisma.StringFilter<"MenuItem"> | string
@@ -310,7 +310,7 @@ export type MenuItemOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrder
-  weight?: Prisma.SortOrder
+  weight?: Prisma.SortOrderInput | Prisma.SortOrder
   imageId?: Prisma.SortOrderInput | Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   cuisineId?: Prisma.SortOrder
@@ -330,7 +330,7 @@ export type MenuItemScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"MenuItem"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"MenuItem"> | string | null
   price?: Prisma.IntWithAggregatesFilter<"MenuItem"> | number
-  weight?: Prisma.IntWithAggregatesFilter<"MenuItem"> | number
+  weight?: Prisma.IntNullableWithAggregatesFilter<"MenuItem"> | number | null
   imageId?: Prisma.StringNullableWithAggregatesFilter<"MenuItem"> | string | null
   categoryId?: Prisma.StringWithAggregatesFilter<"MenuItem"> | string
   cuisineId?: Prisma.StringWithAggregatesFilter<"MenuItem"> | string
@@ -342,7 +342,7 @@ export type MenuItemCreateInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   image?: Prisma.ImageCreateNestedOneWithoutMenuItemInput
   category: Prisma.MenuCategoryCreateNestedOneWithoutMenuItemsInput
   cuisine: Prisma.CuisineCreateNestedOneWithoutMenuItemsInput
@@ -358,7 +358,7 @@ export type MenuItemUncheckedCreateInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   imageId?: string | null
   categoryId: string
   cuisineId: string
@@ -374,7 +374,7 @@ export type MenuItemUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   image?: Prisma.ImageUpdateOneWithoutMenuItemNestedInput
   category?: Prisma.MenuCategoryUpdateOneRequiredWithoutMenuItemsNestedInput
   cuisine?: Prisma.CuisineUpdateOneRequiredWithoutMenuItemsNestedInput
@@ -390,7 +390,7 @@ export type MenuItemUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   cuisineId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -406,7 +406,7 @@ export type MenuItemCreateManyInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   imageId?: string | null
   categoryId: string
   cuisineId: string
@@ -418,7 +418,7 @@ export type MenuItemUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type MenuItemUncheckedUpdateManyInput = {
@@ -426,7 +426,7 @@ export type MenuItemUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   cuisineId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -720,7 +720,7 @@ export type MenuItemCreateWithoutImageInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   category: Prisma.MenuCategoryCreateNestedOneWithoutMenuItemsInput
   cuisine: Prisma.CuisineCreateNestedOneWithoutMenuItemsInput
   author: Prisma.UserCreateNestedOneWithoutAuthoredMenuItemsInput
@@ -735,7 +735,7 @@ export type MenuItemUncheckedCreateWithoutImageInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   categoryId: string
   cuisineId: string
   authorId: string
@@ -766,7 +766,7 @@ export type MenuItemUpdateWithoutImageInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   category?: Prisma.MenuCategoryUpdateOneRequiredWithoutMenuItemsNestedInput
   cuisine?: Prisma.CuisineUpdateOneRequiredWithoutMenuItemsNestedInput
   author?: Prisma.UserUpdateOneRequiredWithoutAuthoredMenuItemsNestedInput
@@ -781,7 +781,7 @@ export type MenuItemUncheckedUpdateWithoutImageInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   cuisineId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -796,7 +796,7 @@ export type MenuItemCreateWithoutAuthorInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   image?: Prisma.ImageCreateNestedOneWithoutMenuItemInput
   category: Prisma.MenuCategoryCreateNestedOneWithoutMenuItemsInput
   cuisine: Prisma.CuisineCreateNestedOneWithoutMenuItemsInput
@@ -811,7 +811,7 @@ export type MenuItemUncheckedCreateWithoutAuthorInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   imageId?: string | null
   categoryId: string
   cuisineId: string
@@ -855,7 +855,7 @@ export type MenuItemScalarWhereInput = {
   name?: Prisma.StringFilter<"MenuItem"> | string
   description?: Prisma.StringNullableFilter<"MenuItem"> | string | null
   price?: Prisma.IntFilter<"MenuItem"> | number
-  weight?: Prisma.IntFilter<"MenuItem"> | number
+  weight?: Prisma.IntNullableFilter<"MenuItem"> | number | null
   imageId?: Prisma.StringNullableFilter<"MenuItem"> | string | null
   categoryId?: Prisma.StringFilter<"MenuItem"> | string
   cuisineId?: Prisma.StringFilter<"MenuItem"> | string
@@ -867,7 +867,7 @@ export type MenuItemCreateWithoutCuisineInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   image?: Prisma.ImageCreateNestedOneWithoutMenuItemInput
   category: Prisma.MenuCategoryCreateNestedOneWithoutMenuItemsInput
   author: Prisma.UserCreateNestedOneWithoutAuthoredMenuItemsInput
@@ -882,7 +882,7 @@ export type MenuItemUncheckedCreateWithoutCuisineInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   imageId?: string | null
   categoryId: string
   authorId: string
@@ -923,7 +923,7 @@ export type MenuItemCreateWithoutCategoryInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   image?: Prisma.ImageCreateNestedOneWithoutMenuItemInput
   cuisine: Prisma.CuisineCreateNestedOneWithoutMenuItemsInput
   author: Prisma.UserCreateNestedOneWithoutAuthoredMenuItemsInput
@@ -938,7 +938,7 @@ export type MenuItemUncheckedCreateWithoutCategoryInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   imageId?: string | null
   cuisineId: string
   authorId: string
@@ -979,7 +979,7 @@ export type MenuItemCreateWithoutPriceHistoryInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   image?: Prisma.ImageCreateNestedOneWithoutMenuItemInput
   category: Prisma.MenuCategoryCreateNestedOneWithoutMenuItemsInput
   cuisine: Prisma.CuisineCreateNestedOneWithoutMenuItemsInput
@@ -994,7 +994,7 @@ export type MenuItemUncheckedCreateWithoutPriceHistoryInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   imageId?: string | null
   categoryId: string
   cuisineId: string
@@ -1025,7 +1025,7 @@ export type MenuItemUpdateWithoutPriceHistoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   image?: Prisma.ImageUpdateOneWithoutMenuItemNestedInput
   category?: Prisma.MenuCategoryUpdateOneRequiredWithoutMenuItemsNestedInput
   cuisine?: Prisma.CuisineUpdateOneRequiredWithoutMenuItemsNestedInput
@@ -1040,7 +1040,7 @@ export type MenuItemUncheckedUpdateWithoutPriceHistoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   cuisineId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1055,7 +1055,7 @@ export type MenuItemCreateWithoutBookingItemsInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   image?: Prisma.ImageCreateNestedOneWithoutMenuItemInput
   category: Prisma.MenuCategoryCreateNestedOneWithoutMenuItemsInput
   cuisine: Prisma.CuisineCreateNestedOneWithoutMenuItemsInput
@@ -1070,7 +1070,7 @@ export type MenuItemUncheckedCreateWithoutBookingItemsInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   imageId?: string | null
   categoryId: string
   cuisineId: string
@@ -1101,7 +1101,7 @@ export type MenuItemUpdateWithoutBookingItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   image?: Prisma.ImageUpdateOneWithoutMenuItemNestedInput
   category?: Prisma.MenuCategoryUpdateOneRequiredWithoutMenuItemsNestedInput
   cuisine?: Prisma.CuisineUpdateOneRequiredWithoutMenuItemsNestedInput
@@ -1116,7 +1116,7 @@ export type MenuItemUncheckedUpdateWithoutBookingItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   cuisineId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1131,7 +1131,7 @@ export type MenuItemCreateWithoutIngredientRequirementsInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   image?: Prisma.ImageCreateNestedOneWithoutMenuItemInput
   category: Prisma.MenuCategoryCreateNestedOneWithoutMenuItemsInput
   cuisine: Prisma.CuisineCreateNestedOneWithoutMenuItemsInput
@@ -1146,7 +1146,7 @@ export type MenuItemUncheckedCreateWithoutIngredientRequirementsInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   imageId?: string | null
   categoryId: string
   cuisineId: string
@@ -1177,7 +1177,7 @@ export type MenuItemUpdateWithoutIngredientRequirementsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   image?: Prisma.ImageUpdateOneWithoutMenuItemNestedInput
   category?: Prisma.MenuCategoryUpdateOneRequiredWithoutMenuItemsNestedInput
   cuisine?: Prisma.CuisineUpdateOneRequiredWithoutMenuItemsNestedInput
@@ -1192,7 +1192,7 @@ export type MenuItemUncheckedUpdateWithoutIngredientRequirementsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   cuisineId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1207,7 +1207,7 @@ export type MenuItemCreateWithoutRatingsInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   image?: Prisma.ImageCreateNestedOneWithoutMenuItemInput
   category: Prisma.MenuCategoryCreateNestedOneWithoutMenuItemsInput
   cuisine: Prisma.CuisineCreateNestedOneWithoutMenuItemsInput
@@ -1222,7 +1222,7 @@ export type MenuItemUncheckedCreateWithoutRatingsInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   imageId?: string | null
   categoryId: string
   cuisineId: string
@@ -1253,7 +1253,7 @@ export type MenuItemUpdateWithoutRatingsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   image?: Prisma.ImageUpdateOneWithoutMenuItemNestedInput
   category?: Prisma.MenuCategoryUpdateOneRequiredWithoutMenuItemsNestedInput
   cuisine?: Prisma.CuisineUpdateOneRequiredWithoutMenuItemsNestedInput
@@ -1268,7 +1268,7 @@ export type MenuItemUncheckedUpdateWithoutRatingsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   cuisineId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1283,7 +1283,7 @@ export type MenuItemCreateManyAuthorInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   imageId?: string | null
   categoryId: string
   cuisineId: string
@@ -1294,7 +1294,7 @@ export type MenuItemUpdateWithoutAuthorInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   image?: Prisma.ImageUpdateOneWithoutMenuItemNestedInput
   category?: Prisma.MenuCategoryUpdateOneRequiredWithoutMenuItemsNestedInput
   cuisine?: Prisma.CuisineUpdateOneRequiredWithoutMenuItemsNestedInput
@@ -1309,7 +1309,7 @@ export type MenuItemUncheckedUpdateWithoutAuthorInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   cuisineId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1324,7 +1324,7 @@ export type MenuItemUncheckedUpdateManyWithoutAuthorInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   cuisineId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1335,7 +1335,7 @@ export type MenuItemCreateManyCuisineInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   imageId?: string | null
   categoryId: string
   authorId: string
@@ -1346,7 +1346,7 @@ export type MenuItemUpdateWithoutCuisineInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   image?: Prisma.ImageUpdateOneWithoutMenuItemNestedInput
   category?: Prisma.MenuCategoryUpdateOneRequiredWithoutMenuItemsNestedInput
   author?: Prisma.UserUpdateOneRequiredWithoutAuthoredMenuItemsNestedInput
@@ -1361,7 +1361,7 @@ export type MenuItemUncheckedUpdateWithoutCuisineInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1376,7 +1376,7 @@ export type MenuItemUncheckedUpdateManyWithoutCuisineInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1387,7 +1387,7 @@ export type MenuItemCreateManyCategoryInput = {
   name: string
   description?: string | null
   price: number
-  weight: number
+  weight?: number | null
   imageId?: string | null
   cuisineId: string
   authorId: string
@@ -1398,7 +1398,7 @@ export type MenuItemUpdateWithoutCategoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   image?: Prisma.ImageUpdateOneWithoutMenuItemNestedInput
   cuisine?: Prisma.CuisineUpdateOneRequiredWithoutMenuItemsNestedInput
   author?: Prisma.UserUpdateOneRequiredWithoutAuthoredMenuItemsNestedInput
@@ -1413,7 +1413,7 @@ export type MenuItemUncheckedUpdateWithoutCategoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cuisineId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1428,7 +1428,7 @@ export type MenuItemUncheckedUpdateManyWithoutCategoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  weight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cuisineId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1599,7 +1599,7 @@ export type $MenuItemPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     name: string
     description: string | null
     price: number
-    weight: number
+    weight: number | null
     imageId: string | null
     categoryId: string
     cuisineId: string

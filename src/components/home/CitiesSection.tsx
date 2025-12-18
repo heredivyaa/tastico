@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 
@@ -8,25 +7,36 @@ import "swiper/css";
 import "swiper/css/autoplay";
 
 import { CityCard } from "@/data/home-data";
-import { cityService } from "@/services/city.service";
+import { useCities } from "@/hooks/useCities";
+
+interface City {
+  id: string;
+  name: string;
+  district: string;
+  state: string;
+  image?: {
+    url: string;
+  } | null;
+}
 
 export default function CitiesSection() {
-  const [cities, setCities] = useState<any[]>([]);
+  const { data, isLoading, error } = useCities();
 
-  useEffect(() => {
-    async function loadCities() {
-      try {
-        const res: any = await cityService.list();
-        setCities(res?.data?.cities || []);
-      } catch (error) {
-        console.error("Failed to load cities", error);
-      }
-    }
+  // ✅ FIX IS HERE
+  const cities: City[] = data?.cities ?? [];
 
-    loadCities();
-  }, []);
+  console.log("Cities:", cities);
+  console.log("Length:", cities.length);
 
-  if (!cities.length) return null;
+  if (isLoading) {
+    return (
+      <section className="py-20 text-center">
+        <p className="text-lg font-medium">Loading cities...</p>
+      </section>
+    );
+  }
+
+  if (error || !cities.length) return null;
 
   return (
     <section className="py-20">

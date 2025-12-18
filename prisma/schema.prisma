@@ -18,12 +18,14 @@ enum UserRole {
 }
 
 enum BookingStatus {
-  PENDING
-  CONFIRMED
-  PREPARING
-  REACHED
-  COMPLETED
+  PAYMENT_PENDING      // payment page par
+  PENDING_ASSIGNMENT   // admin assign karega
+  CONFIRMED            // partner assigned
+  REACHED              // arrival OTP verified
+  IN_PROGRESS          // service chal rahi
+  COMPLETED            // completion OTP verified
   CANCELLED
+  FAILED
 }
 
 enum IngredientRequestStatus {
@@ -387,7 +389,7 @@ model MenuItem {
   name        String
   description String?
   price       Int
-  weight      Int //gram
+  weight      Int? //gram
 
   imageId String? @unique
   image   Image?  @relation(fields: [imageId], references: [id])
@@ -423,20 +425,47 @@ model Booking {
   id           String  @id @default(uuid())
   customerId   String
   assignedById String?
-  offerId      String?
-  couponId     String?
-  eventTypeId  String?
-  cityId       String?
 
-  date                DateTime
-  totalAmount         Int
-  status              BookingStatus @default(PENDING)
+  offerId     String?
+  couponId    String?
+  eventTypeId String?
+  cityId      String?
+
+  // ----------------------------
+  // BOOKING FLOW
+  // ----------------------------
+  serviceCategory ServiceCategory
+
+  bookingDate DateTime
+  startTime   DateTime
+  endTime     DateTime
+  guestCount  Int
+
+  // ----------------------------
+  // LOCATION SNAPSHOT
+  // ----------------------------
+  addressLine1 String
+  addressLine2 String?
+  latitude     Float?
+  longitude    Float?
+
+  // ----------------------------
+  // PRICING & STATUS
+  // ----------------------------
+  totalAmount Int
+  status      BookingStatus @default(PAYMENT_PENDING)
+
   bookingNotes        String?
   specialInstructions String?
+
+  chooseStaff Boolean @default(false)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  // ----------------------------
+  // RELATIONS
+  // ----------------------------
   customer   CustomerProfile @relation("CustomerBookings", fields: [customerId], references: [id])
   assignedBy User?           @relation("BookingAssignedBy", fields: [assignedById], references: [id])
 
@@ -458,6 +487,7 @@ model Booking {
   couponUsages      CouponUsage[]
 }
 
+
 model BookingStatusHistory {
   id        String        @id @default(uuid())
   bookingId String
@@ -474,6 +504,10 @@ model BookingPartner {
 
   booking Booking        @relation(fields: [bookingId], references: [id])
   partner PartnerProfile @relation(fields: [partnerId], references: [id])
+
+  assignedAt DateTime @default(now())
+
+  @@unique([bookingId, partnerId])
 }
 
 model BookingItem {
@@ -597,14 +631,22 @@ model PartnerRegistration {
 // =====================================
 
 model BookingOTP {
-  id         String    @id @default(uuid())
-  bookingId  String    @unique
-  otp        String
-  createdAt  DateTime  @default(now())
-  verifiedAt DateTime?
+  id        String @id @default(uuid())
+  bookingId String @unique
+
+  // Arrival verification
+  arrivalOTP  String
+  arrivalUsed Boolean @default(false)
+
+  // Completion verification
+  completionOTP  String?
+  completionUsed Boolean @default(false)
+
+  expiresAt DateTime
 
   booking Booking @relation(fields: [bookingId], references: [id])
 }
+
 
 model OTP {
   id        String   @id @default(uuid())

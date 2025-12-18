@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function GET(req: Request) {
   try {
@@ -26,12 +27,16 @@ export async function GET(req: Request) {
       },
     });
 
-    return NextResponse.json({ menus });
-  } catch (error) {
-    console.error("Menu list error:", error);
     return NextResponse.json(
-      { error: "Failed to load menus" },
-      { status: 500 }
+      {
+        success: true,
+        data: {
+          menus,
+        },
+      },
+      { status: 200 }
     );
+  } catch (error) {
+    return handlePrismaError(error,"Menu list error:")
   }
 }

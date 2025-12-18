@@ -19,12 +19,14 @@ export type UserRole = (typeof UserRole)[keyof typeof UserRole]
 
 
 export const BookingStatus = {
-  PENDING: 'PENDING',
+  PAYMENT_PENDING: 'PAYMENT_PENDING',
+  PENDING_ASSIGNMENT: 'PENDING_ASSIGNMENT',
   CONFIRMED: 'CONFIRMED',
-  PREPARING: 'PREPARING',
   REACHED: 'REACHED',
+  IN_PROGRESS: 'IN_PROGRESS',
   COMPLETED: 'COMPLETED',
-  CANCELLED: 'CANCELLED'
+  CANCELLED: 'CANCELLED',
+  FAILED: 'FAILED'
 } as const
 
 export type BookingStatus = (typeof BookingStatus)[keyof typeof BookingStatus]

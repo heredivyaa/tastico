@@ -1,8 +1,7 @@
 
-
 ---
 
-# 🍽️ HomeChef – Staffing & Catering Booking Platform
+# 🍽️ **HomeChef – Staffing & Catering Booking Platform**
 
 ### **Prisma + PostgreSQL | Enterprise-Grade Database Schema**
 
@@ -10,17 +9,20 @@
 
 ## 📘 Project Overview
 
-**HomeChef** is a scalable, multi-role staffing and catering booking platform that connects **customers** with verified **service partners** such as chefs, cooks, bartenders, waiters, and cleaners.
+**HomeChef** is a scalable, multi-role **staffing and catering booking platform** that connects **customers** with verified **service partners** such as **chefs, cooks, bartenders, waiters, and cleaners**.
 
-The system is designed with **enterprise-level architecture**, supporting:
+The platform is designed with **enterprise-grade architecture**, supporting real-world operational flows similar to **Urban Company / large on-demand staffing systems**.
 
-* Multi-partner bookings
-* OTP-secured workflows
-* Ingredient procurement & delivery
-* Payments, offers, coupons
-* Ratings, reviews, notifications, and audit trails
+### Key Capabilities
 
-This repository contains the **complete Prisma schema** for the platform, optimized for **PostgreSQL**.
+* Multi-partner booking support
+* OTP-secured service workflows
+* Ingredient procurement & delivery tracking
+* Razorpay payment integration
+* Offers, coupons & promotions
+* Ratings, reviews, notifications & audit logs
+
+This repository contains the **complete Prisma schema**, optimized for **PostgreSQL**, following **clean, normalized, and scalable design principles**.
 
 ---
 
@@ -28,21 +30,21 @@ This repository contains the **complete Prisma schema** for the platform, optimi
 
 | Role         | Description                                      |
 | ------------ | ------------------------------------------------ |
-| **Customer** | Books services and events                        |
+| **Customer** | Books services, events, and menus                |
 | **Partner**  | Provides services (Chef, Cook, Bartender, etc.)  |
-| **Admin**    | Manages approvals, assignments, disputes, offers |
+| **Admin**    | Manages approvals, assignments, offers, disputes |
 
 ---
 
-## 🧩 Core Modules
+## 🧩 Core Platform Modules
 
 * Partner onboarding & KYC verification
-* Menu & cuisine management
-* Booking engine with multi-partner support
-* OTP-based arrival verification
-* Ingredient request & delivery tracking
-* Razorpay payment integration
-* Ratings & reviews
+* Menu, cuisine & pricing management
+* Booking engine with multi-partner assignment
+* OTP-based arrival & completion verification
+* Ingredient request & delivery lifecycle
+* Razorpay payment handling
+* Ratings & reviews system
 * Notifications & audit logging
 
 ---
@@ -53,7 +55,7 @@ This repository contains the **complete Prisma schema** for the platform, optimi
 * **Database**: PostgreSQL
 * **Design**: Fully normalized
 * **Scalability**: Microservice-ready
-* **Security**: OTP + role-based access
+* **Security**: OTP-based verification + role-based access
 
 ---
 
@@ -61,46 +63,46 @@ This repository contains the **complete Prisma schema** for the platform, optimi
 
 ### `User`
 
-Root authentication entity.
+Root authentication and authorization entity.
 
-**Key Features**
+#### Key Features
 
-* Email & phone authentication
+* Email & phone based authentication
 * Role-based access (Customer / Partner / Admin)
 * Profile image support
 * Notifications & audit logs
 
-**Relations**
+#### Relationships
 
-* 1:1 → CustomerProfile
-* 1:1 → PartnerProfile
-* 1:M → ProfileUpdateRequest
-* 1:M → Booking (assigned by admin)
+* **1:1** → CustomerProfile
+* **1:1** → PartnerProfile
+* **1:M** → ProfileUpdateRequest
+* **1:M** → Booking (assigned by admin)
 
 ---
 
 ### `CustomerProfile`
 
-Stores customer-specific data.
+Stores customer-specific information.
 
 **Includes**
 
-* Single address
-* Bookings
+* Address reference
+* Customer bookings
 * Ratings given by the customer
 
 ---
 
 ### `PartnerProfile`
 
-Core partner entity.
+Core service provider entity.
 
 **Includes**
 
 * Service categories (Chef, Cook, etc.)
 * Skills & experience
 * Multiple addresses
-* Document verification
+* KYC document verification
 * Ingredient requests
 * Assigned bookings
 * Ratings & reviews
@@ -111,21 +113,21 @@ Core partner entity.
 
 ### `PartnerDocuments`
 
-Stores verified documents:
+Stores verified partner documents:
 
 * Aadhaar (front & back)
 * Certification images
 * Bank & tax details
 
-Each document is **strictly mapped 1:1** with an image.
+Each document is **strictly mapped 1:1** with an `Image` record for consistency and reuse.
 
 ---
 
-## 🖼️ Image System
+## 🖼️ Image Management System
 
 ### `Image`
 
-Reusable image model used across:
+A centralized, reusable image model used across:
 
 * Cities
 * Cuisines
@@ -134,7 +136,7 @@ Reusable image model used across:
 * Event types
 * Partner documents
 * User profile images
-* Hero banners
+* Homepage hero banners
 
 ---
 
@@ -145,9 +147,9 @@ Reusable image model used across:
 Supports:
 
 * City-specific bookings
-* Partner locations
+* Partner operating locations
 * Customer addresses
-* Offers & promotions
+* City-based offers & promotions
 
 ---
 
@@ -163,43 +165,43 @@ Automatically applied discounts based on:
 
 ### `Coupon`
 
-User-entered discount codes with:
+User-entered discount codes supporting:
 
-* Expiry
+* Expiry date
 * Max usage per user
-* Booking constraints
+* Booking-level constraints
 
 ---
 
-## 🎉 Event System
+## 🎉 Event Management
 
 ### `EventType`
 
 Used for event-based bookings such as:
 
-* Birthday
-* Wedding
-* House party
+* Birthday parties
+* Weddings
+* House parties
 * Corporate events
 
-Supports images, icons, and pricing.
+Supports images, icons, descriptions, and pricing.
 
 ---
 
-## 🍽️ Menu System
+## 🍽️ Menu Management System
 
-### Entities
+### Core Entities
 
 * `Cuisine`
 * `MenuCategory`
 * `MenuItem`
 * `MenuItemPriceHistory`
 
-**Features**
+### Features
 
 * Partner-created menu items
-* Price history tracking
-* Ingredient requirements
+* Historical price tracking
+* Ingredient requirements per item
 * Ratings & reviews
 
 ---
@@ -213,7 +215,7 @@ Supports images, icons, and pricing.
 * `IngredientRequestItem`
 * `DeliveryAssignment`
 
-Tracks the **complete ingredient lifecycle** from request to delivery.
+Tracks the **complete ingredient lifecycle** from request creation to final delivery.
 
 ---
 
@@ -221,15 +223,15 @@ Tracks the **complete ingredient lifecycle** from request to delivery.
 
 ### `Booking`
 
-Central entity of the platform.
+The **central entity** of the platform.
 
-**Supports**
+#### Supports
 
 * Multi-partner assignments
 * Event types
 * Coupons & offers
-* OTP verification
-* Status history
+* OTP-secured arrival & completion
+* Booking status history
 * Ingredient requests
 * Payments
 * Ratings & reviews
@@ -238,7 +240,7 @@ Central entity of the platform.
 
 ### `BookingPartner`
 
-Enables **many-to-many** relationship between bookings and partners.
+Implements a **many-to-many relationship** between bookings and partners, enabling multi-staff assignments.
 
 ---
 
@@ -249,31 +251,31 @@ Enables **many-to-many** relationship between bookings and partners.
 * `Staff`
 * `StaffAssignment`
 
-Allows partners to assign staff members to bookings with ratings.
+Allows partners to assign individual staff members to bookings with performance tracking and ratings.
 
 ---
 
-## 💸 Payments & Registration
+## 💸 Payments & Partner Registration
 
 ### `Payment`
 
 Handles:
 
-* Booking payments
+* Customer booking payments
 * Partner registration payments
 
 ### `PartnerRegistration`
 
-Stores onboarding payment and approval status.
+Stores onboarding payment reference and admin approval status.
 
 ---
 
 ## 🔐 OTP System
 
-| Model        | Purpose                      |
-| ------------ | ---------------------------- |
-| `OTP`        | Login / verification         |
-| `BookingOTP` | Partner arrival verification |
+| Model        | Purpose                                           |
+| ------------ | ------------------------------------------------- |
+| `OTP`        | Login & user verification                         |
+| `BookingOTP` | Partner arrival & service completion verification |
 
 ---
 
@@ -287,11 +289,10 @@ Supports ratings for:
 * Staff
 * Menu item
 * Booking
-* Customer (optional)
 
 ### `Review`
 
-Optional text review attached 1:1 to a rating.
+Optional text review linked **1:1** with a rating.
 
 ---
 
@@ -299,22 +300,22 @@ Optional text review attached 1:1 to a rating.
 
 ### `Notification`
 
-Stores user-specific notifications.
+Stores user-specific system notifications.
 
 ### `AuditLog`
 
-Tracks sensitive admin actions:
+Tracks sensitive actions such as:
 
 * Partner approvals
 * Booking assignments
 * Coupon creation
-* User blocking
+* Administrative changes
 
 ---
 
 ## 🏁 Relationship Summary
 
-### 1:1
+### One-to-One (1:1)
 
 * User → CustomerProfile
 * User → PartnerProfile
@@ -322,13 +323,13 @@ Tracks sensitive admin actions:
 * Booking → BookingOTP
 * PartnerRegistration → Payment
 
-### 1:M
+### One-to-Many (1:M)
 
 * Customer → Bookings
 * Partner → MenuItems
 * Booking → StatusHistory
 
-### M:N
+### Many-to-Many (M:N)
 
 * Booking ↔ Partner
 * MenuItem ↔ Ratings
@@ -337,14 +338,14 @@ Tracks sensitive admin actions:
 
 ## 🚀 Why This Schema Is Enterprise-Ready
 
-✔ Fully normalized
+✔ Fully normalized database design
 ✔ Clear role separation
 ✔ No circular dependencies
 ✔ OTP-secured workflows
-✔ Multi-partner bookings
-✔ Scalable ingredient system
+✔ Multi-partner booking support
+✔ Scalable ingredient & delivery system
 ✔ Payment & audit-ready
-✔ Microservice-friendly
+✔ Microservice-friendly architecture
 
 ---
 
@@ -354,7 +355,7 @@ Tracks sensitive admin actions:
 * **Database**: PostgreSQL
 * **Payments**: Razorpay
 * **Authentication**: OTP + JWT
-* **Architecture**: Modular & scalable
+* **Architecture**: Modular, scalable, production-ready
 
 ---
 
@@ -362,6 +363,6 @@ Tracks sensitive admin actions:
 
 **Rohit Kumar**
 Backend & Full-Stack Developer
-Specialized in **MERN, Prisma, Scalable System Design**
+Specialized in **MERN, Prisma & Scalable System Design**
 
 ---

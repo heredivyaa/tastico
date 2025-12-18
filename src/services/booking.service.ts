@@ -1,19 +1,37 @@
 import api from "@/lib/api";
 
 export const bookingService = {
-  async create(data: any) {
-    return await api.post("/users/booking/create", data);
+  // -------------------------
+  // CREATE BOOKING
+  // -------------------------
+  async create(payload: any) {
+    const res = await api.post("/api/bookings/create", payload);
+    return res.data;
   },
 
+  // -------------------------
+  // CUSTOMER BOOKINGS
+  // -------------------------
   async myBookings() {
-    return await api.get("/users/booking/my-bookings");
+    const res = await api.get("/api/users/booking/my-bookings");
+    return res.data;
   },
 
+  // -------------------------
+  // ADD RATING
+  // -------------------------
   async addRating(data: any) {
-    return await api.post("/users/booking/rating", data);
+    const res = await api.post("/api/users/booking/rating", data);
+    return res.data;
   },
 
+  // -------------------------
+  // GET BOOKING OTP
+  // -------------------------
   async getOtp(bookingId: string) {
-    return await api.get(`/users/booking/otp/get/${bookingId}`);
+    const res = await api.get(
+      `/api/users/booking/otp/get/${bookingId}`
+    );
+    return res.data;
   },
 };

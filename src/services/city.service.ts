@@ -2,7 +2,8 @@ import api from "@/lib/api";
 
 export const cityService = {
   async list() {
-    return await api.get("/admin/dashboard/city/list"); 
+    const res=await api.get("/admin/dashboard/city/list"); 
+    return res.data; 
   },
 
   async create(data: any) {
