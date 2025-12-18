@@ -32,7 +32,7 @@ export default function EditMenuItemPage() {
       try {
         setLoading(true);
 
-        const itemRes = await menuService.getItem(id);
+        const itemRes = await menuService.get(id);
         const categoryRes = await menuService.getCategories();
         const cuisineRes = await menuService.getCuisines();
 
