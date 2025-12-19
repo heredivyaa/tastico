@@ -5,30 +5,31 @@ import { transporter } from "@/app/utils/mailer";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { z } from "zod";
 
-// ---------------------------------------------------
-// ZOD VALIDATION SCHEMA
-// ---------------------------------------------------
+/* ---------------- ZOD SCHEMA ---------------- */
 const registerSchema = z.object({
-  name: z.string().min(3, "Name must be at least 3 characters"),
-  email: z.string().email("Invalid email format"),
-  phone: z.string().min(10, "Phone must be at least 10 digits"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
+  name: z.string().min(3),
+  email: z.string().email(),
+  phone: z.string().min(10),
+  password: z.string().min(6),
 });
+
+/* ---------------- OTP UTILITY ---------------- */
+function generateOTP() {
+  return Math.floor(100000 + Math.random() * 900000).toString();
+}
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
 
-    // ---------------- VALIDATION ----------------
+    /* ---------------- VALIDATION ---------------- */
     const parsed = registerSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
         {
           success: false,
           message: "Invalid input data",
-          data: {
-            errors: parsed.error.flatten().fieldErrors,
-          },
+          errors: parsed.error.flatten().fieldErrors,
         },
         { status: 400 }
       );
@@ -36,33 +37,70 @@ export async function POST(req: Request) {
 
     const { name, email, phone, password } = parsed.data;
 
-    // ---------------- DUPLICATE CHECKS ----------------
-    if (await prisma.user.findUnique({ where: { email } })) {
+    /* ---------------- CHECK EXISTING USER ---------------- */
+    const existingUser = await prisma.user.findUnique({
+      where: { email },
+    });
+
+    /* =====================================================
+       CASE 1: USER EXISTS BUT EMAIL NOT VERIFIED
+    ===================================================== */
+    if (existingUser && !existingUser.isEmailVerified) {
+      const otp = generateOTP();
+
+      await prisma.oTP.upsert({
+        where: { email },
+        update: {
+          otp,
+          createdAt: new Date(),
+        },
+        create: {
+          email,
+          otp,
+        },
+      });
+
+      await transporter.sendMail({
+        to: email,
+        subject: "Verify your Email - TASTICO",
+        html: `
+          <h2>Your OTP is:</h2>
+          <h1 style="color:#800020;">${otp}</h1>
+          <p>This OTP is valid for 10 minutes.</p>
+        `,
+      });
+
       return NextResponse.json(
         {
-          success: false,
-          message: "Email already exists",
-          data: {},
+          success: true,
+          message: "Email already registered but not verified. OTP resent.",
+          action: "VERIFY_EMAIL",
+          redirect: "/auth/verify-email",
         },
-        { status: 400 }
+        { status: 200 }
       );
     }
 
-    if (await prisma.user.findUnique({ where: { phone } })) {
+    /* =====================================================
+       CASE 2: USER EXISTS & EMAIL VERIFIED
+    ===================================================== */
+    if (existingUser && existingUser.isEmailVerified) {
       return NextResponse.json(
         {
-          success: false,
-          message: "Phone already exists",
-          data: {},
+          success: true,
+          message: "Email already registered. Please login.",
+          action: "LOGIN",
+          redirect: "/auth/login",
         },
-        { status: 400 }
+        { status: 200 }
       );
     }
 
-    // ---------------- PASSWORD HASH ----------------
+    /* =====================================================
+       CASE 3: NEW USER REGISTRATION
+    ===================================================== */
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // ---------------- CREATE USER ----------------
     const newUser = await prisma.user.create({
       data: {
         name,
@@ -76,43 +114,36 @@ export async function POST(req: Request) {
       },
     });
 
-    // ---------------- OTP GENERATION ----------------
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    const otp = generateOTP();
 
-    const existingOtp = await prisma.oTP.findFirst({
+    await prisma.oTP.upsert({
       where: { email },
+      update: {
+        otp,
+        createdAt: new Date(),
+      },
+      create: {
+        email,
+        otp,
+      },
     });
 
-    if (existingOtp) {
-      await prisma.oTP.update({
-        where: { id: existingOtp.id },
-        data: {
-          otp,
-          createdAt: new Date(),
-        },
-      });
-    } else {
-      await prisma.oTP.create({
-        data: { email, otp },
-      });
-    }
-
-    // ---------------- SEND EMAIL ----------------
     await transporter.sendMail({
       to: email,
       subject: "Verify your Email - TASTICO",
       html: `
         <h2>Your OTP is:</h2>
-        <h1 style="color:#ff4d4d;">${otp}</h1>
+        <h1 style="color:#800020;">${otp}</h1>
         <p>This OTP is valid for 10 minutes.</p>
       `,
     });
 
-    // ---------------- SUCCESS RESPONSE ----------------
     return NextResponse.json(
       {
         success: true,
-        message: "Account created successfully. OTP sent to your email.",
+        message: "Account created successfully. OTP sent to email.",
+        action: "VERIFY_EMAIL",
+        redirect: "/auth/verify-email",
         data: {
           userId: newUser.id,
         },
@@ -120,6 +151,6 @@ export async function POST(req: Request) {
       { status: 201 }
     );
   } catch (error) {
-    return handlePrismaError(error, "Register User Route");
+    return handlePrismaError(error, "REGISTER_USER_ROUTE");
   }
 }

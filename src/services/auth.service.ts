@@ -1,27 +1,49 @@
+// src/services/auth.service.ts
 import api from "@/lib/api";
+import type {
+  RegisterPayload,
+  RegisterResponse,
+} from "@/hooks/auth/useRegister";
 
 export const authService = {
-  async register(data: any) {
-    return (await api.post("/auth/register", data));
+  /* ================= REGISTER ================= */
+  async register(data: RegisterPayload): Promise<RegisterResponse> {
+    // api.post already returns response.data due to interceptor
+    return api.post("/auth/register", data);
   },
 
-  async login(data: any) {
-    return (await api.post("/auth/login", data));
+  /* ================= LOGIN ================= */
+  async login(data: {
+    email: string;
+    password: string;
+  }) {
+    return api.post("/auth/login", data);
   },
 
-  async otpLogin(data: any) {
-    return (await api.post("/auth/otp-login", data));
+  /* ================= OTP LOGIN ================= */
+  async otpLogin(data: {
+    email?: string;
+    phone?: string;
+    otp: string;
+  }) {
+    return api.post("/auth/otp-login", data);
   },
 
-  async sendEmailOTP(data: any) {
-    return (await api.post("/auth/send-verification-otp", data));
+  /* ================= SEND EMAIL OTP ================= */
+  async sendEmailOTP(data: { email: string }) {
+    return api.post("/auth/send-verification-otp", data);
   },
 
-  async verifyEmailOTP(data: any) {
-    return (await api.post("/auth/verify-email", data));
+  /* ================= VERIFY EMAIL OTP ================= */
+  async verifyEmailOTP(data: {
+    email: string;
+    otp: string;
+  }) {
+    return api.post("/auth/verify-email", data);
   },
 
+  /* ================= LOGOUT ================= */
   async logout() {
-    return (await api.get("/auth/logout"));
+    return api.get("/auth/logout");
   },
 };

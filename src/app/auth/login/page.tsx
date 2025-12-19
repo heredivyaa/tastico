@@ -2,18 +2,18 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { authService } from "@/services/auth.service";
+import { useLogin } from "@/hooks/auth/useLogin";
 
 export default function LoginPage() {
   const router = useRouter();
+  const loginMutation = useLogin();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleLogin = async (e: React.FormEvent) => {
+  /* ---------------- LOGIN HANDLER ---------------- */
+  const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
 
@@ -23,54 +23,60 @@ export default function LoginPage() {
     }
 
     try {
-      setLoading(true);
+      const res = await loginMutation.mutateAsync({
+        email,
+        password,
+      });
 
-      // 🔥 Using authService instead of axios
-      const res = await authService.login({ email, password });
-      console.log(res);
+      const data = res?.data;
+      console.log("Login response:", data);
 
-      if (res?.data.user) {
-        console.log(res.data.user);
+      if (!data?.user) {
+        setError(data?.message || "Invalid login response");
+        return;
+      }
 
-        // Refresh layout (Navbar will update)
-        router.refresh();
+      // 🔄 Refresh layout (Navbar, auth state, etc.)
+      router.refresh();
 
-        // Small delay before redirect
-        setTimeout(() => {
-          if (res.data.user.role === "CUSTOMER") {
-            router.push("/user/profile/index");
-          } else if (res.data.user.role === "PARTNER") {
-            router.push("/partner/dashboard");
-          } else if (res.data.user.role === "ADMIN") {
-            router.push("/admin/dashboard");
-          } else {
-            router.push("/");
-          }
-        }, 100);
+      // 🎯 Role-based redirect
+      const role = data.user.role;
+
+      if (role === "CUSTOMER") {
+        router.push("/user/profile/index");
+      } else if (role === "PARTNER") {
+        router.push("/partner/dashboard");
+      } else if (role === "ADMIN") {
+        router.push("/admin/dashboard");
       } else {
-        setError("Invalid login response");
+        router.push("/");
       }
 
     } catch (err: any) {
-      console.log(err);
-      setError(err?.message || "Login failed");
-    } finally {
-      setLoading(false);
+      setError(
+        err?.response?.data?.message ||
+        err?.message ||
+        "Login failed"
+      );
     }
   };
 
+  /* ---------------- UI ---------------- */
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#2b0010] via-[#400018] to-[#800020] px-4">
       <div className="w-full max-w-md bg-white/95 rounded-2xl shadow-xl p-8 border border-[#800020]/20">
+
         <h1 className="text-3xl font-extrabold text-center text-[#800020]">
           Welcome Back
         </h1>
+
         <p className="text-center text-gray-500 text-sm mb-6">
           Login using your email & password
         </p>
 
         <form onSubmit={handleLogin} className="space-y-5">
 
+          {/* EMAIL */}
           <div>
             <label className="block text-gray-700 mb-1">Email</label>
             <input
@@ -82,6 +88,7 @@ export default function LoginPage() {
             />
           </div>
 
+          {/* PASSWORD */}
           <div>
             <label className="block text-gray-700 mb-1">Password</label>
             <input
@@ -93,19 +100,23 @@ export default function LoginPage() {
             />
           </div>
 
-          {error && <p className="text-red-600 text-sm">{error}</p>}
+          {/* ERROR */}
+          {error && (
+            <p className="text-red-600 text-sm text-center">{error}</p>
+          )}
 
+          {/* SUBMIT */}
           <button
             type="submit"
-            disabled={loading}
+            disabled={loginMutation.isPending}
             className="w-full py-2 bg-[#800020] text-white rounded-lg hover:bg-[#a00030] transition disabled:opacity-50"
           >
-            {loading ? "Logging in..." : "Login"}
+            {loginMutation.isPending ? "Logging in..." : "Login"}
           </button>
         </form>
 
         <p className="text-center text-gray-500 text-sm mt-4">
-          Don't have an account?{" "}
+          Don&apos;t have an account?{" "}
           <a href="/auth/register" className="text-[#800020] font-semibold">
             Register
           </a>

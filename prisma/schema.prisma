@@ -650,7 +650,7 @@ model BookingOTP {
 
 model OTP {
   id        String   @id @default(uuid())
-  email     String?
+  email     String   @unique
   phone     String?
   otp       String
   createdAt DateTime @default(now())

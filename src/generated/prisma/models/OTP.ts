@@ -149,7 +149,7 @@ export type OTPGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
 
 export type OTPGroupByOutputType = {
   id: string
-  email: string | null
+  email: string
   phone: string | null
   otp: string
   createdAt: Date
@@ -178,7 +178,7 @@ export type OTPWhereInput = {
   OR?: Prisma.OTPWhereInput[]
   NOT?: Prisma.OTPWhereInput | Prisma.OTPWhereInput[]
   id?: Prisma.StringFilter<"OTP"> | string
-  email?: Prisma.StringNullableFilter<"OTP"> | string | null
+  email?: Prisma.StringFilter<"OTP"> | string
   phone?: Prisma.StringNullableFilter<"OTP"> | string | null
   otp?: Prisma.StringFilter<"OTP"> | string
   createdAt?: Prisma.DateTimeFilter<"OTP"> | Date | string
@@ -186,7 +186,7 @@ export type OTPWhereInput = {
 
 export type OTPOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  email?: Prisma.SortOrderInput | Prisma.SortOrder
+  email?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   otp?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -194,18 +194,18 @@ export type OTPOrderByWithRelationInput = {
 
 export type OTPWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  email?: string
   AND?: Prisma.OTPWhereInput | Prisma.OTPWhereInput[]
   OR?: Prisma.OTPWhereInput[]
   NOT?: Prisma.OTPWhereInput | Prisma.OTPWhereInput[]
-  email?: Prisma.StringNullableFilter<"OTP"> | string | null
   phone?: Prisma.StringNullableFilter<"OTP"> | string | null
   otp?: Prisma.StringFilter<"OTP"> | string
   createdAt?: Prisma.DateTimeFilter<"OTP"> | Date | string
-}, "id">
+}, "id" | "email">
 
 export type OTPOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  email?: Prisma.SortOrderInput | Prisma.SortOrder
+  email?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   otp?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -219,7 +219,7 @@ export type OTPScalarWhereWithAggregatesInput = {
   OR?: Prisma.OTPScalarWhereWithAggregatesInput[]
   NOT?: Prisma.OTPScalarWhereWithAggregatesInput | Prisma.OTPScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"OTP"> | string
-  email?: Prisma.StringNullableWithAggregatesFilter<"OTP"> | string | null
+  email?: Prisma.StringWithAggregatesFilter<"OTP"> | string
   phone?: Prisma.StringNullableWithAggregatesFilter<"OTP"> | string | null
   otp?: Prisma.StringWithAggregatesFilter<"OTP"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"OTP"> | Date | string
@@ -227,7 +227,7 @@ export type OTPScalarWhereWithAggregatesInput = {
 
 export type OTPCreateInput = {
   id?: string
-  email?: string | null
+  email: string
   phone?: string | null
   otp: string
   createdAt?: Date | string
@@ -235,7 +235,7 @@ export type OTPCreateInput = {
 
 export type OTPUncheckedCreateInput = {
   id?: string
-  email?: string | null
+  email: string
   phone?: string | null
   otp: string
   createdAt?: Date | string
@@ -243,7 +243,7 @@ export type OTPUncheckedCreateInput = {
 
 export type OTPUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otp?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -251,7 +251,7 @@ export type OTPUpdateInput = {
 
 export type OTPUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otp?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -259,7 +259,7 @@ export type OTPUncheckedUpdateInput = {
 
 export type OTPCreateManyInput = {
   id?: string
-  email?: string | null
+  email: string
   phone?: string | null
   otp: string
   createdAt?: Date | string
@@ -267,7 +267,7 @@ export type OTPCreateManyInput = {
 
 export type OTPUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otp?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -275,7 +275,7 @@ export type OTPUpdateManyMutationInput = {
 
 export type OTPUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otp?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -346,7 +346,7 @@ export type $OTPPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    email: string | null
+    email: string
     phone: string | null
     otp: string
     createdAt: Date

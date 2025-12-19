@@ -2,7 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { authService } from "@/services/auth.service";
+import { useVerifyEmailOtp } from "@/hooks/auth/useVerifyEmailOtp";
+import { useSendEmailOtp } from "@/hooks/auth/useSendEmailOtp";
+
 
 export default function VerifyEmailPage() {
   const router = useRouter();
@@ -10,70 +12,64 @@ export default function VerifyEmailPage() {
   const email = searchParams.get("email");
 
   const [otp, setOtp] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [resendLoading, setResendLoading] = useState(false);
   const [timer, setTimer] = useState(60);
   const [error, setError] = useState<string | null>(null);
 
-  // Countdown for resend OTP
+  const verifyMutation = useVerifyEmailOtp();
+  const resendMutation = useSendEmailOtp();
+
+  // Redirect if email missing
   useEffect(() => {
+    if (!email) router.replace("/auth/login");
+  }, [email, router]);
+
+  // Countdown timer
+  useEffect(() => {
+    if (timer === 0) return;
+
     const interval = setInterval(() => {
-      setTimer((prev) => (prev > 0 ? prev - 1 : 0));
-    }, 5000);
+      setTimer((prev) => prev - 1);
+    }, 1000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [timer]);
 
-  // -----------------------
-  // VERIFY OTP
-  // -----------------------
-  const verifyOtp = async (e: React.FormEvent) => {
+  // Verify OTP
+  const verifyOtp = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
-    if (!otp) return setError("Please enter the OTP");
-
-    try {
-      setLoading(true);
-
-      const res = await authService.verifyEmailOTP({
-        email,
-        otp,
-      });
-
-      if (res?.data.success) {
-        router.replace("/user/dashboard");
-      }
-
-    } catch (err: any) {
-      setError(err?.response?.data?.error || err?.message || "Invalid OTP");
-    } finally {
-      setLoading(false);
+    if (otp.length !== 6) {
+      setError("OTP must be 6 digits");
+      return;
     }
+
+    verifyMutation.mutate(
+      { email: email!, otp },
+      {
+        onSuccess: () => router.replace("/"),
+        onError: (err: any) =>
+          setError(err?.response?.data?.message || "Invalid OTP"),
+      }
+    );
   };
 
-  // -----------------------
-  // RESEND OTP
-  // -----------------------
-  const resendOtp = async () => {
-    try {
-      setResendLoading(true);
-      setError(null);
-
-      await authService.sendEmailOTP({ email });
-
-      setTimer(60);
-    } catch (err) {
-      setError("Failed to resend OTP");
-    } finally {
-      setResendLoading(false);
-    }
+  // Resend OTP
+  const resendOtp = () => {
+    setError(null);
+    resendMutation.mutate(
+      { email: email! },
+      {
+        onSuccess: () => setTimer(60),
+        onError: () => setError("Failed to resend OTP"),
+      }
+    );
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#2b0010] via-[#400018] to-[#800020] px-4">
       <div className="w-full max-w-md bg-white/95 rounded-2xl shadow-xl p-8 border border-[#800020]/20">
-        
+
         <h1 className="text-3xl font-extrabold text-center text-[#800020]">
           Verify Your Email
         </h1>
@@ -85,21 +81,25 @@ export default function VerifyEmailPage() {
         <form onSubmit={verifyOtp} className="space-y-5">
           <input
             type="text"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            maxLength={6}
+            value={otp}
+            onChange={(e) =>
+              setOtp(e.target.value.replace(/\D/g, ""))
+            }
             placeholder="Enter 6-digit OTP"
             className="w-full px-4 py-3 border text-black rounded-lg text-lg text-center tracking-widest focus:ring-2 focus:ring-[#800020]"
-            value={otp}
-            maxLength={6}
-            onChange={(e) => setOtp(e.target.value)}
           />
 
           {error && <p className="text-red-600 text-sm">{error}</p>}
 
           <button
             type="submit"
-            disabled={loading}
+            disabled={verifyMutation.isPending}
             className="w-full py-3 bg-[#800020] text-white text-lg rounded-lg hover:bg-[#a00030] transition disabled:opacity-50"
           >
-            {loading ? "Verifying..." : "Verify Email"}
+            {verifyMutation.isPending ? "Verifying..." : "Verify Email"}
           </button>
         </form>
 
@@ -109,10 +109,10 @@ export default function VerifyEmailPage() {
           ) : (
             <button
               onClick={resendOtp}
-              disabled={resendLoading}
+              disabled={resendMutation.isPending}
               className="text-[#800020] font-semibold hover:underline disabled:opacity-50"
             >
-              {resendLoading ? "Sending..." : "Resend OTP"}
+              {resendMutation.isPending ? "Sending..." : "Resend OTP"}
             </button>
           )}
         </div>
