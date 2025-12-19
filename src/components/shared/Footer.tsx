@@ -21,11 +21,10 @@ export default function Footer() {
             */}
             <div className="mb-3">
               <Image 
-                src="/logoTastico.svg" 
+                src="/tasticoCap.svg" 
                 alt="TOSTICO"
-                width={150} // Adjust width as necessary
-                height={40} // Adjust height as necessary
-                className="h-10 w-auto" // Optional: Tailwind classes for sizing
+                width={100} // Adjust width as necessary
+                height={60} // Adjust height as necessary
               />
             </div>
             <p className="text-sm text-amber-200">

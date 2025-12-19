@@ -19,6 +19,7 @@ import {
 import LogoutButton from "@/components/shared/LogoutButton";
 import { ChevronDown, User } from "lucide-react";
 import MobileNavbar from "@/components/shared/NavbarMobile";
+import Image from "next/image";
 
 export default async function Navbar() {
   const user = await getUserFromToken();
@@ -94,10 +95,15 @@ export default async function Navbar() {
   return (
     <header className="w-full border-b bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-md">
       <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        
+
         {/* LOGO */}
         <Link href="/" className="text-2xl font-bold text-[#800020] tracking-widest">
-          TASTICO
+          <Image
+            src="/tasticologo.png"
+            alt="TOSTICO"
+            width={180} 
+            height={50} 
+          />
         </Link>
 
         {/* DESKTOP NAVIGATION */}
