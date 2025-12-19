@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
@@ -9,13 +8,18 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 
+import { useUserProfile } from "@/hooks/user/useUserProfile";
+import { useUpdateProfile } from "@/hooks/user/useUpdateProfile";
+import { useCities } from "@/hooks/city";
+
 export default function UpdateProfilePage() {
   const router = useRouter();
 
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [user, setUser] = useState<any>(null);
-  const [cities, setCities] = useState<any[]>([]);
+  const { data: user, isLoading } = useUserProfile();
+  const { data: cityData } = useCities();
+  const updateProfile = useUpdateProfile();
+
+  const cities = cityData?.cities ?? [];
 
   const [form, setForm] = useState({
     name: "",
@@ -27,46 +31,35 @@ export default function UpdateProfilePage() {
     image: null as File | null,
   });
 
+  /* ---------------- INIT FORM ---------------- */
   useEffect(() => {
-    async function init() {
-      const [profileRes, cityRes] = await Promise.all([
-        axios.get("/api/users/profile/get"),
-        axios.get("/api/admin/dashboard/city/list"),
-      ]);
+    if (!user) return;
 
-      const u = profileRes.data.user;
-      const addr = u.customerProfile?.address;
+    const addr = user.customerProfile?.address;
 
-      setUser(u);
-      setCities(cityRes.data.cities || []);
+    setForm({
+      name: user.name || "",
+      phone: user.phone || "",
+      line1: addr?.line1 || "",
+      line2: addr?.line2 || "",
+      pinCode: addr?.pinCode?.toString() || "",
+      cityId: addr?.cityId || "",
+      image: null,
+    });
+  }, [user]);
 
-      setForm({
-        name: u.name || "",
-        phone: u.phone || "",
-        line1: addr?.line1 || "",
-        line2: addr?.line2 || "",
-        pinCode: addr?.pinCode?.toString() || "",
-        cityId: addr?.cityId || "",
-        image: null,
-      });
-
-      setLoading(false);
-    }
-
-    init();
-  }, []);
-
-  const handleChange = (e: any) => {
+  /* ---------------- HANDLERS ---------------- */
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleImage = (e: any) => {
+  const handleImage = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files?.[0]) return;
     setForm({ ...form, image: e.target.files[0] });
   };
 
-  async function handleSubmit(e: any) {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSaving(true);
 
     const fd = new FormData();
     fd.append("name", form.name);
@@ -78,28 +71,27 @@ export default function UpdateProfilePage() {
     if (form.image) fd.append("image", form.image);
 
     try {
-      await axios.put("/api/users/profile/update", fd);
+      await updateProfile.mutateAsync(fd);
       alert("Profile updated successfully!");
       router.push("/user/profile/index");
-    } catch (err) {
+    } catch {
       alert("Failed to update profile");
-    } finally {
-      setSaving(false);
     }
-  }
+  };
 
-  if (loading)
+  if (isLoading) {
     return (
       <div className="flex justify-center mt-10">
         <Spinner className="h-6 w-6 text-green-500" />
       </div>
     );
+  }
 
   return (
     <div className="max-w-xl mx-auto p-6 space-y-6 bg-amber-100">
       <h1 className="text-3xl font-bold text-center">Update Profile</h1>
 
-      {/* Image Preview */}
+      {/* IMAGE PREVIEW */}
       <div className="flex justify-center">
         {form.image ? (
           <Image
@@ -132,7 +124,7 @@ export default function UpdateProfilePage() {
         <Input name="line2" value={form.line2} onChange={handleChange} placeholder="Address Line 2" />
         <Input name="pinCode" type="number" value={form.pinCode} onChange={handleChange} placeholder="Pin Code" />
 
-        {/* ✅ City Dropdown */}
+        {/* CITY DROPDOWN */}
         <select
           name="cityId"
           value={form.cityId}
@@ -148,8 +140,8 @@ export default function UpdateProfilePage() {
           ))}
         </select>
 
-        <Button className="w-full" disabled={saving}>
-          {saving ? "Saving..." : "Update Profile"}
+        <Button className="w-full" disabled={updateProfile.isPending}>
+          {updateProfile.isPending ? "Saving..." : "Update Profile"}
         </Button>
       </form>
     </div>

@@ -9,7 +9,7 @@ export const userService = {
     return res.data;
   },
 
-  async updateProfile(data: any) {
+  async updateProfile(data: FormData) {
     const res = await api.put("/users/profile/update", data);
     return res.data;
   },
@@ -19,7 +19,7 @@ export const userService = {
   // ===============================
   async getApplyPartnerStatus() {
     const res = await api.get("/users/apply-for-partner/status");
-    return res;
+    return res.data;
   },
 
   // ===============================

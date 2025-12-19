@@ -6,8 +6,15 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 export async function GET() {
   try {
     const authUser = await getUserFromToken();
+
     if (!authUser) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Unauthorized",
+        },
+        { status: 401 }
+      );
     }
 
     const user = await prisma.user.findUnique({
@@ -16,17 +23,31 @@ export async function GET() {
         userImage: true,
         customerProfile: {
           include: {
-            address: true, // ❗ No city, matches schema
+            address: true,
           },
         },
       },
     });
 
     if (!user) {
-      return NextResponse.json({ error: "User not found" }, { status: 404 });
+      return NextResponse.json(
+        {
+          success: false,
+          message: "User not found",
+        },
+        { status: 404 }
+      );
     }
 
-    return NextResponse.json({ success: true, user });
+    return NextResponse.json(
+      {
+        success: true,
+        data: {
+          user,
+        },
+      },
+      { status: 200 }
+    );
   } catch (err) {
     return handlePrismaError(err, "GET_PROFILE_ERROR Route");
   }
