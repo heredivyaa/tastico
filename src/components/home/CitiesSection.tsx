@@ -60,7 +60,7 @@ export default function CitiesSection() {
             768: { slidesPerView: 3.2 },
             1024: { slidesPerView: 4.2 },
           }}
-          className="!overflow-visible"
+          className=""
         >
           {cities.map((city) => (
             <SwiperSlide key={city.id}>

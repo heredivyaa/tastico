@@ -44,11 +44,11 @@ export default async function Navbar() {
   // CUSTOMER LINKS
   // ----------------------------------------
   const USER_LINKS = [
-    { name: "Dashboard", href: "/user/dashboard" },
+    { name: "Services", href: "/services" },
     { name: "Bookings", href: "/user/booking/my" },
-    { name: "Create Booking", href: "/user/booking/create" },
     { name: "Profile", href: "/user/profile/index" },
     { name: "Apply for Partner", href: "/user/apply-for-partner" },
+    { name: "Dashboard", href: "/user/dashboard" },
   ];
 
   // ----------------------------------------
@@ -64,6 +64,7 @@ export default async function Navbar() {
   // ADMIN LINKS
   // ----------------------------------------
   const ADMIN_LINKS = [
+    { name: "Services", href: "/services" },
     { name: "Dashboard", href: "/admin/dashboard" },
     { name: "Partners", href: "/admin/partner/list" },
     { name: "Offers", href: "/admin/offers/list" },
@@ -100,9 +101,6 @@ export default async function Navbar() {
 
         {/* DESKTOP NAVIGATION */}
         <div className="hidden md:flex items-center gap-8">
-          <Link href="/" className="text-gray-700 hover:text-[#800020] font-medium">
-            Home
-          </Link>
 
           {roleLinks.map((link) => (
             <Link

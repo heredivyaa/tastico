@@ -16,8 +16,8 @@ export default function CityPage() {
   if (isLoading) return <p>Loading cities...</p>;
 
   return (
-    <div className="max-w-4xl mx-auto p-6">
-      <h1 className="text-2xl font-bold mb-6">Select City</h1>
+    <div className="max-w-4xl mx-auto p-6 border">
+      <h1 className="text-2xl font-bold mb-6 mt-10">Select City</h1>
 
       <div className="grid grid-cols-2 gap-4">
         {cities.map((city: City) => (

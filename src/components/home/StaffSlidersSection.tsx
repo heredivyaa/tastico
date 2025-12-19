@@ -47,7 +47,6 @@ function StaffRowSlider({ title, data, speed = 6000 }: RowSliderProps) {
           768: { slidesPerView: 3.2 },
           1024: { slidesPerView: 4.2 },
         }}
-        className="!overflow-visible"
       >
         {data.map((staff, i) => (
           <SwiperSlide key={i}>
@@ -79,7 +78,7 @@ export default function StaffSlidersSection() {
       style={{ backgroundColor: PRIMARY_COLOR }}
     >
       <div className="max-w-7xl mx-auto px-6 space-y-20">
-        {/* 1️⃣ Chefs */}
+        {/* 1️⃣ Chefs && cooks */}
         <StaffRowSlider
           title="Meet Our Top Chefs & Cooks"
           data={chefStaff}
