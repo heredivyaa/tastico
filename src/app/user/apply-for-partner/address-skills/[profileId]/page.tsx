@@ -1,43 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import api from "@/lib/api";
 import { useRouter, useParams } from "next/navigation";
-import { cityService } from "@/services/city.service";
-
-type City = {
-  id: string;
-  name: string;
-  state: string;
-};
+import { useCities } from "@/hooks/useCities";
 
 export default function AddressSkillsPage() {
   const router = useRouter();
   const params = useParams();
   const profileId = params.profileId as string;
 
-  const [loading, setLoading] = useState(true);
+  const { data, isLoading, isError } = useCities();
+
+  const cities = data?.cities ?? [];
+
   const [saving, setSaving] = useState(false);
-  const [cities, setCities] = useState<City[]>([]);
-
-  // ===============================
-  // LOAD CITIES ONLY
-  // ===============================
-  useEffect(() => {
-    async function loadCities() {
-      try {
-        const cityRes = await cityService.list();
-        setCities(cityRes.data.cities || cityRes);
-      } catch {
-        alert("Unable to load cities");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadCities();
-  }, []);
 
   const [addresses, setAddresses] = useState([
     {
@@ -93,8 +71,15 @@ export default function AddressSkillsPage() {
     }
   };
 
-  if (loading) {
-    return <div className="p-6 text-center">Loading...</div>;
+  // ===============================
+  // STATES
+  // ===============================
+  if (isLoading) {
+    return <div className="p-6 text-center">Loading cities...</div>;
+  }
+
+  if (isError) {
+    return <div className="p-6 text-center text-red-500">Failed to load cities</div>;
   }
 
   return (

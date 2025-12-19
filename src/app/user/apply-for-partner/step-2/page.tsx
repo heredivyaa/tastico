@@ -36,6 +36,7 @@ export default function Step2Page() {
     async function loadStatus() {
       try {
         const status = await userService.getApplyPartnerStatus();
+        console.log('Status: ',status);
         setProfileId(status.data.profileId);
       } catch {
         alert("Unable to load application status");

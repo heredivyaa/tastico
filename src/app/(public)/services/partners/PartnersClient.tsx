@@ -1,52 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams, useRouter } from "next/navigation";
 
-import { cityService } from "@/services/city.service";
-import axios from "axios";
+import { useCities } from "@/hooks/useCities";
+import { usePartners } from "@/hooks/services/partner/usePartners";
+import { City } from "@/types/city"; // ✅ frontend-safe type
 
 export default function PartnersClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
+  // ✅ FIX 1: define cityId
   const cityId = searchParams.get("cityId") ?? "";
 
-  const [partners, setPartners] = useState<any[]>([]);
-  const [cities, setCities] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  // ✅ FIX 2: correct destructuring
+  const {
+    data,
+    isLoading: citiesLoading,
+  } = useCities();
 
-  // ---------------- LOAD CITIES ----------------
-  useEffect(() => {
-    async function loadCities() {
-      const res = await cityService.list();
-      setCities(res.data.cities ?? []);
-    }
-    loadCities();
-  }, []);
+  // ✅ FIX 3: safe normalization (same pattern as CitiesSection)
+  const cities: City[] = data?.cities ?? [];
 
-  // ---------------- LOAD PARTNERS ----------------
-  useEffect(() => {
-    async function loadPartners() {
-      try {
-        setLoading(true);
+  const {
+    data: partners = [],
+    isLoading: partnersLoading,
+  } = usePartners(cityId);
 
-        const res = await axios.get("/api/services/partner/list", {
-          params: { cityId },
-        });
-
-        setPartners(res.data.partners ?? []);
-      } catch (err) {
-        console.error("Partner list error", err);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadPartners();
-  }, [cityId]);
+  console.log(partners);
 
   function updateCity(value: string) {
     const params = new URLSearchParams(searchParams.toString());
@@ -58,7 +41,10 @@ export default function PartnersClient() {
     });
   }
 
-  if (loading) return <p className="p-6">Loading...</p>;
+  // ✅ FIX 4: correct loading check
+  if (citiesLoading || partnersLoading) {
+    return <p className="p-6">Loading...</p>;
+  }
 
   return (
     <div className="max-w-7xl mx-auto p-6 space-y-8 bg-white">
@@ -72,7 +58,7 @@ export default function PartnersClient() {
           onChange={(e) => updateCity(e.target.value)}
         >
           <option value="">All Cities</option>
-          {cities.map((c: any) => (
+          {cities.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}
             </option>
@@ -82,7 +68,7 @@ export default function PartnersClient() {
 
       {/* GRID */}
       <div className="grid md:grid-cols-4 gap-6">
-        {partners.map((p) => (
+        {partners.map((p: any) => (
           <Link
             key={p.id}
             href={`/services/partners/${p.id}`}

@@ -55,6 +55,7 @@ export default async function Navbar() {
   // PARTNER LINKS
   // ----------------------------------------
   const PARTNER_LINKS = [
+    { name: "Services", href: "/services" },
     { name: "Dashboard", href: "/partner/dashboard" },
     { name: "Bookings", href: "/partner/bookings/assigned" },
     { name: "Profile", href: "/partner/profile" },

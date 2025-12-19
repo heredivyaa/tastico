@@ -10,7 +10,7 @@ export default function ApplyPartnerIndex() {
   useEffect(() => {
     async function checkStatus() {
       const status = await userService.getApplyPartnerStatus();
-      console.log("Apply Partner Status:", status);
+      console.log("Apply Partner Status:", status.data);
 
       // STEP-0 → No profile
       if (!status?.data.hasProfile || !status.data.profileId) {
@@ -19,27 +19,28 @@ export default function ApplyPartnerIndex() {
       }
 
       const profileId = status.data.profileId;
+      const {detailsCompleted,addressCompleted,skillsCompleted,kycCompleted,paymentCompleted}=status.data.steps;
 
       // STEP-2 → Basic details
-      if (!status.data.hasDetails) {
+      if (!detailsCompleted) {
         router.replace("/user/apply-for-partner/step-2");
         return;
       }
 
       // STEP-3 → Address + Skills
-      if (!status.data.hasAddress || !status.data.hasSkills) {
+      if (!addressCompleted || !skillsCompleted) {
         router.replace(`/user/apply-for-partner/address-skills/${profileId}`);
         return;
       }
 
       // STEP-4 → KYC
-      if (!status.data.hasKyc) {
+      if (!kycCompleted) {
         router.replace(`/user/apply-for-partner/kyc/${profileId}`);
         return;
       }
 
       // STEP-6 → Payment
-      if (!status.data.hasPayment) {
+      if (!paymentCompleted) {
         router.replace(`/user/apply-for-partner/payment/${profileId}`);
         return;
       }

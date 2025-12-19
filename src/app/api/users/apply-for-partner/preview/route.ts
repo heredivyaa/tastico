@@ -7,7 +7,14 @@ export async function GET() {
   try {
     const user = await getUserFromToken();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Unauthorized",
+          data: null,
+        },
+        { status: 401 }
+      );
     }
 
     const profile = await prisma.partnerProfile.findUnique({
@@ -26,7 +33,23 @@ export async function GET() {
       },
     });
 
-    return NextResponse.json({ profile });
+    if (!profile) {
+      return NextResponse.json({
+        success: true,
+        message: "Partner profile not found",
+        data: {
+          profile: null,
+        },
+      });
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: "Partner profile preview fetched successfully",
+      data: {
+        profile,
+      },
+    });
   } catch (error) {
     return handlePrismaError(error, "Apply-for-partner Preview Route");
   }

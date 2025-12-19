@@ -35,8 +35,14 @@ export async function GET(req: Request) {
       },
     });
 
-    return NextResponse.json({ partners });
+    return NextResponse.json({
+      success: true,
+      message: "Partners fetched successfully",
+      data: {
+        partners,
+      },
+    });
   } catch (error) {
-    return handlePrismaError(error,'Error get partner list Route');
+    return handlePrismaError(error, "Error get partner list Route");
   }
 }

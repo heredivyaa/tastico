@@ -19,7 +19,7 @@ export const userService = {
   // ===============================
   async getApplyPartnerStatus() {
     const res = await api.get("/users/apply-for-partner/status");
-    return res.data;
+    return res;
   },
 
   // ===============================

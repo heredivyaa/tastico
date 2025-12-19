@@ -1,37 +1,29 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import api from "@/lib/api";
 import { Button } from "@/components/ui/button";
+import { usePartnerPreview } from "@/hooks/user/apply-for-partner/usePartnerPreview";
 
 export default function PreviewPage() {
   const router = useRouter();
   const { profileId } = useParams<{ profileId: string }>();
 
-  const [profile, setProfile] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const {
+    data: profile,
+    isLoading,
+    isError,
+  } = usePartnerPreview();
 
   // ===============================
-  // LOAD PREVIEW DATA
+  // STATES
   // ===============================
-  useEffect(() => {
-    async function loadPreview() {
-      try {
-        const res = await api.get("/users/apply-for-partner/preview");
-        setProfile(res.data.profile);
-      } catch {
-        alert("Failed to load preview details");
-      } finally {
-        setLoading(false);
-      }
-    }
+  if (isLoading) {
+    return <div className="p-6">Loading…</div>;
+  }
 
-    loadPreview();
-  }, []);
-
-  if (loading) return <div className="p-6">Loading…</div>;
-  if (!profile) return <div className="p-6">No data found</div>;
+  if (isError || !profile) {
+    return <div className="p-6">No data found</div>;
+  }
 
   const address = profile.addresses?.[0];
   const docs = profile.documents;
