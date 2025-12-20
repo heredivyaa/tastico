@@ -10,16 +10,12 @@ import { Spinner } from "@/components/ui/spinner";
 
 import { useUserProfile } from "@/hooks/user/useUserProfile";
 import { useUpdateProfile } from "@/hooks/user/useUpdateProfile";
-import { useCities } from "@/hooks/city";
 
 export default function UpdateProfilePage() {
   const router = useRouter();
 
   const { data: user, isLoading } = useUserProfile();
-  const { data: cityData } = useCities();
   const updateProfile = useUpdateProfile();
-
-  const cities = cityData?.cities ?? [];
 
   const [form, setForm] = useState({
     name: "",
@@ -27,11 +23,9 @@ export default function UpdateProfilePage() {
     line1: "",
     line2: "",
     pinCode: "",
-    cityId: "",
     image: null as File | null,
   });
 
-  /* ---------------- INIT FORM ---------------- */
   useEffect(() => {
     if (!user) return;
 
@@ -43,13 +37,11 @@ export default function UpdateProfilePage() {
       line1: addr?.line1 || "",
       line2: addr?.line2 || "",
       pinCode: addr?.pinCode?.toString() || "",
-      cityId: addr?.cityId || "",
       image: null,
     });
   }, [user]);
 
-  /* ---------------- HANDLERS ---------------- */
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
@@ -67,83 +59,140 @@ export default function UpdateProfilePage() {
     fd.append("line1", form.line1);
     fd.append("line2", form.line2);
     fd.append("pinCode", form.pinCode);
-    fd.append("cityId", form.cityId);
     if (form.image) fd.append("image", form.image);
 
-    try {
-      await updateProfile.mutateAsync(fd);
-      alert("Profile updated successfully!");
-      router.push("/user/profile/index");
-    } catch {
-      alert("Failed to update profile");
-    }
+    await updateProfile.mutateAsync(fd);
+    router.push("/user/profile/index");
   };
 
   if (isLoading) {
     return (
-      <div className="flex justify-center mt-10">
-        <Spinner className="h-6 w-6 text-green-500" />
+      <div className="min-h-screen bg-primary flex items-center justify-center">
+        <Spinner size={44} />
       </div>
     );
   }
 
   return (
-    <div className="max-w-xl mx-auto p-6 space-y-6 bg-amber-100">
-      <h1 className="text-3xl font-bold text-center">Update Profile</h1>
+    <section className="min-h-screen bg-primary py-4">
+      <div className="max-w-xl mx-auto px-6 space-y-8">
 
-      {/* IMAGE PREVIEW */}
-      <div className="flex justify-center">
-        {form.image ? (
-          <Image
-            src={URL.createObjectURL(form.image)}
-            alt="Preview"
-            width={120}
-            height={120}
-            className="rounded-full border"
-          />
-        ) : user?.userImage?.url ? (
-          <Image
-            src={user.userImage.url}
-            alt="Profile"
-            width={120}
-            height={120}
-            className="rounded-full border"
-          />
-        ) : (
-          <div className="w-28 h-28 bg-gray-700 rounded-full text-white flex items-center justify-center text-3xl">
-            {user?.name?.[0]}
+        <h1 className="text-4xl font-extrabold text-center text-primary-foreground">
+          Update Profile
+        </h1>
+
+        <div className="bg-card text-card-foreground rounded-2xl p-8 shadow-xl border border-white/10 space-y-8">
+
+          {/* PROFILE IMAGE */}
+          <div className="flex justify-center">
+            {form.image ? (
+              <Image
+                src={URL.createObjectURL(form.image)}
+                alt="Preview"
+                width={140}
+                height={140}
+                className="rounded-full object-cover border-4 border-primary shadow"
+              />
+            ) : user?.userImage?.url ? (
+              <Image
+                src={user.userImage.url}
+                alt="Profile"
+                width={140}
+                height={140}
+                className="rounded-full object-cover border-4 border-primary shadow"
+              />
+            ) : (
+              <div className="w-36 h-36 rounded-full bg-primary text-primary-foreground text-4xl font-bold flex items-center justify-center shadow">
+                {user?.name?.[0]}
+              </div>
+            )}
           </div>
-        )}
+
+          {/* FORM */}
+          <form onSubmit={handleSubmit} className="space-y-6">
+
+            {/* IMAGE */}
+            <FormField label="Profile Image">
+              <Input type="file" accept="image/*" onChange={handleImage} />
+            </FormField>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <FormField label="Full Name">
+                <Input
+                  name="name"
+                  value={form.name}
+                  onChange={handleChange}
+                  placeholder="Enter full name"
+                />
+              </FormField>
+
+              <FormField label="Phone Number">
+                <Input
+                  name="phone"
+                  value={form.phone}
+                  onChange={handleChange}
+                  placeholder="Enter phone number"
+                />
+              </FormField>
+            </div>
+
+            <FormField label="Address Line 1">
+              <Input
+                name="line1"
+                value={form.line1}
+                onChange={handleChange}
+                placeholder="House / Street"
+              />
+            </FormField>
+
+            <FormField label="Address Line 2">
+              <Input
+                name="line2"
+                value={form.line2}
+                onChange={handleChange}
+                placeholder="Area / Landmark (optional)"
+              />
+            </FormField>
+
+            <FormField label="Pin Code">
+              <Input
+                name="pinCode"
+                type="number"
+                value={form.pinCode}
+                onChange={handleChange}
+                placeholder="Enter pin code"
+              />
+            </FormField>
+
+            <Button
+              size="lg"
+              className="w-full"
+              disabled={updateProfile.isPending}
+            >
+              {updateProfile.isPending ? "Saving..." : "Update Profile"}
+            </Button>
+          </form>
+        </div>
       </div>
+    </section>
+  );
+}
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <Input type="file" accept="image/*" onChange={handleImage} />
-        <Input name="name" value={form.name} onChange={handleChange} placeholder="Full Name" />
-        <Input name="phone" value={form.phone} onChange={handleChange} placeholder="Phone Number" />
-        <Input name="line1" value={form.line1} onChange={handleChange} placeholder="Address Line 1" />
-        <Input name="line2" value={form.line2} onChange={handleChange} placeholder="Address Line 2" />
-        <Input name="pinCode" type="number" value={form.pinCode} onChange={handleChange} placeholder="Pin Code" />
+/* ================= FORM FIELD WRAPPER ================= */
 
-        {/* CITY DROPDOWN */}
-        <select
-          name="cityId"
-          value={form.cityId}
-          onChange={handleChange}
-          className="w-full border rounded px-3 py-2"
-          required
-        >
-          <option value="">Select City</option>
-          {cities.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}, {c.district}
-            </option>
-          ))}
-        </select>
-
-        <Button className="w-full" disabled={updateProfile.isPending}>
-          {updateProfile.isPending ? "Saving..." : "Update Profile"}
-        </Button>
-      </form>
+function FormField({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="space-y-1.5">
+      <label className="text-sm font-medium text-muted-foreground">
+        {label}
+      </label>
+      {children}
     </div>
   );
 }
