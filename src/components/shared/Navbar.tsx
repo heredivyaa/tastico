@@ -38,7 +38,8 @@ export default async function Navbar() {
   // ----------------------------------------
   const PUBLIC_LINKS = [
     { name: "Services", href: "/services" },
-    { name: "Apply for Partner", href: "/user/apply-for-partner" },
+    { name: "Apply for Partner", href: "/user/apply-for-partner" },         
+    { name: "contact-Us", href: "/contact-us" },          
   ];
 
   // ----------------------------------------
@@ -94,7 +95,7 @@ export default async function Navbar() {
 
   return (
     <header className="w-full border-b bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-md">
-      <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <nav className="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between">
 
         {/* LOGO */}
         <Link href="/" className="text-2xl font-bold text-[#800020] tracking-widest">
@@ -102,7 +103,7 @@ export default async function Navbar() {
             src="/tasticologo.png"
             alt="TOSTICO"
             width={180} 
-            height={50} 
+            height={40} 
           />
         </Link>
 
@@ -119,7 +120,7 @@ export default async function Navbar() {
             </Link>
           ))}
 
-          <Link href="/about" className="text-gray-700 hover:text-[#800020] font-medium">
+          <Link href="/contact-us" className="text-gray-700 hover:text-[#800020] font-medium">
             Contact Us
           </Link>
 
@@ -147,7 +148,7 @@ export default async function Navbar() {
                 </button>
               </DropdownMenuTrigger>
 
-              <DropdownMenuContent className="w-56" align="end">
+              <DropdownMenuContent className="w-56 bg-white/60 backdrop-blur-md" align="end">
                 <DropdownMenuLabel className="font-bold">
                   Hi, {userName}
                 </DropdownMenuLabel>
@@ -156,7 +157,7 @@ export default async function Navbar() {
                 {roleLinks.map((link) => (
                   <DropdownMenuItem key={link.name} asChild>
                     <Link href={link.href} className="flex items-center gap-2">
-                      <User className="h-4 w-4 opacity-70" />
+                      <User className="h-4 w-4 text-red-700    opacity-70" />
                       {link.name}
                     </Link>
                   </DropdownMenuItem>

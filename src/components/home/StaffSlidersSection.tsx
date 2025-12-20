@@ -9,7 +9,6 @@ import "swiper/css/autoplay";
 import {
   staffData,
   StaffCard,
-  PRIMARY_COLOR,
 } from "@/data/home-data";
 
 // ----------------------------------
@@ -21,12 +20,16 @@ interface RowSliderProps {
   speed?: number;
 }
 
-function StaffRowSlider({ title, data, speed = 6000 }: RowSliderProps) {
+function StaffRowSlider({
+  title,
+  data,
+  speed = 6000,
+}: RowSliderProps) {
   if (!data.length) return null;
 
   return (
-    <div className="space-y-6">
-      <h3 className="text-3xl font-bold text-white uppercase tracking-wide">
+    <div className="space-y-8">
+      <h3 className="text-3xl md:text-4xl font-extrabold text-primary-foreground uppercase tracking-wide">
         {title}
       </h3>
 
@@ -65,20 +68,20 @@ export default function StaffSlidersSection() {
   const chefStaff = staffData.filter(
     (s) => s.role === "Chef" || s.role === "Cook"
   );
+
   const bartenderStaff = staffData.filter(
     (s) => s.role === "Bartender"
   );
+
   const waiterStaff = staffData.filter(
     (s) => s.role === "Waiter" || s.role === "Cleaner"
   );
 
   return (
-    <section
-      className="py-20"
-      style={{ backgroundColor: PRIMARY_COLOR }}
-    >
-      <div className="max-w-7xl mx-auto px-6 space-y-20">
-        {/* 1️⃣ Chefs && cooks */}
+    <section className="bg-primary py-24">
+      <div className="max-w-7xl mx-auto px-6 space-y-24">
+
+        {/* 1️⃣ Chefs & Cooks */}
         <StaffRowSlider
           title="Meet Our Top Chefs & Cooks"
           data={chefStaff}
@@ -92,7 +95,7 @@ export default function StaffSlidersSection() {
           speed={6000}
         />
 
-        {/* 3️⃣ Waiters */}
+        {/* 3️⃣ Waiters & Cleaners */}
         <StaffRowSlider
           title="Attentive Waiters & Event Cleaners"
           data={waiterStaff}
@@ -102,3 +105,4 @@ export default function StaffSlidersSection() {
     </section>
   );
 }
+  

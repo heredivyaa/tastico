@@ -22,16 +22,14 @@ interface City {
 export default function CitiesSection() {
   const { data, isLoading, error } = useCities();
 
-  // ✅ FIX IS HERE
   const cities: City[] = data?.cities ?? [];
-
-  console.log("Cities:", cities);
-  console.log("Length:", cities.length);
 
   if (isLoading) {
     return (
-      <section className="py-20 text-center">
-        <p className="text-lg font-medium">Loading cities...</p>
+      <section className="bg-primary py-24 text-center">
+        <p className="text-lg font-medium text-primary-foreground/80">
+          Loading cities...
+        </p>
       </section>
     );
   }
@@ -39,12 +37,21 @@ export default function CitiesSection() {
   if (error || !cities.length) return null;
 
   return (
-    <section className="py-20">
-      <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-4xl font-extrabold text-center mb-12 uppercase tracking-wide">
-          Serving Major Cities
-        </h2>
+    <section className="bg-primary py-24">
+      <div className="max-w-7xl mx-auto px-6 space-y-12">
 
+        {/* HEADING */}
+        <div className="text-center space-y-4">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-primary-foreground uppercase tracking-wide">
+            Serving Major Cities
+          </h2>
+          <p className="text-primary-foreground/80 max-w-2xl mx-auto">
+            We are expanding across India to bring premium home-service
+            experiences closer to you.
+          </p>
+        </div>
+
+        {/* SLIDER */}
         <Swiper
           modules={[Autoplay]}
           spaceBetween={24}
@@ -54,13 +61,13 @@ export default function CitiesSection() {
           autoplay={{
             delay: 0,
             disableOnInteraction: false,
+            pauseOnMouseEnter: true,
           }}
           breakpoints={{
             640: { slidesPerView: 2.2 },
             768: { slidesPerView: 3.2 },
             1024: { slidesPerView: 4.2 },
           }}
-          className=""
         >
           {cities.map((city) => (
             <SwiperSlide key={city.id}>
@@ -68,7 +75,9 @@ export default function CitiesSection() {
             </SwiperSlide>
           ))}
         </Swiper>
+
       </div>
     </section>
   );
 }
+  

@@ -6,7 +6,6 @@ import CitiesSection from './CitiesSection'
 import EventsSection from './EventsSection'
 import MenuSection from './MenuSection'
 import TestimonialsSection from './TestimonialsSection'
-import TermsSection from './TermsSection'
 
 const HomePage = () => {
   return (
@@ -29,9 +28,6 @@ const HomePage = () => {
         
                 {/* Customer Feedback */}
                 <TestimonialsSection />
-        
-                {/* Terms and Conditions */}
-                <TermsSection />
     </div>
   )
 }

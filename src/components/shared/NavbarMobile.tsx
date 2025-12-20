@@ -89,9 +89,9 @@ export default function MobileNavbar({ user, roleLinks, publicLinks }: MobileNav
 
         <DropdownMenuContent
           align="end"
-          className="w-56 mr-3 border shadow-lg rounded-xl bg-white"
+          className="w-56 mr-3 border shadow-lg rounded-xl bg-white/60 backdrop-blur-md"
         >
-          {/* HEADER */}
+          {/* HEADER */}  
           <DropdownMenuLabel className="font-bold">
             {user ? `Hi, ${user.name}` : "Welcome to TASTICO"}
           </DropdownMenuLabel>
