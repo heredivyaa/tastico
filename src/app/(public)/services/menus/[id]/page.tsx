@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import Image from "next/image";
 import axios from "axios";
 import { FaWeightScale } from "react-icons/fa6";
+import { Button } from "@/components/ui/button";
 
 export default function MenuDetailPage() {
   const params = useParams<{ id: string }>();
@@ -18,9 +19,7 @@ export default function MenuDetailPage() {
 
     async function loadMenu() {
       try {
-        const res = await axios.get(
-          `/api/services/menus/${id}`
-        );
+        const res = await axios.get(`/api/services/menus/${id}`);
         setMenu(res.data);
       } catch (err) {
         console.error("Menu load error", err);
@@ -32,45 +31,78 @@ export default function MenuDetailPage() {
     loadMenu();
   }, [id]);
 
-  if (loading) return <p className="p-6">Loading...</p>;
-  if (!menu) return <p className="p-6">Menu not found</p>;
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-primary flex items-center justify-center">
+        <p className="text-primary-foreground/80 text-lg">
+          Loading menu…
+        </p>
+      </div>
+    );
+  }
+
+  if (!menu) {
+    return (
+      <div className="min-h-screen bg-primary flex items-center justify-center">
+        <p className="text-primary-foreground/80 text-lg">
+          Menu not found
+        </p>
+      </div>
+    );
+  }
 
   return (
-    <div className="max-w-4xl mx-auto p-6 space-y-8 bg-amber-50">
+    <section className="bg-primary py-4">
+      <div className="max-w-4xl mx-auto rounded-2xl space-y-10 bg-gray-100 p-4">
 
-      <Image
-        src={menu.image?.url || "/placeholder.png"}
-        alt={menu.name}
-        width={400}
-        height={400}
-        unoptimized
-        className="rounded-xl  h-64 object-cover"
-      />
+        {/* ================= IMAGE ================= */}
+        <div className="bg-card rounded-2xl overflow-hidden border border-white/20 shadow-lg">
+          <Image
+            src={menu.image?.url || "/placeholder.png"}
+            alt={menu.name}
+            width={800}
+            height={300}
+            unoptimized
+            className="w-full object-cover"
+          />
+        </div>
 
-      <div>
-        <h1 className="text-3xl font-bold">{menu.name}</h1>
-        <p className="text-gray-600">
-          {menu.category?.name} • {menu.cuisine?.name}
-        </p>
+        {/* ================= INFO ================= */}
+        <div className="bg-card text-card-foreground rounded-2xl p-6 border border-white/20 shadow-sm space-y-4">
+          <div>
+            <h1 className="text-3xl font-bold">{menu.name}</h1>
+            <p className="text-muted-foreground">
+              {menu.category?.name} • {menu.cuisine?.name}
+            </p>
+          </div>
+
+          <div className="flex justify-between items-center">
+            <p className="text-xl font-semibold text-primary">
+              ₹{menu.price}
+            </p>
+            {menu.weight && (
+              <p className="flex items-center gap-2 text-muted-foreground font-medium">
+                <FaWeightScale />
+                {menu.weight} gm
+              </p>
+            )}
+          </div>
+
+          {menu.description && (
+            <p className="text-muted-foreground leading-relaxed">
+              {menu.description}
+            </p>
+          )}
+        </div>
+
+        {/* ================= CTA ================= */}
+        <div className="flex justify-end">
+          <Button variant="primary" size="lg">
+            Book This Menu
+          </Button>
+        </div>
+
       </div>
-
-      <div className="flex justify-between">
-        <p className="text-lg font-semibold">
-        ₹{menu.price}
-        </p>
-        <p className="text-lg flex items-center gap-1 font-semibold">
-          <FaWeightScale />{menu.weight}gm
-        </p>
-      </div>
-
-      {menu.description && (
-        <p className="text-gray-700">{menu.description}</p>
-      )}
-
-      {/* CTA */}
-      <button className="px-6 py-3 bg-black text-white rounded">
-        Book this menu
-      </button>
-    </div>
+    </section>
   );
 }

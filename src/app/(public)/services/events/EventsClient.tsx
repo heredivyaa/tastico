@@ -24,45 +24,82 @@ export default function EventsClient() {
     loadEvents();
   }, []);
 
-  if (loading) return <p className="p-6">Loading...</p>;
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-primary flex items-center justify-center">
+        <p className="text-primary-foreground/80 text-lg">
+          Loading events…
+        </p>
+      </div>
+    );
+  }
 
   return (
-    <div className="max-w-7xl mx-auto p-6 space-y-8">
-      <h1 className="text-2xl font-bold">Events</h1>
+    <section className="bg-primary py-24">
+      <div className="max-w-7xl mx-auto px-6 space-y-12">
 
-      <div className="grid md:grid-cols-4 gap-6">
-        {events.map((e) => (
-          <Link
-            key={e.id}
-            href={`/services/events/${e.id}`}
-            className="border rounded-xl p-4 hover:shadow"
-          >
-            <Image
-              src={e.image?.url || "/placeholder.png"}
-              alt={e.name}
-              width={300}
-              height={200}
-              unoptimized
-              className="rounded h-32 w-full object-cover"
-            />
+        {/* ================= HEADER ================= */}
+        <div className="space-y-2">
+          <h1 className="text-4xl font-extrabold text-primary-foreground">
+            Events
+          </h1>
+          <p className="text-primary-foreground/70 max-w-2xl">
+            Discover curated event packages designed for celebrations,
+            corporate gatherings, and special occasions.
+          </p>
+        </div>
 
-            <h3 className="mt-2 font-semibold">{e.name}</h3>
-            <p className="text-sm">₹{e.price}</p>
+        {/* ================= GRID ================= */}
+        <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+          {events.map((e) => (
+            <Link
+              key={e.id}
+              href={`/services/events/${e.id}`}
+              className="
+                bg-card text-card-foreground
+                rounded-2xl p-5
+                border border-white/20
+                transition-all
+                hover:-translate-y-1
+                hover:shadow-2xl
+              "
+            >
+              <Image
+                src={e.image?.url || "/placeholder.png"}
+                alt={e.name}
+                width={400}
+                height={250}
+                unoptimized
+                className="rounded-xl h-36 w-full object-cover"
+              />
 
-            {e.description && (
-              <p className="text-xs text-gray-500 line-clamp-2">
-                {e.description}
-              </p>
-            )}
-          </Link>
-        ))}
+              <div className="mt-4 space-y-1">
+                <h3 className="font-semibold text-lg">
+                  {e.name}
+                </h3>
+
+                <p className="text-primary font-semibold">
+                  ₹{e.price}
+                </p>
+
+                {e.description && (
+                  <p className="text-sm text-muted-foreground line-clamp-2">
+                    {e.description}
+                  </p>
+                )}
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        {/* ================= EMPTY STATE ================= */}
+        {!events.length && (
+          <p className="text-center text-primary-foreground/70">
+            No events available at the moment
+          </p>
+        )}
+
       </div>
-
-      {!events.length && (
-        <p className="text-center text-gray-500">
-          No events available
-        </p>
-      )}
-    </div>
+    </section>
   );
 }

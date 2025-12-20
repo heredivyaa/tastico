@@ -1,16 +1,31 @@
-import { Loader2Icon } from "lucide-react"
+import { Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-import { cn } from "@/lib/utils"
+type SpinnerProps = React.ComponentProps<typeof Loader2> & {
+  size?: number;
+};
 
-function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
+function Spinner({
+  className,
+  size = 32,
+  ...props
+}: SpinnerProps) {
   return (
-    <Loader2Icon
+    <div
       role="status"
       aria-label="Loading"
-      className={cn("size-4 animate-spin flex items-center justify-center text-center", className)}
-      {...props}
-    />
-  )
+      className="flex items-center justify-center"
+    >
+      <Loader2
+        size={size}
+        className={cn(
+          "animate-spin text-white opacity-90",
+          className
+        )}
+        {...props}
+      />
+    </div>
+  );
 }
 
-export { Spinner }
+export { Spinner };

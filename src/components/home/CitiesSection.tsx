@@ -8,6 +8,7 @@ import "swiper/css/autoplay";
 
 import { CityCard } from "@/data/home-data";
 import { useCities } from "@/hooks/useCities";
+import { Spinner } from "../ui/spinner";
 
 interface City {
   id: string;
@@ -26,11 +27,9 @@ export default function CitiesSection() {
 
   if (isLoading) {
     return (
-      <section className="bg-primary py-24 text-center">
-        <p className="text-lg font-medium text-primary-foreground/80">
-          Loading cities...
-        </p>
-      </section>
+      <div className="min-h-screen bg-primary flex items-center justify-center">
+        <Spinner size={60} />
+      </div>
     );
   }
 

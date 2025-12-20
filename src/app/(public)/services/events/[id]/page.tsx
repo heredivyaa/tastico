@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
 import axios from "axios";
+import { Button } from "@/components/ui/button";
 
 export default function EventDetailPage() {
   const params = useParams<{ id: string }>();
@@ -29,33 +30,67 @@ export default function EventDetailPage() {
     loadEvent();
   }, [id]);
 
-  if (loading) return <p className="p-6">Loading...</p>;
-  if (!event) return <p className="p-6">Event not found</p>;
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-primary flex items-center justify-center">
+        <p className="text-primary-foreground/80 text-lg">
+          Loading event…
+        </p>
+      </div>
+    );
+  }
+
+  if (!event) {
+    return (
+      <div className="min-h-screen bg-primary flex items-center justify-center">
+        <p className="text-primary-foreground/80 text-lg">
+          Event not found
+        </p>
+      </div>
+    );
+  }
 
   return (
-    <div className="max-w-4xl mx-auto p-6 space-y-6 bg-amber-50">
-      <Image
-        src={event.image?.url || "/placeholder.png"}
-        alt={event.name}
-        width={500}
-        height={450}
-        unoptimized
-        className="rounded-xl object-cover"
-      />
+    <section className="bg-primary py-24">
+      <div className="max-w-4xl mx-auto rounded-2xl bg-gray-100 p-4 space-y-10">
 
-      <h1 className="text-3xl font-bold">{event.name}</h1>
+        {/* ================= IMAGE ================= */}
+        <div className="bg-card rounded-2xl overflow-hidden border border-white/20 shadow-lg">
+          <Image
+            src={event.image?.url || "/placeholder.png"}
+            alt={event.name}
+            width={900}
+            height={500}
+            unoptimized
+            className="w-full object-cover"
+          />
+        </div>
 
-      <p className="text-gray-600">
-        Price: <span className="font-semibold">₹{event.price}</span>
-      </p>
+        {/* ================= INFO ================= */}
+        <div className="bg-card text-card-foreground rounded-2xl p-6 border border-white/20 shadow-sm space-y-4">
+          <h1 className="text-3xl font-bold">
+            {event.name}
+          </h1>
 
-      {event.description && (
-        <p className="text-gray-700">{event.description}</p>
-      )}
+          <p className="text-xl font-semibold text-primary">
+            ₹{event.price}
+          </p>
 
-      <button className="px-6 py-3 bg-black text-white rounded">
-        Book this event
-      </button>
-    </div>
+          {event.description && (
+            <p className="text-muted-foreground leading-relaxed">
+              {event.description}
+            </p>
+          )}
+        </div>
+
+        {/* ================= CTA ================= */}
+        <div className="flex justify-end">
+          <Button variant="primary" size="lg">
+            Book This Event
+          </Button>
+        </div>
+
+      </div>
+    </section>
   );
 }

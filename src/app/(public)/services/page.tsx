@@ -9,25 +9,15 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 
 import { useServicesOverview } from "@/hooks/services/useServicesOverview";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function ServicesOverviewPage() {
   const { data, isLoading, isError } = useServicesOverview();
 
-  if (isLoading) {
+ if (isLoading) {
     return (
-      <div className="min-h-screen bg-primary px-6 py-10">
-        <div className="max-w-7xl mx-auto space-y-6">
-          <Skeleton className="h-8 w-96 bg-primary/30" />
-          <Skeleton className="h-4 w-2/3 bg-primary/30" />
-          <div className="grid md:grid-cols-4 gap-6">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <Skeleton
-                key={i}
-                className="h-48 rounded-xl bg-primary/30"
-              />
-            ))}
-          </div>
-        </div>
+      <div className="min-h-screen bg-primary flex items-center justify-center">
+        <Spinner size={60} />
       </div>
     );
   }
