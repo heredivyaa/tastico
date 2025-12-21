@@ -28,14 +28,14 @@ export const partnerService = {
   // ===============================
   async getNotifications() {
     const res = await api.get("/partner/notifications/list");
-    return res
+    return res;
   },
 
   async markNotificationRead(id: string) {
     const res = await api.put(
       `/partner/notifications/read/${id}`
     );
-    return res
+    return res;
   },
 
   // ===============================
@@ -90,4 +90,18 @@ export const partnerService = {
     const res = await api.post("/partner/menu/add", data);
     return res;
   },
+
+  // ===============================
+  // PARTNER PROFILE ✅ (NEW)
+  // ===============================
+  async getProfile() {
+    const res = await api.get("/partner/profile/get");
+    return res;
+  },
+
+  async updateProfile(data: any) {
+    const res = await api.put("/partner/profile/update", data);
+    return res;
+  },
 };
+  

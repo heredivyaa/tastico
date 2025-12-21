@@ -108,7 +108,7 @@ export default function RootLayout({
           <QueryProvider>
             <Navbar />
 
-            <main>
+            <main className="bg-primary">
               {children}
 
               {/* Razorpay Checkout */}
