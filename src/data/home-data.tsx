@@ -140,20 +140,7 @@ export const HorizontalScrollSlider = ({ title, children }: { title: string, chi
   </div>
 );
 
-// Menu Card
-export const MenuCard = ({ menu }: { menu: { name: string; image: string } }) => (
-  <a href={`/menu/${menu.name.replace(/\s/g, '-').toLowerCase()}`} className="flex-shrink-0 w-48 md:w-64 cursor-pointer transition transform hover:scale-[1.05]">
-    <div className="bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100">
-      <div
-        className="h-40 w-full bg-cover bg-center"
-        style={{ backgroundImage: `url(${menu.image})` }}
-      />
-      <div className="p-4 text-center">
-        <p className="text-lg font-bold text-gray-800">{menu.name}</p>
-      </div>
-    </div>
-  </a>
-);
+
 
 export const CityCard = ({ city }: { city: any }) => {
   const slug = city.name.replace(/\s+/g, "-").toLowerCase();
