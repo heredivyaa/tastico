@@ -1,41 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { menuService } from "@/services/menu.service";
+import { useMenus } from "@/hooks/menu";
+import { Button } from "@/components/ui/button";
 
 export default function MenuItemList() {
-  const [items, setItems] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data, isLoading } = useMenus();
+  console.log(data);
 
-  useEffect(() => {
-    async function loadItems() {
-      try {
-        const res = await menuService.list();
-        setItems(res.data.items || []); // ✅ FIXED
-      } finally {
-        setLoading(false);
-      }
-    }
+  // ✅ SAFELY EXTRACT ITEMS
+  const items = data?.menus ?? [];
 
-    loadItems();
-  }, []);
-
-  if (loading) return <div className="p-6">Loading menu items...</div>;
+  // ---------------- LOADING ----------------
+  if (isLoading) {
+    return (
+      <div className="p-6 sm:mx-20 text-center text-gray-500">
+        Loading menu items...
+      </div>
+    );
+  }
 
   return (
-    <div className="p-6 sm:mx-20">
-      <h2 className="text-xl font-semibold mb-4">Menu Items</h2>
-      <div className="mb-4 flex justify-end">
+    <div className="p-2 sm:mx-4">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-xl font-semibold">Menu Items</h2>
+
         <Link
           href="/admin/menu/items/add"
-          className="bg-blue-600 text-white px-4 py-2 rounded"
         >
-          + Add Item
+          <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+            + Add Item
+          </Button>
         </Link>
       </div>
 
-      <table className="w-full border">
+      <table className="w-full border border-gray-200">
         <thead className="bg-gray-100">
           <tr>
             <th className="p-2 border">Image</th>
@@ -48,26 +47,31 @@ export default function MenuItemList() {
 
         <tbody>
           {items.map((item: any) => (
-            <tr key={item.id}>
-              <td className="p-2 border">
+            <tr key={item.id} className="bg-amber-100">
+              <td className="p-2 flex items-center justify-center border border-black">
                 {item.image?.url ? (
                   <img
                     src={item.image.url}
-                    className="w-16 h-10 object-cover rounded"
+                    alt={item.name}
+                    className="w-20 object-cover rounded"
                   />
                 ) : (
-                  "No Image"
+                  <span className="text-gray-400 text-sm">No Image</span>
                 )}
               </td>
 
-              <td className="p-2 border">{item.name}</td>
-              <td className="p-2 border">₹{item.price}</td>
-              <td className="p-2 border">{item.category?.name || "—"}</td>
+              <td className="p-2 border border-black">{item.name}</td>
 
-              <td className="p-2 border">
+              <td className="p-2 border border-black">₹{item.price}</td>
+
+              <td className="p-2 border border-black">
+                {item.category?.name || "—"}
+              </td>
+
+              <td className="p-2 border border-black">
                 <Link
-                  className="text-blue-600 underline"
                   href={`/admin/menu/items/update/${item.id}`}
+                  className="text-blue-600 hover:underline"
                 >
                   Edit
                 </Link>

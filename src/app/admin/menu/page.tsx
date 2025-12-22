@@ -88,7 +88,7 @@ export default function MenuDashboard() {
     );
 
   return (
-    <div className="p-6 max-w-6xl mx-auto space-y-10">
+    <div className="p-2 max-w-6xl mx-auto space-y-10">
       {/* HEADER */}
       <div>
         <h1 className="text-4xl font-bold text-white">Menu Management</h1>

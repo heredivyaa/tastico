@@ -29,19 +29,17 @@ export default function LoginPage() {
       });
 
       const data = res?.data;
-      console.log("Login response:", data);
+      console.log("Login response:", res);
 
       if (!data?.user) {
         setError(data?.message || "Invalid login response");
         return;
       }
 
-      // 🔄 Refresh layout (Navbar, auth state, etc.)
-      router.refresh();
-
+      
       // 🎯 Role-based redirect
       const role = data.user.role;
-
+      
       if (role === "CUSTOMER") {
         router.push("/user/profile/index");
       } else if (role === "PARTNER") {
@@ -51,6 +49,8 @@ export default function LoginPage() {
       } else {
         router.push("/");
       }
+      // 🔄 Refresh layout (Navbar, auth state, etc.)
+      router.refresh(); 
 
     } catch (err: any) {
       setError(

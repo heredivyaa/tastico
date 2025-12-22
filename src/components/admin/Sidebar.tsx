@@ -109,7 +109,7 @@ function MenuSection({
         <Link
           key={item.name}
           href={item.href}
-          className="flex items-center gap-1 px-3 py-2 rounded-md hover:bg-orange-500 transition"
+          className="flex items-center gap-1 px-3 py-2 rounded-md hover:bg-primary transition"
         >
           <item.icon size={20} />
           {!collapsed && <span className="text-md">{item.name}</span>}
