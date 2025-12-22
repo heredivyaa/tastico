@@ -1,0 +1,120 @@
+"use client";
+
+import Link from "next/link";
+import {
+  LayoutDashboard,
+  Users,
+  Briefcase,
+  Calendar,
+  Wallet,
+  Settings,
+  AlertTriangle,
+  LogOut,
+  ChevronLeft,
+  ChevronRight,
+  Menu as MenuIcon,
+  MapPin,
+  Gift,
+  Image,
+} from "lucide-react";
+
+import { useSidebar } from "./SidebarContext";
+
+/* ================= MENU CONFIG ================= */
+
+const mainMenu = [
+  { name: "Dashboard", icon: LayoutDashboard, href: "/admin/dashboard" },
+  { name: "Service Providers", icon: Briefcase, href: "/admin/partner/list" },
+  { name: "Customers", icon: Users, href: "/admin/customers" },
+  { name: "Bookings & Events", icon: Calendar, href: "/admin/bookings" },
+  { name: "Finance", icon: Wallet, href: "/admin/finance" },
+];
+
+const manageMenu = [
+  { name: "Menu Manager", icon: MenuIcon, href: "/admin/menu" },
+  { name: "City Manager", icon: MapPin, href: "/admin/city/list" },
+  { name: "Event Manager", icon: Calendar, href: "/admin/event/list" },
+  { name: "Offer Manager", icon: Gift, href: "/admin/offers/list" },
+  { name: "Hero Slider", icon: Image, href: "/admin/hero-slide" },
+];
+
+const supportMenu = [
+  { name: "Complaints", icon: AlertTriangle, href: "/admin/complaints" },
+  { name: "Settings", icon: Settings, href: "/admin/settings" },
+];
+
+export default function Sidebar() {
+  const { collapsed, toggle } = useSidebar();
+
+  return (
+    <aside
+      className={`
+        fixed top-0 left-0 z-40 h-screen
+        ${collapsed ? "w-16" : "w-64"}
+        bg-[#0f172a] text-white
+        flex flex-col
+        transition-all duration-300
+      `}
+    >
+      {/* Logo + Toggle */}
+      <div className="flex items-center justify-between px-4 py-5 mt-12 border-b border-white/10">
+        {!collapsed && (
+          <span className="text-2xl font-bold">TASTICO</span>
+        )}
+
+        <button
+          onClick={toggle}
+          className="text-gray-300 hover:text-white"
+        >
+          {collapsed ? <ChevronRight /> : <ChevronLeft />}
+        </button>
+      </div>
+
+      <nav className="flex-1 px-2 py-4 overflow-y-auto space-y-6">
+        <MenuSection title="MAIN" items={mainMenu} collapsed={collapsed} />
+        <MenuSection title="MANAGE" items={manageMenu} collapsed={collapsed} />
+        <MenuSection title="SUPPORT" items={supportMenu} collapsed={collapsed} />
+      </nav>
+
+      <div className="p-4 border-t border-white/10">
+        <button className="flex items-center gap-3 text-red-400">
+          <LogOut size={20} />
+          {!collapsed && <span>Logout</span>}
+        </button>
+      </div>
+    </aside>
+  );
+}
+
+/* ================= SECTION ================= */
+
+function MenuSection({
+  title,
+  items,
+  collapsed,
+}: {
+  title: string;
+  items: any[];
+  collapsed: boolean;
+}) {
+  return (
+    <div className="space-y-2">
+      {!collapsed && (
+        <p className="px-3 text-xs text-gray-400 uppercase tracking-wide">
+          {title}
+        </p>
+      )}
+
+      {items.map((item) => (
+        <Link
+          key={item.name}
+          href={item.href}
+          className="flex items-center gap-1 px-3 py-2 rounded-md hover:bg-orange-500 transition"
+        >
+          <item.icon size={20} />
+          {!collapsed && <span className="text-md">{item.name}</span>}
+        </Link>
+      ))}
+    </div>
+  );
+}
