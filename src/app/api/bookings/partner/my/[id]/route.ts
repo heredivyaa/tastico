@@ -5,8 +5,9 @@ import { getUserFromToken } from "@/lib/getUserFromToken";
 
 export async function GET(
   _: Request,
-  { params }: { params: { id: string } }
+    context:any
 ) {
+  const {id}= await  context.params;
   const user = await getUserFromToken();
   if (!user)
     return NextResponse.json({ success: false }, { status: 401 });
@@ -20,7 +21,7 @@ export async function GET(
 
   const booking = await prisma.booking.findFirst({
     where: {
-      id: params.id,
+      id: id,
       bookingPartners: {
         some: { partnerId: partner.id },
       },

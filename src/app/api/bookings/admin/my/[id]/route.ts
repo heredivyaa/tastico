@@ -5,14 +5,15 @@ import { getUserFromToken } from "@/lib/getUserFromToken";
 
 export async function GET(
   _: Request,
-  { params }: { params: { id: string } }
+    context:any
 ) {
+  const {id}= await  context.params;
   const user = await getUserFromToken();
   if (!user || user.role !== "ADMIN")
     return NextResponse.json({ success: false }, { status: 403 });
 
   const booking = await prisma.booking.findUnique({
-    where: { id: params.id },
+    where: { id: id },
     include: {
       customer: {
         include: { user: true },
