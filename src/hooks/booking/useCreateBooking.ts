@@ -8,7 +8,7 @@ interface CreateBookingResponse {
 export const useCreateBooking = () => {
   return useMutation<CreateBookingResponse, Error, any>({
     mutationFn: async (payload) => {
-      const res = await axios.post("/booking/create", payload);
+      const res = await axios.post("/bookings/create", payload);
       return res.data; // ✅ IMPORTANT
     },
   });
