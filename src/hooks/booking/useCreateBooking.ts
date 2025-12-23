@@ -1,8 +1,15 @@
 import { useMutation } from "@tanstack/react-query";
-import { bookingService } from "@/services/booking.service";
+import axios from "@/lib/api";
 
-export function useCreateBooking() {
-  return useMutation({
-    mutationFn: bookingService.create,
-  });
+interface CreateBookingResponse {
+  bookingId: string;
 }
+
+export const useCreateBooking = () => {
+  return useMutation<CreateBookingResponse, Error, any>({
+    mutationFn: async (payload) => {
+      const res = await axios.post("/booking/create", payload);
+      return res.data; // ✅ IMPORTANT
+    },
+  });
+};

@@ -48,15 +48,11 @@ export default function ReviewPage() {
       },
       {
         onSuccess: (data) => {
-          console.log("Booking created:", data);
-
-          // ✅ NOW THIS WORKS
           router.push(
             `/user/booking/create/payment?bookingId=${data.bookingId}`
           );
         },
-        onError: (err) => {
-          console.error("Booking create failed:", err);
+        onError: () => {
           alert("Booking failed. Please try again.");
         },
       }
