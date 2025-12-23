@@ -5,24 +5,29 @@ export const bookingService = {
   // CREATE BOOKING
   // -------------------------
   async create(payload: any) {
-    const res = await api.post("/api/bookings/create", payload);
-    return res.data;
+    const res = await api.post(
+      "/bookings/create",
+      payload
+    );
+
+    // ✅ RETURN ONLY DATA
+    return res;
   },
 
   // -------------------------
   // CUSTOMER BOOKINGS
   // -------------------------
   async myBookings() {
-    const res = await api.get("/api/users/booking/my-bookings");
-    return res.data;
+    const res = await api.get("/users/booking/my-bookings");
+    return res;
   },
 
   // -------------------------
   // ADD RATING
   // -------------------------
   async addRating(data: any) {
-    const res = await api.post("/api/users/booking/rating", data);
-    return res.data;
+    const res = await api.post("/users/booking/rating", data);
+    return res;
   },
 
   // -------------------------
@@ -30,8 +35,8 @@ export const bookingService = {
   // -------------------------
   async getOtp(bookingId: string) {
     const res = await api.get(
-      `/api/users/booking/otp/get/${bookingId}`
+      `/users/booking/otp/get/${bookingId}`
     );
-    return res.data;
+    return res;
   },
 };

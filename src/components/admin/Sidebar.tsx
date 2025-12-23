@@ -109,12 +109,26 @@ function MenuSection({
         <Link
           key={item.name}
           href={item.href}
-          className="flex items-center gap-1 px-3 py-2 rounded-md hover:bg-primary transition"
+          className={`
+            flex items-center
+            ${collapsed ? "justify-center" : "gap-1"}
+            px-2 py-1 rounded-md
+            hover:bg-primary transition
+          `}
         >
-          <item.icon size={20} />
-          {!collapsed && <span className="text-md">{item.name}</span>}
+          {/* ICON WRAPPER (IMPORTANT FIX) */}
+          <div className="w-9 h-9 flex items-center justify-center">
+            <item.icon size={22} />
+          </div>
+
+          {!collapsed && (
+            <span className="text-md whitespace-nowrap">
+              {item.name}
+            </span> 
+          )}
         </Link>
       ))}
     </div>
   );
 }
+

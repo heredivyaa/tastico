@@ -1,4 +1,3 @@
-// src/app/layout.tsx
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -19,19 +18,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-/* =========================
-   GLOBAL SEO (Next.js 16)
-========================= */
 export const metadata: Metadata = {
   title: {
     default: "Tastico | Taste At Service",
     template: "%s | Tastico",
   },
-
   description:
     "Tastico helps you book trusted chefs, cooks, bartenders, waiters, and event staff for home parties and special occasions across India.",
-
-  // ✅ ADD KEYWORDS HERE
   keywords: [
     "Tastico",
     "hire chef at home",
@@ -44,22 +37,14 @@ export const metadata: Metadata = {
     "home catering platform",
     "book chef online",
   ],
-
   applicationName: "Tastico",
-
   metadataBase: new URL("https://www.tastico.in"),
-
-  alternates: {
-    canonical: "/",
-  },
-
-   // ✅ THIS ADDS LOGO NEXT TO TITLE (FAVICON)
- icons: {
-    icon: "/tasticoCap.svg",     
+  alternates: { canonical: "/" },
+  icons: {
+    icon: "/tasticoCap.svg",
     shortcut: "/tasticoCap.svg",
     apple: "/tasticoCap.svg",
   },
-
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -67,7 +52,7 @@ export const metadata: Metadata = {
     siteName: "Tastico",
     title: "Tastico | Taste At Service",
     description:
-      "Hire professional chefs and service staff for events and home parties. Trusted service, great taste.",
+      "Hire professional chefs and service staff for events and home parties.",
     images: [
       {
         url: "/og-image.png",
@@ -77,7 +62,6 @@ export const metadata: Metadata = {
       },
     ],
   },
-
   twitter: {
     card: "summary_large_image",
     title: "Tastico | Taste At Service",
@@ -85,12 +69,10 @@ export const metadata: Metadata = {
       "Book chefs and event staff at home with Tastico.",
     images: ["/og-image.png"],
   },
-
   robots: {
     index: true,
     follow: true,
   },
-
   category: "Food & Services",
 };
 
@@ -110,17 +92,17 @@ export default function RootLayout({
 
             <main className="bg-primary">
               {children}
-
-              {/* Razorpay Checkout */}
-              <Script
-                src="https://checkout.razorpay.com/v1/checkout.js"
-                strategy="afterInteractive"
-              />
             </main>
 
             <Footer />
           </QueryProvider>
         </ReduxProvider>
+
+        {/* ✅ Razorpay Script – Loaded ONCE globally */}
+        <Script
+          src="https://checkout.razorpay.com/v1/checkout.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
