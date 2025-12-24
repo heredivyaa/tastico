@@ -45,7 +45,9 @@ src/app/api/
 │   │
 │   └── booking/
 │       ├── create/route.ts
-│       ├── my-bookings/route.ts
+│       ├── my
+            /list/route.ts
+            /[id]/route.ts
 │       ├── rating/route.ts
 │       └── otp/get/[bookingId]/route.ts
 │

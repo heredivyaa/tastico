@@ -419,7 +419,7 @@ model MenuItemPriceHistory {
 
 // =====================================
 // BOOKINGS & RELATED
-// =====================================
+// =====================================  
 
 model Booking {
   id           String  @id @default(uuid())

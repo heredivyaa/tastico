@@ -26,7 +26,7 @@ const mainMenu = [
   { name: "Dashboard", icon: LayoutDashboard, href: "/admin/dashboard" },
   { name: "Service Providers", icon: Briefcase, href: "/admin/partner/list" },
   { name: "Customers", icon: Users, href: "/admin/customers" },
-  { name: "Bookings & Events", icon: Calendar, href: "/admin/bookings" },
+  { name: "Bookings & Events", icon: Calendar, href: "/admin/booking" },
   { name: "Finance", icon: Wallet, href: "/admin/finance" },
 ];
 

@@ -17,13 +17,21 @@ export async function GET(req: Request) {
           },
         }),
       },
+
       orderBy: {
-        id: "desc",
+        createdAt: "desc",
       },
+
       select: {
+        // ---------------- BASIC PROFILE ----------------
         id: true,
         yearsOfExperience: true,
+        expertise: true,
         serviceCategories: true,
+        isPartnerApproved: true,
+        createdAt: true,
+
+        // ---------------- USER ----------------
         user: {
           select: {
             name: true,
@@ -32,14 +40,70 @@ export async function GET(req: Request) {
             },
           },
         },
+
+        // ---------------- ADDRESSES ----------------
+        addresses: {
+          select: {
+            type: true,
+            line1: true,
+            line2: true,
+            pinCode: true,
+            city: {
+              select: {
+                id: true,
+                name: true,
+                district: true,
+                state: true,
+              },
+            },
+          },
+        },
+
+        // ---------------- SKILLS ----------------
+        skills: {
+          select: {
+            category: true,
+            detail: true,
+          },
+        },
+
+        // ---------------- RATINGS SUMMARY ----------------
+        ratings: {
+          select: {
+            rating: true,
+          },
+        },
       },
+    });
+
+    // ---------------- RATING CALCULATION ----------------
+    const formattedPartners = partners.map((partner) => {
+      const totalRatings = partner.ratings.length;
+      const avgRating =
+        totalRatings > 0
+          ? (
+              partner.ratings.reduce(
+                (sum, r) => sum + r.rating,
+                0
+              ) / totalRatings
+            ).toFixed(1)
+          : null;
+
+      return {
+        ...partner,
+        ratingSummary: {
+          average: avgRating,
+          count: totalRatings,
+        },
+        ratings: undefined, // remove raw ratings array
+      };
     });
 
     return NextResponse.json({
       success: true,
       message: "Partners fetched successfully",
       data: {
-        partners,
+        partners: formattedPartners,
       },
     });
   } catch (error) {

@@ -10,6 +10,7 @@ src/
 │   ├── (public)/
 │   │   ├── page.tsx                         # Landing page
 │   │   ├── services/
+    │   │   ├── contact-us/page.tsx
 │   │   │   ├── page.tsx                     # Services overview (staff + menus + events)
 │   │   │
 │   │   │   ├── menus/
@@ -34,10 +35,11 @@ src/
 │   │   ├── dashboard/page.tsx
 │   │   ├── booking/
 │   │   │   ├── create/page.tsx
-│   │   │   ├── my/page.tsx
-│   │   │   └── details/[id]/page.tsx
+│   │   │   ├── my/
+│   │   │   ├     page.tsx
+│   │   │   ├     [id]/page.tsx
 │   │   ├── profile/
-│   │   │   ├── page.tsx                     # renamed (index/page.tsx → page.tsx)
+│   │   │   ├── index/page.tsx                     # renamed (index/page.tsx → page.tsx)
 │   │   │   └── update/page.tsx
 │   │   └── apply-for-partner/
 │   │       ├── page.tsx                     # STEP-0: Resume / status
@@ -89,6 +91,9 @@ src/
 │   │   │   ├── create/page.tsx
 │   │   │   ├── update/[id]/page.tsx
 │   │   │   └── list/page.tsx
+│   │   ├── bookings/
+│   │   │   ├── page.tsx
+│   │   │   ├── [id]/page.tsx  // booking details and funcalaity of assign partners to services
 │   │   └── event/
 │   │       ├── add/page.tsx
 │   │       ├── update/[id]/page.tsx

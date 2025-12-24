@@ -6,7 +6,7 @@ import { LogOut } from "lucide-react";
 export default function LogoutButton() {
   const handleLogout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
-    window.location.href = "/auth/logout-success"; // or /auth/logout-success
+    window.location.href = "/"; 
   };
 
   return (

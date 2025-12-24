@@ -2,7 +2,7 @@
 
 import { useSelector } from "react-redux";
 import { RootState } from "@/store";
-import { useCreateBooking } from "@/hooks/booking/useCreateBooking";
+import { useCreateBooking } from "@/hooks/user/booking/useCreateBooking";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import MenuItemRow from "@/components/booking/MenuItemRow";
