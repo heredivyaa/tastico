@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/store";
 import { useCreateBooking } from "@/hooks/user/booking/useCreateBooking";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import MenuItemRow from "@/components/booking/MenuItemRow";
 
 export default function ReviewPage() {
@@ -13,7 +13,7 @@ export default function ReviewPage() {
   const { mutate, isPending } = useCreateBooking();
 
   // ----------------------------
-  // PRICE STATE
+  // MENU PRICE STATE
   // ----------------------------
   const [menuPrices, setMenuPrices] = useState<number[]>([]);
 
@@ -24,17 +24,46 @@ export default function ReviewPage() {
   };
 
   const menuTotal = menuPrices.reduce((sum, p) => sum + p, 0);
-  const totalAmount = menuTotal * (booking.guestCount ?? 0);
+  const guestCount = booking.guestCount ?? 1;
+
+  const isChefOrCook =
+    booking.serviceCategory.includes("CHEF") ||
+    booking.serviceCategory.includes("COOK");
 
   // ----------------------------
-  // GUARD
+  // 🚨 GUARDS & REDIRECTS
   // ----------------------------
-  if (!booking || !booking.menuItems?.length) {
-    return (
-      <div className="max-w-4xl mx-auto p-6 text-gray-500">
-        Loading booking...
-      </div>
-    );
+  useEffect(() => {
+    // Missing booking details → go back to details page
+    if (
+      !booking.cityId ||
+      booking.serviceCategory.length === 0 ||
+      !booking.bookingDate ||
+      !booking.startTime ||
+      !booking.endTime ||
+      !booking.addressLine1 ||
+      booking.guestCount < 1
+    ) {
+      router.replace("/user/booking/create/details");
+      return;
+    }
+
+    // Missing menu for Chef / Cook → go to menu page
+    if (isChefOrCook && booking.menuItems.length === 0) {
+      router.replace("/user/booking/create/menu");
+      return;
+    }
+  }, [booking, isChefOrCook, router]);
+
+  // ----------------------------
+  // PRICE CALCULATION
+  // ----------------------------
+  let totalAmount = 0;
+
+  if (guestCount === 1) {
+    totalAmount = 100 + 40 + menuTotal;
+  } else {
+    totalAmount = guestCount * 60 + 40 + menuTotal;
   }
 
   // ----------------------------
@@ -59,6 +88,17 @@ export default function ReviewPage() {
     );
   };
 
+  // ----------------------------
+  // LOADING WHILE REDIRECTING
+  // ----------------------------
+  if (!booking) {
+    return (
+      <div className="max-w-4xl mx-auto p-6 text-gray-500">
+        Loading booking...
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-4xl mx-auto p-6 space-y-6">
       <h1 className="text-3xl font-bold">Review Booking</h1>
@@ -67,13 +107,11 @@ export default function ReviewPage() {
       <div className="bg-white rounded-lg shadow p-5 space-y-2">
         <p>
           <strong>Service:</strong>{" "}
-          {Array.isArray(booking.serviceCategory)
-            ? booking.serviceCategory.join(", ")
-            : booking.serviceCategory}
+          {booking.serviceCategory.join(", ")}
         </p>
         <p><strong>Date:</strong> {booking.bookingDate}</p>
         <p><strong>Time:</strong> {booking.startTime} – {booking.endTime}</p>
-        <p><strong>Guests:</strong> {booking.guestCount}</p>
+        <p><strong>Guests:</strong> {guestCount}</p>
       </div>
 
       {/* MENU */}
@@ -81,7 +119,7 @@ export default function ReviewPage() {
         <h2 className="text-xl font-semibold">Selected Menu</h2>
 
         <ul className="divide-y">
-          {booking.menuItems.map((item: any) => (
+          {booking.menuItems.map((item) => (
             <MenuItemRow
               key={item.menuItemId}
               menuItemId={item.menuItemId}
@@ -91,14 +129,31 @@ export default function ReviewPage() {
         </ul>
 
         <div className="flex justify-between font-medium pt-2">
-          <span>Menu Total (per guest)</span>
+          <span>Menu Price</span>
           <span>₹{menuTotal}</span>
         </div>
       </div>
 
-      {/* TOTAL */}
-      <div className="bg-gray-50 rounded-lg border p-5">
-        <div className="flex justify-between text-lg font-bold">
+      {/* BILL BREAKDOWN */}
+      <div className="bg-gray-50 rounded-lg border p-5 space-y-2">
+        <div className="flex justify-between">
+          <span>Menu Total</span>
+          <span>₹{menuTotal}</span>
+        </div>
+
+        <div className="flex justify-between">
+          <span>Guest Charges</span>
+          <span>
+            ₹{guestCount === 1 ? 100 : guestCount * 60}
+          </span>
+        </div>
+
+        <div className="flex justify-between">
+          <span>Platform Fee</span>
+          <span>₹40</span>
+        </div>
+
+        <div className="flex justify-between font-bold text-lg border-t pt-2">
           <span>Total Amount</span>
           <span>₹{totalAmount}</span>
         </div>

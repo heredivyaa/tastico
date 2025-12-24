@@ -1,39 +1,37 @@
-// app/user/booking/my/page.tsx
 "use client";
 
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import api from "@/lib/api";
 import { Spinner } from "@/components/ui/spinner";
+import { useMyBookings } from "@/hooks/user/booking/useMyBookings";
 
 export default function MyBookingsPage() {
-  const [bookings, setBookings] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
   const router = useRouter();
 
-  useEffect(() => {
-    async function loadBookings() {
-      try {
-        const res = await api.get("/bookings/user/my/list");
-        setBookings(res.data);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    }
+  const {
+    data: bookings = [],
+    isLoading,
+    isError,
+  } = useMyBookings();
 
-    loadBookings();
-  }, []);
-
-  if (loading) {
+  /* ---------------- LOADING ---------------- */
+  if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Spinner size={50}/>
+        <Spinner size={50} />
       </div>
     );
   }
 
+  /* ---------------- ERROR ---------------- */
+  if (isError) {
+    return (
+      <div className="min-h-screen flex items-center justify-center text-red-500">
+        Failed to load bookings
+      </div>
+    );
+  }
+
+  /* ---------------- EMPTY ---------------- */
   if (!bookings.length) {
     return (
       <div className="min-h-screen flex items-center justify-center text-gray-500">
@@ -47,39 +45,61 @@ export default function MyBookingsPage() {
       <h1 className="text-3xl font-bold">My Bookings</h1>
 
       <div className="space-y-4">
-        {bookings.map((b) => (
-          <div
-            key={b.id}
-            onClick={() => router.push(`/user/booking/my/${b.id}`)}
-            className="p-5 bg-white rounded-lg shadow cursor-pointer hover:shadow-md transition"
-          >
-            <div className="flex justify-between items-center">
-              <div>
-                <p className="font-semibold">
-                  Booking #{b.id.slice(0, 8)}
-                </p>
-                <p className="text-sm text-gray-500">
-                  {new Date(b.bookingDate).toDateString()}
-                </p>
+        {bookings.map((b: any) => {
+          const isPaymentPending = b.status === "PAYMENT_PENDING";
+
+          return (
+            <div
+              key={b.id}
+              onClick={() => {
+                if (isPaymentPending) {
+                  router.push(
+                    `/user/booking/create/payment?bookingId=${b.id}`
+                  );
+                } else {
+                  router.push(`/user/booking/my/${b.id}`);
+                }
+              }}
+              className="p-5 bg-white rounded-lg shadow cursor-pointer hover:shadow-md transition"
+            >
+              <div className="flex justify-between items-center">
+                {/* LEFT */}
+                <div>
+                  <p className="font-semibold">
+                    Booking #{b.id.slice(0, 8)}
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    {new Date(b.bookingDate).toDateString()}
+                  </p>
+                </div>
+
+                {/* RIGHT */}
+                <div className="text-right">
+                  <p className="font-semibold">₹{b.totalAmount}</p>
+                  <p
+                    className={`text-sm font-medium ${
+                      b.status === "CONFIRMED"
+                        ? "text-green-600"
+                        : b.status === "PAYMENT_PENDING"
+                        ? "text-yellow-600"
+                        : b.status === "COMPLETED"
+                        ? "text-blue-600"
+                        : "text-gray-600"
+                    }`}
+                  >
+                    {b.status.replace("_", " ")}
+                  </p>
+                </div>
               </div>
 
-              <div className="text-right">
-                <p className="font-semibold">₹{b.totalAmount}</p>
-                <p
-                  className={`text-sm font-medium ${
-                    b.status === "CONFIRMED"
-                      ? "text-green-600"
-                      : b.status === "PAYMENT_PENDING"
-                      ? "text-yellow-600"
-                      : "text-gray-600"
-                  }`}
-                >
-                  {b.status}
+              {isPaymentPending && (
+                <p className="mt-2 text-sm text-yellow-600 font-medium">
+                  ⚠ Payment pending — tap to complete payment
                 </p>
-              </div>
+              )}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

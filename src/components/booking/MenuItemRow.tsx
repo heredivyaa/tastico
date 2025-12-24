@@ -59,7 +59,7 @@ export default function MenuItemRow({ menuItemId, onPriceLoad }: Props) {
 
   return (
     <li className="flex justify-between py-2">
-      <span>{menu.name}</span>
+      <span>{menu.name},{menu.category.name}</span>
       <span>₹{menu.price}</span>
     </li>
   );

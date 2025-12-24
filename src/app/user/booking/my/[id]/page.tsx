@@ -1,44 +1,31 @@
-// app/user/booking/my/[id]page.tsx
-
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import api from "@/lib/api";
 import { Spinner } from "@/components/ui/spinner";
+import { useMyBookingDetails } from "@/hooks/user/booking/useMyBookingDetails";
 
 export default function BookingDetailsPage() {
   const params = useParams<{ id: string }>();
   const bookingId = params.id;
   const router = useRouter();
 
-  const [booking, setBooking] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const {
+    data: booking,
+    isLoading,
+    isError,
+  } = useMyBookingDetails(bookingId);
 
-  useEffect(() => {
-    async function loadBooking() {
-      try {
-        const res = await api.get(`/bookings/user/my/${bookingId}`);
-        setBooking(res.data);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadBooking();
-  }, [bookingId]);
-
-  if (loading) {
+  /* ---------------- LOADING ---------------- */
+  if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Spinner/>
+        <Spinner size={50} />
       </div>
     );
   }
 
-  if (!booking) {
+  /* ---------------- ERROR ---------------- */
+  if (isError || !booking) {
     return (
       <div className="min-h-screen flex items-center justify-center text-red-500">
         Booking not found
@@ -47,7 +34,7 @@ export default function BookingDetailsPage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto p-6 space-y-6">
+    <div className="max-w-4xl mx-auto p-6 space-y-6 bg-gray-50 rounded-2xl">
       <button
         onClick={() => router.back()}
         className="text-sm underline text-gray-600"
@@ -70,8 +57,7 @@ export default function BookingDetailsPage() {
         </p>
         <p>
           <strong>Time:</strong>{" "}
-          {new Date(booking.startTime).toLocaleTimeString()} –{" "}
-          {new Date(booking.endTime).toLocaleTimeString()}
+          {booking.startTime} – {booking.endTime}
         </p>
         <p>
           <strong>Total Amount:</strong> ₹{booking.totalAmount}

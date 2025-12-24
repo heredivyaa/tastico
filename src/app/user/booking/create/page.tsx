@@ -2,5 +2,5 @@
 import { redirect } from "next/navigation";
 
 export default function BookingCreateEntry() {
-  redirect("/user/booking/create/city");
+  redirect("/user/booking/create/details");
 }
