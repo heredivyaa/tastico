@@ -5,7 +5,7 @@ export const partnerService = {
   // DASHBOARD
   // ===============================
   async getAssignedBookings() {
-    const res = await api.get("/partner/bookings/assigned");
+    const res = await api.get("/partner/booking/assigned");
     return res;
   },
 
