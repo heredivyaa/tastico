@@ -46,6 +46,8 @@ export default function PartnerDashboardPage() {
     );
   }
 
+  console.log(bookings);
+
   return (
     <div className="p-6 space-y-6 bg-amber-200 min-h-screen">
       {/* HEADER */}
@@ -114,9 +116,16 @@ export default function PartnerDashboardPage() {
                 <p className="font-semibold">
                   {b.customer?.user?.name}
                 </p>
-                <p className="text-xs text-gray-500">
-                  {new Date(b.date).toLocaleString()}
-                </p>
+                <div  className="flex">
+                  <p className="text-xs text-gray-500">
+                    {new Date(b.startTime).toLocaleString()}
+                  </p>
+                  <span> {`-`} </span>
+                  <p className="text-xs text-gray-500">
+                    {new Date(b.endTime).toLocaleString()}
+                  </p>
+                </div>
+
               </div>
 
               <div className="flex gap-2">

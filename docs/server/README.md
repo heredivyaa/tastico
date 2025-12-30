@@ -7,14 +7,14 @@ This folder contains **all backend Route Handlers** implemented using **Next.js 
 
 APIs are organized by:
 
-* **Role** (auth, user, partner, admin)
-* **Domain** (booking, menu, city, services, payment)
+* **Role** → `auth`, `users`, `partner`, `admin`
+* **Domain** → `booking`, `menu`, `city`, `services`, `payment`
 
 This structure is **scalable, role-safe, and production-ready**.
 
 ---
 
-## 📂 **FINAL API FOLDER STRUCTURE**
+## 📂 **API FOLDER STRUCTURE**
 
 ```txt
 src/app/api/
@@ -45,14 +45,16 @@ src/app/api/
 │   │
 │   └── booking/
 │       ├── create/route.ts
-│       ├── my
-            /list/route.ts
-            /[id]/route.ts
+│       ├── my/
+│       │   ├── list/route.ts
+│       │   └── [id]/route.ts
 │       ├── rating/route.ts
-│       └── otp/get/[bookingId]/route.ts
+│       └── otp/
+│           └── get/[bookingId]/route.ts
 │
 ├── partner/
 │   ├── dashboard/
+│   │   ├── route.ts
 │   │   ├── earnings/route.ts
 │   │   └── monthly-jobs/route.ts
 │   │
@@ -61,73 +63,79 @@ src/app/api/
 │   │   └── read/[id]/route.ts
 │   │
 │   ├── bookings/
-│   │   ├── assigned/route.ts
-│   │   ├── details/[id]/route.ts
-│   │   ├── update-status/[id]/route.ts
-│   │   ├── otp/verify/[id]/route.ts
-│   │   └── complete/[id]/route.ts
+│   │   ├── route.ts                     # GET all partner bookings
+│   │   ├── assigned/route.ts            # GET assigned bookings
+│   │   ├── details/[id]/route.ts        # GET booking details
+│   │   ├── accept/[id]/route.ts         # PUT accept booking
+│   │   ├── reach-otp/[id]/route.ts      # POST verify reach-location OTP
+│   │   ├── complete-otp/[id]/route.ts   # POST verify completion OTP
+│   │   └── complete/[id]/route.ts       # PUT mark booking completed
 │   │
 │   ├── profile/
-│   │   ├── update-request/route.ts
-│   │   └── documents/route.ts
+│   │   ├── route.ts                     # GET partner profile
+│   │   ├── update/route.ts              # PUT update profile
+│   │   └── documents/route.ts           # POST/GET KYC documents
 │   │
 │   └── menu/
-│       ├── items/route.ts
-│       └── add/route.ts
+│       ├── route.ts                     # GET partner menus
+│       └── add/route.ts                 # POST add menu
 │
 ├── admin/
 │   ├── dashboard/
-│   │   ├── stats/route.ts
-│   │   ├── city/
+│   │   └── stats/route.ts
+│   │
+│   ├── city/
+│   │   ├── add/route.ts
+│   │   ├── update/[id]/route.ts
+│   │   ├── get/[id]/route.ts
+│   │   └── list/route.ts
+│   │
+│   ├── partner/
+│   │   ├── pending/route.ts
+│   │   ├── approved/route.ts
+│   │   ├── [profileId]/route.ts
+│   │   ├── [profileId]/approve/route.ts
+│   │   └── [profileId]/reject/route.ts
+│   │
+│   ├── menu/
+│   │   ├── category/
 │   │   │   ├── add/route.ts
 │   │   │   ├── update/[id]/route.ts
-│   │   │   ├── get/[id]/route.ts
 │   │   │   └── list/route.ts
-│   │
-│   │   ├── partner/
-│   │   │   ├── pending/route.ts
-│   │   │   ├── approved/route.ts
-│   │   │   ├── [profileId]/route.ts
-│   │   │   ├── [profileId]/approve/route.ts
-│   │   │   └── [profileId]/reject/route.ts
-│   │
-│   │   ├── menu/
-│   │   │   ├── category/
-│   │   │   │   ├── add/route.ts
-│   │   │   │   ├── update/[id]/route.ts
-│   │   │   │   └── list/route.ts
-│   │   │   ├── cuisine/
-│   │   │   │   ├── add/route.ts
-│   │   │   │   ├── update/[id]/route.ts
-│   │   │   │   └── list/route.ts
-│   │   │   ├── item/
-│   │   │   │   ├── add/route.ts
-│   │   │   │   ├── update/[id]/route.ts
-│   │   │   │   └── list/route.ts
-│   │   │   └── event/
-│   │   │       ├── add/route.ts
-│   │   │       ├── update/[id]/route.ts
-│   │   │       └── list/route.ts
-│   │
-│   │   ├── booking/
-│   │   │   ├── list/route.ts
-│   │   │   ├── assign-partner/[id]/route.ts
-│   │   │   ├── approve-update-request/[id]/route.ts
-│   │   │   └── otp/view/[bookingId]/route.ts
-│   │
-│   │   ├── offers/
-│   │   │   ├── create/route.ts
-│   │   │   ├── update/[id]/route.ts
-│   │   │   └── list/route.ts
-│   │   ├── hero-slide/
+│   │   ├── cuisine/
 │   │   │   ├── add/route.ts
 │   │   │   ├── update/[id]/route.ts
-│   │   │   ├── delete/[id]/route.ts
 │   │   │   └── list/route.ts
-│   │   └── coupons/
-│   │       ├── create/route.ts
+│   │   ├── item/
+│   │   │   ├── add/route.ts
+│   │   │   ├── update/[id]/route.ts
+│   │   │   └── list/route.ts
+│   │   └── event/
+│   │       ├── add/route.ts
 │   │       ├── update/[id]/route.ts
 │   │       └── list/route.ts
+│   │
+│   ├── booking/
+│   │   ├── list/route.ts
+│   │   ├── assign-partner/[id]/route.ts
+│   │   ├── approve-update-request/[id]/route.ts
+│   │   └── otp/view/[bookingId]/route.ts
+│   │
+│   ├── offers/
+│   │   ├── create/route.ts
+│   │   ├── update/[id]/route.ts
+│   │   └── list/route.ts
+│   │
+│   ├── hero-slide/
+│   │   ├── add/route.ts
+│   │   ├── update/[id]/route.ts
+│   │   ├── delete/[id]/route.ts
+│   │   └── list/route.ts
+│   │
+│   └── coupons/
+│       ├── create/route.ts
+│       ├── update/[id]/route.ts
+│       └── list/route.ts
 │
 ├── services/
 │   ├── overview/route.ts
@@ -140,8 +148,8 @@ src/app/api/
 │   ├── events/
 │   │   ├── list/route.ts
 │   │   └── [id]/route.ts
-│   └── city/
-│       └── list/route.ts
+│   ├── city/
+│   │   └── list/route.ts
 │   └── hero-slide/
 │       └── list/route.ts
 │
@@ -161,40 +169,46 @@ src/app/api/
         ├── offer.ts
         ├── booking.ts
         └── partner.ts
+        └── notificationHelper.ts
 ```
 
 ---
 
-## 🔧 **KEY CORRECTIONS MADE**
+## 🔧 **KEY CORRECTIONS APPLIED**
 
-### ❌ Removed incorrect references
+### ✔ Fixed broken paths
 
-* ❌ `admin/auth/login` → **Admins use `/auth/login`**
-* ❌ `getprofile` route → Correct is `users/profile/get`
+* `users/booking/my/list` indentation corrected
+* OTP routes grouped properly under `otp/`
 
-### ✅ Added missing public routes
+### ✔ Added missing **Partner APIs**
 
-* `services/overview` → Homepage services preview
-* `services/events/*` → Public event browsing
+* Dashboard, bookings lifecycle, notifications, profile, menu
 
-### 🔁 Naming consistency fixed
+### ✔ Enforced naming consistency
 
-* `services/partner` → `services/partners`
+* `services/partners` (not `partner`)
 * `[id]` vs `[profileId]` used intentionally
+* One action = one route
+
+### ✔ Removed invalid concepts
+
+* ❌ `admin/auth/login`
+* ❌ `getprofile`
 
 ---
 
 ## 🌍 **PUBLIC SERVICES API FLOW**
 
-| Route                     | Purpose                                   |
-| ------------------------- | ----------------------------------------- |
-| `/services/overview`      | Homepage preview (staff + menus + events) |
-| `/services/partners/list` | Staff listing                             |
-| `/services/partners/[id]` | Partner public profile                    |
-| `/services/menus/list`    | Menu list + filters                       |
-| `/services/menus/[id]`    | Menu detail                               |
-| `/services/events/list`   | Event list                                |
-| `/services/events/[id]`   | Event detail                              |
-| `/services/city/list`     | Cities for filters                        |
+| Route                         | Purpose                |
+| ----------------------------- | ---------------------- |
+| `/api/services/overview`      | Homepage preview       |
+| `/api/services/partners/list` | Staff listing          |
+| `/api/services/partners/[id]` | Partner public profile |
+| `/api/services/menus/list`    | Menu list              |
+| `/api/services/menus/[id]`    | Menu details           |
+| `/api/services/events/list`   | Event list             |
+| `/api/services/events/[id]`   | Event details          |
+| `/api/services/city/list`     | City filters           |
 
 ---
