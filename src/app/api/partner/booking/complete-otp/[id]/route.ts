@@ -1,24 +1,30 @@
+import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
 export async function POST(
   req: Request,
-  { params }: { params: { id: string } }
+  context: any
 ) {
-  const { otp } = await req.json();
+  try {
+    const { id } = await context.params;
+    const { otp } = await req.json();
 
-  const record = await prisma.bookingOTP.findUnique({
-    where: { bookingId: params.id },
-  });
+    const record = await prisma.bookingOTP.findUnique({
+      where: { bookingId: id },
+    });
 
-  if (!record || record.completionOTP !== otp || record.completionUsed) {
-    return NextResponse.json({ error: "Invalid OTP" }, { status: 400 });
+    if (!record || record.completionOTP !== otp || record.completionUsed) {
+      return NextResponse.json({ error: "Invalid OTP" }, { status: 400 });
+    }
+
+    await prisma.bookingOTP.update({
+      where: { bookingId: id },
+      data: { completionUsed: true },
+    });
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    return handlePrismaError(error, "Complete OTP Verification Failed");
   }
-
-  await prisma.bookingOTP.update({
-    where: { bookingId: params.id },
-    data: { completionUsed: true },
-  });
-
-  return NextResponse.json({ success: true });
 }
