@@ -13,10 +13,10 @@ const BLOCKED_STATUSES = new Set<BookingStatus>([
 
 export async function POST(
   req: Request,
-  context: { params: { id: string } }
+  context: any
 ) {
   try {
-    const { id } = context.params;
+    const { id } =await context.params;
 
     // ---------------- AUTH ----------------
     const admin = await getUserFromToken();
