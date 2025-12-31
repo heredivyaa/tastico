@@ -116,7 +116,7 @@ export default function PartnerDashboardPage() {
                 <p className="font-semibold">
                   {b.customer?.user?.name}
                 </p>
-                <div  className="flex">
+                <div className="flex">
                   <p className="text-xs text-gray-500">
                     {new Date(b.startTime).toLocaleString()}
                   </p>
@@ -129,18 +129,13 @@ export default function PartnerDashboardPage() {
               </div>
 
               <div className="flex gap-2">
-                <button
-                  className="text-blue-600 underline text-sm"
-                  onClick={() => setSelectedBooking(b)}
-                >
-                  Details
-                </button>
-                <button
-                  className="bg-[#800020] text-white px-3 py-1 rounded text-sm"
-                  onClick={() => setOtpBooking(b)}
-                >
-                  Verify OTP
-                </button>
+                <Link href={`bookings/details/${b.id}`}>
+                  <button
+                    className="text-blue-600 underline text-sm"
+                  >
+                    Details
+                  </button>
+                </Link>
               </div>
             </div>
           ))}

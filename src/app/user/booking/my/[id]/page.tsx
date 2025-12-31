@@ -95,6 +95,66 @@ export default function BookingDetailsPage() {
           </p>
         </div>
       )}
+      
+      {/* ================= OTP SECTION ================= */}
+      {booking.bookingOtp && (
+        <div className="bg-white rounded-lg shadow p-5 space-y-4">
+          <h2 className="text-xl font-semibold">Service OTP</h2>
+
+          {/* Arrival OTP */}
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium text-gray-700">
+                Arrival OTP
+              </p>
+              <p className="text-2xl font-bold tracking-widest">
+                {booking.bookingOtp.arrivalOTP}
+              </p>
+            </div>
+
+            <span
+              className={`text-sm px-3 py-1 rounded-full ${booking.bookingOtp.arrivalUsed
+                  ? "bg-green-100 text-green-700"
+                  : "bg-yellow-100 text-yellow-700"
+                }`}
+            >
+              {booking.bookingOtp.arrivalUsed ? "Used" : "Pending"}
+            </span>
+          </div>
+
+          {/* Completion OTP (if exists) */}
+          {booking.bookingOtp.completionOTP && (
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-700">
+                  Completion OTP
+                </p>
+                <p className="text-2xl font-bold tracking-widest">
+                  {booking.bookingOtp.completionOTP}
+                </p>
+              </div>
+
+              <span
+                className={`text-sm px-3 py-1 rounded-full ${booking.bookingOtp.completionUsed
+                    ? "bg-green-100 text-green-700"
+                    : "bg-yellow-100 text-yellow-700"
+                  }`}
+              >
+                {booking.bookingOtp.completionUsed ? "Used" : "Pending"}
+              </span>
+            </div>
+          )}
+
+          {/* Expiry */}
+          <p className="text-xs text-gray-500">
+            OTP expires at:{" "}
+            {new Date(
+              booking.bookingOtp.expiresAt
+            ).toLocaleString()}
+          </p>
+        </div>
+      )}
+
 
       {/* ================= STATUS HISTORY ================= */}
       <div className="bg-white rounded-lg shadow p-5 space-y-3">

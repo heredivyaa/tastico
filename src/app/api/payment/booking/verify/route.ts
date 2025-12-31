@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import crypto from "crypto";
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
+import { BookingStatus, PaymentStatus } from "@/generated/prisma/enums";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export const runtime = "nodejs";
@@ -31,7 +32,11 @@ export async function POST(req: Request) {
     }
 
     // ---------------- VERIFY SIGNATURE ----------------
-    const secret = process.env.RAZORPAY_KEY_SECRET!;
+    const secret = process.env.RAZORPAY_KEY_SECRET;
+    if (!secret) {
+      throw new Error("Razorpay secret missing");
+    }
+
     const generatedSignature = crypto
       .createHmac("sha256", secret)
       .update(`${razorpayOrderId}|${razorpayPaymentId}`)
@@ -44,43 +49,48 @@ export async function POST(req: Request) {
       );
     }
 
-    // ---------------- FIND PAYMENT (BY ORDER ID) ----------------
+    // ---------------- FIND PAYMENT ----------------
     const payment = await prisma.payment.findUnique({
       where: { razorpayOrderId },
-      include: {
-        booking: true,
-      },
+      include: { booking: true },
     });
 
-    if (!payment) {
+    if (!payment || !payment.bookingId) {
       return NextResponse.json(
         { success: false, message: "Payment record not found" },
         { status: 404 }
       );
     }
 
-    // ---------------- ALREADY COMPLETED ----------------
-    if (payment.status === "COMPLETED") {
-      return NextResponse.json(
-        { success: true, message: "Payment already verified" },
-        { status: 200 }
-      );
+    // ---------------- ALREADY VERIFIED ----------------
+    if (payment.status === PaymentStatus.COMPLETED) {
+      return NextResponse.json({
+        success: true,
+        message: "Payment already verified",
+      });
     }
 
-    // ---------------- UPDATE PAYMENT + BOOKING ----------------
+    // ---------------- TRANSACTION ----------------
     await prisma.$transaction([
       prisma.payment.update({
-        where: { id: payment.id }, // ✅ FIXED
+        where: { id: payment.id },
         data: {
           razorpayPaymentId,
-          status: "COMPLETED",
+          status: PaymentStatus.COMPLETED,
         },
       }),
 
       prisma.booking.update({
-        where: { id: payment.bookingId! },
+        where: { id: payment.bookingId },
         data: {
-          status: "CONFIRMED",
+          status: BookingStatus.PENDING_ASSIGNMENT,
+        },
+      }),
+
+      prisma.bookingStatusHistory.create({
+        data: {
+          bookingId: payment.bookingId,
+          status: BookingStatus.PENDING_ASSIGNMENT,
         },
       }),
     ]);

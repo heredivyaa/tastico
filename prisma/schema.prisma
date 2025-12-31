@@ -18,14 +18,19 @@ enum UserRole {
 }
 
 enum BookingStatus {
-  PAYMENT_PENDING      // payment page par
-  PENDING_ASSIGNMENT   // admin assign karega
-  CONFIRMED            // partner assigned
-  REACHED              // arrival OTP verified
-  IN_PROGRESS          // service chal rahi
-  COMPLETED            // completion OTP verified
-  CANCELLED
-  FAILED
+  PAYMENT_PENDING        // User is on payment page
+  PAYMENT_FAILED         // Payment failed
+
+  PENDING_ASSIGNMENT     // Admin will assign partner
+  ASSIGNED               // Partner assigned by admin
+
+  CONFIRMED              // Partner accepted booking
+  REACHED                // Arrival OTP verified
+
+  IN_PROGRESS            // Service in progress
+  COMPLETED              // Completion OTP verified
+
+  CANCELLED              // Booking cancelled
 }
 
 enum IngredientRequestStatus {

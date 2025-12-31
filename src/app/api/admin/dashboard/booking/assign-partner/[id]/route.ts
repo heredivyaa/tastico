@@ -6,29 +6,32 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function POST(
   req: Request,
-  context:any,
+  { params }: { params: { id: string } }
 ) {
   try {
-    const { id } = await context.params;
+    const bookingId = params.id;
 
     // ---------------- AUTH ----------------
     const admin = await getUserFromToken();
     if (!admin || admin.role !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        { error: "Unauthorized" },
+        { status: 401 }
+      );
     }
 
     // ---------------- BODY ----------------
     const { partnerId } = await req.json();
     if (!partnerId) {
       return NextResponse.json(
-        { error: "partnerId required" },
+        { error: "partnerId is required" },
         { status: 400 }
       );
     }
 
     // ---------------- BOOKING ----------------
     const booking = await prisma.booking.findUnique({
-      where: { id },
+      where: { id: bookingId },
       include: { bookingPartners: true },
     });
 
@@ -39,14 +42,15 @@ export async function POST(
       );
     }
 
-    if (booking.status !== BookingStatus.PENDING_ASSIGNMENT && booking.bookingPartners.length > 0) {
+    // ✅ Booking must be ready for assignment
+    if (booking.status !== BookingStatus.PENDING_ASSIGNMENT) {
       return NextResponse.json(
-        { error: "Booking not ready for assignment" },
+        { error: "Booking is not ready for assignment" },
         { status: 400 }
       );
     }
 
-    // ❌ prevent duplicate assignment
+    // ❌ Prevent duplicate assignment
     const alreadyAssigned = booking.bookingPartners.some(
       (bp) => bp.partnerId === partnerId
     );
@@ -60,34 +64,38 @@ export async function POST(
 
     // ---------------- TRANSACTION ----------------
     await prisma.$transaction([
+      // Assign partner
       prisma.bookingPartner.create({
         data: {
-          bookingId: booking.id,
+          bookingId,
           partnerId,
         },
       }),
 
+      // Update booking status → ASSIGNED
       prisma.booking.update({
-        where: { id: booking.id },
+        where: { id: bookingId },
         data: {
-          status: BookingStatus.CONFIRMED,
+          status: BookingStatus.ASSIGNED,
           assignedById: admin.id,
         },
       }),
 
+      // Status history
       prisma.bookingStatusHistory.create({
         data: {
-          bookingId: booking.id,
-          status: BookingStatus.CONFIRMED,
+          bookingId,
+          status: BookingStatus.ASSIGNED,
         },
       }),
 
+      // Audit log
       prisma.auditLog.create({
         data: {
           userId: admin.id,
           action: "BOOKING_PARTNER_ASSIGNED",
           meta: {
-            bookingId: booking.id,
+            bookingId,
             partnerId,
           },
         },
@@ -99,6 +107,6 @@ export async function POST(
       message: "Partner assigned successfully",
     });
   } catch (err) {
-    return handlePrismaError(err, 'Assign Partner to Booking Route');
+    return handlePrismaError(err, "Assign Partner to Booking");
   }
 }
