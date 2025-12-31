@@ -6,10 +6,11 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function POST(
   req: Request,
-  { params }: { params: { id: string } }
+  context:any
 ) {
   try {
-    const bookingId = params.id;
+    const {id}=await context.params;
+    const bookingId = id;
 
     // ---------------- AUTH ----------------
     const admin = await getUserFromToken();
