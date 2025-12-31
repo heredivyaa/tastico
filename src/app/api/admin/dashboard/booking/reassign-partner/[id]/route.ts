@@ -4,22 +4,27 @@ import { getUserFromToken } from "@/lib/getUserFromToken";
 import { BookingStatus } from "@/generated/prisma/enums";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
+// ❌ BLOCK reassignment in terminal states
 const BLOCKED_STATUSES = new Set<BookingStatus>([
   BookingStatus.COMPLETED,
   BookingStatus.CANCELLED,
-  BookingStatus.FAILED,
+  BookingStatus.PAYMENT_FAILED,
 ]);
 
 export async function POST(
   req: Request,
-  context:any,
+  context: { params: { id: string } }
 ) {
   try {
-    const { id } = await context.params;
+    const { id } = context.params;
+
     // ---------------- AUTH ----------------
     const admin = await getUserFromToken();
     if (!admin || admin.role !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        { error: "Unauthorized" },
+        { status: 401 }
+      );
     }
 
     // ---------------- BODY ----------------
@@ -33,7 +38,7 @@ export async function POST(
 
     // ---------------- BOOKING ----------------
     const booking = await prisma.booking.findUnique({
-      where: { id: id },
+      where: { id },
       include: { bookingPartners: true },
     });
 
@@ -54,11 +59,12 @@ export async function POST(
 
     // ---------------- TRANSACTION ----------------
     await prisma.$transaction([
-      // ❗ Replace ALL partners (true reassignment)
+      // Remove all existing partners
       prisma.bookingPartner.deleteMany({
         where: { bookingId: booking.id },
       }),
 
+      // Assign new partner
       prisma.bookingPartner.create({
         data: {
           bookingId: booking.id,
@@ -66,20 +72,24 @@ export async function POST(
         },
       }),
 
+      // Update booking status + admin
       prisma.booking.update({
         where: { id: booking.id },
         data: {
+          status: BookingStatus.ASSIGNED,
           assignedById: admin.id,
         },
       }),
 
+      // Status history
       prisma.bookingStatusHistory.create({
         data: {
           bookingId: booking.id,
-          status: booking.status, // status unchanged, but logged
+          status: BookingStatus.ASSIGNED,
         },
       }),
 
+      // Audit log
       prisma.auditLog.create({
         data: {
           userId: admin.id,
