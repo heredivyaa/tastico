@@ -66,7 +66,7 @@ export default function MyBookingsPage() {
                 {/* LEFT */}
                 <div>
                   <p className="font-semibold">
-                    Booking #{b.id.slice(0, 8)}
+                    Id: {b.id.slice(0, 8)}
                   </p>
                   <p className="text-sm text-gray-500">
                     {new Date(b.bookingDate).toDateString()}

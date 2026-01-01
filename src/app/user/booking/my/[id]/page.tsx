@@ -3,19 +3,15 @@
 import { useParams, useRouter } from "next/navigation";
 import { Spinner } from "@/components/ui/spinner";
 import { useMyBookingDetails } from "@/hooks/user/booking/useMyBookingDetails";
+import { BookingStatusColor, formatDate, formatTime } from "@/components/shared/BookingStatusColor";
 
 export default function BookingDetailsPage() {
-  const params = useParams<{ id: string }>();
-  const bookingId = params.id;
+  const { id: bookingId } = useParams<{ id: string }>();
   const router = useRouter();
 
-  const {
-    data: booking,
-    isLoading,
-    isError,
-  } = useMyBookingDetails(bookingId);
+  const { data: booking, isLoading, isError } =
+    useMyBookingDetails(bookingId);
 
-  /* ---------------- LOADING ---------------- */
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -24,7 +20,6 @@ export default function BookingDetailsPage() {
     );
   }
 
-  /* ---------------- ERROR ---------------- */
   if (isError || !booking) {
     return (
       <div className="min-h-screen flex items-center justify-center text-red-500">
@@ -47,36 +42,47 @@ export default function BookingDetailsPage() {
       </h1>
 
       {/* ================= SUMMARY ================= */}
-      <div className="bg-white rounded-lg shadow p-5 space-y-2">
-        <p>
-          <strong>Status:</strong> {booking.status}
-        </p>
+      <div className="bg-white rounded-xl shadow p-5 space-y-2">
+        <div className="flex items-center gap-3">
+          <span className="font-medium">Status</span>
+          <span
+            className={`px-3 py-1 rounded-full text-sm ${BookingStatusColor(
+              booking.status
+            )}`}
+          >
+            {booking.status}
+          </span>
+        </div>
+
         <p>
           <strong>Date:</strong>{" "}
-          {new Date(booking.bookingDate).toDateString()}
+          {formatDate(booking.bookingDate)}
         </p>
+
         <p>
           <strong>Time:</strong>{" "}
-          {booking.startTime} – {booking.endTime}
+          {formatTime(booking.startTime)} –{" "}
+          {formatTime(booking.endTime)}
         </p>
+
         <p>
           <strong>Total Amount:</strong> ₹{booking.totalAmount}
         </p>
       </div>
 
       {/* ================= MENU ITEMS ================= */}
-      <div className="bg-white rounded-lg shadow p-5 space-y-3">
+      <div className="bg-white rounded-xl shadow p-5 space-y-3">
         <h2 className="text-xl font-semibold">Menu Items</h2>
 
         {booking.bookingItems.map((item: any) => (
           <div
             key={item.id}
-            className="flex justify-between text-sm"
+            className="flex justify-between text-sm border-b pb-2"
           >
             <span>
               {item.menuItem.name} × {item.quantity}
             </span>
-            <span>
+            <span className="font-medium">
               ₹{item.menuItem.price * item.quantity}
             </span>
           </div>
@@ -85,26 +91,27 @@ export default function BookingDetailsPage() {
 
       {/* ================= PAYMENT ================= */}
       {booking.payment && (
-        <div className="bg-white rounded-lg shadow p-5 space-y-2">
+        <div className="bg-white rounded-xl shadow p-5 space-y-2">
           <h2 className="text-xl font-semibold">Payment</h2>
           <p>
-            <strong>Status:</strong> {booking.payment.status}
+            <strong>Status:</strong>{" "}
+            {booking.payment.status}
           </p>
           <p>
-            <strong>Amount:</strong> ₹{booking.payment.amount}
+            <strong>Amount:</strong>{" "}
+            ₹{booking.payment.amount}
           </p>
         </div>
       )}
-      
-      {/* ================= OTP SECTION ================= */}
+
+      {/* ================= OTP ================= */}
       {booking.bookingOtp && (
-        <div className="bg-white rounded-lg shadow p-5 space-y-4">
+        <div className="bg-white rounded-xl shadow p-5 space-y-4">
           <h2 className="text-xl font-semibold">Service OTP</h2>
 
-          {/* Arrival OTP */}
-          <div className="flex items-center justify-between">
+          <div className="flex justify-between items-center">
             <div>
-              <p className="text-sm font-medium text-gray-700">
+              <p className="text-sm text-gray-600">
                 Arrival OTP
               </p>
               <p className="text-2xl font-bold tracking-widest">
@@ -113,39 +120,18 @@ export default function BookingDetailsPage() {
             </div>
 
             <span
-              className={`text-sm px-3 py-1 rounded-full ${booking.bookingOtp.arrivalUsed
+              className={`px-3 py-1 rounded-full text-sm ${
+                booking.bookingOtp.arrivalUsed
                   ? "bg-green-100 text-green-700"
                   : "bg-yellow-100 text-yellow-700"
-                }`}
+              }`}
             >
-              {booking.bookingOtp.arrivalUsed ? "Used" : "Pending"}
+              {booking.bookingOtp.arrivalUsed
+                ? "Used"
+                : "Pending"}
             </span>
           </div>
 
-          {/* Completion OTP (if exists) */}
-          {booking.bookingOtp.completionOTP && (
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-700">
-                  Completion OTP
-                </p>
-                <p className="text-2xl font-bold tracking-widest">
-                  {booking.bookingOtp.completionOTP}
-                </p>
-              </div>
-
-              <span
-                className={`text-sm px-3 py-1 rounded-full ${booking.bookingOtp.completionUsed
-                    ? "bg-green-100 text-green-700"
-                    : "bg-yellow-100 text-yellow-700"
-                  }`}
-              >
-                {booking.bookingOtp.completionUsed ? "Used" : "Pending"}
-              </span>
-            </div>
-          )}
-
-          {/* Expiry */}
           <p className="text-xs text-gray-500">
             OTP expires at:{" "}
             {new Date(
@@ -155,14 +141,15 @@ export default function BookingDetailsPage() {
         </div>
       )}
 
-
       {/* ================= STATUS HISTORY ================= */}
-      <div className="bg-white rounded-lg shadow p-5 space-y-3">
-        <h2 className="text-xl font-semibold">Status Timeline</h2>
+      <div className="bg-white rounded-xl shadow p-5 space-y-3">
+        <h2 className="text-xl font-semibold">
+          Status Timeline
+        </h2>
 
         {booking.statusHistory.map((s: any) => (
           <div key={s.id} className="text-sm text-gray-600">
-            {s.status} –{" "}
+            {s.status} —{" "}
             {new Date(s.changedAt).toLocaleString()}
           </div>
         ))}

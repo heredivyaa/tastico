@@ -69,7 +69,7 @@ export async function POST(
       prisma.bookingPartner.create({
         data: {
           bookingId,
-          partnerId,
+          partnerId,  
         },
       }),
 

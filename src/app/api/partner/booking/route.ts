@@ -19,6 +19,10 @@ export async function GET() {
         some: { partnerId: partner!.id },
       },
     },
+    include: {
+      customer: { include: { user: true } },
+      city: true,
+    },
     orderBy: { createdAt: "desc" },
   });
 

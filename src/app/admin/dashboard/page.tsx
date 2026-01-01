@@ -167,10 +167,9 @@ export default function AdminDashboard() {
           linkPath="/admin/partner/details/"
         />
 
-        <Panel
+        <PendingPartnerAssignmentBookingPanel
           title="Pending Partner Assignment"
           items={stats.pendingBookingAssign}
-          linkPath="/admin/booking/assign-partner/"
         />
       </div>
     </div>
@@ -201,7 +200,7 @@ const Panel = ({ title, items, linkPath }: any) => (
           className="flex justify-between py-3 border-b last:border-none text-sm"
         >
           <span className="truncate">
-            {item.user?.name ?? item.id}
+            {item.user?.name ?? item.id.slice(0, 8)}
           </span>
           <span className="text-orange-500">View</span>
         </Link>
@@ -211,3 +210,67 @@ const Panel = ({ title, items, linkPath }: any) => (
     )}
   </div>
 );
+
+
+const PendingPartnerAssignmentBookingPanel = ({
+  title,
+  items,
+}: any) => {
+  return (
+    <div className="bg-white rounded-2xl shadow-sm border p-4 sm:p-6">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="text-base font-semibold text-gray-800">
+          {title}
+        </h3>
+        <span className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded-full">
+          {items.length}
+        </span>
+      </div>
+
+      {/* List */}
+      {items.length > 0 ? (
+        <div className="divide-y">
+          {items.map((item: any) => (
+            <Link
+              key={item.id}
+              href={`/admin/booking/${item.id}`}
+              className="group flex items-center justify-between gap-4 py-3 text-sm hover:bg-gray-50 px-2 rounded-md transition"
+            >
+              {/* Left */}
+              <div className="flex flex-col min-w-0">
+                <span className="text-xs text-gray-500 truncate">
+                  ID: {item.id.slice(0, 8)}
+                </span>
+                <span className="font-medium text-gray-800 truncate">
+                  Rs. {item.totalAmount}
+                </span>
+              </div>
+
+              {/* Middle */}
+              <div className="hidden sm:flex flex-col text-xs text-gray-500 text-right">
+                <span>
+                  {new Date(item.startTime).toLocaleString()}
+                </span>
+                <span className="font-medium text-gray-600">
+                  {item.city?.name}
+                </span>
+              </div>
+
+              {/* Right */}
+              <span className="text-xs font-semibold text-orange-600 bg-orange-50 px-3 py-1 rounded-full group-hover:bg-orange-100">
+                View →
+              </span>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-6 text-sm text-gray-400">
+          No pending bookings
+        </div>
+      )}
+    </div>
+  );
+};
+
+

@@ -39,7 +39,7 @@ export default function AssignPartnerPage() {
   const {
     data: partners = [],
     isLoading: partnersLoading,
-  } = usePartners(booking?.cityId || "");
+  } = usePartners("");
 
   const assignPartner = useAssignPartner();
 
@@ -54,6 +54,9 @@ export default function AssignPartnerPage() {
       p.serviceCategories.includes(booking.serviceCategory)
     );
   }, [partners, booking]);
+
+  console.log('Partners:- ',partners);
+  console.log('Eligible Partners:- ',eligiblePartners);
 
   // ================= LOADING =================
   if (bookingLoading || partnersLoading) {

@@ -12,7 +12,6 @@ export async function GET(
     where: { id: id },
     include: {
       customer: { include: { user: true } },
-      bookingOtp: true,
       city: true,
     },
   });

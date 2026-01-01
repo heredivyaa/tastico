@@ -76,10 +76,19 @@ export async function GET() {
 
     // ---------------- PENDING BOOKINGS ----------------
     const pendingBookingAssign = await prisma.booking.findMany({
-      where: { assignedById: null },
-      orderBy: { createdAt: "desc" },
+      where: {
+        assignedById: null,
+      },
+      orderBy: [
+        { createdAt: "desc" },
+        { bookingDate: "desc" },
+      ],
+      include: {
+        city: true,
+      },
       take: 30,
     });
+
 
     // ---------------- SUCCESS RESPONSE ----------------
     return NextResponse.json(

@@ -7,18 +7,26 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function PUT(
   req: Request,
-  context:any,
+  context:any
 ) {
   try {
-    const {id}=await context.params;
-    const bookingId = id;
+    const { id: bookingId } =await context.params;
 
     // ---------------- AUTH ----------------
     const user = await getUserFromToken();
     if (!user || user.role !== "PARTNER") {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    // ---------------- PARTNER PROFILE ----------------
+    const partnerProfile = await prisma.partnerProfile.findUnique({
+      where: { userId: user.id },
+    });
+
+    if (!partnerProfile) {
       return NextResponse.json(
-        { error: "Unauthorized" },
-        { status: 401 }
+        { error: "Partner profile not found" },
+        { status: 404 }
       );
     }
 
@@ -49,7 +57,7 @@ export async function PUT(
 
     // ---------------- PARTNER OWNERSHIP ----------------
     const isAssignedPartner = booking.bookingPartners.some(
-      (bp) => bp.partnerId === user.id
+      (bp) => bp.partnerId === partnerProfile.id
     );
 
     if (!isAssignedPartner) {
@@ -68,7 +76,7 @@ export async function PUT(
     }
 
     // ---------------- SAFETY: END TIME ----------------
-    if (!booking.endTime || new Date(booking.endTime) <= new Date()) {
+    if (new Date(booking.endTime) <= new Date()) {
       return NextResponse.json(
         { error: "Invalid booking end time" },
         { status: 400 }
@@ -79,29 +87,29 @@ export async function PUT(
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
 
     // ---------------- TRANSACTION ----------------
-    await prisma.$transaction([
-      prisma.booking.update({
+    await prisma.$transaction(async (tx) => {
+      await tx.booking.update({
         where: { id: bookingId },
         data: {
           status: BookingStatus.CONFIRMED,
         },
-      }),
+      });
 
-      prisma.bookingStatusHistory.create({
+      await tx.bookingStatusHistory.create({
         data: {
           bookingId,
           status: BookingStatus.CONFIRMED,
         },
-      }),
+      });
 
-      prisma.bookingOTP.create({
+      await tx.bookingOTP.create({
         data: {
           bookingId,
           arrivalOTP: otp,
-          expiresAt: booking.endTime, // ✅ expires at service end time
+          expiresAt: booking.endTime,
         },
-      }),
-    ]);
+      });
+    });
 
     // ---------------- NOTIFY CUSTOMER ----------------
     await sendNotification({
@@ -114,7 +122,6 @@ export async function PUT(
       success: true,
       message: "Booking accepted successfully",
     });
-
   } catch (error) {
     return handlePrismaError(error, "Accept Booking Route");
   }
