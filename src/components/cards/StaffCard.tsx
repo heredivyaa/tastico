@@ -9,7 +9,7 @@ interface StaffCardProps {
 export function StaffCard({ staff }: StaffCardProps) {
   const user = staff.user;
   const imageUrl =
-    user?.userImage?.url || "/images/avatar-placeholder.png";
+    user?.userImage?.url || '/avatar.png';
 
   const city = staff.addresses?.[0]?.city?.name;
   const state = staff.addresses?.[0]?.city?.state;
@@ -34,6 +34,7 @@ export function StaffCard({ staff }: StaffCardProps) {
           src={imageUrl}
           alt={user?.name || "Staff"}
           fill
+          sizes="(max-width: 640px) 100vw,(max-width: 1024px) 50vw,25vw"
           className="object-cover"
         />
 

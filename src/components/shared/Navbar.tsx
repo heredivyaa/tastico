@@ -38,8 +38,8 @@ export default async function Navbar() {
   // ----------------------------------------
   const PUBLIC_LINKS = [
     { name: "Services", href: "/services" },
-    { name: "Apply for Partner", href: "/user/apply-for-partner" },         
-    { name: "contact-Us", href: "/contact-us" },          
+    { name: "Apply for Partner", href: "/user/apply-for-partner" },
+    { name: "contact-Us", href: "/contact-us" },
   ];
 
   // ----------------------------------------
@@ -95,16 +95,22 @@ export default async function Navbar() {
 
   return (
     <header className="w-full border-b bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-md">
-      <nav className="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between">
+      <nav className="max-w-7xl mx-auto p-2 ms:px-6 py-2 flex items-center justify-between">
 
         {/* LOGO */}
-        <Link href="/" className="text-2xl font-bold text-[#800020] tracking-widest">
-          <Image
-            src="/tasticologo.png"
-            alt="TOSTICO"
-            width={180} 
-            height={40} 
-          />
+        <Link href="/">
+          <div className="relative w-[120px] sm:w-[150px] md:w-[180px] h-[30px] sm:h-[36px] md:h-[40px]">
+            <Image
+              src="/tasticologo.png"
+              alt="TOSTICO"
+              fill
+              sizes="(max-width: 640px) 120px,
+           (max-width: 768px) 150px,
+           180px"
+              className="object-contain"
+              priority
+            />
+          </div>
         </Link>
 
         {/* DESKTOP NAVIGATION */}

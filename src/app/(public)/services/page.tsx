@@ -13,7 +13,7 @@ import { Spinner } from "@/components/ui/spinner";
 export default function ServicesOverviewPage() {
   const { data, isLoading, isError } = useServicesOverview();
 
- if (isLoading) {
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-primary flex items-center justify-center">
         <Spinner size={60} />
@@ -54,22 +54,22 @@ export default function ServicesOverviewPage() {
             {/* 🔥 MAIN CTA */}
             <Button variant="primary" size="lg" asChild>
               <Link href="/services/menus">
-                Browse Menus  
+                Browse Menus
               </Link>
             </Button>
 
 
             <Button variant="primary" size="lg" asChild>
               <Link href="/services/events">
-                Browse Events       
+                Browse Events
               </Link>
-            </Button>       
+            </Button>
 
-           
+
             <Button variant="primary" size="lg" asChild>
               <Link href="/user/booking/create">
                 Create Booking
-              </Link> 
+              </Link>
             </Button>
           </div>
 
@@ -93,11 +93,12 @@ export default function ServicesOverviewPage() {
                   <CardContent className="p-6 text-center space-y-3">
                     <Image
                       src={p.user?.userImage?.url || "/placeholder.png"}
-                      alt={p.user?.name}
+                      alt={p.user?.name || "User"}
                       width={80}
                       height={80}
-                      className="rounded-full mx-auto object-cover"
+                      className="rounded-full mx-auto object-cover h-auto"
                     />
+
 
                     <h3 className="font-semibold">
                       {p.user?.name}

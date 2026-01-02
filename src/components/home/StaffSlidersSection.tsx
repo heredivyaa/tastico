@@ -21,6 +21,7 @@ interface RowSliderProps {
 
 function StaffRowSlider({ title, data, speed = 6000 }: RowSliderProps) {
   if (!data.length) return null;
+  const canLoop = data.length > 4;
 
   return (
     <div className="space-y-8">
@@ -30,7 +31,7 @@ function StaffRowSlider({ title, data, speed = 6000 }: RowSliderProps) {
 
       <Swiper
         modules={[Autoplay]}
-        loop
+        loop={canLoop}
         slidesPerView={1.3}
         spaceBetween={32}
         speed={speed}
@@ -95,8 +96,6 @@ export default function StaffSlidersSection() {
       (c: string) => c === "WAITER" || c === "CLEANER"
     )
   );
-
-  console.log(chefStaff,bartenderStaff,waiterStaff);
 
   return (
     <section className="bg-primary py-24">
