@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { adminService } from "@/services/admin.service";
 
+
 export default function PartnerDetailsPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
@@ -44,6 +45,13 @@ export default function PartnerDetailsPage() {
 
   return (
     <div className="p-6 max-w-5xl mx-auto space-y-8 bg-white border rounded-xl shadow">
+      <button
+        onClick={() => router.back()}
+        className="px-6 py-2 rounded border border-gray-300 text-gray-700 hover:bg-gray-100 transition"
+      >
+        ← Go Back
+      </button>
+
 
       {/* ================= HEADER ================= */}
       <div className="border-b pb-4">
@@ -158,10 +166,9 @@ export default function PartnerDetailsPage() {
         <button
           disabled={isApproved}
           className={`px-6 py-2 rounded text-white transition
-            ${
-              isApproved
-                ? "bg-gray-400 cursor-not-allowed"
-                : "bg-green-600 hover:bg-green-700"
+            ${isApproved
+              ? "bg-gray-400 cursor-not-allowed"
+              : "bg-green-600 hover:bg-green-700"
             }
           `}
           onClick={async () => {
@@ -176,10 +183,9 @@ export default function PartnerDetailsPage() {
         <button
           disabled={isApproved}
           className={`px-6 py-2 rounded text-white transition
-            ${
-              isApproved
-                ? "bg-gray-400 cursor-not-allowed"
-                : "bg-red-600 hover:bg-red-700"
+            ${isApproved
+              ? "bg-gray-400 cursor-not-allowed"
+              : "bg-red-600 hover:bg-red-700"
             }
           `}
           onClick={async () => {

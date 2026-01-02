@@ -1,34 +1,52 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { cityService } from "@/services/city.service";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
+
+import { useCityList } from "@/hooks/admin/city/useCityList";
 
 export default function CityListPage() {
-  const [cities, setCities] = useState([]);
+  const {
+    data: cities = [],
+    isLoading,
+    isError,
+  } = useCityList();
 
-  useEffect(() => {
-  async function loadCities() {
-    const res = await cityService.list();
-    setCities(res.data.cities); // OK
+  // ---------------- LOADING ----------------
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center mt-20">
+        <Spinner size={40} />
+      </div>
+    );
   }
-  loadCities();
-}, []);
+
+  // ---------------- ERROR ----------------
+  if (isError) {
+    return (
+      <p className="text-center mt-10 text-red-500">
+        Failed to load cities
+      </p>
+    );
+  }
 
   return (
     <div className="p-6">
-      <h2 className="text-xl font-semibold mb-4">Cities</h2>
+      <h2 className="text-xl font-semibold mb-4">
+        Cities
+      </h2>
+
       <div className="mb-4 flex justify-end">
         <Link
           href="/admin/city/add"
           className="bg-blue-600 text-white px-4 py-2 rounded"
         >
-          + Add Cities
+          + Add City
         </Link>
       </div>
 
-      <table className="w-full border bg-pink-200">
+      <table className="w-full border bg-yellow-50">
         <thead className="bg-gray-100">
           <tr>
             <th className="p-2 border">City</th>
@@ -40,32 +58,54 @@ export default function CityListPage() {
         </thead>
 
         <tbody>
-          {cities.map((city: any) => (
-            <tr key={city.id}>
-              <td className="p-2 border">{city.name}</td>
-              <td className="p-2 border">{city.state}</td>
-              <td className="p-2 border">{city.district}</td>
-
-              <td className="p-2 border">
-                {city.image?.url ? (
-                  <img src={city.image.url} className="w-24 h-16 object-cover rounded" />
-                ) : (
-                  "No Image"
-                )}
-              </td>
-
-              <td className="p-2 border">
-                <Link
-                  className="text-blue-600 underline"
-                  href={`/admin/city/update/${city.id}`}
-                >
-                  <Button>
-                    Edit
-                  </Button>
-                </Link>
+          {cities.length === 0 ? (
+            <tr>
+              <td
+                colSpan={5}
+                className="p-4 text-center text-gray-500"
+              >
+                No cities found
               </td>
             </tr>
-          ))}
+          ) : (
+            cities.map((city: any) => (
+              <tr key={city.id}>
+                <td className="p-2 border">
+                  {city.name}
+                </td>
+                <td className="p-2 border">
+                  {city.state}
+                </td>
+                <td className="p-2 border">
+                  {city.district}
+                </td>
+
+                <td className="p-2 border">
+                  {city.image?.url ? (
+                    <img
+                      src={city.image.url}
+                      alt={city.name}
+                      className="w-24 h-16 object-cover rounded"
+                    />
+                  ) : (
+                    <span className="text-gray-500">
+                      No Image
+                    </span>
+                  )}
+                </td>
+
+                <td className="p-2 border">
+                  <Link
+                    href={`/admin/city/update/${city.id}`}
+                  >
+                    <Button size="sm">
+                      Edit
+                    </Button>
+                  </Link>
+                </td>
+              </tr>
+            ))
+          )}
         </tbody>
       </table>
     </div>

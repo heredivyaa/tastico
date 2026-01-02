@@ -1,9 +1,12 @@
 "use client";
 
-import axios from "axios";
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Utensils, BookOpen, ListOrdered, Filter } from "lucide-react";
+import { useState } from "react";
+
+import { useMenuFilters } from "@/hooks/admin/menu/useMenuFilters";
+import { useMenuStats } from "@/hooks/admin/menu/useMenuStats";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function MenuDashboard() {
   const [filters, setFilters] = useState({
@@ -11,93 +14,48 @@ export default function MenuDashboard() {
     categoryId: "",
   });
 
-  const [loading, setLoading] = useState(true);
+  // 🔹 Filters (cuisines + categories)
+  const {
+    data: filterData,
+    isLoading: filtersLoading,
+  } = useMenuFilters();
 
-  const [stats, setStats] = useState({
-    totalCuisines: 0,
-    totalCategories: 0,
-    totalMenuItems: 0,
-  });
+  // 🔹 Stats (depends on filters)
+  const {
+    data: stats = {
+      totalCuisines: 0,
+      totalCategories: 0,
+      totalMenuItems: 0,
+    },
+    isLoading: statsLoading,
+  } = useMenuStats(filters);
 
-  const [cuisines, setCuisines] = useState<any[]>([]);
-  const [categories, setCategories] = useState<any[]>([]);
-
-  // ---------------------------
-  // FETCH CUISINES + CATEGORIES
-  // ---------------------------
-  async function loadFilters() {
-    try {
-      const [cui, cat] = await Promise.all([
-        axios.get("/api/admin/dashboard/menu/cuisine/list"),
-        axios.get("/api/admin/dashboard/menu/category/list"),
-      ]);
-
-      // Backend returns { success:true, cuisines:[] }
-      setCuisines(cui.data.data.cuisines || []);
-      setCategories(cat.data.data.categories || []);
-    } catch (error) {
-      console.error("Filter load error:", error);
-    }
-  }
-
-  // ---------------------------
-  // FETCH STATS
-  // ---------------------------
-  async function loadStats() {
-    try {
-      const params = new URLSearchParams();
-
-      if (filters.cuisineId) params.append("cuisineId", filters.cuisineId);
-      if (filters.categoryId) params.append("categoryId", filters.categoryId);
-
-      const res = await axios.get(
-        "/api/admin/dashboard/menu/stats?" + params.toString()
-      );
-      console.log(res);
-      // Backend returns: { totalCuisines, totalCategories, totalMenuItems }
-      setStats({
-        totalCuisines: res.data.data.totalCuisines || 0,
-        totalCategories: res.data.data.totalCategories || 0,
-        totalMenuItems: res.data.data.totalMenuItems || 0,
-      });
-    } catch (error) {
-      console.error("Stats load error:", error);
-    }
-  }
-
-  // Initial Load
-  useEffect(() => {
-    async function init() {
-      await loadFilters();
-      await loadStats();
-      setLoading(false);
-    }
-    init();
-  }, []);
-
-  // Re-load stats whenever filters change
-  useEffect(() => {
-    if (!loading) loadStats();
-  }, [filters]);
-
-  if (loading)
+  // ---------------- LOADING ----------------
+  if (filtersLoading || statsLoading) {
     return (
-      <p className="text-center mt-10 text-gray-500 animate-pulse">
-        Loading...
-      </p>
+      <div className="flex justify-center items-center mt-20">
+        <Spinner size={50} />
+      </div>
     );
+  }
+
+  const cuisines = filterData?.cuisines ?? [];
+  const categories = filterData?.categories ?? [];
 
   return (
     <div className="p-2 max-w-6xl mx-auto space-y-10">
-      {/* HEADER */}
+
+      {/* ================= HEADER ================= */}
       <div>
-        <h1 className="text-4xl font-bold text-white">Menu Management</h1>
+        <h1 className="text-4xl font-bold text-white">
+          Menu Management
+        </h1>
         <p className="text-gray-300">
           Manage cuisines, categories, and menu items.
         </p>
       </div>
 
-      {/* FILTER SECTION */}
+      {/* ================= FILTER SECTION ================= */}
       <div className="bg-white shadow-lg p-5 rounded-xl border space-y-4">
         <div className="flex items-center gap-2">
           <Filter className="text-[#800020]" />
@@ -110,7 +68,10 @@ export default function MenuDashboard() {
             className="border p-2 rounded"
             value={filters.cuisineId}
             onChange={(e) =>
-              setFilters({ ...filters, cuisineId: e.target.value })
+              setFilters((prev) => ({
+                ...prev,
+                cuisineId: e.target.value,
+              }))
             }
           >
             <option value="">All Cuisines</option>
@@ -126,7 +87,10 @@ export default function MenuDashboard() {
             className="border p-2 rounded"
             value={filters.categoryId}
             onChange={(e) =>
-              setFilters({ ...filters, categoryId: e.target.value })
+              setFilters((prev) => ({
+                ...prev,
+                categoryId: e.target.value,
+              }))
             }
           >
             <option value="">All Categories</option>
@@ -139,74 +103,102 @@ export default function MenuDashboard() {
         </div>
       </div>
 
-      {/* STATS CARDS */}
+      {/* ================= STATS ================= */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+
         {/* Cuisines */}
-        <div className="bg-white shadow-lg rounded-xl p-6 border hover:shadow-xl transition">
-          <div className="flex items-center justify-between">
-            <h3 className="font-semibold text-gray-800 text-lg">Cuisines</h3>
-            <Utensils className="text-[#800020] w-10 h-10" />
-          </div>
-          <p className="text-3xl font-bold mt-2">{stats.totalCuisines}</p>
-        </div>
+        <StatCard
+          label="Cuisines"
+          value={stats.totalCuisines}
+          icon={<Utensils className="text-[#800020] w-10 h-10" />}
+        />
 
         {/* Categories */}
-        <div className="bg-white shadow-lg rounded-xl p-6 border hover:shadow-xl transition">
-          <div className="flex items-center justify-between">
-            <h3 className="font-semibold text-gray-800 text-lg">Categories</h3>
-            <BookOpen className="text-[#800020] w-10 h-10" />
-          </div>
-          <p className="text-3xl font-bold mt-2">{stats.totalCategories}</p>
-        </div>
+        <StatCard
+          label="Categories"
+          value={stats.totalCategories}
+          icon={<BookOpen className="text-[#800020] w-10 h-10" />}
+        />
 
         {/* Menu Items */}
-        <div className="bg-white shadow-lg rounded-xl p-6 border hover:shadow-xl transition">
-          <div className="flex items-center justify-between">
-            <h3 className="font-semibold text-gray-800 text-lg">Menu Items</h3>
-            <ListOrdered className="text-[#800020] w-10 h-10" />
-          </div>
-          <p className="text-3xl font-bold mt-2">{stats.totalMenuItems}</p>
-        </div>
+        <StatCard
+          label="Menu Items"
+          value={stats.totalMenuItems}
+          icon={<ListOrdered className="text-[#800020] w-10 h-10" />}
+        />
+
       </div>
 
-      {/* MANAGEMENT LINKS */}
+      {/* ================= MANAGEMENT LINKS ================= */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-10">
-        <Link
+
+        <DashboardLink
           href="/admin/menu/cuisine/list"
-          className="bg-white shadow-lg rounded-xl p-6 border hover:shadow-xl transition"
-        >
-          <div className="flex items-center justify-between">
-            <h3 className="font-semibold text-gray-800 text-lg">
-              Manage Cuisines
-            </h3>
-            <Utensils className="text-[#800020] w-10 h-10" />
-          </div>
-        </Link>
+          label="Manage Cuisines"
+          icon={<Utensils className="text-[#800020] w-10 h-10" />}
+        />
 
-        <Link
+        <DashboardLink
           href="/admin/menu/category/list"
-          className="bg-white shadow-lg rounded-xl p-6 border hover:shadow-xl transition"
-        >
-          <div className="flex items-center justify-between">
-            <h3 className="font-semibold text-gray-800 text-lg">
-              Manage Categories
-            </h3>
-            <BookOpen className="text-[#800020] w-10 h-10" />
-          </div>
-        </Link>
+          label="Manage Categories"
+          icon={<BookOpen className="text-[#800020] w-10 h-10" />}
+        />
 
-        <Link
+        <DashboardLink
           href="/admin/menu/items"
-          className="bg-white shadow-lg rounded-xl p-6 border hover:shadow-xl transition"
-        >
-          <div className="flex items-center justify-between">
-            <h3 className="font-semibold text-gray-800 text-lg">
-              Manage Items
-            </h3>
-            <ListOrdered className="text-[#800020] w-10 h-10" />
-          </div>
-        </Link>
+          label="Manage Items"
+          icon={<ListOrdered className="text-[#800020] w-10 h-10" />}
+        />
+
       </div>
     </div>
+  );
+}
+
+/* ================= REUSABLE COMPONENTS ================= */
+
+function StatCard({
+  label,
+  value,
+  icon,
+}: {
+  label: string;
+  value: number;
+  icon: React.ReactNode;
+}) {
+  return (
+    <div className="bg-white shadow-lg rounded-xl p-6 border hover:shadow-xl transition">
+      <div className="flex items-center justify-between">
+        <h3 className="font-semibold text-gray-800 text-lg">
+          {label}
+        </h3>
+        {icon}
+      </div>
+      <p className="text-3xl font-bold mt-2">{value}</p>
+    </div>
+  );
+}
+
+function DashboardLink({
+  href,
+  label,
+  icon,
+}: {
+  href: string;
+  label: string;
+  icon: React.ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      className="bg-white shadow-lg rounded-xl p-6 border hover:shadow-xl transition"
+    >
+      <div className="flex items-center justify-between">
+        <h3 className="font-semibold text-gray-800 text-lg">
+          {label}
+        </h3>
+        {icon}
+      </div>
+    </Link>
   );
 }

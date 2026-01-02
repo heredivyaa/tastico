@@ -1,24 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { cuisineService } from "@/services/cuisine.service";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
+
+import { useCuisineList } from "@/hooks/admin/menu/useCuisineList";
 
 export default function CuisineListPage() {
-  const [cuisines, setCuisines] = useState([]);
+  const {
+    data: cuisines = [],
+    isLoading,
+    isError,
+  } = useCuisineList();
 
-  useEffect(() => {
-    async function load() {
-      const res = await cuisineService.list();
-      setCuisines(res.data.cuisines);
-    }
-    load();
-  }, []);
+  // ---------------- LOADING ----------------
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center mt-20">
+        <Spinner size={40} />
+      </div>
+    );
+  }
+
+  // ---------------- ERROR ----------------
+  if (isError) {
+    return (
+      <p className="text-center mt-10 text-red-500">
+        Failed to load cuisines
+      </p>
+    );
+  }
 
   return (
     <div className="p-6">
-      <h2 className="text-xl font-semibold mb-4">Cuisines</h2>
+      <h2 className="text-xl font-semibold mb-4">
+        Cuisines
+      </h2>
+
       <div className="mb-4 flex justify-end">
         <Link
           href="/admin/menu/cuisine/add"
@@ -38,29 +56,47 @@ export default function CuisineListPage() {
         </thead>
 
         <tbody>
-          {cuisines.map((cu: any) => (
-            <tr key={cu.id}>
-              <td className="p-2 border border-black">
-                {cu.image?.url ? (
-                  <img src={cu.image.url} className="w-16 h-10 object-cover rounded" />
-                ) : (
-                  "No Image"
-                )}
-              </td>
-
-              <td className="p-2 border border-black">{cu.name}</td>
-
-              <td className="p-2 border border-black">
-                <Link
-                  href={`/admin/menu/cuisine/update/${cu.id}`}
-                  className="text-blue-600 underline"
-                >
-                  <Button> Edit</Button>
-                </Link>
+          {cuisines.length === 0 ? (
+            <tr>
+              <td
+                colSpan={3}
+                className="p-4 text-center text-gray-500"
+              >
+                No cuisines found
               </td>
             </tr>
-          ))}
-        </tbody>    
+          ) : (
+            cuisines.map((cu: any) => (
+              <tr key={cu.id}>
+                <td className="p-2 border border-black">
+                  {cu.image?.url ? (
+                    <img
+                      src={cu.image.url}
+                      alt={cu.name}
+                      className="w-16 h-10 object-cover rounded"
+                    />
+                  ) : (
+                    <span className="text-gray-500">
+                      No Image
+                    </span>
+                  )}
+                </td>
+
+                <td className="p-2 border border-black">
+                  {cu.name}
+                </td>
+
+                <td className="p-2 border border-black">
+                  <Link href={`/admin/menu/cuisine/update/${cu.id}`}>
+                    <Button size="sm">
+                      Edit
+                    </Button>
+                  </Link>
+                </td>
+              </tr>
+            ))
+          )}
+        </tbody>
       </table>
     </div>
   );

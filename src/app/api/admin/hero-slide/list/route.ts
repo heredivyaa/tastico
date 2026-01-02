@@ -1,4 +1,5 @@
 import { requireAdmin } from "@/app/utils/auth";
+import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
@@ -14,9 +15,6 @@ export async function GET() {
     return NextResponse.json({ slides });
 
   } catch (error: any) {
-    return NextResponse.json(
-      { error: error.message },
-      { status: 401 }
-    );
+    return handlePrismaError(error, "Failed to fetch hero slides");
   }
 }

@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { categoryService } from "@/services/category.service";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { toast } from "react-toastify";
 
 export default function EditCategoryPage() {
   const { id }: any = useParams();
   const [form, setForm] = useState({ name: "", image: "" });
+  const router = useRouter();
 
   useEffect(() => {
     async function load() {
@@ -32,7 +34,8 @@ export default function EditCategoryPage() {
 
   async function handleUpdate() {
     await categoryService.update(id, form);
-    alert("Category updated!");
+    toast.success("Category added successfully");
+    router.back()
   }
 
   return (

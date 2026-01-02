@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useMenus } from "@/hooks/menu";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function MenuItemList() {
-  const { data, isLoading } = useMenus();
+  const { data, isLoading ,isError} = useMenus();
   console.log(data);
 
   // ✅ SAFELY EXTRACT ITEMS
@@ -13,10 +14,18 @@ export default function MenuItemList() {
 
   // ---------------- LOADING ----------------
   if (isLoading) {
-    return (
-      <div className="p-6 sm:mx-20 text-center text-gray-500">
-        Loading menu items...
+   return (
+      <div className="flex justify-center items-center mt-20">
+        <Spinner size={40} />
       </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <p className="text-center mt-10 text-red-500">
+        Failed to load menu items
+      </p>
     );
   }
 

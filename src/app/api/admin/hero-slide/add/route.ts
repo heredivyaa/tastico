@@ -32,6 +32,8 @@ export async function POST(req: Request) {
       },
     });
 
+
+
     // 3️⃣ Get next order
     const maxOrder = await prisma.heroSlide.aggregate({
       _max: { order: true },

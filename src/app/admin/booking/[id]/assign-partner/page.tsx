@@ -11,6 +11,7 @@ import {
   useAssignPartner,
 } from "@/hooks/admin/booking";
 import { usePartners } from "@/hooks/services/partner/usePartners";
+import Link from "next/link";
 
 // ================= TYPES =================
 type Partner = {
@@ -55,8 +56,8 @@ export default function AssignPartnerPage() {
     );
   }, [partners, booking]);
 
-  console.log('Partners:- ',partners);
-  console.log('Eligible Partners:- ',eligiblePartners);
+  console.log('Partners:- ', partners);
+  console.log('Eligible Partners:- ', eligiblePartners);
 
   // ================= LOADING =================
   if (bookingLoading || partnersLoading) {
@@ -165,11 +166,16 @@ export default function AssignPartnerPage() {
                       Remove
                     </Button>
                   ) : (
-                    <Button
-                      onClick={() => setSelectedPartner(p)}
-                    >
-                      Add
-                    </Button>
+                    <div className="flex items-center justify-center gap-2">
+                      <Link href={`/admin/partner/details/${p.id}`} className="ml-4 text-sm text-blue-600 underline">
+                        Details
+                      </Link>
+                      <Button
+                        onClick={() => setSelectedPartner(p)}
+                      >
+                        Add
+                      </Button>
+                    </div>
                   )}
                 </div>
               );
@@ -205,6 +211,7 @@ export default function AssignPartnerPage() {
             >
               Remove
             </Button>
+
           </div>
 
           <div className="flex gap-3">

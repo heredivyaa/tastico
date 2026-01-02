@@ -6,6 +6,7 @@ import Image from "next/image";
 import { categoryService } from "@/services/category.service";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { toast } from "react-toastify";
 
 export default function AddCategoryPage() {
   const router = useRouter();
@@ -49,10 +50,10 @@ export default function AddCategoryPage() {
         image: imageBase64 || null,
       });
 
-      alert("Category added successfully!");
-      router.push("/admin/menu/category/list");
+      toast.success("Category added successfully");
+      router.back()
     } catch (error: any) {
-      alert(error?.response?.data?.message || "Failed to add category");
+      toast.error("Failed to add category");
     } finally {
       setLoading(false);
     }
