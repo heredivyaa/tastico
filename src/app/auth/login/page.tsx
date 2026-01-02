@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLogin } from "@/hooks/auth/useLogin";
+import { toast } from "react-toastify";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -29,14 +30,14 @@ export default function LoginPage() {
       });
 
       const data = res?.data;
-      console.log("Login response:", res);
 
       if (!data?.user) {
         setError(data?.message || "Invalid login response");
         return;
       }
 
-      
+      toast.success("Logged in successfully!");
+
       // 🎯 Role-based redirect
       const role = data.user.role;
       

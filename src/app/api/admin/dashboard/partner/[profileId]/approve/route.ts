@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
+import { sendNotification } from "@/app/utils/helpers/notificationHelper";
 
 export async function PUT(
   req: NextRequest,
@@ -39,7 +40,7 @@ export async function PUT(
     // ---------------- FETCH PARTNER ----------------
     const partner = await prisma.partnerProfile.findUnique({
       where: { id: profileId },
-      include: { user: true },
+      include: { user: true },  
     });
 
     if (!partner) {
@@ -96,17 +97,18 @@ export async function PUT(
         },
       });
 
-      // 6️⃣ Notification
-      await tx.notification.create({
-        data: {
-          userId: partner.userId,
-          title: "Partner Approved 🎉",
-          message:
-            "Your partner profile has been approved. You are now live!",
-        },
-      });
+      
     });
-
+    
+    // 6️⃣ Notification
+    await sendNotification({
+      userId: partner.userId,
+      title: "Partner Approved 🎉",
+      message:
+        "Your partner profile has been approved. You are now live!",
+      email: partner.user.email,
+    });
+    
     // ---------------- SUCCESS ----------------
     return NextResponse.json(
       {

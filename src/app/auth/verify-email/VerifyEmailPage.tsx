@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useVerifyEmailOtp } from "@/hooks/auth/useVerifyEmailOtp";
 import { useSendEmailOtp } from "@/hooks/auth/useSendEmailOtp";
+import { toast } from "react-toastify";
 
 
 export default function VerifyEmailPage() {
@@ -25,7 +26,7 @@ export default function VerifyEmailPage() {
 
   // Countdown timer
   useEffect(() => {
-    if (timer === 0) return;
+    if (timer <= 0) return;
 
     const interval = setInterval(() => {
       setTimer((prev) => prev - 1);
@@ -47,11 +48,15 @@ export default function VerifyEmailPage() {
     verifyMutation.mutate(
       { email: email!, otp },
       {
-        onSuccess: () => router.replace("/"),
+        onSuccess: () => {
+          toast.success("Email verified successfully 🎉");
+          router.replace("/");
+        },
         onError: (err: any) =>
-          setError(err?.response?.data?.message || "Invalid OTP"),
+          toast.error(err?.response?.data?.message || "Invalid OTP"),
       }
     );
+
   };
 
   // Resend OTP
@@ -60,10 +65,14 @@ export default function VerifyEmailPage() {
     resendMutation.mutate(
       { email: email! },
       {
-        onSuccess: () => setTimer(60),
-        onError: () => setError("Failed to resend OTP"),
+        onSuccess: () => {
+          toast.info("OTP resent successfully");
+          setTimer(60);
+        },
+        onError: () => toast.error("Failed to resend OTP"),
       }
     );
+
   };
 
   return (

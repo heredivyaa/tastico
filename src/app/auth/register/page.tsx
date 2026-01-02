@@ -15,6 +15,8 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
+import Link from "next/link";
+import { toast } from "react-toastify";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -51,6 +53,8 @@ export default function RegisterPage() {
         password,
       });
 
+      toast.success("Registration successful!");
+
       // ✅ Backend-driven redirect
       if (data.redirect) {
         const url =
@@ -62,6 +66,7 @@ export default function RegisterPage() {
       }
     } catch (err: any) {
       setError(err?.message || "Registration failed");
+      toast.error(err?.message || "Registration failed");
     }
   };
 
@@ -89,7 +94,13 @@ export default function RegisterPage() {
 
             <div className="space-y-1">
               <Label>Phone</Label>
-              <Input value={phone} onChange={(e) => setPhone(e.target.value)} />
+              <Input
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
+                maxLength={10}
+              />
+
             </div>
 
             <div className="space-y-1">
@@ -136,12 +147,12 @@ export default function RegisterPage() {
 
           <p className="text-center text-sm text-muted-foreground mt-4">
             Already have an account?{" "}
-            <a
+            <Link
               href="/auth/login"
               className="text-[#800020] font-semibold hover:underline"
             >
               Login
-            </a>
+            </Link>
           </p>
         </CardContent>
       </Card>

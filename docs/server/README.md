@@ -42,7 +42,9 @@ src/app/api/
 │   │   ├── preview/route.ts
 │   │   ├── success/route.ts
 │   │   └── update-request/[id]/route.ts
-│   │
+│   ├── notifications/
+│   │   ├── list/route.ts
+│   │   └── read/[id]/route.ts│   │
 │   └── booking/
 │       ├── create/route.ts
 │       ├── my/
@@ -83,7 +85,9 @@ src/app/api/
 ├── admin/
 │   ├── dashboard/
 │   │   └── stats/route.ts
-│   │
+│   ├── notifications/
+│   │   ├── list/route.ts
+│   │   └── read/[id]/route.ts│   │
 │   ├── city/
 │   │   ├── add/route.ts
 │   │   ├── update/[id]/route.ts

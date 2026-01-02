@@ -116,6 +116,7 @@ export async function PUT(
       userId: booking.customer.user.id,
       title: "Partner is on the way",
       message: `Your arrival OTP is ${otp}`,
+      email:booking.customer.user.email
     });
 
     return NextResponse.json({

@@ -116,6 +116,7 @@ export async function POST(
       userId: booking.customer.user.id,
       title: "Partner Arrived",
       message: `Your completion OTP is ${completionOtp}`,
+      email:booking.customer.user.email
     });
 
     return NextResponse.json({
