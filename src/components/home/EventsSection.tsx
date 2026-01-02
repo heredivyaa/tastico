@@ -2,12 +2,35 @@
 
 import React from "react";
 import Link from "next/link";
-import { eventTypes } from "@/data/home-data";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+
+import "swiper/css";
+import "swiper/css/autoplay";
+
+import { useEventList } from "@/hooks/admin/event/useEventList";
+import { Spinner } from "../ui/spinner";
 
 export default function EventsSection() {
+  const { data, isLoading, isError } = useEventList();
+
+  const events = data ?? [];
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center h-48">
+        <Spinner size={40} />
+      </div>
+    );
+  }
+
+  if (isError || !events.length) {
+    return null;
+  }
+
   return (
     <section className="bg-primary py-24">
-      <div className="max-w-7xl mx-auto px-6 space-y-12">
+      <div className="max-w-7xl mx-auto px-1 ms:px-6 space-y-12">
 
         {/* HEADING */}
         <div className="text-center space-y-4">
@@ -20,46 +43,68 @@ export default function EventsSection() {
           </p>
         </div>
 
-        {/* EVENTS SCROLLER */}
-        <div className="flex gap-6 overflow-x-auto px-1 py-4 scrollbar-hide">
-          {eventTypes.map((event, index) => (
-            <Link
-              key={index}
-              href={`/events/${event.name.replace(/\s/g, "-").toLowerCase()}`}
-              className="flex-shrink-0 w-64 group"
-            >
-              <div className="
-                bg-card
-                rounded-2xl
-                overflow-hidden
-                border border-white/20
-                shadow-md
-                transition-all
-                group-hover:-translate-y-1
-                group-hover:shadow-2xl
-              ">
-                {/* IMAGE */}
+        {/* EVENTS SWIPER */}
+        <Swiper
+         modules={[Autoplay]}
+          spaceBetween={24}
+          slidesPerView={1.2}
+          loop
+          speed={6000}
+          autoplay={{
+            delay: 0,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
+          breakpoints={{
+            640: { slidesPerView: 2.2 },
+            768: { slidesPerView: 3.2 },
+            1024: { slidesPerView: 4.2 },
+          }}
+        >
+          {events.map((event: any) => (
+            <SwiperSlide key={event.id}>
+              <Link
+                href={`/services/events/${event.id}`}
+                className="block group"
+              >
                 <div
-                  className="h-44 bg-cover bg-center relative"
-                  style={{ backgroundImage: `url(${event.image})` }}
+                  className="
+                    bg-card
+                    rounded-2xl
+                    overflow-hidden
+                    border border-white/20
+                    shadow-md
+                    transition-all
+                    group-hover:-translate-y-1
+                    group-hover:shadow-2xl
+                  "
                 >
-                  {/* OVERLAY */}
-                  <div className="absolute inset-0 bg-black/30 flex items-end">
-                    <div className="p-4 w-full">
-                      <p className="text-lg font-bold text-white flex items-center gap-2">
-                        <event.icon className="text-white" />
-                        {event.name}
-                      </p>
+                  {/* IMAGE */}
+                  <div
+                    className="h-44 bg-cover bg-center relative"
+                    style={{
+                      backgroundImage: `url(${event.image?.url})`,
+                    }}
+                  >
+                    {/* OVERLAY */}
+                    <div className="absolute inset-0 bg-black/30 flex items-end">
+                      <div className="p-4 w-full">
+                        <p className="text-lg font-bold text-white">
+                          {event.name}
+                        </p>
+                        <p className="text-sm text-white/80">
+                          ₹{event.price}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </Link>
+              </Link>
+            </SwiperSlide>
           ))}
-        </div>
+        </Swiper>
 
       </div>
     </section>
   );
 }
-        

@@ -23,7 +23,7 @@ const services: Service[] = [
 export default function BookingServicesSection() {
   return (
     <section className="bg-primary py-24">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-1 ms:px-6">
 
         {/* HEADING */}
         <h2 className="text-4xl md:text-5xl font-extrabold text-center text-primary-foreground mb-6 uppercase tracking-wide">

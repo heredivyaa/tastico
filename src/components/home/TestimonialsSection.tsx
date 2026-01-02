@@ -45,7 +45,7 @@ export default function TestimonialsSection() {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="max-w-7xl mx-auto px-6 space-y-12">
+      <div className="max-w-7xl mx-auto px-1 sm:px-6 space-y-12">
 
         {/* ================= HEADING ================= */}
         <div className="text-center space-y-3">

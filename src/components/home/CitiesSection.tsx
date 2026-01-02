@@ -37,7 +37,7 @@ export default function CitiesSection() {
 
   return (
     <section className="bg-primary py-24">
-      <div className="max-w-7xl mx-auto px-6 space-y-12">
+      <div className="max-w-7xl mx-auto px-1 ms:px-6 space-y-12">
 
         {/* HEADING */}
         <div className="text-center space-y-4">

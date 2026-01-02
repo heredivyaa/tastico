@@ -79,7 +79,7 @@ export default function StaffSlidersSection() {
 
   return (
     <section className="bg-primary py-24">
-      <div className="max-w-7xl mx-auto px-6 space-y-24">
+      <div className="max-w-7xl mx-auto px-1 sm:px-6 space-y-24">
 
         {/* 1️⃣ Chefs & Cooks */}
         <StaffRowSlider
