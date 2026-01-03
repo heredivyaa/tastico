@@ -59,6 +59,9 @@ export default function LoginPage() {
         err?.message ||
         "Login failed"
       );
+      toast.error(err?.response?.data?.message ||
+        err?.message ||
+        "Login failed")
     }
   };
 

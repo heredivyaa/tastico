@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, User } from "lucide-react";
+import { Menu, User, Bell } from "lucide-react";
 import {
   Avatar,
   AvatarFallback,
@@ -16,10 +16,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu";
+
 import LogoutButton from "./LogoutButton";
+import { useUnreadNotificationCount } from "@/hooks/notifications/useUnreadNotificationCount";
 
 // ------------------------------------------------------
-// TYPES (MATCHES YOUR USER MODEL)
+// TYPES
 // ------------------------------------------------------
 export interface RoleLink {
   name: string;
@@ -31,8 +33,6 @@ export interface MobileNavbarProps {
     id: string;
     name: string;
     role: string;
-
-    // ✔ Correct profile image field
     userImage?: {
       url: string | null;
     } | null;
@@ -43,33 +43,33 @@ export interface MobileNavbarProps {
 }
 
 // ------------------------------------------------------
-// HELPER FOR INITIALS
+// HELPER
 // ------------------------------------------------------
 function getInitials(name: string) {
   if (!name) return "??";
   const parts = name.split(" ").filter(Boolean);
-
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
 // ------------------------------------------------------
-// MOBILE NAVBAR COMPONENT
+// COMPONENT
 // ------------------------------------------------------
-export default function MobileNavbar({ user, roleLinks, publicLinks }: MobileNavbarProps) {
-  
-  // ✔ FINAL FIX: ONLY TAKE IMAGE FROM user.userImage
+export default function MobileNavbar({
+  user,
+  roleLinks,
+  publicLinks,
+}: MobileNavbarProps) {
   const avatarUrl = user?.userImage?.url ?? null;
+  const { data: count = 0 } = useUnreadNotificationCount();
 
   return (
     <div className="md:hidden">
       <DropdownMenu>
+        {/* TRIGGER */}
         <DropdownMenuTrigger asChild>
-          <button className="flex items-center">
+          <button className="relative">
             <Avatar className="h-10 w-10 bg-gray-200">
-
-              {/* LOGGED IN - SHOW USER IMAGE OR INITIALS */}
               {user ? (
                 avatarUrl ? (
                   <AvatarImage src={avatarUrl} alt={user.name} />
@@ -77,21 +77,38 @@ export default function MobileNavbar({ user, roleLinks, publicLinks }: MobileNav
                   <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
                 )
               ) : (
-                /* NOT LOGGED IN - MENU ICON */
                 <AvatarFallback className="bg-[#800020] text-white flex items-center justify-center">
                   <Menu className="h-5 w-5" />
                 </AvatarFallback>
               )}
-
             </Avatar>
+
+            {/* 🔔 BADGE */}
+            {user && count > 0 && (
+              <span
+                className="
+                  absolute -top-1 -right-1
+                  min-w-[18px] h-[18px]
+                  px-1
+                  flex items-center justify-center
+                  text-[11px] font-bold
+                  text-white
+                  bg-red-600
+                  rounded-full
+                "
+              >
+                {count > 9 ? "9+" : count}
+              </span>
+            )}
           </button>
         </DropdownMenuTrigger>
 
+        {/* CONTENT */}
         <DropdownMenuContent
           align="end"
           className="w-56 mr-3 border shadow-lg rounded-xl bg-white/60 backdrop-blur-md"
         >
-          {/* HEADER */}  
+          {/* HEADER */}
           <DropdownMenuLabel className="font-bold">
             {user ? `Hi, ${user.name}` : "Welcome to TASTICO"}
           </DropdownMenuLabel>
@@ -101,6 +118,31 @@ export default function MobileNavbar({ user, roleLinks, publicLinks }: MobileNav
           )}
 
           <DropdownMenuSeparator />
+
+          {/* NOTIFICATIONS */}
+          {user && (
+            <>
+              <DropdownMenuItem asChild>
+                <Link
+                  href={`/${user.role.toLowerCase()}/notifications`}
+                  className="flex items-center justify-between w-full"
+                >
+                  <div className="flex items-center">
+                    <Bell className="mr-2 h-4 w-4 opacity-70" />
+                    Notifications
+                  </div>
+
+                  {count > 0 && (
+                    <span className="min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[11px] font-bold text-white bg-red-600 rounded-full">
+                      {count > 9 ? "9+" : count}
+                    </span>
+                  )}
+                </Link>
+              </DropdownMenuItem>
+
+              <DropdownMenuSeparator />
+            </>
+          )}
 
           {/* HOME */}
           <DropdownMenuItem asChild>
@@ -126,16 +168,9 @@ export default function MobileNavbar({ user, roleLinks, publicLinks }: MobileNav
             </DropdownMenuItem>
           ))}
 
-          <DropdownMenuItem asChild>
-            <Link href="/about" className="flex items-center">
-              <User className="mr-2 h-4 w-4 opacity-70" />
-              Contact Us
-            </Link>
-          </DropdownMenuItem>
-
           <DropdownMenuSeparator />
 
-          {/* ROLE-BASED LINKS */}
+          {/* ROLE LINKS */}
           {user && (
             <>
               <DropdownMenuLabel className="text-xs text-gray-500">
@@ -155,7 +190,7 @@ export default function MobileNavbar({ user, roleLinks, publicLinks }: MobileNav
             </>
           )}
 
-          {/* LOGIN OR LOGOUT */}
+          {/* LOGIN / LOGOUT */}
           {!user ? (
             <DropdownMenuItem asChild>
               <Link
