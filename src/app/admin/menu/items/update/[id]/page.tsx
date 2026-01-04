@@ -1,18 +1,29 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
-import { menuService } from "@/services/menu.service";
+import { useParams, useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import GoToBackButton from "@/components/shared/GoToBackButton";
+import { X } from "lucide-react";
+import { toast } from "react-toastify";
+
+import {
+  useMenuItem,
+  useMenuCategories,
+  useMenuCuisines,
+  useUpdateMenuItem,
+} from "@/hooks/admin/menu/useMenuItem";
 
 export default function EditMenuItemPage() {
-  const { id }: any = useParams();
+  const { id } = useParams<{ id: string }>();
+  const router = useRouter();
 
-  const [loading, setLoading] = useState(true);
-  const [categories, setCategories] = useState<any[]>([]);
-  const [cuisines, setCuisines] = useState<any[]>([]);
+  const { data: item, isLoading, isError } = useMenuItem(id);
+  const { data: categories = [] } = useMenuCategories();
+  const { data: cuisines = [] } = useMenuCuisines();
+  const updateMutation = useUpdateMenuItem();
 
   const [form, setForm] = useState({
     name: "",
@@ -21,158 +32,196 @@ export default function EditMenuItemPage() {
     description: "",
     categoryId: "",
     cuisineId: "",
-    image: "",
+    image: null as string | null,
   });
 
-  // -----------------------------
-  // LOAD MENU ITEM + CATEGORY/CUISINE LIST
-  // -----------------------------
+  /* ---------------- SET FORM ---------------- */
   useEffect(() => {
-    async function loadData() {
-      try {
-        setLoading(true);
-
-        const itemRes = await menuService.get(id);
-        const categoryRes = await menuService.getCategories();
-        const cuisineRes = await menuService.getCuisines();
-
-        const item = itemRes.data.item;
-
-        setForm({
-          name: item.name,
-          price: item.price,
-          weight: item.weight,
-          description: item.description || "",
-          categoryId: item.categoryId,
-          cuisineId: item.cuisineId,
-          image: item.image?.url || "",
-        });
-
-        setCategories(categoryRes.data.categories);
-        setCuisines(cuisineRes.data.cuisines);
-      } finally {
-        setLoading(false);
-      }
+    if (item) {
+      setForm({
+        name: item.name,
+        price: item.price,
+        weight: item.weight ?? "",
+        description: item.description || "",
+        categoryId: item.categoryId,
+        cuisineId: item.cuisineId,
+        image: item.image?.url || null,
+      });
     }
+  }, [item]);
 
-    loadData();
-  }, [id]);
-
-  // -----------------------------
-  // IMAGE FILE → BASE64
-  // -----------------------------
-  async function handleImageChange(e: any) {
+  /* ---------------- IMAGE ---------------- */
+  function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error("Image must be less than 2MB");
+      return;
+    }
+
     const reader = new FileReader();
     reader.onloadend = () =>
-      setForm((prev) => ({ ...prev, image: reader.result as string }));
+      setForm((prev) => ({
+        ...prev,
+        image: reader.result as string,
+      }));
     reader.readAsDataURL(file);
   }
 
-  // -----------------------------
-  // SUBMIT UPDATE
-  // -----------------------------
-  async function handleUpdate() {
-    await menuService.update(id, form);
-    alert("Menu item updated!");
+  /* ---------------- UPDATE ---------------- */
+  function handleUpdate() {
+    if (!form.name || !form.price || !form.categoryId || !form.cuisineId) {
+      toast.error("Please fill all required fields");
+      return;
+    }
+
+    updateMutation.mutate(
+      {
+        id,
+        data: {
+          ...form,
+          price: Number(form.price),
+          weight: form.weight === "" ? null : Number(form.weight),
+        },
+      },
+      {
+        onSuccess: () => {
+          toast.success("Menu item updated successfully");
+          router.back();
+        },
+        onError: () => {
+          toast.error("Failed to update menu item");
+        },
+      }
+    );
   }
 
-  if (loading) return <div className="p-6">Loading...</div>;
+  /* ---------------- STATES ---------------- */
+  if (isLoading) return <div className="p-6">Loading...</div>;
+  if (isError){
+    console.log(isError)
+    return (
+      <div className="p-6 text-red-500">
+        Failed to load menu item
+      </div>
+    );
+  }
 
   return (
-    <div className="p-6 max-w-2xl">
-      <h2 className="text-xl font-semibold mb-6">Edit Menu Item</h2>
+    <div className="p-4 sm:p-6 max-w-2xl mx-auto bg-white rounded-2xl shadow space-y-4">
+      <GoToBackButton />
 
-      {/* Name */}
-      <div className="mb-4">
-        <label className="text-sm font-medium">Name</label>
-        <Input
-          value={form.name}
-          onChange={(e) => setForm({ ...form, name: e.target.value })}
-        />
-      </div>
+      <h2 className="text-lg sm:text-xl font-semibold">
+        Edit Menu Item
+      </h2>
 
-      {/* Price */}
-      <div className="mb-4">
-        <label className="text-sm font-medium">Price</label>
+      {/* NAME */}
+      <Input
+        placeholder="Name *"
+        value={form.name}
+        onChange={(e) =>
+          setForm((prev) => ({ ...prev, name: e.target.value }))
+        }
+      />
+
+      {/* PRICE + WEIGHT */}
+      <div className="grid grid-cols-2 gap-4">
         <Input
           type="number"
+          placeholder="Price *"
           value={form.price}
-          onChange={(e) => setForm({ ...form, price: e.target.value })}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, price: e.target.value }))
+          }
         />
-      </div>
-
-      {/* Weight */}
-      <div className="mb-4">
-        <label className="text-sm font-medium">Weight (grams)</label>
         <Input
           type="number"
+          placeholder="Weight (grams)"
           value={form.weight}
-          onChange={(e) => setForm({ ...form, weight: e.target.value })}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, weight: e.target.value }))
+          }
         />
       </div>
 
-      {/* Description */}
-      <div className="mb-4">
-        <label className="text-sm font-medium">Description</label>
-        <Textarea
-          className="min-h-[80px]"
-          value={form.description}
-          onChange={(e) => setForm({ ...form, description: e.target.value })}
-        />
-      </div>
+      {/* DESCRIPTION */}
+      <Textarea
+        placeholder="Description"
+        value={form.description}
+        onChange={(e) =>
+          setForm((prev) => ({
+            ...prev,
+            description: e.target.value,
+          }))
+        }
+      />
 
-      {/* Category */}
-      <div className="mb-4">
-        <label className="text-sm font-medium">Category</label>
-        <select
-          className="border rounded p-2 w-full"
-          value={form.categoryId}
-          onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
-        >
-          <option value="">Select Category</option>
-          {categories.map((cat: any) => (
-            <option key={cat.id} value={cat.id}>
-              {cat.name}
-            </option>
-          ))}
-        </select>
-      </div>
+      {/* CATEGORY */}
+      <select
+        className="border rounded p-2 w-full"
+        value={form.categoryId}
+        onChange={(e) =>
+          setForm((prev) => ({
+            ...prev,
+            categoryId: e.target.value,
+          }))
+        }
+      >
+        <option value="">Select Category *</option>
+        {categories.map((cat: any) => (
+          <option key={cat.id} value={cat.id}>
+            {cat.name}
+          </option>
+        ))}
+      </select>
 
-      {/* Cuisine */}
-      <div className="mb-4">
-        <label className="text-sm font-medium">Cuisine</label>
-        <select
-          className="border rounded p-2 w-full"
-          value={form.cuisineId}
-          onChange={(e) => setForm({ ...form, cuisineId: e.target.value })}
-        >
-          <option value="">Select Cuisine</option>
-          {cuisines.map((cui: any) => (
-            <option key={cui.id} value={cui.id}>
-              {cui.name}
-            </option>
-          ))}
-        </select>
-      </div>
+      {/* CUISINE */}
+      <select
+        className="border rounded p-2 w-full"
+        value={form.cuisineId}
+        onChange={(e) =>
+          setForm((prev) => ({
+            ...prev,
+            cuisineId: e.target.value,
+          }))
+        }
+      >
+        <option value="">Select Cuisine *</option>
+        {cuisines.map((cui: any) => (
+          <option key={cui.id} value={cui.id}>
+            {cui.name}
+          </option>
+        ))}
+      </select>
 
-      {/* Image Upload */}
-      <div className="mb-4">
-        <label className="text-sm font-medium">Image</label>
-        <Input type="file" accept="image/*" onChange={handleImageChange} />
+      {/* IMAGE */}
+      <Input type="file" accept="image/*" onChange={handleImageChange} />
 
-        {form.image && (
+      {form.image && (
+        <div className="relative w-full max-w-xs">
           <img
             src={form.image}
-            className="w-32 h-24 object-cover rounded border mt-3"
+            className="w-full h-40 object-cover rounded-lg border"
           />
-        )}
-      </div>
+          <button
+            onClick={() =>
+              setForm((prev) => ({ ...prev, image: null }))
+            }
+            className="absolute top-2 right-2 bg-black/70 text-white rounded-full p-1"
+          >
+            <X size={14} />
+          </button>
+        </div>
+      )}
 
-      <Button onClick={handleUpdate} className="mt-4">
-        Update Item
+      {/* ACTION */}
+      <Button
+        onClick={handleUpdate}
+        disabled={updateMutation.isPending}
+        className="w-full"
+      >
+        {updateMutation.isPending ? "Updating..." : "Update Item"}
       </Button>
     </div>
   );

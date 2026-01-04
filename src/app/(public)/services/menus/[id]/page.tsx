@@ -1,37 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
-import axios from "axios";
 import { FaWeightScale } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
+import { useMenuDetail } from "@/hooks/services/menu/useMenuDetail";
+
 
 export default function MenuDetailPage() {
-  const params = useParams<{ id: string }>();
-  const id = params?.id;
+  const { id } = useParams<{ id: string }>();
 
-  const [menu, setMenu] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const {
+    data: menu,
+    isLoading,
+    isError,
+  } = useMenuDetail(id);
 
-  useEffect(() => {
-    if (!id) return;
-
-    async function loadMenu() {
-      try {
-        const res = await axios.get(`/api/services/menus/${id}`);
-        setMenu(res.data);
-      } catch (err) {
-        console.error("Menu load error", err);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadMenu();
-  }, [id]);
-
-  if (loading) {
+  /* ---------------- LOADING ---------------- */
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-primary flex items-center justify-center">
         <p className="text-primary-foreground/80 text-lg">
@@ -41,7 +27,8 @@ export default function MenuDetailPage() {
     );
   }
 
-  if (!menu) {
+  /* ---------------- ERROR ---------------- */
+  if (isError || !menu) {
     return (
       <div className="min-h-screen bg-primary flex items-center justify-center">
         <p className="text-primary-foreground/80 text-lg">
@@ -80,6 +67,7 @@ export default function MenuDetailPage() {
             <p className="text-xl font-semibold text-primary">
               ₹{menu.price}
             </p>
+
             {menu.weight && (
               <p className="flex items-center gap-2 text-muted-foreground font-medium">
                 <FaWeightScale />

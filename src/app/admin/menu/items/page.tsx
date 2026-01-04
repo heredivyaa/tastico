@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMenus } from "@/hooks/menu";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import GoToBackButton from "@/components/shared/GoToBackButton";
 
 export default function MenuItemList() {
   const { data, isLoading ,isError} = useMenus();
@@ -30,9 +31,10 @@ export default function MenuItemList() {
   }
 
   return (
-    <div className="p-2 sm:mx-4">
+    <div className="space-y-4">
+      <GoToBackButton/>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-semibold">Menu Items</h2>
+        <h2 className="text-2xl font-semibold text-white">Menu Items</h2>
 
         <Link
           href="/admin/menu/items/add"
@@ -56,8 +58,8 @@ export default function MenuItemList() {
 
         <tbody>
           {items.map((item: any) => (
-            <tr key={item.id} className="bg-amber-100">
-              <td className="p-2 flex items-center justify-center border border-black">
+            <tr key={item.id} className="bg-white">
+              <td className="p-2 flex items-center justify-center border ">
                 {item.image?.url ? (
                   <img
                     src={item.image.url}

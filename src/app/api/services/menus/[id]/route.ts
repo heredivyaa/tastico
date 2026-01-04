@@ -3,35 +3,63 @@ import prisma from "@/lib/prisma";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function GET(
-  _: Request,
+  _req: Request,
   context: any
 ) {
   try {
-    const {id}=await context.params;
+    const { id } =await context.params;
 
+    // ---------------- FETCH MENU ITEM ----------------
     const menu = await prisma.menuItem.findUnique({
-      where: { id: id },
+      where: { id },
       select: {
         id: true,
         name: true,
-        weight:true,
+        weight: true,
         description: true,
         price: true,
-        image: { select: { url: true } },
-        category: { select: { name: true } },
-        cuisine: { select: { name: true } },
+        image: {
+          select: { url: true },
+        },
+        category: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+        cuisine: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+        categoryId: true,
+        cuisineId: true,
       },
     });
 
+    // ---------------- NOT FOUND ----------------
     if (!menu) {
       return NextResponse.json(
-        { error: "Menu not found" },
+        {
+          success: false,
+          message: "Menu item not found",
+        },
         { status: 404 }
       );
     }
 
-    return NextResponse.json(menu);
+    // ---------------- SUCCESS ----------------
+    return NextResponse.json(
+      {
+        success: true,
+        data: {
+          item: menu,
+        },
+      },
+      { status: 200 }
+    );
   } catch (error) {
-   return handlePrismaError(error,'Error Service menu get by route');
+    return handlePrismaError(error, "Get Menu Item By ID");
   }
 }

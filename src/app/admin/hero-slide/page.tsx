@@ -32,7 +32,7 @@ export default function HeroSlideAdminPage() {
         Failed to load hero slides
       </p>
     );
-  }
+  } 
 
   return (
     <div className="space-y-6 sm:mx-20  p-4 rounded-xl ">

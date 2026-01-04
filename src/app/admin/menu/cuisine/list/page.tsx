@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 
 import { useCuisineList } from "@/hooks/admin/menu/useCuisineList";
+import GoToBackButton from "@/components/shared/GoToBackButton";
 
 export default function CuisineListPage() {
   const {
@@ -32,8 +33,9 @@ export default function CuisineListPage() {
   }
 
   return (
-    <div className="p-6">
-      <h2 className="text-xl font-semibold mb-4">
+    <div >
+      <GoToBackButton/>
+      <h2 className="text-xl font-semibold mb-4 text-white">
         Cuisines
       </h2>
 
@@ -46,7 +48,7 @@ export default function CuisineListPage() {
         </Link>
       </div>
 
-      <table className="w-full border bg-orange-200">
+      <table className="w-full border rounded-md bg-white">
         <thead className="bg-gray-100">
           <tr>
             <th className="p-2 border">Image</th>

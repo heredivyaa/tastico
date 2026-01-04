@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams, useRouter } from "next/navigation";
 
-import { menuService } from "@/services/menu.service";
-import axios from "axios";
+import { useMenus } from "@/hooks/services/menu/useMenus";
+import { useMenuCategories, useMenuCuisines } from "@/hooks/services/menu/useMenuFilters";
+import GoToBackButton from "@/components/shared/GoToBackButton";
+import { Spinner } from "@/components/ui/spinner";
+
+
 
 export default function MenusClient() {
   const router = useRouter();
@@ -15,55 +18,19 @@ export default function MenusClient() {
   const categoryId = searchParams.get("categoryId") ?? "";
   const cuisineId = searchParams.get("cuisineId") ?? "";
 
-  const [menus, setMenus] = useState<any[]>([]);
-  const [categories, setCategories] = useState<any[]>([]);
-  const [cuisines, setCuisines] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  /* ---------------- QUERIES ---------------- */
 
-  // ---------------- LOAD FILTER DATA ----------------
-  useEffect(() => {
-    async function loadFilters() {
-      try {
-        const [catRes, cuiRes] = await Promise.all([
-          menuService.getCategories(),
-          menuService.getCuisines(),
-        ]);
+  const { data: categories = [] } = useMenuCategories();
+  const { data: cuisines = [] } = useMenuCuisines();
+  console.log(categories, cuisines)
 
-        setCategories(catRes?.data.categories ?? []);
-        setCuisines(cuiRes?.data.cuisines ?? []);
-      } catch (err) {
-        console.error("Filter load error", err);
-      }
-    }
+  const {
+    data: menus = [],
+    isLoading,
+  } = useMenus({ categoryId, cuisineId });
 
-    loadFilters();
-  }, []);
+  /* ---------------- UPDATE QUERY PARAMS ---------------- */
 
-  // ---------------- LOAD MENUS ----------------
-  useEffect(() => {
-    async function loadMenus() {
-      try {
-        setLoading(true);
-
-        const res = await axios.get("/api/services/menus/list", {
-          params: {
-            categoryId: categoryId || undefined,
-            cuisineId: cuisineId || undefined,
-          },
-        });
-
-        setMenus(res.data.menus ?? []);
-      } catch (err) {
-        console.error("Menu list error", err);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadMenus();
-  }, [categoryId, cuisineId]);
-
-  // ---------------- UPDATE QUERY PARAMS ----------------
   function updateFilter(key: string, value: string) {
     const params = new URLSearchParams(searchParams.toString());
 
@@ -74,46 +41,57 @@ export default function MenusClient() {
     });
   }
 
-  if (loading) return <p className="p-6">Loading...</p>;
+  if (isLoading) {
+    return <div className="pt-32"><Spinner size={50}/></div>
+  }
 
   return (
-    <div className="max-w-7xl mx-auto p-6 space-y-8 bg-amber-50">
+    <div className="max-w-7xl mx-auto p-2 space-y-4">
+      <GoToBackButton/>
       {/* FILTER BAR */}
-      <div className="grid md:grid-cols-2 gap-4">
-        <select
-          className="border p-2 rounded"
-          value={categoryId}
-          onChange={(e) => updateFilter("categoryId", e.target.value)}
-        >
-          <option value="">All Categories</option>
-          {categories.map((c: any) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
-          ))}
-        </select>
+      <div className="grid md:grid-cols-2 gap-4 flex">
+        <div>
+          <select
+            className="border p-2 rounded"
+            value={categoryId}
+            onChange={(e) =>
+              updateFilter("categoryId", e.target.value)
+            }
+          >
+            <option value="">All Categories</option>
+            {categories.map((c: any) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </div>
 
-        <select
-          className="border p-2 rounded"
-          value={cuisineId}
-          onChange={(e) => updateFilter("cuisineId", e.target.value)}
-        >
-          <option value="">All Cuisines</option>
-          {cuisines.map((c: any) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
-          ))}
-        </select>
+        <div>
+          <select
+            className="border p-2 rounded"
+            value={cuisineId}
+            onChange={(e) =>
+              updateFilter("cuisineId", e.target.value)
+            }
+          >
+            <option value="">All Cuisines</option>
+            {cuisines.map((c: any) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {/* MENU GRID */}
-      <div className="grid md:grid-cols-4 gap-6">
-        {menus.map((m) => (
+      <div className="grid md:grid-cols-4 gap-2">
+        {menus.map((m: any) => (
           <Link
             key={m.id}
             href={`/services/menus/${m.id}`}
-            className="border rounded-xl p-4 hover:shadow"
+            className="border rounded-xl p-4 hover:shadow transition bg-white"
           >
             <Image
               src={m.image?.url || "/placeholder.png"}

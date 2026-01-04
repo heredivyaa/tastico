@@ -1,8 +1,9 @@
 "use client";
 
-import Sidebar from "@/components/admin/Sidebar";
-import Topbar from "@/components/admin/Topbar";
-import { useSidebar } from "@/components/admin/SidebarContext";
+import MobileBottomBar from "@/components/admin/MobileBottomBar";
+import Topbar from "./Topbar";
+import Sidebar from "./Sidebar";
+import { useSidebar } from "./SidebarContext";
 
 export default function AdminShell({
   children,
@@ -15,16 +16,23 @@ export default function AdminShell({
     <div className="flex min-h-screen">
       <Sidebar />
 
-      {/* ✅ MAIN CONTENT SYNC */}
       <div
         className={`
           flex flex-col flex-1
           transition-all duration-300
-          ${collapsed ? "ml-16" : "ml-64"}
+          ml-0
+          ${collapsed ? "md:ml-16" : "md:ml-64"}
         `}
       >
         <Topbar />
-        <main className="p-4">{children}</main>
+
+        {/* MAIN CONTENT */}
+        <main className="p-4 pb-20 md:pb-4">
+          {children}
+        </main>
+
+        {/* MOBILE NAV */}
+        <MobileBottomBar />
       </div>
     </div>
   );

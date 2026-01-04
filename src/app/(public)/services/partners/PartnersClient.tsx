@@ -1,13 +1,12 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
 import { useSearchParams, useRouter } from "next/navigation";
 
 import { useCities } from "@/hooks/useCities";
 import { usePartners } from "@/hooks/services/partner/usePartners";
 import { City } from "@/types/city";
 import { Spinner } from "@/components/ui/spinner";
+import PartnerCard from "@/components/services/PartnerCard";
 
 export default function PartnersClient() {
   const router = useRouter();
@@ -42,11 +41,11 @@ export default function PartnersClient() {
   }
 
   return (
-    <section className="bg-primary py-24">
-      <div className="max-w-7xl mx-auto px-6 space-y-12">
+    <section className="bg-primary pt-4">
+      <div className="max-w-7xl mx-auto px-6 space-y-4">
 
         {/* ================= HEADER ================= */}
-        <div className="bg-card border border-white/20 rounded-2xl p-6 flex flex-col sm:flex-row justify-between items-center gap-4 shadow-lg">
+        <div className="bg-card border border-white/20 rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-center gap-4 shadow-lg">
           <h1 className="text-2xl font-bold text-card-foreground">
             Available Staff
           </h1>
@@ -76,38 +75,9 @@ export default function PartnersClient() {
         </div>
 
         {/* ================= GRID ================= */}
-        <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {partners.map((p: any) => (
-            <Link
-              key={p.id}
-              href={`/services/partners/${p.id}`}
-              className="
-                bg-card text-card-foreground
-                rounded-2xl p-6
-                border border-white/20
-                text-center
-                transition-all
-                hover:-translate-y-1
-                hover:shadow-2xl
-              "
-            >
-              <Image
-                src={p.user?.userImage?.url || "/placeholder.png"}
-                alt={p.user?.name || "Staff"}
-                width={90}
-                height={90}
-                unoptimized
-                className="rounded-full mx-auto object-cover border-4 border-primary"
-              />
-
-              <h3 className="mt-3 font-semibold">
-                {p.user?.name}
-              </h3>
-
-              <p className="text-sm text-muted-foreground">
-                {p.yearsOfExperience || 0} yrs experience
-              </p>
-            </Link>
+            <PartnerCard key={p.id} partner={p} />
           ))}
         </div>
 

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { adminService } from "@/services/admin.service";
+import GoToBackButton from "@/components/shared/GoToBackButton";
 
 export default function PendingPartnersPage() {
   const [partners, setPartners] = useState<any[]>([]);
@@ -29,6 +30,7 @@ export default function PendingPartnersPage() {
 
   return (
     <div className="p-6 space-y-4">
+      <GoToBackButton/>
       <h1 className="text-xl font-bold">Pending Partner Approvals</h1>
 
       {partners.length === 0 ? (

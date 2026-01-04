@@ -11,12 +11,14 @@ import {
   SelectItem,
   SelectContent,
 } from "@/components/ui/select";
+import { X } from "lucide-react";
 
 import {
   useCuisines,
   useCategories,
   useAddMenu,
 } from "@/hooks/menu";
+import GoToBackButton from "@/components/shared/GoToBackButton";
 
 /* ================= TYPES ================= */
 
@@ -27,13 +29,14 @@ interface MenuForm {
   weight: number | "";
   cuisineId: string;
   categoryId: string;
-  image: string;
+  image: string | null;
 }
 
 /* ================= PAGE ================= */
 
 export default function AddMenuItemPage() {
-  const router = useRouter(); // ✅ added
+  const router = useRouter();
+
   const { data: cuisineData, isLoading: cuisineLoading } = useCuisines();
   const { data: categoryData, isLoading: categoryLoading } = useCategories();
   const addMenuMutation = useAddMenu();
@@ -48,25 +51,31 @@ export default function AddMenuItemPage() {
     weight: "",
     cuisineId: "",
     categoryId: "",
-    image: "",
+    image: null,
   });
 
   /* ================= IMAGE ================= */
 
-  const handleImage = (e: React.ChangeEvent<HTMLInputElement>) => {
+  function handleImage(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    if (file.size > 2 * 1024 * 1024) {
+      alert("Image must be less than 2MB");
+      return;
+    }
+
     const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result;
-      if (typeof result !== "string") return;
-
-      setForm((prev) => ({ ...prev, image: result }));
+    reader.onloadend = () => {
+      if (typeof reader.result === "string") {
+        setForm((prev) => ({
+          ...prev,
+          image: reader.result as string,
+        }));
+      }
     };
-
     reader.readAsDataURL(file);
-  };
+  }
 
   /* ================= SUBMIT ================= */
 
@@ -83,7 +92,7 @@ export default function AddMenuItemPage() {
     });
 
     alert("Menu item added successfully!");
-    router.back(); // ⬅ go back after success
+    router.back();
   }
 
   if (cuisineLoading || categoryLoading) {
@@ -93,26 +102,18 @@ export default function AddMenuItemPage() {
   /* ================= UI ================= */
 
   return (
-    <div className="flex items-center justify-center px-4">
-      <div className="w-full max-w-xl bg-white rounded-2xl shadow-lg p-8 space-y-6">
-        
-        {/* HEADER */}
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-2xl font-bold">Add Menu Item</h2>
-            <p className="text-sm text-gray-500">
-              Fill the details to create a new menu item
-            </p>
-          </div>
+    <div className="flex justify-center">
+      <div className="w-full max-w-xl bg-white rounded-2xl shadow-lg p-6 space-y-4">
+        <GoToBackButton />
 
-          {/* GO BACK BUTTON */}
-          <Button
-            variant="outline"
-            onClick={() => router.back()}
-            className="whitespace-nowrap"
-          >
-            ← Go Back
-          </Button>
+        {/* HEADER */}
+        <div>
+          <h2 className="text-xl sm:text-2xl font-bold">
+            Add Menu Item
+          </h2>
+          <p className="text-sm text-gray-500">
+            Fill the details to create a new menu item
+          </p>
         </div>
 
         {/* FORM */}
@@ -141,7 +142,8 @@ export default function AddMenuItemPage() {
               onChange={(e) =>
                 setForm({
                   ...form,
-                  price: e.target.value === "" ? "" : Number(e.target.value),
+                  price:
+                    e.target.value === "" ? "" : Number(e.target.value),
                 })
               }
             />
@@ -153,7 +155,8 @@ export default function AddMenuItemPage() {
               onChange={(e) =>
                 setForm({
                   ...form,
-                  weight: e.target.value === "" ? "" : Number(e.target.value),
+                  weight:
+                    e.target.value === "" ? "" : Number(e.target.value),
                 })
               }
             />
@@ -200,12 +203,22 @@ export default function AddMenuItemPage() {
             <Input type="file" accept="image/*" onChange={handleImage} />
 
             {form.image && (
-              <div className="flex justify-center">
+              <div className="relative w-full max-w-xs">
                 <img
                   src={form.image}
                   alt="Preview"
-                  className="w-32 h-24 rounded-lg border object-cover"
+                  className="w-full h-40 object-cover rounded-lg border"
                 />
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setForm((prev) => ({ ...prev, image: null }))
+                  }
+                  className="absolute top-2 right-2 bg-black/70 text-white rounded-full p-1 hover:bg-black"
+                >
+                  <X size={14} />
+                </button>
               </div>
             )}
           </div>

@@ -4,12 +4,15 @@ import { useState } from "react";
 import { cuisineService } from "@/services/cuisine.service";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { X } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function AddCuisinePage() {
+  const router=useRouter();
   const [name, setName] = useState("");
-  const [image, setImage] = useState("");
+  const [image, setImage] = useState<string | null>(null);
 
-  async function handleImage(e: any) {
+  function handleImage(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -19,26 +22,67 @@ export default function AddCuisinePage() {
   }
 
   async function handleSubmit() {
+    if (!name || !image) {
+      alert("Please provide name and image");
+      return;
+    }
+
     await cuisineService.add({ name, image });
     alert("Cuisine added!");
+    setName("");
+    setImage(null);
   }
 
   return (
-    <div className="p-6 max-w-lg">
-      <h2 className="text-xl font-semibold mb-4">Add Cuisine</h2>
+    <div className="p-4 sm:p-6 max-w-lg mx-auto bg-white rounded-2xl shadow space-y-4">
+      <button
+        onClick={() => router.back()}
+        className="text-sm text-gray-600 hover:underline"
+      >
+        ← Go Back
+      </button>
+      <h2 className="text-lg sm:text-xl font-semibold">
+        Add Cuisine
+      </h2>
 
+      {/* NAME */}
       <Input
         placeholder="Cuisine Name"
-        className="mb-4"
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
 
-      <Input type="file" accept="image/*" className="mb-4" onChange={handleImage} />
+      {/* IMAGE UPLOAD */}
+      <Input
+        type="file"
+        accept="image/*"
+        onChange={handleImage}
+      />
 
-      {image && <img src={image} className="w-28 h-20 rounded border mb-4" />}
+      {/* IMAGE PREVIEW */}
+      {image && (
+        <div className="relative w-full max-w-xs">
+          <img
+            src={image}
+            alt="Cuisine Preview"
+            className="w-full h-40 object-cover rounded-lg border"
+          />
 
-      <Button onClick={handleSubmit}>Create Cuisine</Button>
+          {/* REMOVE IMAGE */}
+          <button
+            type="button"
+            onClick={() => setImage(null)}
+            className="absolute top-2 right-2 bg-black/70 text-white rounded-full p-1 hover:bg-black"
+          >
+            <X size={14} />
+          </button>
+        </div>
+      )}
+
+      {/* ACTION */}
+      <Button className="w-full sm:w-auto" onClick={handleSubmit}>
+        Create Cuisine
+      </Button>
     </div>
   );
 }

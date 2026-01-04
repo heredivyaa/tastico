@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 
 import { useServicesOverview } from "@/hooks/services/useServicesOverview";
 import { Spinner } from "@/components/ui/spinner";
+import PartnerCard from "@/components/services/PartnerCard";
 
 export default function ServicesOverviewPage() {
   const { data, isLoading, isError } = useServicesOverview();
@@ -86,32 +87,12 @@ export default function ServicesOverviewPage() {
             </Link>
           </div>
 
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
-            {partners.map((p) => (
-              <Link key={p.id} href={`/services/partners/${p.id}`}>
-                <Card className="hover:shadow-xl transition hover:-translate-y-1">
-                  <CardContent className="p-6 text-center space-y-3">
-                    <Image
-                      src={p.user?.userImage?.url || "/placeholder.png"}
-                      alt={p.user?.name || "User"}
-                      width={80}
-                      height={80}
-                      className="rounded-full mx-auto object-cover h-auto"
-                    />
-
-
-                    <h3 className="font-semibold">
-                      {p.user?.name}
-                    </h3>
-
-                    <Badge variant="secondary">
-                      {p.yearsOfExperience || 0} yrs experience
-                    </Badge>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
+          {/* ================= GRID ================= */}
+                  <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    {partners.map((p: any) => (
+                      <PartnerCard key={p.id} partner={p} />
+                    ))}
+                  </div>
         </section>
 
         {/* ================= MENUS ================= */}

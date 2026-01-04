@@ -7,38 +7,36 @@ import { categoryService } from "@/services/category.service";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "react-toastify";
+import { X } from "lucide-react";
+import GoToBackButton from "@/components/shared/GoToBackButton";
 
 export default function AddCategoryPage() {
   const router = useRouter();
 
   const [name, setName] = useState("");
-  const [imageBase64, setImageBase64] = useState("");
+  const [imageBase64, setImageBase64] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  // -------------------
-  // IMAGE HANDLER
-  // -------------------
+  /* ---------------- IMAGE HANDLER ---------------- */
   function handleImage(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Optional size limit (2MB)
     if (file.size > 2 * 1024 * 1024) {
-      alert("Image size must be less than 2MB");
+      toast.error("Image size must be less than 2MB");
       return;
     }
 
     const reader = new FileReader();
-    reader.onloadend = () => setImageBase64(reader.result as string);
+    reader.onloadend = () =>
+      setImageBase64(reader.result as string);
     reader.readAsDataURL(file);
   }
 
-  // -------------------
-  // SUBMIT HANDLER
-  // -------------------
+  /* ---------------- SUBMIT ---------------- */
   async function handleSubmit() {
     if (!name.trim()) {
-      alert("Category name is required");
+      toast.error("Category name is required");
       return;
     }
 
@@ -47,12 +45,12 @@ export default function AddCategoryPage() {
 
       await categoryService.add({
         name: name.trim(),
-        image: imageBase64 || null,
+        image: imageBase64,
       });
 
       toast.success("Category added successfully");
-      router.back()
-    } catch (error: any) {
+      router.back();
+    } catch (error) {
       toast.error("Failed to add category");
     } finally {
       setLoading(false);
@@ -60,37 +58,54 @@ export default function AddCategoryPage() {
   }
 
   return (
-    <div className="p-6 max-w-lg bg-amber-100 sm:mx-20">
-      <h2 className="text-xl font-semibold mb-4">Add Category</h2>
+    <div className="p-4 sm:p-6 max-w-lg mx-auto bg-white rounded-2xl shadow space-y-4">
+      <GoToBackButton/>
+      <h2 className="text-lg sm:text-xl font-semibold">
+        Add Category
+      </h2>
 
+      {/* NAME */}
       <Input
         placeholder="Category Name"
-        className="mb-4"
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
 
+      {/* IMAGE INPUT */}
       <Input
         type="file"
-        className="mb-4"
         accept="image/*"
         onChange={handleImage}
       />
 
-      {/* ✅ Next.js Image Preview */}
+      {/* IMAGE PREVIEW */}
       {imageBase64 && (
-        <div className="mb-4">
+        <div className="relative w-full max-w-xs">
           <Image
             src={imageBase64}
-            alt="Category preview"
-            width={112}   // w-28
-            height={80}   // h-20
-            className="object-cover rounded border"
+            alt="Category Preview"
+            width={400}
+            height={200}
+            className="w-full h-40 object-cover rounded-lg border"
           />
+
+          {/* REMOVE IMAGE */}
+          <button
+            type="button"
+            onClick={() => setImageBase64(null)}
+            className="absolute top-2 right-2 bg-black/70 text-white rounded-full p-1 hover:bg-black"
+          >
+            <X size={14} />
+          </button>
         </div>
       )}
 
-      <Button onClick={handleSubmit} disabled={loading}>
+      {/* ACTION */}
+      <Button
+        className="w-full sm:w-auto"
+        onClick={handleSubmit}
+        disabled={loading}
+      >
         {loading ? "Creating..." : "Create Category"}
       </Button>
     </div>

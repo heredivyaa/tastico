@@ -13,7 +13,7 @@ export default async function AdminLayout({
   const user = await getUserFromToken();
 
   if (!user) redirect("/auth/login");
-  if (user.role !== "ADMIN") redirect("/auth/login");
+  if (user.role !== "ADMIN") redirect("/auth/login"); 
 
   return (
     <SidebarProvider>

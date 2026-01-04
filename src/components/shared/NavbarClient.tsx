@@ -32,12 +32,26 @@ export default function NavbarClient({
 
   if (!user) {
     return (
-      <Link
-        href="/auth/login"
-        className="px-5 py-2 bg-[#800020] text-white rounded-full"
-      >
-        Login / Register
-      </Link>
+      <div className="hidden md:flex items-center gap-4">
+        <div className="hidden md:flex items-center gap-6" >
+
+          {/* NAV LINKS */}
+          {roleLinks.map((link: any) => (
+            <Link key={link.name} href={link.href} className="font-medium">
+              {link.name}
+            </Link>
+          ))}
+
+        </div>
+        <div>
+          <Link
+            href="/auth/login"
+            className="px-5 py-2 bg-[#800020] text-white rounded-full"
+          >
+            Login / Register
+          </Link>
+        </div>
+      </div>
     );
   }
 

@@ -8,6 +8,6 @@ export function useUnreadNotificationCount() {
       const res = await api.get("/notifications/unread-count");
       return res.data.count;
     },
-    refetchInterval: 30000,
+    refetchInterval: 60000,
   });
 }

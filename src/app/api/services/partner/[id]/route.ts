@@ -3,23 +3,27 @@ import prisma from "@/lib/prisma";
 
 export async function GET(
   _: Request,
-  context: any 
+  context: any
 ) {
   try {
 
-    const {id}=await context.params;
-    console.log('id: - ',id);
+    const { id } = await context.params;
+    console.log('id: - ', id);
     const partner = await prisma.partnerProfile.findFirst({
       where: {
         id: id,
         isPartnerApproved: true,
       },
       select: {
+        // ---------------- BASIC PROFILE ----------------
         id: true,
         yearsOfExperience: true,
         expertise: true,
         serviceCategories: true,
+        isPartnerApproved: true,
+        createdAt: true,
 
+        // ---------------- USER ----------------
         user: {
           select: {
             name: true,
@@ -29,6 +33,25 @@ export async function GET(
           },
         },
 
+        // ---------------- ADDRESSES ----------------
+        addresses: {
+          select: {
+            type: true,
+            line1: true,
+            line2: true,
+            pinCode: true,
+            city: {
+              select: {
+                id: true,
+                name: true,
+                district: true,
+                state: true,
+              },
+            },
+          },
+        },
+
+        // ---------------- SKILLS ----------------
         skills: {
           select: {
             category: true,
@@ -36,14 +59,7 @@ export async function GET(
           },
         },
 
-        addresses: {
-          select: {
-            city: { 
-              select: { name: true },
-            },
-          },
-        },
-
+        // ---------------- RATINGS SUMMARY ----------------
         ratings: {
           select: {
             rating: true,
