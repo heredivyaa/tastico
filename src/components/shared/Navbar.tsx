@@ -20,6 +20,7 @@ export default async function Navbar() {
     { name: "Services", href: "/services" },
     { name: "Apply for Partner", href: "/user/apply-for-partner" },
     { name: "Dashboard", href: "/user/dashboard" },
+    { name: "Profile", href: "/user/dashboard/profile" },
     { name: "Contact Us", href: "/contact-us" },
   ];
 

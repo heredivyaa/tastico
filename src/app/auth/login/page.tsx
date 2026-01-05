@@ -42,7 +42,7 @@ export default function LoginPage() {
       const role = data.user.role;
       
       if (role === "CUSTOMER") {
-        router.push("/user/dashoard");
+        router.push("/user/dashboard/profile");
       } else if (role === "PARTNER") {
         router.push("/partner/dashboard");
       } else if (role === "ADMIN") {

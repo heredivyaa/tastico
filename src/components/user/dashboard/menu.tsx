@@ -4,9 +4,15 @@ import {
   ShoppingCart,
   User,
   Bell,
+  Salad,
 } from "lucide-react";
 
 export const dashboardMenu = [
+  {
+    label: "Services",
+    href: "/services",
+    icon: Salad,
+  },
   {
     label: "Dashboard",
     href: "/user/dashboard",
@@ -26,10 +32,5 @@ export const dashboardMenu = [
     label: "Notifications",
     href: "/user/dashboard/notifications",
     icon: Bell,
-  },
-  {
-    label: "Profile",
-    href: "/user/dashboard/profile",
-    icon: User,
   },
 ];
