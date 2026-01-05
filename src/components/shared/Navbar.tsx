@@ -18,6 +18,7 @@ export default async function Navbar() {
 
   const USER_LINKS = [
     { name: "Services", href: "/services" },
+    { name: "Apply for Partner", href: "/user/apply-for-partner" },
     { name: "Bookings", href: "/user/booking/my" },
     { name: "Profile", href: "/user/profile/index" },
     { name: "Dashboard", href: "/user/dashboard" },
@@ -41,7 +42,7 @@ export default async function Navbar() {
   if (role === "CUSTOMER") roleLinks = USER_LINKS;
   if (role === "PARTNER") roleLinks = PARTNER_LINKS;
   if (role === "ADMIN") roleLinks = ADMIN_LINKS;
-  else roleLinks=PUBLIC_LINKS;
+  
 
   return (
     <header className="sticky top-0 z-50 border-b bg-white/90 backdrop-blur-md">

@@ -17,10 +17,12 @@ import { useUnreadNotificationCount } from "@/hooks/notifications/useUnreadNotif
 export default function NavbarClient({
   user,
   roleLinks,
+  publicLinks
 }: any) {
   const { data: count = 0 } = useUnreadNotificationCount();
 
-  const userName = user?.name ?? "User";
+  let userName = user?.name ?? "User";
+  if(userName=='customer') userName='user';
   const profileImage = user?.userImage?.url ?? null;
 
   const getInitials = (name: string) => {
@@ -36,7 +38,7 @@ export default function NavbarClient({
         <div className="hidden md:flex items-center gap-6" >
 
           {/* NAV LINKS */}
-          {roleLinks.map((link: any) => (
+          {publicLinks.map((link: any) => (
             <Link key={link.name} href={link.href} className="font-medium">
               {link.name}
             </Link>
@@ -66,7 +68,7 @@ export default function NavbarClient({
       ))}
 
       {/* NOTIFICATIONS */}
-      <Link href={`/${user.role.toLowerCase()}/notifications`} className="relative">
+      <Link href={`/${user.role.toLowerCase()=='customer'?'user':user.role.toLowerCase()}/notifications`} className="relative">
         <Bell className="h-6 w-6" />
 
         {count > 0 && (
@@ -93,7 +95,7 @@ export default function NavbarClient({
           </button>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent align="end" className="bg-white">
+        <DropdownMenuContent align="end" className="border shadow-lg rounded-xl bg-white/60 backdrop-blur-md">
           <DropdownMenuLabel>Hi, {userName}</DropdownMenuLabel>
           <DropdownMenuSeparator />
 

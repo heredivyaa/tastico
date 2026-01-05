@@ -43,11 +43,11 @@ export const bottomMenu: MenuItem[] = [
     activeMatch: ["/admin/partner"],
   },
   {
-    id: "customers",
-    name: "Customers",
+    id: "users",
+    name: "Users",
     icon: Users,
-    href: "/admin/customers",
-    activeMatch: ["/admin/customers"],
+    href: "/admin/users",
+    activeMatch: ["/admin/users"],
   },
 
   // 👇 MORE (mobile menu)
