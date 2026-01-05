@@ -2,6 +2,7 @@
 
 import { useNotifications } from "@/hooks/notifications/useNotifications";
 import { Button } from "@/components/ui/button";
+import GoToBackButton from "./GoToBackButton";
 
 export default function NotificationsPage() {
     const { data, isLoading, markAllRead } = useNotifications();
@@ -9,7 +10,8 @@ export default function NotificationsPage() {
     if (isLoading) return <p className="p-6">Loading...</p>;
 
     return (
-        <div className="max-w-3xl mx-auto p-6 space-y-4 bg-white rounded-lg shadow">
+        <div className="max-w-3xl mx-auto mt-4 p-6 space-y-4 bg-white rounded-lg shadow">
+            <GoToBackButton/>
             <div className="flex justify-between items-center">
                 <h1 className="text-xl font-bold">Notifications</h1>
                 <Button

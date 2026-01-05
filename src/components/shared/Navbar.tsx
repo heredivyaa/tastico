@@ -19,8 +19,6 @@ export default async function Navbar() {
   const USER_LINKS = [
     { name: "Services", href: "/services" },
     { name: "Apply for Partner", href: "/user/apply-for-partner" },
-    { name: "Bookings", href: "/user/booking/my" },
-    { name: "Profile", href: "/user/profile/index" },
     { name: "Dashboard", href: "/user/dashboard" },
     { name: "Contact Us", href: "/contact-us" },
   ];
