@@ -6,9 +6,37 @@ import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/autoplay";
 
-import { CityCard } from "@/data/home-data";
+
 import { useCities } from "@/hooks/useCities";
 import { Spinner } from "../ui/spinner";
+
+
+const CityCard = ({ city }: { city: any }) => {
+  const slug = city.name.replace(/\s+/g, "-").toLowerCase();
+
+  return (
+    <a
+      href={`/city/${slug}`}
+      className="flex-shrink-0 w-40 md:w-56 cursor-pointer transition transform hover:scale-[1.05]"
+    >
+      <div className="bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100">
+        <div
+          className="h-32 w-full bg-cover bg-center"
+          style={{
+            backgroundImage: `url(${city.image?.url})`, // ✅ FIX
+          }}
+        />
+
+        <div className="p-3 text-center bg-[#800020]/90">
+          <p className="text-md font-semibold text-white">
+            {city.name}
+          </p>
+        </div>
+      </div>
+    </a>
+  );
+};
+
 
 interface City {
   id: string;
@@ -80,3 +108,5 @@ export default function CitiesSection() {
   );
 }
   
+
+

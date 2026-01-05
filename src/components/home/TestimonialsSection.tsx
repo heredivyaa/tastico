@@ -1,7 +1,47 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
-import { testimonials, TestimonialCard } from "@/data/home-data";
+import { FaStar } from "react-icons/fa";
+
+
+
+export interface Testimonial {
+  name: string;
+  feedback: string;
+  photo: string;
+}
+
+export const testimonials: Testimonial[] = [
+  { name: "Arjun S.", feedback: "The Chef and Waiter service for our anniversary was impeccable. Truly five-star dining at home!", photo: "/images/person.png" },
+  { name: "Neha R.", feedback: "I booked a bartender for my house party. He was professional, quick, and made amazing cocktails. Highly recommend TOSTIFIY!", photo: "/images/person.png" },
+  { name: "Gaurav P.", feedback: "Used the cleaner service after an event. The team was fast and thorough. Great value for money.", photo: "/images/person.png" },
+];
+
+// Testimonial Card
+export const TestimonialCard = ({ testimonial }: { testimonial: Testimonial }) => (
+  <div className="flex-shrink-0 w-80 md:w-96">
+    <div className="bg-white p-6 rounded-xl shadow-2xl border border-gray-100 min-h-[220px] flex flex-col justify-between">
+      <p className="text-gray-700 italic mb-4 text-base md:text-lg">
+        "{testimonial.feedback}"
+      </p>
+      <div className="flex items-center mt-3 pt-4 border-t border-gray-100">
+        <div className="w-12 h-12 bg-gray-300 rounded-full mr-3 overflow-hidden">
+          <div
+            className="absolute inset-0 bg-full bg-center"
+           
+          />
+        </div>
+        <div>
+          <p className="font-bold text-[#800020]">{testimonial.name}</p>
+          <div className="flex text-yellow-500 text-sm">
+            <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
 
 /* CONFIG */
 const SCROLL_SPEED = 0.5; // pixels per frame
