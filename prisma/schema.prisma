@@ -18,19 +18,19 @@ enum UserRole {
 }
 
 enum BookingStatus {
-  PAYMENT_PENDING        // User is on payment page
-  PAYMENT_FAILED         // Payment failed
+  PAYMENT_PENDING // User is on payment page
+  PAYMENT_FAILED // Payment failed
 
-  PENDING_ASSIGNMENT     // Admin will assign partner
-  ASSIGNED               // Partner assigned by admin
+  PENDING_ASSIGNMENT // Admin will assign partner
+  ASSIGNED // Partner assigned by admin
 
-  CONFIRMED              // Partner accepted booking
-  REACHED                // Arrival OTP verified
+  CONFIRMED // Partner accepted booking
+  REACHED // Arrival OTP verified
 
-  IN_PROGRESS            // Service in progress
-  COMPLETED              // Completion OTP verified
+  IN_PROGRESS // Service in progress
+  COMPLETED // Completion OTP verified
 
-  CANCELLED              // Booking cancelled
+  CANCELLED // Booking cancelled
 }
 
 enum IngredientRequestStatus {
@@ -160,6 +160,7 @@ model User {
   notifications     Notification[]
   auditLogs         AuditLog[]
   authoredMenuItems MenuItem[]
+  cartItems         UserCartItem[]
 }
 
 model CustomerProfile {
@@ -201,6 +202,7 @@ model PartnerProfile {
 
   // explicit inverse of ProfileUpdateRequest (named relation "ProfileUpdateForPartner")
   updateRequests ProfileUpdateRequest[] @relation("ProfileUpdateForPartner")
+  cartItems      UserCartItem[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -360,8 +362,9 @@ model EventType {
   imageId String? @unique
   image   Image?  @relation(fields: [imageId], references: [id])
 
-  iconName String?
-  bookings Booking[]
+  iconName  String?
+  bookings  Booking[]
+  cartItems UserCartItem[]
 }
 
 // =====================================
@@ -411,6 +414,7 @@ model MenuItem {
   bookingItems           BookingItem[]
   ingredientRequirements IngredientRequirement[]
   ratings                Rating[]                @relation("MenuItemRating")
+  cartItems              UserCartItem[]
 }
 
 model MenuItemPriceHistory {
@@ -491,7 +495,6 @@ model Booking {
   statusHistory     BookingStatusHistory[]
   couponUsages      CouponUsage[]
 }
-
 
 model BookingStatusHistory {
   id        String        @id @default(uuid())
@@ -652,7 +655,6 @@ model BookingOTP {
   booking Booking @relation(fields: [bookingId], references: [id])
 }
 
-
 model OTP {
   id        String   @id @default(uuid())
   email     String   @unique
@@ -736,4 +738,32 @@ model HeroSlide {
 
   @@unique([order])
 }
-  
+
+enum CartItemType {
+  PARTNER
+  MENU_ITEM
+  EVENT_TYPE
+}
+
+model UserCartItem {
+  id     String       @id @default(uuid())
+  userId String
+  type   CartItemType
+
+  partnerId   String?
+  menuItemId  String?
+  eventTypeId String?
+
+  quantity Int @default(1)
+
+  user User @relation(fields: [userId], references: [id])
+
+  partner   PartnerProfile? @relation(fields: [partnerId], references: [id])
+  menuItem  MenuItem?       @relation(fields: [menuItemId], references: [id])
+  eventType EventType?      @relation(fields: [eventTypeId], references: [id])
+
+  @@unique([userId, partnerId])
+  @@unique([userId, menuItemId])
+  @@unique([userId, eventTypeId])
+  @@index([userId, type])
+}

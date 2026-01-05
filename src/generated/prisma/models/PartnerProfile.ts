@@ -250,6 +250,7 @@ export type PartnerProfileWhereInput = {
   assignedPartners?: Prisma.BookingPartnerListRelationFilter
   ratings?: Prisma.RatingListRelationFilter
   updateRequests?: Prisma.ProfileUpdateRequestListRelationFilter
+  cartItems?: Prisma.UserCartItemListRelationFilter
 }
 
 export type PartnerProfileOrderByWithRelationInput = {
@@ -272,6 +273,7 @@ export type PartnerProfileOrderByWithRelationInput = {
   assignedPartners?: Prisma.BookingPartnerOrderByRelationAggregateInput
   ratings?: Prisma.RatingOrderByRelationAggregateInput
   updateRequests?: Prisma.ProfileUpdateRequestOrderByRelationAggregateInput
+  cartItems?: Prisma.UserCartItemOrderByRelationAggregateInput
 }
 
 export type PartnerProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -297,6 +299,7 @@ export type PartnerProfileWhereUniqueInput = Prisma.AtLeast<{
   assignedPartners?: Prisma.BookingPartnerListRelationFilter
   ratings?: Prisma.RatingListRelationFilter
   updateRequests?: Prisma.ProfileUpdateRequestListRelationFilter
+  cartItems?: Prisma.UserCartItemListRelationFilter
 }, "id" | "userId">
 
 export type PartnerProfileOrderByWithAggregationInput = {
@@ -350,6 +353,7 @@ export type PartnerProfileCreateInput = {
   assignedPartners?: Prisma.BookingPartnerCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileUncheckedCreateInput = {
@@ -371,6 +375,7 @@ export type PartnerProfileUncheckedCreateInput = {
   assignedPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileUpdateInput = {
@@ -392,6 +397,7 @@ export type PartnerProfileUpdateInput = {
   assignedPartners?: Prisma.BookingPartnerUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileUncheckedUpdateInput = {
@@ -413,6 +419,7 @@ export type PartnerProfileUncheckedUpdateInput = {
   assignedPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileCreateManyInput = {
@@ -685,6 +692,22 @@ export type PartnerProfileUpdateOneWithoutRatingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PartnerProfileUpdateToOneWithWhereWithoutRatingsInput, Prisma.PartnerProfileUpdateWithoutRatingsInput>, Prisma.PartnerProfileUncheckedUpdateWithoutRatingsInput>
 }
 
+export type PartnerProfileCreateNestedOneWithoutCartItemsInput = {
+  create?: Prisma.XOR<Prisma.PartnerProfileCreateWithoutCartItemsInput, Prisma.PartnerProfileUncheckedCreateWithoutCartItemsInput>
+  connectOrCreate?: Prisma.PartnerProfileCreateOrConnectWithoutCartItemsInput
+  connect?: Prisma.PartnerProfileWhereUniqueInput
+}
+
+export type PartnerProfileUpdateOneWithoutCartItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.PartnerProfileCreateWithoutCartItemsInput, Prisma.PartnerProfileUncheckedCreateWithoutCartItemsInput>
+  connectOrCreate?: Prisma.PartnerProfileCreateOrConnectWithoutCartItemsInput
+  upsert?: Prisma.PartnerProfileUpsertWithoutCartItemsInput
+  disconnect?: Prisma.PartnerProfileWhereInput | boolean
+  delete?: Prisma.PartnerProfileWhereInput | boolean
+  connect?: Prisma.PartnerProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PartnerProfileUpdateToOneWithWhereWithoutCartItemsInput, Prisma.PartnerProfileUpdateWithoutCartItemsInput>, Prisma.PartnerProfileUncheckedUpdateWithoutCartItemsInput>
+}
+
 export type PartnerProfileCreateWithoutUserInput = {
   id?: string
   yearsOfExperience?: number | null
@@ -703,6 +726,7 @@ export type PartnerProfileCreateWithoutUserInput = {
   assignedPartners?: Prisma.BookingPartnerCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileUncheckedCreateWithoutUserInput = {
@@ -723,6 +747,7 @@ export type PartnerProfileUncheckedCreateWithoutUserInput = {
   assignedPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileCreateOrConnectWithoutUserInput = {
@@ -759,6 +784,7 @@ export type PartnerProfileUpdateWithoutUserInput = {
   assignedPartners?: Prisma.BookingPartnerUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileUncheckedUpdateWithoutUserInput = {
@@ -779,6 +805,7 @@ export type PartnerProfileUncheckedUpdateWithoutUserInput = {
   assignedPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileCreateWithoutUpdateRequestsInput = {
@@ -799,6 +826,7 @@ export type PartnerProfileCreateWithoutUpdateRequestsInput = {
   staff?: Prisma.StaffCreateNestedManyWithoutProfileInput
   assignedPartners?: Prisma.BookingPartnerCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingCreateNestedManyWithoutPartnerInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileUncheckedCreateWithoutUpdateRequestsInput = {
@@ -819,6 +847,7 @@ export type PartnerProfileUncheckedCreateWithoutUpdateRequestsInput = {
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutProfileInput
   assignedPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutPartnerInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileCreateOrConnectWithoutUpdateRequestsInput = {
@@ -855,6 +884,7 @@ export type PartnerProfileUpdateWithoutUpdateRequestsInput = {
   staff?: Prisma.StaffUpdateManyWithoutProfileNestedInput
   assignedPartners?: Prisma.BookingPartnerUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutPartnerNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileUncheckedUpdateWithoutUpdateRequestsInput = {
@@ -875,6 +905,7 @@ export type PartnerProfileUncheckedUpdateWithoutUpdateRequestsInput = {
   staff?: Prisma.StaffUncheckedUpdateManyWithoutProfileNestedInput
   assignedPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutPartnerNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileCreateWithoutDocumentsInput = {
@@ -895,6 +926,7 @@ export type PartnerProfileCreateWithoutDocumentsInput = {
   assignedPartners?: Prisma.BookingPartnerCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileUncheckedCreateWithoutDocumentsInput = {
@@ -915,6 +947,7 @@ export type PartnerProfileUncheckedCreateWithoutDocumentsInput = {
   assignedPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileCreateOrConnectWithoutDocumentsInput = {
@@ -951,6 +984,7 @@ export type PartnerProfileUpdateWithoutDocumentsInput = {
   assignedPartners?: Prisma.BookingPartnerUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileUncheckedUpdateWithoutDocumentsInput = {
@@ -971,6 +1005,7 @@ export type PartnerProfileUncheckedUpdateWithoutDocumentsInput = {
   assignedPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileCreateWithoutAddressesInput = {
@@ -991,6 +1026,7 @@ export type PartnerProfileCreateWithoutAddressesInput = {
   assignedPartners?: Prisma.BookingPartnerCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileUncheckedCreateWithoutAddressesInput = {
@@ -1011,6 +1047,7 @@ export type PartnerProfileUncheckedCreateWithoutAddressesInput = {
   assignedPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileCreateOrConnectWithoutAddressesInput = {
@@ -1047,6 +1084,7 @@ export type PartnerProfileUpdateWithoutAddressesInput = {
   assignedPartners?: Prisma.BookingPartnerUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileUncheckedUpdateWithoutAddressesInput = {
@@ -1067,6 +1105,7 @@ export type PartnerProfileUncheckedUpdateWithoutAddressesInput = {
   assignedPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileCreateWithoutSkillsInput = {
@@ -1087,6 +1126,7 @@ export type PartnerProfileCreateWithoutSkillsInput = {
   assignedPartners?: Prisma.BookingPartnerCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileUncheckedCreateWithoutSkillsInput = {
@@ -1107,6 +1147,7 @@ export type PartnerProfileUncheckedCreateWithoutSkillsInput = {
   assignedPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileCreateOrConnectWithoutSkillsInput = {
@@ -1143,6 +1184,7 @@ export type PartnerProfileUpdateWithoutSkillsInput = {
   assignedPartners?: Prisma.BookingPartnerUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileUncheckedUpdateWithoutSkillsInput = {
@@ -1163,6 +1205,7 @@ export type PartnerProfileUncheckedUpdateWithoutSkillsInput = {
   assignedPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileCreateWithoutAssignedPartnersInput = {
@@ -1183,6 +1226,7 @@ export type PartnerProfileCreateWithoutAssignedPartnersInput = {
   staff?: Prisma.StaffCreateNestedManyWithoutProfileInput
   ratings?: Prisma.RatingCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileUncheckedCreateWithoutAssignedPartnersInput = {
@@ -1203,6 +1247,7 @@ export type PartnerProfileUncheckedCreateWithoutAssignedPartnersInput = {
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutProfileInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileCreateOrConnectWithoutAssignedPartnersInput = {
@@ -1239,6 +1284,7 @@ export type PartnerProfileUpdateWithoutAssignedPartnersInput = {
   staff?: Prisma.StaffUpdateManyWithoutProfileNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileUncheckedUpdateWithoutAssignedPartnersInput = {
@@ -1259,6 +1305,7 @@ export type PartnerProfileUncheckedUpdateWithoutAssignedPartnersInput = {
   staff?: Prisma.StaffUncheckedUpdateManyWithoutProfileNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileCreateWithoutIngredientRequestsInput = {
@@ -1279,6 +1326,7 @@ export type PartnerProfileCreateWithoutIngredientRequestsInput = {
   assignedPartners?: Prisma.BookingPartnerCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileUncheckedCreateWithoutIngredientRequestsInput = {
@@ -1299,6 +1347,7 @@ export type PartnerProfileUncheckedCreateWithoutIngredientRequestsInput = {
   assignedPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileCreateOrConnectWithoutIngredientRequestsInput = {
@@ -1335,6 +1384,7 @@ export type PartnerProfileUpdateWithoutIngredientRequestsInput = {
   assignedPartners?: Prisma.BookingPartnerUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileUncheckedUpdateWithoutIngredientRequestsInput = {
@@ -1355,6 +1405,7 @@ export type PartnerProfileUncheckedUpdateWithoutIngredientRequestsInput = {
   assignedPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileCreateWithoutStaffInput = {
@@ -1375,6 +1426,7 @@ export type PartnerProfileCreateWithoutStaffInput = {
   assignedPartners?: Prisma.BookingPartnerCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileUncheckedCreateWithoutStaffInput = {
@@ -1395,6 +1447,7 @@ export type PartnerProfileUncheckedCreateWithoutStaffInput = {
   assignedPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileCreateOrConnectWithoutStaffInput = {
@@ -1431,6 +1484,7 @@ export type PartnerProfileUpdateWithoutStaffInput = {
   assignedPartners?: Prisma.BookingPartnerUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileUncheckedUpdateWithoutStaffInput = {
@@ -1451,6 +1505,7 @@ export type PartnerProfileUncheckedUpdateWithoutStaffInput = {
   assignedPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileCreateWithoutPartnerRegistrationInput = {
@@ -1471,6 +1526,7 @@ export type PartnerProfileCreateWithoutPartnerRegistrationInput = {
   assignedPartners?: Prisma.BookingPartnerCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileUncheckedCreateWithoutPartnerRegistrationInput = {
@@ -1491,6 +1547,7 @@ export type PartnerProfileUncheckedCreateWithoutPartnerRegistrationInput = {
   assignedPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutPartnerInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileCreateOrConnectWithoutPartnerRegistrationInput = {
@@ -1527,6 +1584,7 @@ export type PartnerProfileUpdateWithoutPartnerRegistrationInput = {
   assignedPartners?: Prisma.BookingPartnerUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileUncheckedUpdateWithoutPartnerRegistrationInput = {
@@ -1547,6 +1605,7 @@ export type PartnerProfileUncheckedUpdateWithoutPartnerRegistrationInput = {
   assignedPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutPartnerNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileCreateWithoutRatingsInput = {
@@ -1567,6 +1626,7 @@ export type PartnerProfileCreateWithoutRatingsInput = {
   staff?: Prisma.StaffCreateNestedManyWithoutProfileInput
   assignedPartners?: Prisma.BookingPartnerCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileUncheckedCreateWithoutRatingsInput = {
@@ -1587,6 +1647,7 @@ export type PartnerProfileUncheckedCreateWithoutRatingsInput = {
   staff?: Prisma.StaffUncheckedCreateNestedManyWithoutProfileInput
   assignedPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutPartnerInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedCreateNestedManyWithoutProfileInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerProfileCreateOrConnectWithoutRatingsInput = {
@@ -1623,6 +1684,7 @@ export type PartnerProfileUpdateWithoutRatingsInput = {
   staff?: Prisma.StaffUpdateManyWithoutProfileNestedInput
   assignedPartners?: Prisma.BookingPartnerUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerProfileUncheckedUpdateWithoutRatingsInput = {
@@ -1643,6 +1705,107 @@ export type PartnerProfileUncheckedUpdateWithoutRatingsInput = {
   staff?: Prisma.StaffUncheckedUpdateManyWithoutProfileNestedInput
   assignedPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutPartnerNestedInput
   updateRequests?: Prisma.ProfileUpdateRequestUncheckedUpdateManyWithoutProfileNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutPartnerNestedInput
+}
+
+export type PartnerProfileCreateWithoutCartItemsInput = {
+  id?: string
+  yearsOfExperience?: number | null
+  expertise?: string | null
+  serviceCategories?: Prisma.PartnerProfileCreateserviceCategoriesInput | $Enums.ServiceCategory[]
+  preferredLocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isPartnerApproved?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPartnerProfileInput
+  documents?: Prisma.PartnerDocumentsCreateNestedOneWithoutProfileInput
+  addresses?: Prisma.PartnerAddressCreateNestedManyWithoutProfileInput
+  skills?: Prisma.PartnerSkillCreateNestedManyWithoutProfileInput
+  partnerRegistration?: Prisma.PartnerRegistrationCreateNestedOneWithoutProfileInput
+  ingredientRequests?: Prisma.IngredientRequestCreateNestedManyWithoutPartnerInput
+  staff?: Prisma.StaffCreateNestedManyWithoutProfileInput
+  assignedPartners?: Prisma.BookingPartnerCreateNestedManyWithoutPartnerInput
+  ratings?: Prisma.RatingCreateNestedManyWithoutPartnerInput
+  updateRequests?: Prisma.ProfileUpdateRequestCreateNestedManyWithoutProfileInput
+}
+
+export type PartnerProfileUncheckedCreateWithoutCartItemsInput = {
+  id?: string
+  userId: string
+  yearsOfExperience?: number | null
+  expertise?: string | null
+  serviceCategories?: Prisma.PartnerProfileCreateserviceCategoriesInput | $Enums.ServiceCategory[]
+  preferredLocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isPartnerApproved?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.PartnerDocumentsUncheckedCreateNestedOneWithoutProfileInput
+  addresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutProfileInput
+  skills?: Prisma.PartnerSkillUncheckedCreateNestedManyWithoutProfileInput
+  partnerRegistration?: Prisma.PartnerRegistrationUncheckedCreateNestedOneWithoutProfileInput
+  ingredientRequests?: Prisma.IngredientRequestUncheckedCreateNestedManyWithoutPartnerInput
+  staff?: Prisma.StaffUncheckedCreateNestedManyWithoutProfileInput
+  assignedPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutPartnerInput
+  ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutPartnerInput
+  updateRequests?: Prisma.ProfileUpdateRequestUncheckedCreateNestedManyWithoutProfileInput
+}
+
+export type PartnerProfileCreateOrConnectWithoutCartItemsInput = {
+  where: Prisma.PartnerProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.PartnerProfileCreateWithoutCartItemsInput, Prisma.PartnerProfileUncheckedCreateWithoutCartItemsInput>
+}
+
+export type PartnerProfileUpsertWithoutCartItemsInput = {
+  update: Prisma.XOR<Prisma.PartnerProfileUpdateWithoutCartItemsInput, Prisma.PartnerProfileUncheckedUpdateWithoutCartItemsInput>
+  create: Prisma.XOR<Prisma.PartnerProfileCreateWithoutCartItemsInput, Prisma.PartnerProfileUncheckedCreateWithoutCartItemsInput>
+  where?: Prisma.PartnerProfileWhereInput
+}
+
+export type PartnerProfileUpdateToOneWithWhereWithoutCartItemsInput = {
+  where?: Prisma.PartnerProfileWhereInput
+  data: Prisma.XOR<Prisma.PartnerProfileUpdateWithoutCartItemsInput, Prisma.PartnerProfileUncheckedUpdateWithoutCartItemsInput>
+}
+
+export type PartnerProfileUpdateWithoutCartItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  yearsOfExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategories?: Prisma.PartnerProfileUpdateserviceCategoriesInput | $Enums.ServiceCategory[]
+  preferredLocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isPartnerApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPartnerProfileNestedInput
+  documents?: Prisma.PartnerDocumentsUpdateOneWithoutProfileNestedInput
+  addresses?: Prisma.PartnerAddressUpdateManyWithoutProfileNestedInput
+  skills?: Prisma.PartnerSkillUpdateManyWithoutProfileNestedInput
+  partnerRegistration?: Prisma.PartnerRegistrationUpdateOneWithoutProfileNestedInput
+  ingredientRequests?: Prisma.IngredientRequestUpdateManyWithoutPartnerNestedInput
+  staff?: Prisma.StaffUpdateManyWithoutProfileNestedInput
+  assignedPartners?: Prisma.BookingPartnerUpdateManyWithoutPartnerNestedInput
+  ratings?: Prisma.RatingUpdateManyWithoutPartnerNestedInput
+  updateRequests?: Prisma.ProfileUpdateRequestUpdateManyWithoutProfileNestedInput
+}
+
+export type PartnerProfileUncheckedUpdateWithoutCartItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  yearsOfExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategories?: Prisma.PartnerProfileUpdateserviceCategoriesInput | $Enums.ServiceCategory[]
+  preferredLocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isPartnerApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.PartnerDocumentsUncheckedUpdateOneWithoutProfileNestedInput
+  addresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutProfileNestedInput
+  skills?: Prisma.PartnerSkillUncheckedUpdateManyWithoutProfileNestedInput
+  partnerRegistration?: Prisma.PartnerRegistrationUncheckedUpdateOneWithoutProfileNestedInput
+  ingredientRequests?: Prisma.IngredientRequestUncheckedUpdateManyWithoutPartnerNestedInput
+  staff?: Prisma.StaffUncheckedUpdateManyWithoutProfileNestedInput
+  assignedPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutPartnerNestedInput
+  ratings?: Prisma.RatingUncheckedUpdateManyWithoutPartnerNestedInput
+  updateRequests?: Prisma.ProfileUpdateRequestUncheckedUpdateManyWithoutProfileNestedInput
 }
 
 
@@ -1658,6 +1821,7 @@ export type PartnerProfileCountOutputType = {
   assignedPartners: number
   ratings: number
   updateRequests: number
+  cartItems: number
 }
 
 export type PartnerProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1668,6 +1832,7 @@ export type PartnerProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Ex
   assignedPartners?: boolean | PartnerProfileCountOutputTypeCountAssignedPartnersArgs
   ratings?: boolean | PartnerProfileCountOutputTypeCountRatingsArgs
   updateRequests?: boolean | PartnerProfileCountOutputTypeCountUpdateRequestsArgs
+  cartItems?: boolean | PartnerProfileCountOutputTypeCountCartItemsArgs
 }
 
 /**
@@ -1729,6 +1894,13 @@ export type PartnerProfileCountOutputTypeCountUpdateRequestsArgs<ExtArgs extends
   where?: Prisma.ProfileUpdateRequestWhereInput
 }
 
+/**
+ * PartnerProfileCountOutputType without action
+ */
+export type PartnerProfileCountOutputTypeCountCartItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserCartItemWhereInput
+}
+
 
 export type PartnerProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1750,6 +1922,7 @@ export type PartnerProfileSelect<ExtArgs extends runtime.Types.Extensions.Intern
   assignedPartners?: boolean | Prisma.PartnerProfile$assignedPartnersArgs<ExtArgs>
   ratings?: boolean | Prisma.PartnerProfile$ratingsArgs<ExtArgs>
   updateRequests?: boolean | Prisma.PartnerProfile$updateRequestsArgs<ExtArgs>
+  cartItems?: boolean | Prisma.PartnerProfile$cartItemsArgs<ExtArgs>
   _count?: boolean | Prisma.PartnerProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["partnerProfile"]>
 
@@ -1803,6 +1976,7 @@ export type PartnerProfileInclude<ExtArgs extends runtime.Types.Extensions.Inter
   assignedPartners?: boolean | Prisma.PartnerProfile$assignedPartnersArgs<ExtArgs>
   ratings?: boolean | Prisma.PartnerProfile$ratingsArgs<ExtArgs>
   updateRequests?: boolean | Prisma.PartnerProfile$updateRequestsArgs<ExtArgs>
+  cartItems?: boolean | Prisma.PartnerProfile$cartItemsArgs<ExtArgs>
   _count?: boolean | Prisma.PartnerProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PartnerProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1825,6 +1999,7 @@ export type $PartnerProfilePayload<ExtArgs extends runtime.Types.Extensions.Inte
     assignedPartners: Prisma.$BookingPartnerPayload<ExtArgs>[]
     ratings: Prisma.$RatingPayload<ExtArgs>[]
     updateRequests: Prisma.$ProfileUpdateRequestPayload<ExtArgs>[]
+    cartItems: Prisma.$UserCartItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2240,6 +2415,7 @@ export interface Prisma__PartnerProfileClient<T, Null = never, ExtArgs extends r
   assignedPartners<T extends Prisma.PartnerProfile$assignedPartnersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PartnerProfile$assignedPartnersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPartnerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ratings<T extends Prisma.PartnerProfile$ratingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PartnerProfile$ratingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   updateRequests<T extends Prisma.PartnerProfile$updateRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PartnerProfile$updateRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProfileUpdateRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  cartItems<T extends Prisma.PartnerProfile$cartItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PartnerProfile$cartItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserCartItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2877,6 +3053,30 @@ export type PartnerProfile$updateRequestsArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   distinct?: Prisma.ProfileUpdateRequestScalarFieldEnum | Prisma.ProfileUpdateRequestScalarFieldEnum[]
+}
+
+/**
+ * PartnerProfile.cartItems
+ */
+export type PartnerProfile$cartItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCartItem
+   */
+  select?: Prisma.UserCartItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserCartItem
+   */
+  omit?: Prisma.UserCartItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCartItemInclude<ExtArgs> | null
+  where?: Prisma.UserCartItemWhereInput
+  orderBy?: Prisma.UserCartItemOrderByWithRelationInput | Prisma.UserCartItemOrderByWithRelationInput[]
+  cursor?: Prisma.UserCartItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserCartItemScalarFieldEnum | Prisma.UserCartItemScalarFieldEnum[]
 }
 
 /**

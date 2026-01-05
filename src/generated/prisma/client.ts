@@ -224,3 +224,8 @@ export type AuditLog = Prisma.AuditLogModel
  * 
  */
 export type HeroSlide = Prisma.HeroSlideModel
+/**
+ * Model UserCartItem
+ * 
+ */
+export type UserCartItem = Prisma.UserCartItemModel

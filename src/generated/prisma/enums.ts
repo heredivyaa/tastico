@@ -122,3 +122,12 @@ export const RequestStatus = {
 } as const
 
 export type RequestStatus = (typeof RequestStatus)[keyof typeof RequestStatus]
+
+
+export const CartItemType = {
+  PARTNER: 'PARTNER',
+  MENU_ITEM: 'MENU_ITEM',
+  EVENT_TYPE: 'EVENT_TYPE'
+} as const
+
+export type CartItemType = (typeof CartItemType)[keyof typeof CartItemType]

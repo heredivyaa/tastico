@@ -1,16 +1,19 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
+import { getUserFromToken } from "@/lib/getUserFromToken";
 
 export async function GET(req: Request) {
   try {
+    // ---------------- AUTH ----------------
+    const user = await getUserFromToken(); // can be null
+
     const { searchParams } = new URL(req.url);
     const cityId = searchParams.get("cityId") || undefined;
 
     const partners = await prisma.partnerProfile.findMany({
       where: {
         isPartnerApproved: true,
-
         ...(cityId && {
           addresses: {
             some: { cityId },
@@ -28,7 +31,6 @@ export async function GET(req: Request) {
         yearsOfExperience: true,
         expertise: true,
         serviceCategories: true,
-        isPartnerApproved: true,
         createdAt: true,
 
         // ---------------- USER ----------------
@@ -67,18 +69,32 @@ export async function GET(req: Request) {
           },
         },
 
-        // ---------------- RATINGS SUMMARY ----------------
+        // ---------------- RATINGS ----------------
         ratings: {
           select: {
             rating: true,
           },
         },
+
+        // ---------------- CART (🔥 SIMPLE & FAST) ----------------
+        cartItems: user
+          ? {
+              where: {
+                userId: user.id,
+                type: "PARTNER",
+              },
+              select: {
+                quantity: true,
+              },
+            }
+          : false,
       },
     });
 
-    // ---------------- RATING CALCULATION ----------------
+    // ---------------- FORMAT RESPONSE ----------------
     const formattedPartners = partners.map((partner) => {
       const totalRatings = partner.ratings.length;
+
       const avgRating =
         totalRatings > 0
           ? (
@@ -89,13 +105,27 @@ export async function GET(req: Request) {
             ).toFixed(1)
           : null;
 
+      const cartItem = partner.cartItems?.[0];
+
       return {
-        ...partner,
+        id: partner.id,
+        yearsOfExperience: partner.yearsOfExperience,
+        expertise: partner.expertise,
+        serviceCategories: partner.serviceCategories,
+        createdAt: partner.createdAt,
+
+        user: partner.user,
+        addresses: partner.addresses,
+        skills: partner.skills,
+
         ratingSummary: {
           average: avgRating,
           count: totalRatings,
         },
-        ratings: undefined, // remove raw ratings array
+
+        // 🔥 CART FLAGS (WHAT YOU WANTED)
+        alreadyInCart: !!cartItem,
+        cartQuantity: cartItem?.quantity ?? 0,
       };
     });
 

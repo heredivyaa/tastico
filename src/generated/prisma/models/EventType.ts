@@ -226,6 +226,7 @@ export type EventTypeWhereInput = {
   iconName?: Prisma.StringNullableFilter<"EventType"> | string | null
   image?: Prisma.XOR<Prisma.ImageNullableScalarRelationFilter, Prisma.ImageWhereInput> | null
   bookings?: Prisma.BookingListRelationFilter
+  cartItems?: Prisma.UserCartItemListRelationFilter
 }
 
 export type EventTypeOrderByWithRelationInput = {
@@ -237,6 +238,7 @@ export type EventTypeOrderByWithRelationInput = {
   iconName?: Prisma.SortOrderInput | Prisma.SortOrder
   image?: Prisma.ImageOrderByWithRelationInput
   bookings?: Prisma.BookingOrderByRelationAggregateInput
+  cartItems?: Prisma.UserCartItemOrderByRelationAggregateInput
 }
 
 export type EventTypeWhereUniqueInput = Prisma.AtLeast<{
@@ -251,6 +253,7 @@ export type EventTypeWhereUniqueInput = Prisma.AtLeast<{
   iconName?: Prisma.StringNullableFilter<"EventType"> | string | null
   image?: Prisma.XOR<Prisma.ImageNullableScalarRelationFilter, Prisma.ImageWhereInput> | null
   bookings?: Prisma.BookingListRelationFilter
+  cartItems?: Prisma.UserCartItemListRelationFilter
 }, "id" | "name" | "imageId">
 
 export type EventTypeOrderByWithAggregationInput = {
@@ -287,6 +290,7 @@ export type EventTypeCreateInput = {
   iconName?: string | null
   image?: Prisma.ImageCreateNestedOneWithoutEventTypeInput
   bookings?: Prisma.BookingCreateNestedManyWithoutEventTypeInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutEventTypeInput
 }
 
 export type EventTypeUncheckedCreateInput = {
@@ -297,6 +301,7 @@ export type EventTypeUncheckedCreateInput = {
   imageId?: string | null
   iconName?: string | null
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEventTypeInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutEventTypeInput
 }
 
 export type EventTypeUpdateInput = {
@@ -307,6 +312,7 @@ export type EventTypeUpdateInput = {
   iconName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.ImageUpdateOneWithoutEventTypeNestedInput
   bookings?: Prisma.BookingUpdateManyWithoutEventTypeNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutEventTypeNestedInput
 }
 
 export type EventTypeUncheckedUpdateInput = {
@@ -317,6 +323,7 @@ export type EventTypeUncheckedUpdateInput = {
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   iconName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEventTypeNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutEventTypeNestedInput
 }
 
 export type EventTypeCreateManyInput = {
@@ -433,6 +440,22 @@ export type EventTypeUpdateOneWithoutBookingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EventTypeUpdateToOneWithWhereWithoutBookingsInput, Prisma.EventTypeUpdateWithoutBookingsInput>, Prisma.EventTypeUncheckedUpdateWithoutBookingsInput>
 }
 
+export type EventTypeCreateNestedOneWithoutCartItemsInput = {
+  create?: Prisma.XOR<Prisma.EventTypeCreateWithoutCartItemsInput, Prisma.EventTypeUncheckedCreateWithoutCartItemsInput>
+  connectOrCreate?: Prisma.EventTypeCreateOrConnectWithoutCartItemsInput
+  connect?: Prisma.EventTypeWhereUniqueInput
+}
+
+export type EventTypeUpdateOneWithoutCartItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.EventTypeCreateWithoutCartItemsInput, Prisma.EventTypeUncheckedCreateWithoutCartItemsInput>
+  connectOrCreate?: Prisma.EventTypeCreateOrConnectWithoutCartItemsInput
+  upsert?: Prisma.EventTypeUpsertWithoutCartItemsInput
+  disconnect?: Prisma.EventTypeWhereInput | boolean
+  delete?: Prisma.EventTypeWhereInput | boolean
+  connect?: Prisma.EventTypeWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EventTypeUpdateToOneWithWhereWithoutCartItemsInput, Prisma.EventTypeUpdateWithoutCartItemsInput>, Prisma.EventTypeUncheckedUpdateWithoutCartItemsInput>
+}
+
 export type EventTypeCreateWithoutImageInput = {
   id?: string
   name: string
@@ -440,6 +463,7 @@ export type EventTypeCreateWithoutImageInput = {
   description?: string | null
   iconName?: string | null
   bookings?: Prisma.BookingCreateNestedManyWithoutEventTypeInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutEventTypeInput
 }
 
 export type EventTypeUncheckedCreateWithoutImageInput = {
@@ -449,6 +473,7 @@ export type EventTypeUncheckedCreateWithoutImageInput = {
   description?: string | null
   iconName?: string | null
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEventTypeInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutEventTypeInput
 }
 
 export type EventTypeCreateOrConnectWithoutImageInput = {
@@ -474,6 +499,7 @@ export type EventTypeUpdateWithoutImageInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   iconName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookings?: Prisma.BookingUpdateManyWithoutEventTypeNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutEventTypeNestedInput
 }
 
 export type EventTypeUncheckedUpdateWithoutImageInput = {
@@ -483,6 +509,7 @@ export type EventTypeUncheckedUpdateWithoutImageInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   iconName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEventTypeNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutEventTypeNestedInput
 }
 
 export type EventTypeCreateWithoutBookingsInput = {
@@ -492,6 +519,7 @@ export type EventTypeCreateWithoutBookingsInput = {
   description?: string | null
   iconName?: string | null
   image?: Prisma.ImageCreateNestedOneWithoutEventTypeInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutEventTypeInput
 }
 
 export type EventTypeUncheckedCreateWithoutBookingsInput = {
@@ -501,6 +529,7 @@ export type EventTypeUncheckedCreateWithoutBookingsInput = {
   description?: string | null
   imageId?: string | null
   iconName?: string | null
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutEventTypeInput
 }
 
 export type EventTypeCreateOrConnectWithoutBookingsInput = {
@@ -526,6 +555,7 @@ export type EventTypeUpdateWithoutBookingsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   iconName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.ImageUpdateOneWithoutEventTypeNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutEventTypeNestedInput
 }
 
 export type EventTypeUncheckedUpdateWithoutBookingsInput = {
@@ -535,6 +565,63 @@ export type EventTypeUncheckedUpdateWithoutBookingsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   iconName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutEventTypeNestedInput
+}
+
+export type EventTypeCreateWithoutCartItemsInput = {
+  id?: string
+  name: string
+  price: number
+  description?: string | null
+  iconName?: string | null
+  image?: Prisma.ImageCreateNestedOneWithoutEventTypeInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutEventTypeInput
+}
+
+export type EventTypeUncheckedCreateWithoutCartItemsInput = {
+  id?: string
+  name: string
+  price: number
+  description?: string | null
+  imageId?: string | null
+  iconName?: string | null
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEventTypeInput
+}
+
+export type EventTypeCreateOrConnectWithoutCartItemsInput = {
+  where: Prisma.EventTypeWhereUniqueInput
+  create: Prisma.XOR<Prisma.EventTypeCreateWithoutCartItemsInput, Prisma.EventTypeUncheckedCreateWithoutCartItemsInput>
+}
+
+export type EventTypeUpsertWithoutCartItemsInput = {
+  update: Prisma.XOR<Prisma.EventTypeUpdateWithoutCartItemsInput, Prisma.EventTypeUncheckedUpdateWithoutCartItemsInput>
+  create: Prisma.XOR<Prisma.EventTypeCreateWithoutCartItemsInput, Prisma.EventTypeUncheckedCreateWithoutCartItemsInput>
+  where?: Prisma.EventTypeWhereInput
+}
+
+export type EventTypeUpdateToOneWithWhereWithoutCartItemsInput = {
+  where?: Prisma.EventTypeWhereInput
+  data: Prisma.XOR<Prisma.EventTypeUpdateWithoutCartItemsInput, Prisma.EventTypeUncheckedUpdateWithoutCartItemsInput>
+}
+
+export type EventTypeUpdateWithoutCartItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iconName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.ImageUpdateOneWithoutEventTypeNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutEventTypeNestedInput
+}
+
+export type EventTypeUncheckedUpdateWithoutCartItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iconName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutEventTypeNestedInput
 }
 
 
@@ -544,10 +631,12 @@ export type EventTypeUncheckedUpdateWithoutBookingsInput = {
 
 export type EventTypeCountOutputType = {
   bookings: number
+  cartItems: number
 }
 
 export type EventTypeCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bookings?: boolean | EventTypeCountOutputTypeCountBookingsArgs
+  cartItems?: boolean | EventTypeCountOutputTypeCountCartItemsArgs
 }
 
 /**
@@ -567,6 +656,13 @@ export type EventTypeCountOutputTypeCountBookingsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.BookingWhereInput
 }
 
+/**
+ * EventTypeCountOutputType without action
+ */
+export type EventTypeCountOutputTypeCountCartItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserCartItemWhereInput
+}
+
 
 export type EventTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -577,6 +673,7 @@ export type EventTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   iconName?: boolean
   image?: boolean | Prisma.EventType$imageArgs<ExtArgs>
   bookings?: boolean | Prisma.EventType$bookingsArgs<ExtArgs>
+  cartItems?: boolean | Prisma.EventType$cartItemsArgs<ExtArgs>
   _count?: boolean | Prisma.EventTypeCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["eventType"]>
 
@@ -613,6 +710,7 @@ export type EventTypeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type EventTypeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   image?: boolean | Prisma.EventType$imageArgs<ExtArgs>
   bookings?: boolean | Prisma.EventType$bookingsArgs<ExtArgs>
+  cartItems?: boolean | Prisma.EventType$cartItemsArgs<ExtArgs>
   _count?: boolean | Prisma.EventTypeCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type EventTypeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -627,6 +725,7 @@ export type $EventTypePayload<ExtArgs extends runtime.Types.Extensions.InternalA
   objects: {
     image: Prisma.$ImagePayload<ExtArgs> | null
     bookings: Prisma.$BookingPayload<ExtArgs>[]
+    cartItems: Prisma.$UserCartItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1031,6 +1130,7 @@ export interface Prisma__EventTypeClient<T, Null = never, ExtArgs extends runtim
   readonly [Symbol.toStringTag]: "PrismaPromise"
   image<T extends Prisma.EventType$imageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EventType$imageArgs<ExtArgs>>): Prisma.Prisma__ImageClient<runtime.Types.Result.GetResult<Prisma.$ImagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   bookings<T extends Prisma.EventType$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EventType$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  cartItems<T extends Prisma.EventType$cartItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EventType$cartItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserCartItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1502,6 +1602,30 @@ export type EventType$bookingsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.BookingScalarFieldEnum | Prisma.BookingScalarFieldEnum[]
+}
+
+/**
+ * EventType.cartItems
+ */
+export type EventType$cartItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCartItem
+   */
+  select?: Prisma.UserCartItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserCartItem
+   */
+  omit?: Prisma.UserCartItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCartItemInclude<ExtArgs> | null
+  where?: Prisma.UserCartItemWhereInput
+  orderBy?: Prisma.UserCartItemOrderByWithRelationInput | Prisma.UserCartItemOrderByWithRelationInput[]
+  cursor?: Prisma.UserCartItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserCartItemScalarFieldEnum | Prisma.UserCartItemScalarFieldEnum[]
 }
 
 /**

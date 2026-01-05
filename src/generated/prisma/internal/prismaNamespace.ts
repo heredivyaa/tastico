@@ -420,7 +420,8 @@ export const ModelName = {
   Review: 'Review',
   Notification: 'Notification',
   AuditLog: 'AuditLog',
-  HeroSlide: 'HeroSlide'
+  HeroSlide: 'HeroSlide',
+  UserCartItem: 'UserCartItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -436,7 +437,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "image" | "user" | "customerProfile" | "partnerProfile" | "profileUpdateRequest" | "partnerDocuments" | "partnerAddress" | "partnerSkill" | "address" | "city" | "offer" | "coupon" | "couponUsage" | "eventType" | "cuisine" | "menuCategory" | "menuItem" | "menuItemPriceHistory" | "booking" | "bookingStatusHistory" | "bookingPartner" | "bookingItem" | "ingredientRequirement" | "ingredientRequest" | "ingredientRequestItem" | "deliveryAssignment" | "staff" | "staffAssignment" | "payment" | "partnerRegistration" | "bookingOTP" | "oTP" | "rating" | "review" | "notification" | "auditLog" | "heroSlide"
+    modelProps: "image" | "user" | "customerProfile" | "partnerProfile" | "profileUpdateRequest" | "partnerDocuments" | "partnerAddress" | "partnerSkill" | "address" | "city" | "offer" | "coupon" | "couponUsage" | "eventType" | "cuisine" | "menuCategory" | "menuItem" | "menuItemPriceHistory" | "booking" | "bookingStatusHistory" | "bookingPartner" | "bookingItem" | "ingredientRequirement" | "ingredientRequest" | "ingredientRequestItem" | "deliveryAssignment" | "staff" | "staffAssignment" | "payment" | "partnerRegistration" | "bookingOTP" | "oTP" | "rating" | "review" | "notification" | "auditLog" | "heroSlide" | "userCartItem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3178,6 +3179,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    UserCartItem: {
+      payload: Prisma.$UserCartItemPayload<ExtArgs>
+      fields: Prisma.UserCartItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserCartItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCartItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserCartItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCartItemPayload>
+        }
+        findFirst: {
+          args: Prisma.UserCartItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCartItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserCartItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCartItemPayload>
+        }
+        findMany: {
+          args: Prisma.UserCartItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCartItemPayload>[]
+        }
+        create: {
+          args: Prisma.UserCartItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCartItemPayload>
+        }
+        createMany: {
+          args: Prisma.UserCartItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserCartItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCartItemPayload>[]
+        }
+        delete: {
+          args: Prisma.UserCartItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCartItemPayload>
+        }
+        update: {
+          args: Prisma.UserCartItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCartItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserCartItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserCartItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserCartItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCartItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserCartItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCartItemPayload>
+        }
+        aggregate: {
+          args: Prisma.UserCartItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserCartItem>
+        }
+        groupBy: {
+          args: Prisma.UserCartItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserCartItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserCartItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserCartItemCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3675,6 +3750,19 @@ export const HeroSlideScalarFieldEnum = {
 export type HeroSlideScalarFieldEnum = (typeof HeroSlideScalarFieldEnum)[keyof typeof HeroSlideScalarFieldEnum]
 
 
+export const UserCartItemScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  partnerId: 'partnerId',
+  menuItemId: 'menuItemId',
+  eventTypeId: 'eventTypeId',
+  quantity: 'quantity'
+} as const
+
+export type UserCartItemScalarFieldEnum = (typeof UserCartItemScalarFieldEnum)[keyof typeof UserCartItemScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -3917,6 +4005,20 @@ export type EnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
 export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus[]'>
     
 
+
+/**
+ * Reference to a field of type 'CartItemType'
+ */
+export type EnumCartItemTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CartItemType'>
+    
+
+
+/**
+ * Reference to a field of type 'CartItemType[]'
+ */
+export type ListEnumCartItemTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CartItemType[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -4049,6 +4151,7 @@ export type GlobalOmitConfig = {
   notification?: Prisma.NotificationOmit
   auditLog?: Prisma.AuditLogOmit
   heroSlide?: Prisma.HeroSlideOmit
+  userCartItem?: Prisma.UserCartItemOmit
 }
 
 /* Types for Logging */

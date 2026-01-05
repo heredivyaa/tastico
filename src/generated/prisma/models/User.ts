@@ -239,6 +239,7 @@ export type UserWhereInput = {
   notifications?: Prisma.NotificationListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
   authoredMenuItems?: Prisma.MenuItemListRelationFilter
+  cartItems?: Prisma.UserCartItemListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -262,6 +263,7 @@ export type UserOrderByWithRelationInput = {
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   authoredMenuItems?: Prisma.MenuItemOrderByRelationAggregateInput
+  cartItems?: Prisma.UserCartItemOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -288,6 +290,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   notifications?: Prisma.NotificationListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
   authoredMenuItems?: Prisma.MenuItemListRelationFilter
+  cartItems?: Prisma.UserCartItemListRelationFilter
 }, "id" | "email" | "phone" | "userImageId">
 
 export type UserOrderByWithAggregationInput = {
@@ -344,6 +347,7 @@ export type UserCreateInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -366,6 +370,7 @@ export type UserUncheckedCreateInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -388,6 +393,7 @@ export type UserUpdateInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -410,6 +416,7 @@ export type UserUncheckedUpdateInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -671,6 +678,20 @@ export type UserUpdateOneWithoutAuditLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.UserUpdateWithoutAuditLogsInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
 }
 
+export type UserCreateNestedOneWithoutCartItemsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCartItemsInput, Prisma.UserUncheckedCreateWithoutCartItemsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCartItemsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCartItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCartItemsInput, Prisma.UserUncheckedCreateWithoutCartItemsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCartItemsInput
+  upsert?: Prisma.UserUpsertWithoutCartItemsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCartItemsInput, Prisma.UserUpdateWithoutCartItemsInput>, Prisma.UserUncheckedUpdateWithoutCartItemsInput>
+}
+
 export type UserCreateWithoutUserImageInput = {
   id?: string
   name: string
@@ -690,6 +711,7 @@ export type UserCreateWithoutUserImageInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutUserImageInput = {
@@ -711,6 +733,7 @@ export type UserUncheckedCreateWithoutUserImageInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutUserImageInput = {
@@ -748,6 +771,7 @@ export type UserUpdateWithoutUserImageInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserImageInput = {
@@ -769,6 +793,7 @@ export type UserUncheckedUpdateWithoutUserImageInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCustomerProfileInput = {
@@ -790,6 +815,7 @@ export type UserCreateWithoutCustomerProfileInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCustomerProfileInput = {
@@ -811,6 +837,7 @@ export type UserUncheckedCreateWithoutCustomerProfileInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCustomerProfileInput = {
@@ -848,6 +875,7 @@ export type UserUpdateWithoutCustomerProfileInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCustomerProfileInput = {
@@ -869,6 +897,7 @@ export type UserUncheckedUpdateWithoutCustomerProfileInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPartnerProfileInput = {
@@ -890,6 +919,7 @@ export type UserCreateWithoutPartnerProfileInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPartnerProfileInput = {
@@ -911,6 +941,7 @@ export type UserUncheckedCreateWithoutPartnerProfileInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPartnerProfileInput = {
@@ -948,6 +979,7 @@ export type UserUpdateWithoutPartnerProfileInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPartnerProfileInput = {
@@ -969,6 +1001,7 @@ export type UserUncheckedUpdateWithoutPartnerProfileInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutHandledUpdatesInput = {
@@ -990,6 +1023,7 @@ export type UserCreateWithoutHandledUpdatesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutHandledUpdatesInput = {
@@ -1011,6 +1045,7 @@ export type UserUncheckedCreateWithoutHandledUpdatesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutHandledUpdatesInput = {
@@ -1048,6 +1083,7 @@ export type UserUpdateWithoutHandledUpdatesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutHandledUpdatesInput = {
@@ -1069,6 +1105,7 @@ export type UserUncheckedUpdateWithoutHandledUpdatesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCouponUsagesInput = {
@@ -1090,6 +1127,7 @@ export type UserCreateWithoutCouponUsagesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCouponUsagesInput = {
@@ -1111,6 +1149,7 @@ export type UserUncheckedCreateWithoutCouponUsagesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCouponUsagesInput = {
@@ -1148,6 +1187,7 @@ export type UserUpdateWithoutCouponUsagesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCouponUsagesInput = {
@@ -1169,6 +1209,7 @@ export type UserUncheckedUpdateWithoutCouponUsagesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuthoredMenuItemsInput = {
@@ -1190,6 +1231,7 @@ export type UserCreateWithoutAuthoredMenuItemsInput = {
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuthoredMenuItemsInput = {
@@ -1211,6 +1253,7 @@ export type UserUncheckedCreateWithoutAuthoredMenuItemsInput = {
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuthoredMenuItemsInput = {
@@ -1248,6 +1291,7 @@ export type UserUpdateWithoutAuthoredMenuItemsInput = {
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuthoredMenuItemsInput = {
@@ -1269,6 +1313,7 @@ export type UserUncheckedUpdateWithoutAuthoredMenuItemsInput = {
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAssignedBookingsInput = {
@@ -1290,6 +1335,7 @@ export type UserCreateWithoutAssignedBookingsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssignedBookingsInput = {
@@ -1311,6 +1357,7 @@ export type UserUncheckedCreateWithoutAssignedBookingsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssignedBookingsInput = {
@@ -1348,6 +1395,7 @@ export type UserUpdateWithoutAssignedBookingsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedBookingsInput = {
@@ -1369,6 +1417,7 @@ export type UserUncheckedUpdateWithoutAssignedBookingsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -1390,6 +1439,7 @@ export type UserCreateWithoutNotificationsInput = {
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -1411,6 +1461,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -1448,6 +1499,7 @@ export type UserUpdateWithoutNotificationsInput = {
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -1469,6 +1521,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -1490,6 +1543,7 @@ export type UserCreateWithoutAuditLogsInput = {
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -1511,6 +1565,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   authoredMenuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutAuthorInput
+  cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -1548,6 +1603,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -1569,6 +1625,111 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   authoredMenuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutAuthorNestedInput
+  cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCartItemsInput = {
+  id?: string
+  name: string
+  email: string
+  phone: string
+  password: string
+  role?: $Enums.UserRole
+  isEmailVerified?: boolean
+  isPhoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userImage?: Prisma.ImageCreateNestedOneWithoutUserProfileImageInput
+  customerProfile?: Prisma.CustomerProfileCreateNestedOneWithoutUserInput
+  partnerProfile?: Prisma.PartnerProfileCreateNestedOneWithoutUserInput
+  handledUpdates?: Prisma.ProfileUpdateRequestCreateNestedManyWithoutAdminInput
+  assignedBookings?: Prisma.BookingCreateNestedManyWithoutAssignedByInput
+  couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  authoredMenuItems?: Prisma.MenuItemCreateNestedManyWithoutAuthorInput
+}
+
+export type UserUncheckedCreateWithoutCartItemsInput = {
+  id?: string
+  name: string
+  email: string
+  phone: string
+  password: string
+  role?: $Enums.UserRole
+  userImageId?: string | null
+  isEmailVerified?: boolean
+  isPhoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  customerProfile?: Prisma.CustomerProfileUncheckedCreateNestedOneWithoutUserInput
+  partnerProfile?: Prisma.PartnerProfileUncheckedCreateNestedOneWithoutUserInput
+  handledUpdates?: Prisma.ProfileUpdateRequestUncheckedCreateNestedManyWithoutAdminInput
+  assignedBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutAssignedByInput
+  couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  authoredMenuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutAuthorInput
+}
+
+export type UserCreateOrConnectWithoutCartItemsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCartItemsInput, Prisma.UserUncheckedCreateWithoutCartItemsInput>
+}
+
+export type UserUpsertWithoutCartItemsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCartItemsInput, Prisma.UserUncheckedUpdateWithoutCartItemsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCartItemsInput, Prisma.UserUncheckedCreateWithoutCartItemsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCartItemsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCartItemsInput, Prisma.UserUncheckedUpdateWithoutCartItemsInput>
+}
+
+export type UserUpdateWithoutCartItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userImage?: Prisma.ImageUpdateOneWithoutUserProfileImageNestedInput
+  customerProfile?: Prisma.CustomerProfileUpdateOneWithoutUserNestedInput
+  partnerProfile?: Prisma.PartnerProfileUpdateOneWithoutUserNestedInput
+  handledUpdates?: Prisma.ProfileUpdateRequestUpdateManyWithoutAdminNestedInput
+  assignedBookings?: Prisma.BookingUpdateManyWithoutAssignedByNestedInput
+  couponUsages?: Prisma.CouponUsageUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  authoredMenuItems?: Prisma.MenuItemUpdateManyWithoutAuthorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCartItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  userImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  customerProfile?: Prisma.CustomerProfileUncheckedUpdateOneWithoutUserNestedInput
+  partnerProfile?: Prisma.PartnerProfileUncheckedUpdateOneWithoutUserNestedInput
+  handledUpdates?: Prisma.ProfileUpdateRequestUncheckedUpdateManyWithoutAdminNestedInput
+  assignedBookings?: Prisma.BookingUncheckedUpdateManyWithoutAssignedByNestedInput
+  couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  authoredMenuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 
@@ -1583,6 +1744,7 @@ export type UserCountOutputType = {
   notifications: number
   auditLogs: number
   authoredMenuItems: number
+  cartItems: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1592,6 +1754,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
   authoredMenuItems?: boolean | UserCountOutputTypeCountAuthoredMenuItemsArgs
+  cartItems?: boolean | UserCountOutputTypeCountCartItemsArgs
 }
 
 /**
@@ -1646,6 +1809,13 @@ export type UserCountOutputTypeCountAuthoredMenuItemsArgs<ExtArgs extends runtim
   where?: Prisma.MenuItemWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCartItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserCartItemWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1668,6 +1838,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   authoredMenuItems?: boolean | Prisma.User$authoredMenuItemsArgs<ExtArgs>
+  cartItems?: boolean | Prisma.User$cartItemsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1726,6 +1897,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   authoredMenuItems?: boolean | Prisma.User$authoredMenuItemsArgs<ExtArgs>
+  cartItems?: boolean | Prisma.User$cartItemsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1747,6 +1919,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     authoredMenuItems: Prisma.$MenuItemPayload<ExtArgs>[]
+    cartItems: Prisma.$UserCartItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2163,6 +2336,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   authoredMenuItems<T extends Prisma.User$authoredMenuItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$authoredMenuItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MenuItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  cartItems<T extends Prisma.User$cartItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cartItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserCartItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2797,6 +2971,30 @@ export type User$authoredMenuItemsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.MenuItemScalarFieldEnum | Prisma.MenuItemScalarFieldEnum[]
+}
+
+/**
+ * User.cartItems
+ */
+export type User$cartItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCartItem
+   */
+  select?: Prisma.UserCartItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserCartItem
+   */
+  omit?: Prisma.UserCartItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCartItemInclude<ExtArgs> | null
+  where?: Prisma.UserCartItemWhereInput
+  orderBy?: Prisma.UserCartItemOrderByWithRelationInput | Prisma.UserCartItemOrderByWithRelationInput[]
+  cursor?: Prisma.UserCartItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserCartItemScalarFieldEnum | Prisma.UserCartItemScalarFieldEnum[]
 }
 
 /**

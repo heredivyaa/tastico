@@ -511,6 +511,23 @@ export type EnumPaymentStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumPaymentStatusFilter<$PrismaModel>
 }
 
+export type EnumCartItemTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CartItemType | Prisma.EnumCartItemTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CartItemType[] | Prisma.ListEnumCartItemTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CartItemType[] | Prisma.ListEnumCartItemTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCartItemTypeFilter<$PrismaModel> | $Enums.CartItemType
+}
+
+export type EnumCartItemTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CartItemType | Prisma.EnumCartItemTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CartItemType[] | Prisma.ListEnumCartItemTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CartItemType[] | Prisma.ListEnumCartItemTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCartItemTypeWithAggregatesFilter<$PrismaModel> | $Enums.CartItemType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCartItemTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCartItemTypeFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -943,6 +960,23 @@ export type NestedEnumPaymentStatusWithAggregatesFilter<$PrismaModel = never> = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumPaymentStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumPaymentStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumCartItemTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CartItemType | Prisma.EnumCartItemTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CartItemType[] | Prisma.ListEnumCartItemTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CartItemType[] | Prisma.ListEnumCartItemTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCartItemTypeFilter<$PrismaModel> | $Enums.CartItemType
+}
+
+export type NestedEnumCartItemTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CartItemType | Prisma.EnumCartItemTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CartItemType[] | Prisma.ListEnumCartItemTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CartItemType[] | Prisma.ListEnumCartItemTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCartItemTypeWithAggregatesFilter<$PrismaModel> | $Enums.CartItemType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCartItemTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCartItemTypeFilter<$PrismaModel>
 }
 
 
