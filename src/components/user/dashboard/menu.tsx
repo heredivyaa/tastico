@@ -2,21 +2,20 @@ import {
   LayoutDashboard,
   BookOpen,
   ShoppingCart,
-  User,
   Bell,
-  Salad,
+  ChefHat,
 } from "lucide-react";
 
 export const dashboardMenu = [
   {
-    label: "Services",
-    href: "/services",
-    icon: Salad,
-  },
-  {
     label: "Dashboard",
     href: "/user/dashboard",
     icon: LayoutDashboard,
+  },
+  {
+    label: "Services",
+    href: "/services",
+    icon: ChefHat,
   },
   {
     label: "My Bookings",
