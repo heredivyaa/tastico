@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import Image from "next/image";
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-
 import { useServicesOverview } from "@/hooks/services/useServicesOverview";
 import { Spinner } from "@/components/ui/spinner";
 import PartnerCard from "@/components/services/PartnerCard";
+import MenuCard from "@/components/services/MenuCard";
+import EventCard from "@/components/services/EventCard";
 
 export default function ServicesOverviewPage() {
   const { data, isLoading, isError } = useServicesOverview();
@@ -35,13 +34,13 @@ export default function ServicesOverviewPage() {
   const events = data?.events ?? [];
 
   return (
-    <div className="min-h-screen bg-primary py-16">
+    <div className="min-h-screen bg-primary py-4">
 
       {/* ================= CONTAINER ================= */}
-      <div className="max-w-7xl mx-auto px-6 space-y-24">
+      <div className="max-w-7xl mx-auto px-6 space-y-8">
 
         {/* ================= HERO ================= */}
-        <section className="text-center space-y-6 text-primary-foreground">
+        <section className="text-center space-y-4 text-primary-foreground">
           <h1 className="text-4xl md:text-5xl font-bold">
             Professional Services for Every Occasion
           </h1>
@@ -51,7 +50,7 @@ export default function ServicesOverviewPage() {
             Premium hospitality delivered to your home.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-2">
             {/* 🔥 MAIN CTA */}
             <Button variant="primary" size="lg" asChild>
               <Link href="/services/menus">
@@ -88,11 +87,11 @@ export default function ServicesOverviewPage() {
           </div>
 
           {/* ================= GRID ================= */}
-                  <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                    {partners.map((p: any) => (
-                      <PartnerCard key={p.id} partner={p} />
-                    ))}
-                  </div>
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {partners.map((p: any) => (
+              <PartnerCard key={p.id} partner={p} />
+            ))}
+          </div>
         </section>
 
         {/* ================= MENUS ================= */}
@@ -106,32 +105,19 @@ export default function ServicesOverviewPage() {
             </Link>
           </div>
 
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
-            {menus.map((m) => (
-              <Link key={m.id} href={`/services/menus/${m.id}`}>
-                <Card className="hover:shadow-xl transition hover:-translate-y-1">
-                  <CardContent className="p-4 space-y-3">
-                    <Image
-                      src={m.image?.url || "/placeholder.png"}
-                      alt={m.name}
-                      width={300}
-                      height={200}
-                      className="rounded-lg h-32 w-full object-cover"
-                    />
-
-                    <h3 className="font-semibold">{m.name}</h3>
-
-                    <p className="font-bold text-primary">
-                      ₹{m.price}
-                    </p>
-
-                    <p className="text-xs text-muted-foreground">
-                      {m.category?.name} • {m.cuisine?.name}
-                    </p>
-                  </CardContent>
-                </Card>
-              </Link>
+          {/* MENU GRID  */}
+          <div>
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {menus.map((menu: any) => (
+              <MenuCard key={menu.id} menu={menu} />
             ))}
+          </div>
+
+          {!menus.length && (
+            <p className="text-center text-gray-500">
+              No menus found
+            </p>
+          )}
           </div>
         </section>
 
@@ -145,35 +131,19 @@ export default function ServicesOverviewPage() {
               View All
             </Link>
           </div>
+          { /* Grid Card Event */}
+          <div>
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {events.map((event) => (
+                <EventCard key={event.id} event={event} />
+              ))}
+            </div>
 
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
-            {events.map((e) => (
-              <Link key={e.id} href={`/services/events/${e.id}`}>
-                <Card className="hover:shadow-xl transition hover:-translate-y-1">
-                  <CardContent className="p-4 space-y-3">
-                    <Image
-                      src={e.image?.url || "/placeholder.png"}
-                      alt={e.name}
-                      width={300}
-                      height={200}
-                      className="rounded-lg h-32 w-full object-cover"
-                    />
-
-                    <h3 className="font-semibold">{e.name}</h3>
-
-                    <p className="font-bold text-primary">
-                      ₹{e.price}
-                    </p>
-
-                    {e.description && (
-                      <p className="text-xs text-muted-foreground line-clamp-2">
-                        {e.description}
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
+            {!events.length && (
+              <p className="text-center text-primary-foreground/70">
+                No events available at the moment
+              </p>
+            )}
           </div>
         </section>
 

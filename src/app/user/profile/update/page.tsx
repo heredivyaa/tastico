@@ -74,14 +74,14 @@ export default function UpdateProfilePage() {
   }
 
   return (
-    <section className="min-h-screen bg-primary py-4">
-      <div className="max-w-xl mx-auto px-6 space-y-8">
+    <section className="min-h-screen bg-primary py-2">
+      <div className="max-w-xl mx-auto px-2 space-y-2">
 
         <h1 className="text-4xl font-extrabold text-center text-primary-foreground">
           Update Profile
         </h1>
 
-        <div className="bg-card text-card-foreground rounded-2xl p-8 shadow-xl border border-white/10 space-y-8">
+        <div className="bg-card text-card-foreground rounded-2xl py-2 px-8 shadow-xl border border-white/10 space-y-2">
 
           {/* PROFILE IMAGE */}
           <div className="flex justify-center">
@@ -109,14 +109,14 @@ export default function UpdateProfilePage() {
           </div>
 
           {/* FORM */}
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-x-0.5">
 
             {/* IMAGE */}
             <FormField label="Profile Image">
               <Input type="file" accept="image/*" onChange={handleImage} />
             </FormField>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <FormField label="Full Name">
                 <Input
                   name="name"
@@ -166,7 +166,7 @@ export default function UpdateProfilePage() {
 
             <Button
               size="lg"
-              className="w-full"
+              className="w-full mt-2"
               disabled={updateProfile.isPending}
             >
               {updateProfile.isPending ? "Saving..." : "Update Profile"}

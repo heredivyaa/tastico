@@ -8,6 +8,7 @@ import { useMenus } from "@/hooks/services/menu/useMenus";
 import { useMenuCategories, useMenuCuisines } from "@/hooks/services/menu/useMenuFilters";
 import GoToBackButton from "@/components/shared/GoToBackButton";
 import { Spinner } from "@/components/ui/spinner";
+import MenuCard from "@/components/services/MenuCard";
 
 
 
@@ -42,12 +43,12 @@ export default function MenusClient() {
   }
 
   if (isLoading) {
-    return <div className="pt-32"><Spinner size={50}/></div>
+    return <div className="pt-32"><Spinner size={50} /></div>
   }
 
   return (
     <div className="max-w-7xl mx-auto p-2 space-y-4">
-      <GoToBackButton/>
+      <GoToBackButton />
       {/* FILTER BAR */}
       <div className="grid md:grid-cols-2 gap-4 flex">
         <div>
@@ -85,31 +86,18 @@ export default function MenusClient() {
         </div>
       </div>
 
-      {/* MENU GRID */}
-      <div className="grid md:grid-cols-4 gap-2">
-        {menus.map((m: any) => (
-          <Link
-            key={m.id}
-            href={`/services/menus/${m.id}`}
-            className="border rounded-xl p-4 hover:shadow transition bg-white"
-          >
-            <Image
-              src={m.image?.url || "/placeholder.png"}
-              alt={m.name}
-              width={300}
-              height={200}
-              unoptimized
-              className="rounded h-32 w-full object-cover"
-            />
-
-            <h3 className="mt-2 font-semibold">{m.name}</h3>
-            <p className="text-sm">₹{m.price}</p>
-            <p className="text-xs text-gray-500">
-              {m.category?.name} • {m.cuisine?.name}
-            </p>
-          </Link>
+      {/* MENU GRID  */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+        {menus.map((menu: any) => (
+          <MenuCard key={menu.id} menu={menu} />
         ))}
       </div>
+
+      {!menus.length && (
+        <p className="text-center text-gray-500">
+          No menus found
+        </p>
+      )}
 
       {!menus.length && (
         <p className="text-center text-gray-500">

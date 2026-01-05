@@ -34,8 +34,8 @@ export default function UserProfilePage() {
   const address = user.customerProfile?.address;
 
   return (
-    <section className="min-h-screen bg-primary py-8">
-      <div className="max-w-3xl mx-auto px-6 space-y-8">
+    <section className="min-h-screen bg-primary py-2">
+      <div className="max-w-3xl mx-auto px-2 space-y-2">
 
         {/* ================= HEADING ================= */}
         <h1 className="text-4xl font-extrabold text-center text-primary-foreground">
@@ -43,7 +43,7 @@ export default function UserProfilePage() {
         </h1>
 
         {/* ================= CARD ================= */}
-        <div className="bg-card text-card-foreground rounded-2xl p-8 shadow-xl border border-white/10 space-y-8">
+        <div className="bg-card text-card-foreground rounded-2xl py-2  px-8 shadow-xl border border-white/10 space-y-4">
 
           {/* PROFILE IMAGE */}
           <div className="flex justify-center">
@@ -63,7 +63,7 @@ export default function UserProfilePage() {
           </div>
 
           {/* USER DETAILS */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
 
             <Info label="Name" value={user.name} />
             <Info label="Email" value={user.email} />
