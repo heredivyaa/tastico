@@ -33,7 +33,7 @@ type MenuItem = {
 const mainMenu: MenuItem[] = [
   { name: "Dashboard", icon: LayoutDashboard, href: "/admin/dashboard" },
   { name: "Service Providers", icon: Briefcase, href: "/admin/partner/list" },
-  { name: "Customers", icon: Users, href: "/admin/customers" },
+  { name: "Customers", icon: Users, href: "/admin/users" },
   { name: "Bookings & Events", icon: Calendar, href: "/admin/booking" },
   { name: "Finance", icon: Wallet, href: "/admin/finance" },
 ];
