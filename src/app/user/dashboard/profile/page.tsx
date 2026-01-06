@@ -75,7 +75,7 @@ export default function UserProfilePage() {
           </div>
 
           {/* ACTION */}
-          <Link href="/user/profile/update" className="block">
+          <Link href="/user/dashboard/profile/update" className="block">
             <Button size="lg" className="w-full">
               Update Profile
             </Button>

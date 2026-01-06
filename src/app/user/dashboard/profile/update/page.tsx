@@ -62,7 +62,7 @@ export default function UpdateProfilePage() {
     if (form.image) fd.append("image", form.image);
 
     await updateProfile.mutateAsync(fd);
-    router.push("/user/profile/index");
+    router.push("/user/dashboard/profile");
   };
 
   if (isLoading) {
