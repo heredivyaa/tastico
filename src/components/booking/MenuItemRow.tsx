@@ -1,7 +1,7 @@
 "use client";
 
-import axios from "axios";
-import { useEffect, useState } from "react";
+import { useMenuDetail } from "@/hooks/services/menu/useMenuDetail";
+import { useEffect } from "react";
 
 interface Props {
   menuItemId: string;
@@ -9,39 +9,22 @@ interface Props {
 }
 
 export default function MenuItemRow({ menuItemId, onPriceLoad }: Props) {
-  const [menu, setMenu] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const {
+    data: menu,
+    isLoading,
+    isError,
+  } = useMenuDetail(menuItemId);
 
   // ----------------------------
-  // FETCH MENU
-  // ----------------------------
-  useEffect(() => {
-    if (!menuItemId) return;
-
-    async function loadMenu() {
-      try {
-        const res = await axios.get(`/api/services/menus/${menuItemId}`);
-        setMenu(res.data);
-      } catch (err) {
-        console.error("Menu load error", err);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadMenu();
-  }, [menuItemId]);
-
-  // ----------------------------
-  // SEND PRICE TO PARENT (FIXED)
+  // SEND PRICE TO PARENT
   // ----------------------------
   useEffect(() => {
-    if (menu?.price) {
+    if (menu) {
       onPriceLoad(menu.price);
     }
-  }, [menu?.price, onPriceLoad]);
+  }, [menu, onPriceLoad]);
 
-  if (loading) {
+  if (isLoading) {
     return (
       <li className="flex justify-between py-2 text-gray-400">
         Loading menu...
@@ -49,7 +32,7 @@ export default function MenuItemRow({ menuItemId, onPriceLoad }: Props) {
     );
   }
 
-  if (!menu) {
+  if (isError || !menu) {
     return (
       <li className="flex justify-between py-2 text-red-500">
         Failed to load menu
@@ -57,9 +40,13 @@ export default function MenuItemRow({ menuItemId, onPriceLoad }: Props) {
     );
   }
 
+  
+
   return (
     <li className="flex justify-between py-2">
-      <span>{menu.name},{menu.category.name}</span>
+      <span>
+        {menu.name}, {menu.category?.name}
+      </span>
       <span>₹{menu.price}</span>
     </li>
   );

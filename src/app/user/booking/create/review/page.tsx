@@ -59,11 +59,12 @@ export default function ReviewPage() {
   // PRICE CALCULATION
   // ----------------------------
   let totalAmount = 0;
+  const platForm=50;
 
   if (guestCount === 1) {
     totalAmount = 100 + 40 + menuTotal;
   } else {
-    totalAmount = guestCount * 60 + 40 + menuTotal;
+    totalAmount = guestCount * 60 + platForm + menuTotal;
   }
 
   // ----------------------------
@@ -98,10 +99,11 @@ export default function ReviewPage() {
       </div>
     );
   }
+  console.log(booking);
 
   return (
-    <div className="max-w-4xl mx-auto p-6 space-y-6">
-      <h1 className="text-3xl font-bold">Review Booking</h1>
+    <div className="max-w-4xl mx-auto py-4 px-2 space-y-2">
+      <h1 className="text-3xl font-bold text-white">Review Booking</h1>
 
       {/* SERVICE */}
       <div className="bg-white rounded-lg shadow p-5 space-y-2">
@@ -150,7 +152,7 @@ export default function ReviewPage() {
 
         <div className="flex justify-between">
           <span>Platform Fee</span>
-          <span>₹40</span>
+          <span>₹{platForm}</span>
         </div>
 
         <div className="flex justify-between font-bold text-lg border-t pt-2">

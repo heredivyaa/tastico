@@ -67,7 +67,7 @@ export default function ServicesOverviewPage() {
 
 
             <Button variant="primary" size="lg" asChild>
-              <Link href="/user/dashboard/booking/create">
+              <Link href="/user/booking/create">
                 Create Booking
               </Link>
             </Button>

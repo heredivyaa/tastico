@@ -110,7 +110,7 @@ export default function MenuPage() {
 
                   {!added ? (
                     <Button
-                      className="w-full sm:w-auto"
+                      className="w-full sm:w-auto bg-green-500 hover:bg-green-700"
                       onClick={() =>
                         dispatch(
                           addMenuItem({
@@ -123,7 +123,7 @@ export default function MenuPage() {
                     </Button>
                   ) : (
                     <Button
-                      variant="destructive"
+                      
                       className="w-full sm:w-auto"
                       onClick={() =>
                         dispatch(removeMenuItem(item.id))
