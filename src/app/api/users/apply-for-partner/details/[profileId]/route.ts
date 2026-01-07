@@ -5,101 +5,76 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function PUT(
   req: Request,
-  context: { params: Promise<{ profileId: string }> }
+  context:any
 ) {
   try {
-    // ✅ MUST AWAIT params in Next.js 15+
     const { profileId } = await context.params;
 
-    // ===============================
-    // VALIDATE PARAM
-    // ===============================
-    if (!profileId) {
-      return NextResponse.json(
-        { error: "Profile ID missing in URL" },
-        { status: 400 }
-      );
-    }
-
-    // ===============================
-    // AUTH
-    // ===============================
     const user = await getUserFromToken();
-    if (!user) {
+    if (!user)
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
 
-    // ===============================
-    // BODY
-    // ===============================
     const {
       yearsOfExperience,
       expertise,
       serviceCategories,
       preferredLocations,
+      addresses,
+      skills,
     } = await req.json();
 
-    // ===============================
-    // VALIDATION
-    // ===============================
     if (
       !yearsOfExperience ||
-      Number(yearsOfExperience) <= 0 ||
       !expertise ||
-      !Array.isArray(serviceCategories) ||
-      serviceCategories.length === 0
+      !serviceCategories?.length ||
+      !addresses?.length ||
+      !skills?.length
     ) {
       return NextResponse.json(
-        { error: "Invalid or incomplete details" },
+        { error: "Invalid data" },
         { status: 400 }
       );
     }
 
-    // ===============================
-    // VERIFY OWNERSHIP
-    // ===============================
     const profile = await prisma.partnerProfile.findUnique({
       where: { id: profileId },
-      select: { userId: true },
     });
 
-    if (!profile) {
-      return NextResponse.json(
-        { error: "Partner profile not found" },
-        { status: 404 }
-      );
-    }
+    if (!profile || profile.userId !== user.id)
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
-    if (profile.userId !== user.id) {
-      return NextResponse.json(
-        { error: "Forbidden" },
-        { status: 403 }
-      );
-    }
+    await prisma.$transaction([
+      prisma.partnerProfile.update({
+        where: { id: profileId },
+        data: {
+          yearsOfExperience,
+          expertise,
+          serviceCategories,
+          preferredLocations: preferredLocations ?? [],
+        },
+      }),
 
-    // ===============================
-    // UPDATE PARTNER PROFILE
-    // ===============================
-    const updatedProfile = await prisma.partnerProfile.update({
-      where: { id: profileId },
-      data: {
-        yearsOfExperience: Number(yearsOfExperience),
-        expertise: expertise.trim(),
-        serviceCategories,
-        preferredLocations: preferredLocations ?? [],
-      },
-    });
+      prisma.partnerAddress.deleteMany({ where: { profileId } }),
+      prisma.partnerSkill.deleteMany({ where: { profileId } }),
 
-    // ===============================
-    // RESPONSE
-    // ===============================
-    return NextResponse.json({
-      success: true,
-      message: "Partner details updated successfully",
-      profile: updatedProfile,
-    });
+      prisma.partnerAddress.createMany({
+        data: addresses.map((a: any) => ({
+          ...a,
+          profileId,
+          pinCode: Number(a.pinCode),
+        })),
+      }),
 
+      prisma.partnerSkill.createMany({
+        data: skills.map((s: any) => ({
+          ...s,
+          profileId,
+        })),
+      }),
+    ]);
+
+    return NextResponse.json({ success: true });
   } catch (error) {
-    return handlePrismaError(error, "Update Partner Profile Route");
+    return handlePrismaError(error, "Partner Details Route");
   }
 }

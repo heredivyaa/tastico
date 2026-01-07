@@ -10,51 +10,65 @@ export default function ApplyPartnerIndex() {
   useEffect(() => {
     async function checkStatus() {
       const status = await userService.getApplyPartnerStatus();
-      console.log("Apply Partner Status:", status.data);
 
-      // STEP-0 → No profile
       if (!status?.data.hasProfile || !status.data.profileId) {
         router.replace("/user/apply-for-partner/step-1");
         return;
       }
 
       const profileId = status.data.profileId;
-      const {detailsCompleted,addressCompleted,skillsCompleted,kycCompleted,paymentCompleted}=status.data.steps;
+      const {
+        detailsCompleted,
+        addressCompleted,
+        skillsCompleted,
+        kycCompleted,
+        paymentCompleted,
+      } = status.data.steps;
 
-      // STEP-2 → Basic details
-      if (!detailsCompleted) {
+      if (!detailsCompleted || !addressCompleted || !skillsCompleted) {
         router.replace("/user/apply-for-partner/step-2");
         return;
       }
 
-      // STEP-3 → Address + Skills
-      if (!addressCompleted || !skillsCompleted) {
-        router.replace(`/user/apply-for-partner/address-skills/${profileId}`);
-        return;
-      }
-
-      // STEP-4 → KYC
       if (!kycCompleted) {
         router.replace(`/user/apply-for-partner/kyc/${profileId}`);
         return;
       }
 
-      // STEP-6 → Payment
       if (!paymentCompleted) {
         router.replace(`/user/apply-for-partner/payment/${profileId}`);
         return;
       }
 
-      // STEP-7 → Success / Waiting for approval
-      router.replace(`/user/apply-for-partner/success/${status.data.profileId}`);
+      router.replace(`/user/apply-for-partner/success/${profileId}`);
     }
 
     checkStatus();
   }, [router]);
 
   return (
-    <div className="p-6 text-center text-sm text-gray-600">
-      Checking application status…
+    <div className=" flex items-center justify-center  px-4 my-10">
+      <div className="bg-white rounded-2xl shadow-sm p-8 max-w-sm w-full text-center space-y-4">
+
+        {/* Spinner */}
+        <div className="flex justify-center">
+          <div className="h-10 w-10 border-4 border-gray-200 border-t-black rounded-full animate-spin" />
+        </div>
+
+        {/* Text */}
+        <h1 className="text-lg font-semibold text-gray-900">
+          Checking Your Application
+        </h1>
+
+        <p className="text-sm text-gray-500">
+          Please wait while we verify your partner onboarding status.
+        </p>
+
+        {/* Optional hint */}
+        <p className="text-xs text-gray-400">
+          This usually takes just a few seconds
+        </p>
+      </div>
     </div>
   );
 }

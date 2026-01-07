@@ -57,14 +57,16 @@ export default function PaymentPage() {
   };
 
   return (
-    <div className="p-6 max-w-md mx-auto text-center space-y-4 bg-white">
-      <h2 className="text-xl font-semibold">Partner Registration Fee</h2>
-      <p className="text-gray-600">
-        Complete payment to submit your application.
-      </p>
-      <Button onClick={pay} className="w-full">
-        Pay Now
-      </Button>
+    <div className="max-w-md p-4">
+      <div className=" bg-white mx-auto text-center space-y-6 p-2 rounded-2xl">
+        <h2 className="text-xl font-semibold">Partner Registration Fee</h2>
+        <p className="text-gray-600">
+          Complete payment to submit your application.
+        </p>
+        <Button onClick={pay} className="w-full mb-6">
+          Pay Now
+        </Button>
+      </div>
     </div>
   );
 }
