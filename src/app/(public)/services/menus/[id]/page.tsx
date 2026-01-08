@@ -89,7 +89,7 @@ export default function MenuDetailPage() {
 
         {/* ================= CTA ================= */}
         <div className="flex justify-end">
-          <Button variant="primary" size="lg">
+          <Button size="lg">
             Book This Menu
           </Button>
         </div>
