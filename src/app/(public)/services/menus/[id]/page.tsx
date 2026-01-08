@@ -40,19 +40,23 @@ export default function MenuDetailPage() {
 
   return (
     <section className="bg-primary py-4">
-      <div className="max-w-4xl mx-auto rounded-2xl space-y-10 bg-gray-100 p-4">
+      <div className="max-w-2xl mx-auto rounded-2xl space-y-2 bg-gray-100 p-4">
 
         {/* ================= IMAGE ================= */}
+        {/* ================= IMAGE ================= */}
         <div className="bg-card rounded-2xl overflow-hidden border border-white/20 shadow-lg">
-          <Image
-            src={menu.image?.url || "/demoMenu.png"}
-            alt={menu.name}
-            width={800}
-            height={300}
-            unoptimized
-            className="w-full object-cover"
-          />
+          <div className="relative w-full h-[300px] md:h-[400px]">
+            <Image
+              src={menu.image?.url || "/demoMenu.png"}
+              alt={menu.name}
+              fill
+              unoptimized
+              className="object-contain"
+              priority
+            />
+          </div>
         </div>
+
 
         {/* ================= INFO ================= */}
         <div className="bg-card text-card-foreground rounded-2xl p-6 border border-white/20 shadow-sm space-y-4">
