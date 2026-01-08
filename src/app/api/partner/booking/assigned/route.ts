@@ -1,21 +1,19 @@
-import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
+import { sendResponse } from "@/app/utils/sendResponse";
 
 export async function GET() {
   try {
     // ---------------- AUTH ----------------
     const user = await getUserFromToken();
+
     if (!user || user.role !== "PARTNER") {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Unauthorized access",
-          data: null,
-        },
-        { status: 401 }
-      );
+      return sendResponse({
+        success: false,
+        message: "Unauthorized access",
+        status: 401,
+      });
     }
 
     // ---------------- PARTNER PROFILE ----------------
@@ -24,14 +22,11 @@ export async function GET() {
     });
 
     if (!partner) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Partner profile not found",
-          data: null,
-        },
-        { status: 404 }
-      );
+      return sendResponse({
+        success: false,
+        message: "Partner profile not found",
+        status: 404,
+      });
     }
 
     // ---------------- BOOKINGS ----------------
@@ -60,17 +55,14 @@ export async function GET() {
     });
 
     // ---------------- RESPONSE ----------------
-    return NextResponse.json(
-      {
-        success: true,
-        message: "Assigned bookings fetched successfully",
-        data: {
-          total: bookings.length,
-          bookings,
-        },
+    return sendResponse({
+      success: true,
+      message: "Assigned bookings fetched successfully",
+      data: {
+        total: bookings.length,
+        bookings,
       },
-      { status: 200 }
-    );
+    });
   } catch (error) {
     return handlePrismaError(error, "PARTNER_ASSIGNED_BOOKINGS");
   }

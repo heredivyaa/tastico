@@ -4,6 +4,7 @@ import { sendNotification } from "@/app/utils/helpers/notificationHelper";
 import { BookingStatus } from "@/generated/prisma/enums";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
+import { sendResponse } from "@/app/utils/sendResponse";
 
 export async function PUT(
   req: Request,
@@ -15,7 +16,12 @@ export async function PUT(
     // ---------------- AUTH ----------------
     const user = await getUserFromToken();
     if (!user || user.role !== "PARTNER") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return sendResponse({
+        success: false,
+        message: "Unauthorized",
+        status: 401,
+        route: "PUT /api/bookings/[id]/accept",
+      });
     }
 
     // ---------------- PARTNER PROFILE ----------------
@@ -24,10 +30,12 @@ export async function PUT(
     });
 
     if (!partnerProfile) {
-      return NextResponse.json(
-        { error: "Partner profile not found" },
-        { status: 404 }
-      );
+      return sendResponse({
+        success: false,
+        message: "Partner profile not found",
+        status: 404,
+        route: "PUT /api/bookings/[id]/accept",
+      });
     }
 
     // ---------------- BOOKING ----------------
@@ -41,18 +49,22 @@ export async function PUT(
     });
 
     if (!booking) {
-      return NextResponse.json(
-        { error: "Booking not found" },
-        { status: 404 }
-      );
+      return sendResponse({
+        success: false,
+        message: "Booking not found",
+        status: 404,
+        route: "PUT /api/bookings/[id]/accept",
+      });
     }
 
     // ---------------- VALID STATE ----------------
     if (booking.status !== BookingStatus.ASSIGNED) {
-      return NextResponse.json(
-        { error: "Booking is not ready to be accepted" },
-        { status: 400 }
-      );
+      return sendResponse({
+        success: false,
+        message: "Booking is not ready to be accepted",
+        status: 400,
+        route: "PUT /api/bookings/[id]/accept",
+      });
     }
 
     // ---------------- PARTNER OWNERSHIP ----------------
@@ -61,26 +73,32 @@ export async function PUT(
     );
 
     if (!isAssignedPartner) {
-      return NextResponse.json(
-        { error: "You are not assigned to this booking" },
-        { status: 403 }
-      );
+      return sendResponse({
+        success: false,
+        message: "You are not assigned to this booking",
+        status: 403,
+        route: "PUT /api/bookings/[id]/accept",
+      });
     }
 
     // ---------------- PREVENT DUPLICATE OTP ----------------
     if (booking.bookingOtp) {
-      return NextResponse.json(
-        { error: "Booking already accepted" },
-        { status: 400 }
-      );
+      return sendResponse({
+        success: false,
+        message: "Booking already accepted",
+        status: 400,
+        route: "PUT /api/bookings/[id]/accept",
+      });
     }
 
     // ---------------- SAFETY: END TIME ----------------
     if (new Date(booking.endTime) <= new Date()) {
-      return NextResponse.json(
-        { error: "Invalid booking end time" },
-        { status: 400 }
-      );
+      return sendResponse({
+        success: false,
+        message: "Invalid booking end time",
+        status: 400,
+        route: "PUT /api/bookings/[id]/accept",
+      });
     }
 
     // ---------------- GENERATE OTP ----------------
@@ -90,9 +108,7 @@ export async function PUT(
     await prisma.$transaction(async (tx) => {
       await tx.booking.update({
         where: { id: bookingId },
-        data: {
-          status: BookingStatus.CONFIRMED,
-        },
+        data: { status: BookingStatus.CONFIRMED },
       });
 
       await tx.bookingStatusHistory.create({
@@ -116,14 +132,15 @@ export async function PUT(
       userId: booking.customer.user.id,
       title: "Partner is on the way",
       message: `Your arrival OTP is ${otp}`,
-      email:booking.customer.user.email
+      email: booking.customer.user.email,
     });
 
-    return NextResponse.json({
+    return sendResponse({
       success: true,
       message: "Booking accepted successfully",
+      route: "PUT /api/bookings/[id]/accept",
     });
   } catch (error) {
-    return handlePrismaError(error, "Accept Booking Route");
+    return handlePrismaError(error, "PUT /api/bookings/[id]/accept");
   }
 }

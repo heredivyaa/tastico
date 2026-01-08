@@ -1,31 +1,31 @@
-import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { sendNotification } from "@/app/utils/helpers/notificationHelper";
 import { BookingStatus } from "@/generated/prisma/enums";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
+import { sendResponse } from "@/app/utils/sendResponse";
 
 export async function POST(
   req: Request,
-  context:any,
+  context: any
 ) {
   try {
-    const {id}=await context.params;
-   
+    const { id } = context.params;
     const { otp } = await req.json();
 
     // ---------------- AUTH (PARTNER) ----------------
     const user = await getUserFromToken();
     if (!user || user.role !== "PARTNER") {
-      return NextResponse.json(
-        { error: "Unauthorized" },
-        { status: 401 }
-      );
+      return sendResponse({
+        success: false,
+        message: "Unauthorized",
+        status: 401,
+      });
     }
 
     // ---------------- BOOKING ----------------
     const booking = await prisma.booking.findUnique({
-      where: { id: id },
+      where: { id },
       include: {
         bookingPartners: true,
         customer: { include: { user: true } },
@@ -34,24 +34,20 @@ export async function POST(
     });
 
     if (!booking || !booking.bookingOtp) {
-      return NextResponse.json(
-        { error: "Booking not found" },
-        { status: 404 }
-      );
-    }
-    if (!booking.bookingOtp) {
-      return NextResponse.json(
-        { error: "OTP not found" },
-        { status: 404 }
-      );
+      return sendResponse({
+        success: false,
+        message: "Booking or OTP not found",
+        status: 404,
+      });
     }
 
     // ---------------- VALID STATE ----------------
     if (booking.status !== BookingStatus.CONFIRMED) {
-      return NextResponse.json(
-        { error: "Booking is not ready for arrival verification" },
-        { status: 400 }
-      );
+      return sendResponse({
+        success: false,
+        message: "Booking is not ready for arrival verification",
+        status: 400,
+      });
     }
 
     // ---------------- PARTNER OWNERSHIP ----------------
@@ -60,10 +56,11 @@ export async function POST(
     );
 
     if (!isAssignedPartner) {
-      return NextResponse.json(
-        { error: "You are not assigned to this booking" },
-        { status: 403 }
-      );
+      return sendResponse({
+        success: false,
+        message: "You are not assigned to this booking",
+        status: 403,
+      });
     }
 
     // ---------------- OTP VALIDATION ----------------
@@ -74,10 +71,11 @@ export async function POST(
       record.arrivalOTP !== otp ||
       new Date(record.expiresAt) < new Date()
     ) {
-      return NextResponse.json(
-        { error: "Invalid or expired OTP" },
-        { status: 400 }
-      );
+      return sendResponse({
+        success: false,
+        message: "Invalid or expired OTP",
+        status: 400,
+      });
     }
 
     // ---------------- GENERATE COMPLETION OTP ----------------
@@ -92,12 +90,12 @@ export async function POST(
         data: {
           arrivalUsed: true,
           completionOTP: completionOtp,
-          expiresAt: booking.endTime, // ✅ valid till service end
+          expiresAt: booking.endTime,
         },
       }),
 
       prisma.booking.update({
-        where: { id: id },
+        where: { id },
         data: {
           status: BookingStatus.REACHED,
         },
@@ -105,7 +103,7 @@ export async function POST(
 
       prisma.bookingStatusHistory.create({
         data: {
-          bookingId:id,
+          bookingId: id,
           status: BookingStatus.REACHED,
         },
       }),
@@ -116,12 +114,13 @@ export async function POST(
       userId: booking.customer.user.id,
       title: "Partner Arrived",
       message: `Your completion OTP is ${completionOtp}`,
-      email:booking.customer.user.email
+      email: booking.customer.user.email,
     });
 
-    return NextResponse.json({
+    return sendResponse({
       success: true,
       message: "Arrival OTP verified successfully",
+      data: {},
     });
   } catch (error) {
     return handlePrismaError(error, "Arrival OTP Verification Route");

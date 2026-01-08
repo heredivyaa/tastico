@@ -1,12 +1,17 @@
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import prisma from "@/lib/prisma";
-import { NextResponse } from "next/server";
-
+import { sendResponse } from "@/app/utils/sendResponse";
+import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function GET() {
-  const user = await getUserFromToken();
+  try{
+    const user = await getUserFromToken();
   if (!user || user.role !== "PARTNER") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return sendResponse({
+      success: false,
+      message: "Unauthorized",
+      status: 401,
+    });
   }
 
   const partner = await prisma.partnerProfile.findUnique({
@@ -26,5 +31,12 @@ export async function GET() {
     orderBy: { createdAt: "desc" },
   });
 
-  return NextResponse.json({ data: bookings });
+  return sendResponse({
+    success: true,
+    data: bookings,
+    message:'Bookings get Successfully',
+  });
+  }catch(error){
+    return handlePrismaError(error,'Fetch booking failded')
+  }
 }
