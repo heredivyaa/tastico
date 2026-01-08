@@ -47,9 +47,9 @@ export default function AddCategoryPage() {
         name: name.trim(),
         image: imageBase64,
       });
-
+      setName('');
+      setImageBase64(null);
       toast.success("Category added successfully");
-      router.back();
     } catch (error) {
       toast.error("Failed to add category");
     } finally {

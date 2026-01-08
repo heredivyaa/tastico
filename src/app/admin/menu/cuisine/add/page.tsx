@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 
 export default function AddCuisinePage() {
   const router=useRouter();
@@ -27,10 +28,14 @@ export default function AddCuisinePage() {
       return;
     }
 
-    await cuisineService.add({ name, image });
-    alert("Cuisine added!");
+    try{
+      await cuisineService.add({ name, image });
     setName("");
     setImage(null);
+    toast.success('Cuisine Added successfully')
+    }catch(error){
+      toast.error('Something Went Worng');
+    }
   }
 
   return (

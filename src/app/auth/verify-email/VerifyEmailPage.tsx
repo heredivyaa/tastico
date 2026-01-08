@@ -51,6 +51,8 @@ export default function VerifyEmailPage() {
         onSuccess: () => {
           toast.success("Email verified successfully 🎉");
           router.replace("/");
+          // 🔄 Refresh layout (Navbar, auth state, etc.)
+          router.refresh(); 
         },
         onError: (err: any) =>
           toast.error(err?.response?.data?.message || "Invalid OTP"),
