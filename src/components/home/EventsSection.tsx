@@ -45,7 +45,7 @@ export default function EventsSection() {
 
         {/* EVENTS SWIPER */}
         <Swiper
-         modules={[Autoplay]}
+          modules={[Autoplay]}
           spaceBetween={24}
           slidesPerView={1.2}
           loop
@@ -80,12 +80,21 @@ export default function EventsSection() {
                   "
                 >
                   {/* IMAGE */}
+                  {/* IMAGE */}
                   <div
-                    className="h-44 bg-cover bg-center relative"
+                    className="
+                            h-28          /* 📱 Mobile: smaller height */
+                            sm:h-36       /* 📲 Small screens */
+                            md:h-44       /* 💻 Tablet & above (current size) */
+                            bg-cover
+                            bg-center
+                            relative
+                          "
                     style={{
                       backgroundImage: `url(${event.image?.url})`,
                     }}
                   >
+
                     {/* OVERLAY */}
                     <div className="absolute inset-0 bg-black/30 flex items-end">
                       <div className="p-4 w-full">
