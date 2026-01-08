@@ -19,6 +19,7 @@ import {
   useAddMenu,
 } from "@/hooks/menu";
 import GoToBackButton from "@/components/shared/GoToBackButton";
+import { toast } from "react-toastify";
 
 /* ================= TYPES ================= */
 
@@ -85,14 +86,18 @@ export default function AddMenuItemPage() {
       return;
     }
 
-    await addMenuMutation.mutateAsync({
+    try{
+      await addMenuMutation.mutateAsync({
       ...form,
       price: Number(form.price),
       weight: form.weight === "" ? null : Number(form.weight),
     });
 
-    alert("Menu item added successfully!");
     router.back();
+    toast.success("Menu item added successfully!");
+    }catch(e){
+      toast.error('Somthing went Worng');
+    }
   }
 
   if (cuisineLoading || categoryLoading) {

@@ -34,7 +34,7 @@ export default function EventsClient() {
   }
 
   return (
-    <section className="bg-primary py-8">
+    <section className="bg-primary py-8 min-h-screen">
       <div className="max-w-7xl mx-auto px-6 space-y-6">
 
         {/* HEADER */}

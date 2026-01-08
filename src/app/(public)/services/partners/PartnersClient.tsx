@@ -41,7 +41,7 @@ export default function PartnersClient() {
   }
 
   return (
-    <section className="bg-primary pt-4">
+    <section className="bg-primary pt-4 min-h-screen">
       <div className="max-w-7xl mx-auto px-6 space-y-4">
 
         {/* ================= HEADER ================= */}

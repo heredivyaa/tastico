@@ -43,17 +43,17 @@ export default function MenusClient() {
   }
 
   if (isLoading) {
-    return <div className="pt-32"><Spinner size={50} /></div>
+    return <div className="pt-32 min-h-screen"><Spinner size={50} /></div>
   }
 
   return (
-    <div className="max-w-7xl mx-auto p-2 space-y-4">
+    <div className="max-w-7xl mx-auto p-2 space-y-4 min-h-screen">
       <GoToBackButton />
       {/* FILTER BAR */}
       <div className="grid md:grid-cols-2 gap-4 flex">
-        <div>
+        <div >
           <select
-            className="border p-2 rounded"
+            className="border p-2 rounded bg-white"
             value={categoryId}
             onChange={(e) =>
               updateFilter("categoryId", e.target.value)
@@ -70,7 +70,7 @@ export default function MenusClient() {
 
         <div>
           <select
-            className="border p-2 rounded"
+            className="border p-2 rounded bg-white"
             value={cuisineId}
             onChange={(e) =>
               updateFilter("cuisineId", e.target.value)

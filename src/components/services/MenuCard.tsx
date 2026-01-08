@@ -26,7 +26,7 @@ const MenuCard = ({ menu }: MenuCardProps) => {
       href={`/services/menus/${menu.id}`}
       className="border rounded-xl p-3 hover:shadow-md transition bg-white flex flex-col gap-2"
     >
-      <div className="relative w-full h-32 rounded-lg overflow-hidden">
+      <div className="relative w-full h-48 rounded-lg overflow-hidden">
         <Image
           src={menu.image?.url || "/placeholder.png"}
           alt={menu.name}
