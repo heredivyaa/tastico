@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "react-toastify";
-import api from "@/lib/api"; // 👈 your axios instance
+import api from "@/lib/api";
 
 type CartType = "MENU_ITEM";
 
@@ -22,7 +22,7 @@ const AddToCartButton: React.FC<AddToCartButtonProps> = ({
 }) => {
   const [qty, setQty] = useState(cartQuantity);
 
-  // ---------------- ADD / UPDATE MUTATION ----------------
+  // ---------------- ADD / UPDATE ----------------
   const addMutation = useMutation({
     mutationFn: async (quantity: number) => {
       return api.post("/users/cart/add", {
@@ -31,24 +31,24 @@ const AddToCartButton: React.FC<AddToCartButtonProps> = ({
         quantity,
       });
     },
-    onError: (error: any) => {
-      toast.error(error?.message || "Failed to update cart");
+    onError: (err: any) => {
+      toast.error(err?.message || "Failed to update cart");
     },
   });
 
-  // ---------------- REMOVE MUTATION ----------------
+  // ---------------- REMOVE ----------------
   const removeMutation = useMutation({
     mutationFn: async () => {
       return api.delete("/users/cart/remove", {
-        data: {
-          menuItemId,
-        },
+        data: { menuItemId },
       });
     },
-    onError: (error: any) => {
-      toast.error(error?.message || "Failed to remove item");
+    onError: (err: any) => {
+      toast.error(err?.message || "Failed to remove item");
     },
   });
+
+  const loading = addMutation.isPending || removeMutation.isPending;
 
   // ---------------- HANDLERS ----------------
   const handleAdd = () => {
@@ -62,7 +62,7 @@ const AddToCartButton: React.FC<AddToCartButtonProps> = ({
 
   const handleIncrease = () => {
     addMutation.mutate(1, {
-      onSuccess: () => setQty((prev) => prev + 1),
+      onSuccess: () => setQty((p) => p + 1),
     });
   };
 
@@ -78,11 +78,9 @@ const AddToCartButton: React.FC<AddToCartButtonProps> = ({
     }
 
     addMutation.mutate(-1, {
-      onSuccess: () => setQty((prev) => prev - 1),
+      onSuccess: () => setQty((p) => p - 1),
     });
   };
-
-  const loading = addMutation.isPending || removeMutation.isPending;
 
   // ---------------- UI ----------------
   if (!alreadyInCart || qty === 0) {
@@ -90,29 +88,54 @@ const AddToCartButton: React.FC<AddToCartButtonProps> = ({
       <button
         onClick={handleAdd}
         disabled={loading}
-        className="bg-black text-white text-xs px-3 py-1 rounded disabled:opacity-50"
+        className="
+          px-4 py-1.5 text-xs font-semibold
+          rounded-full border border-green-600
+          text-green-600 bg-white
+          hover:bg-green-50
+          active:scale-95
+          transition
+          disabled:opacity-50 disabled:cursor-not-allowed
+        "
       >
-        {loading ? "Adding..." : "Add"}
+        {loading ? "ADDING..." : "ADD To Cart"}
       </button>
     );
   }
 
   return (
-    <div className="flex items-center gap-2 border rounded px-2 py-1">
+    <div
+      className="
+        flex items-center justify-between
+        w-[96px] h-8
+        rounded-full border border-green-600
+        bg-white
+      "
+    >
       <button
         onClick={handleDecrease}
         disabled={loading}
-        className="text-lg font-bold px-2 disabled:opacity-50"
+        className="
+          w-8 h-full text-green-600 font-bold text-lg
+          hover:bg-green-50 rounded-l-full
+          disabled:opacity-50
+        "
       >
         −
       </button>
 
-      <span className="text-sm font-semibold">{qty}</span>
+      <span className="text-sm font-semibold text-gray-800">
+        {qty}
+      </span>
 
       <button
         onClick={handleIncrease}
         disabled={loading}
-        className="text-lg font-bold px-2 disabled:opacity-50"
+        className="
+          w-8 h-full text-green-600 font-bold text-lg
+          hover:bg-green-50 rounded-r-full
+          disabled:opacity-50
+        "
       >
         +
       </button>
