@@ -162,24 +162,7 @@ export default function AddMenuItemPage() {
             />
           </div>
 
-          <Select
-            value={form.cuisineId}
-            onValueChange={(v) =>
-              setForm({ ...form, cuisineId: v })
-            }
-          >
-            <SelectTrigger>
-              <SelectValue placeholder="Select Cuisine *" />
-            </SelectTrigger>
-            <SelectContent className="bg-white">
-              {cuisines.map((c) => (
-                <SelectItem key={c.id} value={c.id}>
-                  {c.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
+          {/* Menu item Catecory */}
           <Select
             value={form.categoryId}
             onValueChange={(v) =>
@@ -198,6 +181,25 @@ export default function AddMenuItemPage() {
             </SelectContent>
           </Select>
 
+          {/* Menu item Cusines */}
+          <Select
+            value={form.cuisineId}
+            onValueChange={(v) =>
+              setForm({ ...form, cuisineId: v })
+            }
+          >
+            <SelectTrigger>
+              <SelectValue placeholder="Select Cuisine *" />
+            </SelectTrigger>
+            <SelectContent className="bg-white">
+              {cuisines.map((c) => (
+                <SelectItem key={c.id} value={c.id}>
+                  {c.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          
           {/* IMAGE */}
           <div className="space-y-2">
             <Input type="file" accept="image/*" onChange={handleImage} />
