@@ -45,7 +45,7 @@ export default function MenuDetailPage() {
         {/* ================= IMAGE ================= */}
         <div className="bg-card rounded-2xl overflow-hidden border border-white/20 shadow-lg">
           <Image
-            src={menu.image?.url || "/placeholder.png"}
+            src={menu.image?.url || "/demoMenu.png"}
             alt={menu.name}
             width={800}
             height={300}

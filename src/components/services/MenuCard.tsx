@@ -28,7 +28,7 @@ const MenuCard = ({ menu }: MenuCardProps) => {
     >
       <div className="relative w-full h-48 rounded-lg overflow-hidden">
         <Image
-          src={menu.image?.url || "/placeholder.png"}
+          src={menu.image?.url || "/demoMenu.png"}
           alt={menu.name}
           fill
           unoptimized
