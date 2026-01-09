@@ -1,13 +1,32 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import Image from "next/image";
+import { toast } from "react-toastify";
+
 import { cityService } from "@/services/city.service";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { useParams } from "next/navigation";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { STATE_NAMES, StateName } from "@/types/prisma-enums";
+import GoToBackButton from "@/components/shared/GoToBackButton";
+
+/* ---------------- TYPES ---------------- */
+type CityResponse = {
+  city: {
+    name: string;
+    state: StateName;
+    district: string;
+    image?: { url?: string } | string;
+  };
+};
 
 export default function EditCityPage() {
   const { id }: any = useParams();
+  const router = useRouter();
 
   const [form, setForm] = useState({
     name: "",
@@ -16,21 +35,44 @@ export default function EditCityPage() {
     image: "",
   });
 
+  /* ---------------- FETCH CITY ---------------- */
+  const { data, isLoading, isError } = useQuery<CityResponse>({
+    queryKey: ["city", id],
+    queryFn: async () => {
+      return await cityService.get(id);
+    },
+    enabled: !!id,
+  });
+
+  /* ---------------- SET FORM ---------------- */
   useEffect(() => {
-  async function loadCity() {
-    const res = await cityService.get(id);
+    if (!data) return;
+
+    const city = data.city;
+
     setForm({
-      name: res.data.city.name,
-      state: res.data.city.state,
-      district: res.data.city.district,
-      image: res.data.city.image?.url || "",
+      name: city.name || "",
+      state: city.state || "",
+      district: city.district || "",
+      image:
+        typeof city.image === "string"
+          ? city.image
+          : city.image?.url || "",
     });
-  }
-  loadCity();
-}, [id]);
+  }, [data]);
 
+  /* ---------------- UPDATE ---------------- */
+  const { mutate: updateCity, isPending } = useMutation({
+    mutationFn: () => cityService.update(id, form),
+    onSuccess: () => {
+      toast.success("City updated successfully");
+      router.back();
+    },
+    onError: () => toast.error("Failed to update city"),
+  });
 
-  async function handleImageChange(e: any) {
+  /* ---------------- IMAGE ---------------- */
+  function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -40,40 +82,80 @@ export default function EditCityPage() {
     reader.readAsDataURL(file);
   }
 
-  const handleUpdate = async () => {
-    await cityService.update(id, form);
-    alert("City updated!");
-  };
+  if (isLoading) return <p className="p-6">Loading...</p>;
+  if (isError) return <p className="p-6 text-red-500">Error loading city</p>;
 
   return (
-    <div className="p-6 max-w-lg">
-      <h2 className="text-xl font-semibold mb-4">Edit City</h2>
+    <div className="flex items-center justify-center mt-10 px-4">
+      <Card className="w-full max-w-md">
+        <CardHeader>
+          <GoToBackButton />
+          <CardTitle>Edit City</CardTitle>
+        </CardHeader>
 
-      <Input
-        className="mb-4"
-        value={form.name}
-        onChange={(e) => setForm({ ...form, name: e.target.value })}
-      />
+        <CardContent className="space-y-4">
+          <div>
+            <Label>City Name</Label>
+            <Input
+              value={form.name}
+              onChange={(e) =>
+                setForm({ ...form, name: e.target.value })
+              }
+            />
+          </div>
 
-      <Input
-        className="mb-4"
-        value={form.state}
-        onChange={(e) => setForm({ ...form, state: e.target.value })}
-      />
+          <div className="space-y-1">
+            <Label>State</Label>
+            <select
+              className="w-full border rounded-md px-3 py-2"
+              value={form.state}
+              onChange={(e) =>
+                setForm({ ...form, state: e.target.value as StateName })
+              }
+            >
+              <option value="">Select state</option>
+              {STATE_NAMES.map((s) => (
+                <option key={s} value={s}>
+                  {s.replace(/([A-Z])/g, " $1").trim()}
+                </option>
+              ))}
+            </select>
+          </div>
 
-      <Input
-        className="mb-4"
-        value={form.district}
-        onChange={(e) => setForm({ ...form, district: e.target.value })}
-      />
+          <div>
+            <Label>District</Label>
+            <Input
+              value={form.district}
+              onChange={(e) =>
+                setForm({ ...form, district: e.target.value })
+              }
+            />
+          </div>
 
-      <Input type="file" accept="image/*" className="mb-4" onChange={handleImageChange} />
+          <div>
+            <Label>City Image</Label>
+            <Input type="file" accept="image/*" onChange={handleImageChange} />
+          </div>
 
-      {form.image && (
-        <img src={form.image} className="w-28 h-20 object-cover mb-4 rounded border" />
-      )}
+          {form.image && (
+            <Image
+              src={form.image}
+              alt="City preview"
+              width={120}
+              height={80}
+              className="rounded border object-cover"
+            />
+          )}
 
-      <Button onClick={handleUpdate}>Update City</Button>
+          <Button
+            className="w-full"
+            disabled={isPending}
+            onClick={() => updateCity()}
+          >
+            {isPending ? "Updating..." : "Update City"}
+          </Button>
+        </CardContent>
+      </Card>
     </div>
   );
 }

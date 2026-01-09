@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
+import { sendResponse } from "@/app/utils/sendResponse";
 
-export async function GET(req: Request) {
+export async function GET(
+  req: Request,
+  context:any
+) {
   try {
-    const { searchParams } = new URL(req.url);
-    const id = searchParams.get("id");
+    const { id } =await context.params;
 
     if (!id) {
       return NextResponse.json(
@@ -20,6 +23,13 @@ export async function GET(req: Request) {
 
     const city = await prisma.city.findUnique({
       where: { id },
+      select: {
+        id: true,
+        name: true,
+        state: true,
+        district: true,
+        image: true, // string or url
+      },
     });
 
     if (!city) {
@@ -33,13 +43,13 @@ export async function GET(req: Request) {
       );
     }
 
-    return NextResponse.json(
+    return sendResponse(
       {
         success: true,
         message: "City fetched successfully",
         data: { city },
+        status: 200 
       },
-      { status: 200 }
     );
   } catch (error) {
     return handlePrismaError(error, "Get City Route");
