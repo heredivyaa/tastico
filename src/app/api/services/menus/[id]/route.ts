@@ -16,6 +16,7 @@ export async function GET(
         id: true,
         name: true,
         weight: true,
+        isVeg:true,
         description: true,
         price: true,
         image: {

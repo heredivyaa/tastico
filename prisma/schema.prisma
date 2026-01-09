@@ -399,6 +399,8 @@ model MenuItem {
   price       Int
   weight      Int? //gram
 
+  isVeg Boolean @default(true) // ✅ NEW FIELD
+
   imageId String? @unique
   image   Image?  @relation(fields: [imageId], references: [id])
 

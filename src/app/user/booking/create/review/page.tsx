@@ -4,9 +4,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/store";
 import { useCreateBooking } from "@/hooks/user/booking/useCreateBooking";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
+import { useEffect, useMemo } from "react";
 
 import ServiceSummary from "./components/ServiceSummary";
 import EventSummary from "./components/EventSummary";
@@ -20,11 +18,8 @@ export default function ReviewPage() {
   const router = useRouter();
   const { mutate, isPending } = useCreateBooking();
 
-  const [menuPrices, setMenuPrices] = useState<Record<string, number>>({});
-
-  const menuTotal = Object.values(menuPrices).reduce((a, b) => a + b, 0);
   const guestCount = booking.guestCount ?? 1;
-  const platformFee = 50;
+  const platformFee = 49;
 
   const isChefOrCook =
     booking.serviceCategory.includes("CHEF") ||
@@ -33,10 +28,31 @@ export default function ReviewPage() {
   const { data: event } = useEvent(booking.eventTypeId ?? undefined);
   const eventPrice = event?.price ?? 0;
 
+  /**
+   * 🧮 MENU TOTAL CALCULATION
+   * Veg → 199
+   * Non-Veg → 249
+   */
+
+  const menuTotal = useMemo(() => {
+    return booking.menuItems.reduce((total, item) => {
+      if (item) return total + 199;
+      return total + 249;
+    }, 0);
+  }, [booking.menuItems]);
+
+  /**
+   * 👤 PER PERSON CHARGES
+   */
+  const perPersonTotal = guestCount * 59;
+
+  /**
+   * 💰 FINAL TOTAL
+   */
   const totalAmount =
-    (guestCount === 1 ? 100 : guestCount * 60) +
-    platformFee +
+    perPersonTotal +
     menuTotal +
+    platformFee +
     eventPrice;
 
   // 🚨 Guards
@@ -74,21 +90,16 @@ export default function ReviewPage() {
 
       <ServiceSummary booking={booking} />
       <EventSummary event={event} />
+
       <MenuSummary
         menuItems={booking.menuItems}
         menuTotal={menuTotal}
-        onPriceLoad={(id: string, price: number) =>
-          setMenuPrices((prev) => ({
-            ...prev,
-            [id]: price,
-          }))
-        }
-
       />
 
       <BillBreakdown
-        menuTotal={menuTotal}
         guestCount={guestCount}
+        perPersonTotal={perPersonTotal}
+        menuTotal={menuTotal}
         platformFee={platformFee}
         eventPrice={eventPrice}
         totalAmount={totalAmount}
@@ -96,7 +107,7 @@ export default function ReviewPage() {
 
       <ConfirmButton
         isPending={isPending}
-        disabled={Object.keys(menuPrices).length === 0}
+        disabled={booking.menuItems.length === 0}
         onClick={submit}
       />
     </div>

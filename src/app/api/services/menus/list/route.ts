@@ -55,7 +55,7 @@ export async function GET(req: Request) {
           id: true,
           name: true,
           price: true,
-
+          isVeg:true,
           image: { select: { url: true } },
           category: { select: { name: true } },
           cuisine: { select: { name: true } },

@@ -3498,6 +3498,7 @@ export const MenuItemScalarFieldEnum = {
   description: 'description',
   price: 'price',
   weight: 'weight',
+  isVeg: 'isVeg',
   imageId: 'imageId',
   categoryId: 'categoryId',
   cuisineId: 'cuisineId',
