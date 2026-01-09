@@ -88,7 +88,7 @@ export async function GET(req: Request) {
         image: menu.image,
         category: menu.category,
         cuisine: menu.cuisine,
-
+        isVeg:menu.isVeg,
         // 🛒 CART FLAGS
         alreadyInCart: !!cartItem,
         cartQuantity: cartItem?.quantity ?? 0,
