@@ -75,24 +75,7 @@ export default function ServicesOverviewPage() {
 
         </section>
 
-        {/* ================= PARTNERS ================= */}
-        <section className="space-y-6">
-          <div className="flex justify-between items-center text-white">
-            <h2 className="text-2xl font-bold">
-              Available Staff
-            </h2>
-            <Link href="/services/partners" className="underline">
-              View All
-            </Link>
-          </div>
-
-          {/* ================= GRID ================= */}
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {partners.map((p: any) => (
-              <PartnerCard key={p.id} partner={p} />
-            ))}
-          </div>
-        </section>
+        
 
         {/* ================= MENUS ================= */}
         <section className="space-y-6">
@@ -151,3 +134,25 @@ export default function ServicesOverviewPage() {
     </div>
   );
 }
+
+
+
+{/* ================= PARTNERS ================= */}
+        
+        // <section className="space-y-6">
+        //   <div className="flex justify-between items-center text-white">
+        //     <h2 className="text-2xl font-bold">
+        //       Available Staff
+        //     </h2>
+        //     <Link href="/services/partners" className="underline">
+        //       View All
+        //     </Link>
+        //   </div>
+
+        //   {/* ================= GRID ================= */}
+        //   <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        //     {partners.map((p: any) => (
+        //       <PartnerCard key={p.id} partner={p} />
+        //     ))}
+        //   </div>
+        // </section>

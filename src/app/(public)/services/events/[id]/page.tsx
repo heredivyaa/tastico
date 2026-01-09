@@ -1,36 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import axios from "axios";
 import { Button } from "@/components/ui/button";
+import { useDispatch } from "react-redux";
+import { setBookingField } from "@/store/booking/booking.slice";
+import { useQuery } from "@tanstack/react-query";
 
 export default function EventDetailPage() {
   const params = useParams<{ id: string }>();
   const id = params?.id;
 
-  const [event, setEvent] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const dispatch = useDispatch();
+  const router = useRouter();
 
-  useEffect(() => {
-    if (!id) return;
+  const {
+    data: event,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["event", id],
+    queryFn: async () => {
+      const res = await axios.get(`/api/services/events/${id}`);
+      return res.data;
+    },
+    enabled: !!id,
+  });
 
-    async function loadEvent() {
-      try {
-        const res = await axios.get(`/api/services/events/${id}`);
-        setEvent(res.data);
-      } catch (err) {
-        console.error("Event load error", err);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadEvent();
-  }, [id]);
-
-  if (loading) {
+  /* ---------- LOADING ---------- */
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-primary flex items-center justify-center">
         <p className="text-primary-foreground/80 text-lg">
@@ -40,7 +39,8 @@ export default function EventDetailPage() {
     );
   }
 
-  if (!event) {
+  /* ---------- ERROR ---------- */
+  if (isError || !event) {
     return (
       <div className="min-h-screen bg-primary flex items-center justify-center">
         <p className="text-primary-foreground/80 text-lg">
@@ -51,89 +51,79 @@ export default function EventDetailPage() {
   }
 
   return (
-  <section className="bg-primary py-4 ">
-    <div className="max-w-5xl mx-auto p-4 space-y-4 bg-gray-100 rounded-2xl">
+    <section className="bg-primary py-4">
+      <div className="max-w-5xl mx-auto p-4 space-y-4 bg-gray-100 rounded-2xl">
 
-      {/* ================= HERO IMAGE ================= */}
-      <div className="relative rounded-3xl overflow-hidden shadow-xl">
-        <Image
-          src={event.image?.url || "/placeholder.png"}
-          alt={event.name}
-          width={1200}
-          height={500}
-          unoptimized
-          className="w-full h-[300px] md:h-[420px] object-cover"
-        />
+        {/* HERO IMAGE */}
+        <div className="relative rounded-3xl overflow-hidden shadow-xl">
+          <Image
+            src={event.image?.url || "/placeholder.png"}
+            alt={event.name}
+            width={1200}
+            height={500}
+            unoptimized
+            className="w-full h-[300px] md:h-[420px] object-cover"
+          />
 
-        {/* PRICE BADGE */}
-        <div className="
-          absolute bottom-4 right-4
-          bg-primary text-primary-foreground
-          px-4 py-2 rounded-xl
-          text-lg font-bold shadow-lg
-        ">
-          ₹{event.price}
-        </div>
-      </div>
-
-      {/* ================= CONTENT ================= */}
-      <div className="bg-card text-card-foreground rounded-3xl p-8 border border-white/20 shadow-lg space-y-6">
-
-        {/* TITLE */}
-        <div className="space-y-2">
-          <h1 className="text-3xl md:text-4xl font-bold">
-            {event.name}
-          </h1>
-          <p className="text-muted-foreground">
-            Perfectly curated event experience
-          </p>
-        </div>
-
-        {/* DESCRIPTION */}
-        {event.description && (
-          <p className="text-muted-foreground leading-relaxed text-base">
-            {event.description}
-          </p>
-        )}
-
-        {/* FEATURES */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <Feature label="Professional Staff" />
-          <Feature label="Custom Setup" />
-          <Feature label="Quality Service" />
-          <Feature label="On-Time Delivery" />
-        </div>
-      </div>
-
-      {/* ================= CTA ================= */}
-      <div className="
-        bg-card border border-white/20
-        rounded-2xl p-6
-        shadow-md
-        flex flex-col sm:flex-row
-        items-center justify-between
-        gap-4
-      ">
-        <div>
-          <p className="text-sm text-muted-foreground">
-            Starting from
-          </p>
-          <p className="text-2xl font-bold text-primary">
+          <div className="absolute bottom-4 right-4 bg-primary text-primary-foreground px-4 py-2 rounded-xl text-lg font-bold shadow-lg">
             ₹{event.price}
-          </p>
+          </div>
         </div>
 
-        <Button size="lg" className="w-full sm:w-auto">
-          Add to Cart
-        </Button>
+        {/* CONTENT */}
+        <div className="bg-card rounded-3xl p-8 shadow-lg space-y-6">
+          <div>
+            <h1 className="text-3xl md:text-4xl font-bold">
+              {event.name}
+            </h1>
+            <p className="text-muted-foreground">
+              Perfectly curated event experience
+            </p>
+          </div>
+
+          {event.description && (
+            <p className="text-muted-foreground">
+              {event.description}
+            </p>
+          )}
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <Feature label="Professional Staff" />
+            <Feature label="Custom Setup" />
+            <Feature label="Quality Service" />
+            <Feature label="On-Time Delivery" />
+          </div>
+        </div>
+
+        {/* CTA */}
+        <div className="bg-card rounded-2xl p-6 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <p className="text-sm text-muted-foreground">Starting from</p>
+            <p className="text-2xl font-bold text-primary">
+              ₹{event.price}
+            </p>
+          </div>
+
+          <Button
+            size="lg"
+            onClick={() => {
+              dispatch(
+                setBookingField({
+                  key: "eventTypeId",
+                  value: event.id,
+                })
+              );
+              router.push("/user/booking/create");
+            }}
+          >
+            Book Event
+          </Button>
+        </div>
+
       </div>
-
-    </div>
-  </section>
-);
-
+    </section>
+  );
 }
-
 
 function Feature({ label }: { label: string }) {
   return (

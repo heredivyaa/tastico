@@ -46,28 +46,193 @@ const SERVICES: { label: string; value: ServiceCategory }[] = [
   { label: "Cleaner", value: "CLEANER" },
 ];
 
-export default function BookingDetailsPage() {
-  const dispatch = useDispatch();
-  const router = useRouter();
-  const booking = useSelector((state: RootState) => state.booking);
 
-  const { data, isLoading } = useCities();
-  const cities: City[] = data?.cities ?? [];
 
-  const selectedServices = booking.serviceCategory;
+function CitySelector({ booking, cities, isLoading, dispatch }: any) {
+  return (
+    <div className="space-y-2">
+      <Label>City</Label>
+      <Select
+        value={booking.cityId ?? ""}
+        onValueChange={(value) =>
+          dispatch(setBookingField({ key: "cityId", value }))
+        }
+      >
+        <SelectTrigger>
+          <SelectValue placeholder="Select city" />
+        </SelectTrigger>
+        <SelectContent className="bg-white">
+          {isLoading ? (
+            <SelectItem value="loading" disabled>
+              Loading...
+            </SelectItem>
+          ) : (
+            cities.map((city: City) => (
+              <SelectItem key={city.id} value={city.id}>
+                {city.name}
+              </SelectItem>
+            ))
+          )}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
 
-  const isDisabled =
-    !booking.cityId ||
-    selectedServices.length === 0 ||
-    !booking.bookingDate ||
-    !booking.startTime ||
-    !booking.endTime ||
-    !booking.addressLine1 ||
-    booking.guestCount < 1 ||
-    booking.latitude === null ||
-    booking.longitude === null;
+function ServiceSelector({ selectedServices, dispatch }: any) {
+  const handleServiceClick = (service: ServiceCategory) => {
+    // Make CHEF and COOK mutually exclusive
+    if (service === "CHEF") {
+      dispatch(
+        setBookingField({
+          key: "serviceCategory",
+          value: selectedServices.includes("CHEF") ? [] : ["CHEF"],
+        })
+      );
+      return;
+    }
 
-  /* ---------------- LOCATION ---------------- */
+    if (service === "COOK") {
+      dispatch(
+        setBookingField({
+          key: "serviceCategory",
+          value: selectedServices.includes("COOK") ? [] : ["COOK"],
+        })
+      );
+      return;
+    }
+
+    // Other services behave normally (toggle)
+    dispatch(toggleServiceCategory(service));
+  };
+
+  return (
+    <div className="space-y-2">
+      <Label>Service</Label>
+      <div className="flex flex-wrap gap-2">
+        {SERVICES.map((s) => {
+          const active = selectedServices.includes(s.value);
+
+          return (
+            <Button
+              key={s.value}
+              variant={active ? "default" : "outline"}
+              onClick={() => handleServiceClick(s.value)}
+            >
+              {s.label}
+            </Button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+
+
+function DateAndTime({ booking, dispatch }: any) {
+  return (
+    <>
+      <div className="space-y-1">
+        <Label>Date</Label>
+        <Input
+          type="date"
+          value={booking.bookingDate ?? ""}
+          onChange={(e) =>
+            dispatch(
+              setBookingField({
+                key: "bookingDate",
+                value: e.target.value,
+              })
+            )
+          }
+        />
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <TimePicker
+          label="Start Time"
+          value={booking.startTime}
+          onChange={(time) => {
+            dispatch(setBookingField({ key: "startTime", value: time }));
+            dispatch(setBookingField({ key: "endTime", value: null }));
+          }}
+        />
+
+        <TimePicker
+          label="End Time"
+          value={booking.endTime}
+          minTime={booking.startTime}
+          onChange={(time) =>
+            dispatch(setBookingField({ key: "endTime", value: time }))
+          }
+        />
+      </div>
+    </>
+  );
+}
+
+
+function GuestInput({ booking, dispatch }: any) {
+  return (
+    <div className="space-y-2">
+      <Label>Guests</Label>
+      <Input
+        type="number"
+        min={1}
+        value={booking.guestCount}
+        onChange={(e) =>
+          dispatch(
+            setBookingField({
+              key: "guestCount",
+              value: Number(e.target.value),
+            })
+          )
+        }
+      />
+    </div>
+  );
+}
+
+
+function AddressSection({ booking, dispatch }: any) {
+  return (
+    <>
+      <div className="space-y-2">
+        <Label>Full Address</Label>
+        <Input
+          value={booking.addressLine2}
+          onChange={(e) =>
+            dispatch(
+              setBookingField({
+                key: "addressLine2",
+                value: e.target.value,
+              })
+            )
+          }
+        />
+      </div>
+
+      <div className="space-y-2">
+        <Label>Land Mark</Label>
+        <Input
+          value={booking.addressLine1}
+          onChange={(e) =>
+            dispatch(
+              setBookingField({
+                key: "addressLine1",
+                value: e.target.value,
+              })
+            )
+          }
+        />
+      </div>
+    </>
+  );
+}
+
+
+function LocationPicker({ booking, dispatch }: any) {
   const detectLocation = () => {
     navigator.geolocation.getCurrentPosition(
       (pos) => {
@@ -79,170 +244,81 @@ export default function BookingDetailsPage() {
   };
 
   return (
+    <div className="space-y-3">
+      <Label>Location</Label>
+      <Button variant="outline" onClick={detectLocation}>
+        📍 Use Current Location
+      </Button>
+
+      <MapPicker
+        lat={booking.latitude ?? DEFAULT_LAT}
+        lng={booking.longitude ?? DEFAULT_LNG}
+        onChange={(lat, lng) => {
+          dispatch(setBookingField({ key: "latitude", value: lat }));
+          dispatch(setBookingField({ key: "longitude", value: lng }));
+        }}
+      />
+
+      
+    </div>
+  );
+}
+
+
+
+export default function BookingDetailsPage() {
+  const dispatch = useDispatch();
+  const router = useRouter();
+  const booking = useSelector((state: RootState) => state.booking);
+
+  const { data, isLoading } = useCities();
+  const cities: City[] = data?.cities ?? [];
+
+  const isDisabled =
+    !booking.cityId ||
+    booking.serviceCategory.length === 0 ||
+    !booking.bookingDate ||
+    !booking.startTime ||
+    !booking.endTime ||
+    !booking.addressLine1 ||
+    booking.guestCount < 1 ||
+    booking.latitude === null ||
+    booking.longitude === null;
+
+  return (
     <div className="max-w-3xl mx-auto p-2">
       <Card>
         <CardHeader>
           <CardTitle className="text-2xl">Booking Details</CardTitle>
         </CardHeader>
 
-        <CardContent className="space-y-2">
-          {/* ---------------- CITY ---------------- */}
-          <div className="space-y-2">
-            <Label>City</Label>
-            <Select
-              value={booking.cityId ?? ""}
-              onValueChange={(value) =>
-                dispatch(setBookingField({ key: "cityId", value }))
-              }
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Select city" />
-              </SelectTrigger>
-              <SelectContent className="bg-white">
-                {isLoading ? (
-                  <SelectItem value="loading" disabled>
-                    Loading...
-                  </SelectItem>
-                ) : (
-                  cities.map((city) => (
-                    <SelectItem key={city.id} value={city.id}>
-                      {city.name}
-                    </SelectItem>
-                  ))
-                )}
-              </SelectContent>
-            </Select>
-          </div>
+        <CardContent className="space-y-4">
+          <CitySelector
+            booking={booking}
+            cities={cities}
+            isLoading={isLoading}
+            dispatch={dispatch}
+          />
 
           <Separator />
 
-          {/* ---------------- SERVICES ---------------- */}
-          <div className="space-y-2">
-            <Label>Service</Label>
-            <div className="flex flex-wrap gap-2">
-              {SERVICES.map((s) => {
-                const active = selectedServices.includes(s.value);
-                return (
-                  <Button
-                    key={s.value}
-                    variant={active ? "default" : "outline"}
-                    onClick={() => dispatch(toggleServiceCategory(s.value))}
-                  >
-                    {s.label}
-                  </Button>
-                );
-              })}
-            </div>
-          </div>
+          <ServiceSelector
+            selectedServices={booking.serviceCategory}
+            dispatch={dispatch}
+          />
 
           <Separator />
 
-          {/* ---------------- DATE ---------------- */}
-          <div className="space-y-1">
-            <Label>Date</Label>
-            <Input
-              type="date"
-              value={booking.bookingDate ?? ""}
-              onChange={(e) =>
-                dispatch(
-                  setBookingField({
-                    key: "bookingDate",
-                    value: e.target.value,
-                  })
-                )
-              }
-            />
-          </div>
+          <DateAndTime booking={booking} dispatch={dispatch} />
 
-          {/* ---------------- TIME ---------------- */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <TimePicker
-              label="Start Time"
-              value={booking.startTime}
-              onChange={(time) => {
-                dispatch(setBookingField({ key: "startTime", value: time }));
-                dispatch(setBookingField({ key: "endTime", value: null }));
-              }}
-            />
+          <GuestInput booking={booking} dispatch={dispatch} />
 
-            <TimePicker
-              label="End Time"
-              value={booking.endTime}
-              minTime={booking.startTime}
-              onChange={(time) =>
-                dispatch(setBookingField({ key: "endTime", value: time }))
-              }
-            />
-          </div>
+          <AddressSection booking={booking} dispatch={dispatch} />
 
-          {/* ---------------- GUESTS ---------------- */}
-          <div className="space-y-2">
-            <Label>Guests</Label>
-            <Input
-              type="number"
-              min={1}
-              value={booking.guestCount}
-              onChange={(e) =>
-                dispatch(
-                  setBookingField({
-                    key: "guestCount",
-                    value: Number(e.target.value),
-                  })
-                )
-              }
-            />
-          </div>
-
-          {/* ---------------- ADDRESS ---------------- */}
-          <div className="space-y-2">
-            <Label>Full Address</Label>
-            <Input
-              value={booking.addressLine2}
-              onChange={(e) =>
-                dispatch(
-                  setBookingField({
-                    key: "addressLine2",
-                    value: e.target.value,
-                  })
-                )
-              }
-            />
-          </div>
-          <div className="space-y-2">
-            <Label>Land Mark</Label>
-            <Input
-              value={booking.addressLine1}
-              onChange={(e) =>
-                dispatch(
-                  setBookingField({
-                    key: "addressLine1",
-                    value: e.target.value,
-                  })
-                )
-              }
-            />
-          </div>
-
-          {/* ---------------- MAP ---------------- */}
-          <div className="space-y-3">
-            <Label>Location</Label>
-            <MapPicker
-              lat={booking.latitude ?? DEFAULT_LAT}
-              lng={booking.longitude ?? DEFAULT_LNG}
-              onChange={(lat, lng) => {
-                dispatch(setBookingField({ key: "latitude", value: lat }));
-                dispatch(setBookingField({ key: "longitude", value: lng }));
-              }}
-            />
-
-            <Button variant="outline" onClick={detectLocation}>
-              📍 Use Current Location
-            </Button>
-          </div>
+          <LocationPicker booking={booking} dispatch={dispatch} />
 
           <Separator />
 
-          {/* ---------------- CONTINUE ---------------- */}
           <Button
             className="w-full h-12 text-lg"
             disabled={isDisabled}
@@ -255,3 +331,4 @@ export default function BookingDetailsPage() {
     </div>
   );
 }
+

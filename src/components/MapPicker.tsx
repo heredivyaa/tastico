@@ -4,6 +4,8 @@ import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import type { LeafletMouseEvent } from "leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { useMap } from "react-leaflet";
+import { useEffect } from "react";
 
 /* ---------------- TYPES ---------------- */
 export interface MapPickerProps {
@@ -52,6 +54,9 @@ export default function MapPicker({ lat, lng, onChange }: MapPickerProps) {
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
 
+      {/* 🔥 THIS FIXES CURRENT LOCATION ISSUE */}
+      <RecenterMap lat={lat} lng={lng} />
+
       <Marker
         position={[lat, lng]}
         draggable
@@ -70,3 +75,16 @@ export default function MapPicker({ lat, lng, onChange }: MapPickerProps) {
 }
 
 
+
+
+function RecenterMap({ lat, lng }: { lat: number; lng: number }) {
+  const map = useMap();
+
+  useEffect(() => {
+    map.setView([lat, lng], map.getZoom(), {
+      animate: true,
+    });
+  }, [lat, lng, map]);
+
+  return null;
+}
