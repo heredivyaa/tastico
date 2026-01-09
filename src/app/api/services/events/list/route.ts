@@ -66,5 +66,5 @@ export async function GET() {
       { error: "Failed to load events" },
       { status: 500 }
     );
-  }
+  } 
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 
@@ -21,6 +22,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { Input } from "@/components/ui/input";
 
 export default function MenusClient() {
   const router = useRouter();
@@ -29,15 +31,19 @@ export default function MenusClient() {
   const categoryId = searchParams.get("categoryId") ?? "";
   const cuisineId = searchParams.get("cuisineId") ?? "";
   const page = Number(searchParams.get("page") || 1);
+  const search = searchParams.get("search") ?? "";
+
+  /* ---------------- LOCAL SEARCH STATE (DEBOUNCE) ---------------- */
+  const [searchInput, setSearchInput] = useState(search);
 
   /* ---------------- QUERIES ---------------- */
-
   const { data: categories = [] } = useMenuCategories();
   const { data: cuisines = [] } = useMenuCuisines();
 
   const { data, isLoading, isFetching } = useMenus({
     categoryId,
     cuisineId,
+    search,
     page,
   });
 
@@ -49,7 +55,6 @@ export default function MenusClient() {
   function updateFilter(key: string, value: string) {
     const params = new URLSearchParams(searchParams.toString());
 
-    // reset page when filter changes
     if (key !== "page") {
       params.delete("page");
     }
@@ -70,8 +75,16 @@ export default function MenusClient() {
     });
   }
 
-  /* ---------------- LOADING ---------------- */
+  /* ---------------- DEBOUNCED SEARCH ---------------- */
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      updateFilter("search", searchInput);
+    }, 500);
 
+    return () => clearTimeout(timer);
+  }, [searchInput]);
+
+  /* ---------------- LOADING ---------------- */
   if (isLoading) {
     return (
       <div className="pt-32 min-h-screen flex justify-center">
@@ -85,7 +98,17 @@ export default function MenusClient() {
       <GoToBackButton />
 
       {/* ---------------- FILTER BAR ---------------- */}
-      <div className="grid md:grid-cols-2 gap-4">
+      <div className="grid md:grid-cols-3 gap-4">
+        {/* SEARCH */}
+        <Input
+          type="text"
+          placeholder="Search menus..."
+          value={searchInput}
+          onChange={(e) => setSearchInput(e.target.value)}
+          className="border p-2 rounded w-full"
+        />
+
+        {/* CATEGORY */}
         <select
           className="border p-2 rounded bg-white"
           value={categoryId}
@@ -99,6 +122,7 @@ export default function MenusClient() {
           ))}
         </select>
 
+        {/* CUISINE */}
         <select
           className="border p-2 rounded bg-white"
           value={cuisineId}
@@ -113,15 +137,14 @@ export default function MenusClient() {
         </select>
       </div>
 
+      {/* ---------------- MENU GRID ---------------- */}
       <div className="relative">
-        {/* MENU GRID */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
           {menus.map((menu: any) => (
             <MenuCard key={menu.id} menu={menu} />
           ))}
         </div>
 
-        {/* FETCHING SPINNER OVERLAY */}
         {isFetching && (
           <div className="absolute inset-0 flex justify-center items-center bg-white/60 backdrop-blur-sm rounded-lg">
             <Spinner size={40} />
@@ -129,11 +152,12 @@ export default function MenusClient() {
         )}
       </div>
 
-
       {/* ---------------- NO DATA ---------------- */}
       {!menus.length && (
         <p className="text-center text-gray-500 pt-10">
-          No menus found
+          {search
+            ? `No results found for "${search}"`
+            : "No menus found"}
         </p>
       )}
 
@@ -141,26 +165,18 @@ export default function MenusClient() {
       {pagination && pagination.totalPages > 1 && (
         <div className="flex justify-center pt-6">
           <Pagination>
-            <PaginationContent >
-
-              {/* PREVIOUS */}
-              <PaginationItem className="bg-gray-100 rounded-md">
+            <PaginationContent>
+              <PaginationItem>
                 <PaginationPrevious
                   onClick={() => goToPage(page - 1)}
-                  className={
-                    page === 1
-                      ? "pointer-events-none opacity-50"
-                      : ""
-                  }
+                  className={page === 1 ? "pointer-events-none opacity-50" : ""}
                 />
               </PaginationItem>
 
-              {/* PAGE NUMBERS */}
               {Array.from(
                 { length: pagination.totalPages },
                 (_, i) => i + 1
               ).map((pageNumber) => {
-                // show first, last & nearby pages only
                 if (
                   pageNumber === 1 ||
                   pageNumber === pagination.totalPages ||
@@ -180,8 +196,7 @@ export default function MenusClient() {
                 return null;
               })}
 
-              {/* NEXT */}
-              <PaginationItem className="bg-gray-100 rounded-md">
+              <PaginationItem>
                 <PaginationNext
                   onClick={() => goToPage(page + 1)}
                   className={
@@ -191,7 +206,6 @@ export default function MenusClient() {
                   }
                 />
               </PaginationItem>
-
             </PaginationContent>
           </Pagination>
         </div>

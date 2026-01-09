@@ -35,7 +35,7 @@ const MenuCard = ({ menu }: MenuCardProps) => {
 
       {/* Clickable Area */}
       <Link href={`/services/menus/${menu.id}`}>
-        <div className="relative w-full h-48 rounded-lg overflow-hidden">
+        <div className="relative w-full h-32 sm:h-48 rounded-lg overflow-hidden">
           <Image
             src={menu.image?.url || "/demoMenu.png"}
             alt={menu.name}

@@ -2,24 +2,47 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { getUserFromToken } from "@/lib/getUserFromToken";
+
 export async function GET(req: Request) {
   try {
+    // ---------------- AUTH ----------------
     const user = await getUserFromToken(); // can be null
 
     const { searchParams } = new URL(req.url);
 
     const categoryId = searchParams.get("categoryId") || undefined;
     const cuisineId = searchParams.get("cuisineId") || undefined;
+    const search = searchParams.get("search") || "";
 
     const page = Number(searchParams.get("page") || 1);
     const limit = 12;
     const skip = (page - 1) * limit;
 
-    const whereClause = {
+    // ---------------- WHERE CLAUSE ----------------
+    const whereClause: any = {
       ...(categoryId && { categoryId }),
       ...(cuisineId && { cuisineId }),
     };
 
+    // 🔍 SEARCH (name + description)
+    if (search) {
+      whereClause.OR = [
+        {
+          name: {
+            contains: search,
+            mode: "insensitive",
+          },
+        },
+        {
+          description: {
+            contains: search,
+            mode: "insensitive",
+          },
+        },
+      ];
+    }
+
+    // ---------------- QUERY ----------------
     const [menus, total] = await Promise.all([
       prisma.menuItem.findMany({
         where: whereClause,
@@ -48,9 +71,12 @@ export async function GET(req: Request) {
         },
       }),
 
-      prisma.menuItem.count({ where: whereClause }),
+      prisma.menuItem.count({
+        where: whereClause,
+      }),
     ]);
 
+    // ---------------- FORMAT RESPONSE ----------------
     const formattedMenus = menus.map((menu) => {
       const cartItem = menu.cartItems?.[0];
 
@@ -61,6 +87,8 @@ export async function GET(req: Request) {
         image: menu.image,
         category: menu.category,
         cuisine: menu.cuisine,
+
+        // 🛒 CART FLAGS
         alreadyInCart: !!cartItem,
         cartQuantity: cartItem?.quantity ?? 0,
       };
