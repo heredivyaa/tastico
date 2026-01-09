@@ -31,7 +31,7 @@ const EventCard = ({ event }: EventCardProps) => {
     >
       <div className="relative w-full h-36 rounded-xl overflow-hidden">
         <Image
-          src={event.image?.url || "/placeholder.png"}
+          src={event.image?.url || '/event.jpg'}
           alt={event.name}
           fill
           unoptimized

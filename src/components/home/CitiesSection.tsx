@@ -23,7 +23,7 @@ const CityCard = ({ city }: { city: any }) => {
         <div
           className="h-32 w-full bg-cover bg-center"
           style={{
-            backgroundImage: `url(${city.image?.url})`, // ✅ FIX
+            backgroundImage: `url(${city.image?.url || '/city.jpg'})`, // ✅ FIX
           }}
         />
 
