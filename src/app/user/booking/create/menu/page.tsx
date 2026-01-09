@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/store";
 import {
@@ -9,23 +10,37 @@ import {
 } from "@/store/booking/booking.slice";
 import { useRouter } from "next/navigation";
 import { useMenus } from "@/hooks/menu/useMenus";
+import {
+  useMenuCategories,
+  useMenuCuisines,
+} from "@/hooks/services/menu/useMenuFilters";
 
-/* shadcn ui */
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
-import { Badge } from "@/components/ui/badge";
 import { Spinner } from "@/components/ui/spinner";
-import Image from "next/image";
+
+import MenuFilters from "@/components/booking/MenuFilters";
+import MenuList from "@/components/booking/MenuList";
+
+const ITEMS_PER_PAGE = 5;
 
 export default function MenuPage() {
-  const { data, isLoading } = useMenus();
   const dispatch = useDispatch();
   const router = useRouter();
   const booking = useSelector((state: RootState) => state.booking);
 
+  const { data, isLoading } = useMenus();
+  const { data: categories = [] } = useMenuCategories();
+  const { data: cuisines = [] } = useMenuCuisines();
+
   const menus = data?.menus ?? [];
+
+  /* ---------------- FILTER STATE ---------------- */
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("");
+  const [cuisine, setCuisine] = useState("");
+  const [page, setPage] = useState(1);
 
   const isChefOrCook =
     booking.serviceCategory.includes("CHEF") ||
@@ -34,7 +49,37 @@ export default function MenuPage() {
   const isMenuAdded = (menuId: string) =>
     booking.menuItems.some((m) => m.menuItemId === menuId);
 
-  /* ---------------- LOADING ---------------- */
+  /* ---------------- FILTER LOGIC ---------------- */
+  const filteredMenus = useMemo(() => {
+    return menus.filter((m: any) => {
+      const matchesSearch = m.name
+        .toLowerCase()
+        .includes(search.toLowerCase());
+
+      const matchesCategory = category
+        ? m.category?.id === category
+        : true;
+
+      const matchesCuisine = cuisine
+        ? m.cuisine?.id === cuisine
+        : true;
+
+      return matchesSearch && matchesCategory && matchesCuisine;
+    });
+  }, [menus, search, category, cuisine]);
+
+  /* ---------------- PAGINATION ---------------- */
+  const totalPages = Math.ceil(filteredMenus.length / ITEMS_PER_PAGE);
+
+  const paginatedMenus = filteredMenus.slice(
+    (page - 1) * ITEMS_PER_PAGE,
+    page * ITEMS_PER_PAGE
+  );
+
+  useEffect(() => {
+    setPage(1);
+  }, [search, category, cuisine]);
+
   if (isLoading) {
     return (
       <div className="min-h-[300px] flex items-center justify-center">
@@ -45,132 +90,55 @@ export default function MenuPage() {
 
   return (
     <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6 bg-white rounded-lg shadow">
-      {/* ---------------- HEADER ---------------- */}
-      <div>
-        <h1 className="text-xl sm:text-2xl font-bold">Select Menu</h1>
-        {isChefOrCook && (
-          <p className="text-sm text-muted-foreground">
-            Menu selection is required for Chef / Cook services
-          </p>
-        )}
-      </div>
 
-      {/* ---------------- MENU LIST ---------------- */}
-      <div className="space-y-3">
-        {menus.map((item) => {
-          const added = isMenuAdded(item.id);
+      <h1 className="text-xl sm:text-2xl font-bold">
+        Select Menu
+      </h1>
 
-          return (
-            <Card key={item.id} className="py-1">
-              <CardContent className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4">
-                
-                {/* LEFT */}
-                <div className="flex items-center gap-4">
-                  {/* IMAGE */}
-                  <Image
-                    src={item.image?.url || "/menu.png"}
-                    alt={item.name}
-                    width={64}
-                    height={48}
-                    className="sm:w-[84px] sm:h-[64px] rounded-md object-cover"
-                  />
+      <MenuFilters
+        search={search}
+        onSearch={setSearch}
+        category={category}
+        cuisine={cuisine}
+        categories={categories}
+        cuisines={cuisines}
+        onCategoryChange={setCategory}
+        onCuisineChange={setCuisine}
+      />
 
-                  {/* DETAILS */}
-                  <div>
-                    <p className="font-semibold text-base sm:text-lg">
-                      {item.name}
-                    </p>
-
-                    <div className="flex flex-wrap items-center gap-2 mt-1">
-                      <Badge variant="secondary">₹{item.price}</Badge>
-
-                      {added && (
-                        <Badge
-                          variant="secondary"
-                          className="bg-green-600 text-white"
-                        >
-                          Added
-                        </Badge>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {/* RIGHT */}
-                <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
-                  <Button
-                    variant="outline"
-                    className="w-full sm:w-auto"
-                    onClick={() =>
-                      router.push(`/services/menus/${item.id}`)
-                    }
-                  >
-                    View
-                  </Button>
-
-                  {!added ? (
-                    <Button
-                      className="w-full sm:w-auto bg-green-500 hover:bg-green-700"
-                      onClick={() =>
-                        dispatch(
-                          addMenuItem({
-                            menuItemId: item.id,
-                          })
-                        )
-                      }
-                    >
-                      Add
-                    </Button>
-                  ) : (
-                    <Button
-                      
-                      className="w-full sm:w-auto"
-                      onClick={() =>
-                        dispatch(removeMenuItem(item.id))
-                      }
-                    >
-                      Remove
-                    </Button>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          );
-        })}
-      </div>
+      <MenuList
+        menus={paginatedMenus}
+        page={page}
+        totalPages={totalPages}
+        onPageChange={setPage}
+        isMenuAdded={isMenuAdded}
+        onView={(id) => router.push(`/services/menus/${id}`)}
+        onAdd={(id) =>
+          dispatch(addMenuItem({ menuItemId: id }))
+        }
+        onRemove={(id) => dispatch(removeMenuItem(id))}
+      />
 
       <Separator />
 
-      {/* ---------------- SPECIAL INSTRUCTIONS ---------------- */}
-      <div className="space-y-2">
-        <label className="font-semibold">
-          Special Instructions
-        </label>
+      <Textarea
+        rows={4}
+        placeholder="Special instructions..."
+        value={booking.specialInstructions}
+        onChange={(e) =>
+          dispatch(
+            setBookingField({
+              key: "specialInstructions",
+              value: e.target.value,
+            })
+          )
+        }
+      />
 
-        <Textarea
-          rows={5}
-          placeholder="Eg: Arrival instructions, special requests..."
-          value={booking.specialInstructions}
-          onChange={(e) =>
-            dispatch(
-              setBookingField({
-                key: "specialInstructions",
-                value: e.target.value,
-              })
-            )
-          }
-        />
-
-        <p className="text-xs text-muted-foreground">
-          These instructions will be shared with the service provider.
-        </p>
-      </div>
-
-      {/* ---------------- CONTINUE ---------------- */}
       <Button
-        className="w-full h-11 sm:h-12 text-base sm:text-lg"
         disabled={isChefOrCook && booking.menuItems.length === 0}
         onClick={() => router.push("/user/booking/create/review")}
+        className="w-full"
       >
         Continue
       </Button>
