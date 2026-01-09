@@ -1,34 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import axios from "axios";
 import EventCard from "@/components/services/EventCard";
+import useEvents from "@/hooks/services/event/useEvents";
+import { Event } from "@/types/event";
 
-export default function EventsClient() {
-  const [events, setEvents] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+export default function EventsPage() {
+  const {
+    data: events = [],
+    isLoading,
+    isError,
+  } = useEvents();
 
-  useEffect(() => {
-    async function loadEvents() {
-      try {
-        const res = await axios.get("/api/services/events/list");
-        setEvents(res.data.events ?? []);
-      } catch (err) {
-        console.error("Event list error", err);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadEvents();
-  }, []);
-
-  if (loading) {
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-primary flex items-center justify-center">
         <p className="text-primary-foreground/80 text-lg">
           Loading events…
         </p>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="min-h-screen flex items-center justify-center text-red-500">
+        Failed to load events
       </div>
     );
   }
@@ -50,7 +46,7 @@ export default function EventsClient() {
 
         {/* GRID */}
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6">
-          {events.map((event) => (
+          {events.map((event: Event) => (
             <EventCard key={event.id} event={event} />
           ))}
         </div>

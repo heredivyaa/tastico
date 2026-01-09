@@ -9,10 +9,13 @@ import {
   setBookingField,
 } from "@/store/booking/booking.slice";
 import { useRouter } from "next/navigation";
+
 import {
   useMenuCategories,
   useMenuCuisines,
 } from "@/hooks/services/menu/useMenuFilters";
+import { useMenus } from "@/hooks/services/menu/useMenus";
+import useEvents from "@/hooks/services/event/useEvents";
 
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -21,7 +24,7 @@ import { Spinner } from "@/components/ui/spinner";
 
 import MenuFilters from "@/components/booking/MenuFilters";
 import MenuList from "@/components/booking/MenuList";
-import { useMenus } from "@/hooks/services/menu/useMenus";
+import EventSelectList from "@/components/booking/EventSelectList";
 
 const ITEMS_PER_PAGE = 5;
 
@@ -36,7 +39,11 @@ export default function MenuPage() {
   const [cuisine, setCuisine] = useState("");
   const [page, setPage] = useState(1);
 
-  const { data, isLoading } = useMenus({
+  /* ---------------- DATA FETCHING ---------------- */
+  const {
+    data,
+    isLoading: menusLoading,
+  } = useMenus({
     search,
     categoryId: category || undefined,
     cuisineId: cuisine || undefined,
@@ -44,13 +51,18 @@ export default function MenuPage() {
     limit: ITEMS_PER_PAGE,
   });
 
+  const {
+    data: events = [],
+    isLoading: eventsLoading,
+  } = useEvents();
+
   const { data: categories = [] } = useMenuCategories();
   const { data: cuisines = [] } = useMenuCuisines();
 
   const menus = data?.menus ?? [];
   const totalPages = data?.pagination?.totalPages ?? 1;
 
-
+  /* ---------------- HELPERS ---------------- */
   const isChefOrCook =
     booking.serviceCategory.includes("CHEF") ||
     booking.serviceCategory.includes("COOK");
@@ -62,7 +74,8 @@ export default function MenuPage() {
     setPage(1);
   }, [search, category, cuisine]);
 
-  if (isLoading) {
+  /* ---------------- LOADING ---------------- */
+  if (menusLoading || eventsLoading) {
     return (
       <div className="min-h-[300px] flex items-center justify-center">
         <Spinner size={50} />
@@ -70,10 +83,12 @@ export default function MenuPage() {
     );
   }
 
+  /* ---------------- UI ---------------- */
   return (
     <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6 bg-white rounded-lg shadow">
-      <h1 className="text-xl sm:text-2xl font-bold">Select Menu</h1>
+      <h1 className="text-xl sm:text-2xl font-bold">Select Menu & Event</h1>
 
+      {/* MENU FILTERS */}
       <MenuFilters
         search={search}
         onSearch={setSearch}
@@ -85,6 +100,7 @@ export default function MenuPage() {
         onCuisineChange={setCuisine}
       />
 
+      {/* MENU LIST */}
       <MenuList
         menus={menus}
         page={page}
@@ -98,6 +114,24 @@ export default function MenuPage() {
 
       <Separator />
 
+      {/* EVENT SELECTION (SINGLE SELECT) */}
+      <EventSelectList
+        events={events}
+        selectedEventId={booking.eventTypeId}
+        onSelect={(id) =>
+          dispatch(
+            setBookingField({
+              key: "eventTypeId",
+              value: id,
+            })
+          )
+        }
+      />
+
+
+      <Separator />
+
+      {/* SPECIAL INSTRUCTIONS */}
       <Textarea
         rows={4}
         placeholder="Special instructions..."
@@ -112,8 +146,11 @@ export default function MenuPage() {
         }
       />
 
+      {/* CONTINUE */}
       <Button
-        disabled={isChefOrCook && booking.menuItems.length === 0}
+        disabled={
+          (isChefOrCook && booking.menuItems.length === 0)
+        }
         onClick={() => router.push("/user/booking/create/review")}
         className="w-full"
       >

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useDispatch } from "react-redux";
 import { setBookingField } from "@/store/booking/booking.slice";
 import { useQuery } from "@tanstack/react-query";
+import useEvent from "@/hooks/services/event/useEvent";
 
 export default function EventDetailPage() {
   const params = useParams<{ id: string }>();
@@ -15,18 +16,12 @@ export default function EventDetailPage() {
   const dispatch = useDispatch();
   const router = useRouter();
 
+
   const {
     data: event,
     isLoading,
     isError,
-  } = useQuery({
-    queryKey: ["event", id],
-    queryFn: async () => {
-      const res = await axios.get(`/api/services/events/${id}`);
-      return res.data;
-    },
-    enabled: !!id,
-  });
+  } = useEvent(id);
 
   /* ---------- LOADING ---------- */
   if (isLoading) {

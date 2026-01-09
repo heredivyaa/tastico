@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { sendResponse } from "@/app/utils/sendResponse";
+import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function GET(
   _: Request,
@@ -35,12 +37,13 @@ export async function GET(
       );
     }
 
-    return NextResponse.json(event);
+    return sendResponse({
+      data:event,
+      message:'Event fetch successfully',
+      status:200,
+      success:true,
+    })
   } catch (error) {
-    console.error("Event detail error:", error);
-    return NextResponse.json(
-      { error: "Failed to load event" },
-      { status: 500 }
-    );
+    return handlePrismaError(error,"Event detail error:")
   }
 }
