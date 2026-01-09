@@ -15,15 +15,22 @@ export default function ReviewPage() {
   // ----------------------------
   // MENU PRICE STATE
   // ----------------------------
-  const [menuPrices, setMenuPrices] = useState<number[]>([]);
+  const [menuPrices, setMenuPrices] = useState<Record<string, number>>({});
 
-  const handlePriceLoad = (price: number) => {
-    setMenuPrices((prev) =>
-      prev.includes(price) ? prev : [...prev, price]
-    );
-  };
 
-  const menuTotal = menuPrices.reduce((sum, p) => sum + p, 0);
+  const handlePriceLoad = (menuItemId: string, price: number) => {
+  setMenuPrices((prev) => ({
+    ...prev,
+    [menuItemId]: price,
+  }));
+};
+
+
+  const menuTotal = Object.values(menuPrices).reduce(
+  (sum, price) => sum + price,
+  0
+);
+
   const guestCount = booking.guestCount ?? 1;
 
   const isChefOrCook =

@@ -15,7 +15,8 @@ export async function GET(req: Request) {
     const search = searchParams.get("search") || "";
 
     const page = Number(searchParams.get("page") || 1);
-    const limit = 12;
+    const limit = Number(searchParams.get("limit") || 12);
+     
     const skip = (page - 1) * limit;
 
     // ---------------- WHERE CLAUSE ----------------

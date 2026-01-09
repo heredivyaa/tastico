@@ -72,8 +72,8 @@ export default function MenuItemCard({
             </Button>
           ) : (
             <Button
-              variant="destructive"
-              className="w-full sm:w-auto"
+              
+              className="w-full sm:w-auto bg-red-500 hover:bg-red-700"
               onClick={onRemove}
             >
               Remove

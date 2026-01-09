@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/store";
 import {
@@ -9,7 +9,6 @@ import {
   setBookingField,
 } from "@/store/booking/booking.slice";
 import { useRouter } from "next/navigation";
-import { useMenus } from "@/hooks/menu/useMenus";
 import {
   useMenuCategories,
   useMenuCuisines,
@@ -22,6 +21,7 @@ import { Spinner } from "@/components/ui/spinner";
 
 import MenuFilters from "@/components/booking/MenuFilters";
 import MenuList from "@/components/booking/MenuList";
+import { useMenus } from "@/hooks/services/menu/useMenus";
 
 const ITEMS_PER_PAGE = 5;
 
@@ -30,17 +30,26 @@ export default function MenuPage() {
   const router = useRouter();
   const booking = useSelector((state: RootState) => state.booking);
 
-  const { data, isLoading } = useMenus();
-  const { data: categories = [] } = useMenuCategories();
-  const { data: cuisines = [] } = useMenuCuisines();
-
-  const menus = data?.menus ?? [];
-
   /* ---------------- FILTER STATE ---------------- */
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [cuisine, setCuisine] = useState("");
   const [page, setPage] = useState(1);
+
+  const { data, isLoading } = useMenus({
+    search,
+    categoryId: category || undefined,
+    cuisineId: cuisine || undefined,
+    page,
+    limit: ITEMS_PER_PAGE,
+  });
+
+  const { data: categories = [] } = useMenuCategories();
+  const { data: cuisines = [] } = useMenuCuisines();
+
+  const menus = data?.menus ?? [];
+  const totalPages = data?.pagination?.totalPages ?? 1;
+
 
   const isChefOrCook =
     booking.serviceCategory.includes("CHEF") ||
@@ -48,33 +57,6 @@ export default function MenuPage() {
 
   const isMenuAdded = (menuId: string) =>
     booking.menuItems.some((m) => m.menuItemId === menuId);
-
-  /* ---------------- FILTER LOGIC ---------------- */
-  const filteredMenus = useMemo(() => {
-    return menus.filter((m: any) => {
-      const matchesSearch = m.name
-        .toLowerCase()
-        .includes(search.toLowerCase());
-
-      const matchesCategory = category
-        ? m.category?.id === category
-        : true;
-
-      const matchesCuisine = cuisine
-        ? m.cuisine?.id === cuisine
-        : true;
-
-      return matchesSearch && matchesCategory && matchesCuisine;
-    });
-  }, [menus, search, category, cuisine]);
-
-  /* ---------------- PAGINATION ---------------- */
-  const totalPages = Math.ceil(filteredMenus.length / ITEMS_PER_PAGE);
-
-  const paginatedMenus = filteredMenus.slice(
-    (page - 1) * ITEMS_PER_PAGE,
-    page * ITEMS_PER_PAGE
-  );
 
   useEffect(() => {
     setPage(1);
@@ -90,10 +72,7 @@ export default function MenuPage() {
 
   return (
     <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6 bg-white rounded-lg shadow">
-
-      <h1 className="text-xl sm:text-2xl font-bold">
-        Select Menu
-      </h1>
+      <h1 className="text-xl sm:text-2xl font-bold">Select Menu</h1>
 
       <MenuFilters
         search={search}
@@ -107,15 +86,13 @@ export default function MenuPage() {
       />
 
       <MenuList
-        menus={paginatedMenus}
+        menus={menus}
         page={page}
         totalPages={totalPages}
         onPageChange={setPage}
         isMenuAdded={isMenuAdded}
         onView={(id) => router.push(`/services/menus/${id}`)}
-        onAdd={(id) =>
-          dispatch(addMenuItem({ menuItemId: id }))
-        }
+        onAdd={(id) => dispatch(addMenuItem({ menuItemId: id }))}
         onRemove={(id) => dispatch(removeMenuItem(id))}
       />
 

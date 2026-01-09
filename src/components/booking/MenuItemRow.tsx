@@ -2,11 +2,11 @@
 
 import { useMenuDetail } from "@/hooks/services/menu/useMenuDetail";
 import { useEffect } from "react";
-
 interface Props {
   menuItemId: string;
-  onPriceLoad: (price: number) => void;
+  onPriceLoad: (id: string, price: number) => void;
 }
+
 
 export default function MenuItemRow({ menuItemId, onPriceLoad }: Props) {
   const {
@@ -19,10 +19,11 @@ export default function MenuItemRow({ menuItemId, onPriceLoad }: Props) {
   // SEND PRICE TO PARENT
   // ----------------------------
   useEffect(() => {
-    if (menu) {
-      onPriceLoad(menu.price);
-    }
-  }, [menu, onPriceLoad]);
+  if (menu) {
+    onPriceLoad(menuItemId, menu.price);
+  }
+}, [menu, menuItemId, onPriceLoad]);
+
 
   if (isLoading) {
     return (

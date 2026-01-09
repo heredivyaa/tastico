@@ -5,6 +5,7 @@ type UseMenusParams = {
   cuisineId?: string;
   search?: string;
   page?: number;
+  limit?:number;
 };
 
 export const useMenus = ({
@@ -12,6 +13,7 @@ export const useMenus = ({
   cuisineId,
   search,
   page = 1,
+  limit=12,
 }: UseMenusParams) => {
   return useQuery({
     queryKey: ["menus", categoryId, cuisineId, search, page],
@@ -22,6 +24,7 @@ export const useMenus = ({
           cuisineId: cuisineId || undefined,
           search: search || undefined,
           page,
+          limit,
         },
       });
       return res.data;

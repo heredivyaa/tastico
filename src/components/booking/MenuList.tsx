@@ -31,6 +31,35 @@ export default function MenuList({
   onAdd,
   onRemove,
 }: Props) {
+  const getPages = () => {
+    const pages: (number | "...")[] = [];
+
+    if (totalPages <= 4) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+
+    pages.push(1);
+
+    if (page > 3) {
+      pages.push("...");
+    }
+
+    const start = Math.max(2, page - 1);
+    const end = Math.min(totalPages - 1, page + 1);
+
+    for (let i = start; i <= end; i++) {
+      pages.push(i);
+    }
+
+    if (page < totalPages - 2) {
+      pages.push("...");
+    }
+
+    pages.push(totalPages);
+
+    return pages;
+  };
+
   return (
     <>
       <div className="space-y-3">
@@ -57,14 +86,18 @@ export default function MenuList({
                 />
               </PaginationItem>
 
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                <PaginationItem key={p}>
-                  <PaginationLink
-                    isActive={p === page}
-                    onClick={() => onPageChange(p)}
-                  >
-                    {p}
-                  </PaginationLink>
+              {getPages().map((p, index) => (
+                <PaginationItem key={index}>
+                  {p === "..." ? (
+                    <span className="px-3 py-1 text-muted-foreground">...</span>
+                  ) : (
+                    <PaginationLink
+                      isActive={p === page}
+                      onClick={() => onPageChange(p)}
+                    >
+                      {p}
+                    </PaginationLink>
+                  )}
                 </PaginationItem>
               ))}
 
