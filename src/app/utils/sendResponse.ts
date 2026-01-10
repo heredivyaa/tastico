@@ -7,6 +7,7 @@ interface SendResponseParams {
   status?: number;
   route?: string;
   meta?: any;
+  redirect?:string
 }
 
 export function sendResponse({
@@ -16,6 +17,7 @@ export function sendResponse({
   status = success ? 200 : 400,
   route,
   meta,
+  redirect,
 }: SendResponseParams) {
   return NextResponse.json(
     {
@@ -24,6 +26,7 @@ export function sendResponse({
       message,
       data,
       meta,
+      redirect,
     },
     { status }
   );

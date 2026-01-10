@@ -145,15 +145,26 @@ export default function RegisterPage() {
             </Button>
           </form>
 
-          <p className="text-center text-sm text-muted-foreground mt-4">
-            Already have an account?{" "}
-            <Link
-              href="/auth/login"
-              className="text-[#800020] font-semibold hover:underline"
-            >
-              Login
-            </Link>
-          </p>
+          <div>
+            <p className="text-center text-sm text-muted-foreground mt-4">
+              Already have an account?{" "}
+              <Link
+                href="/auth/login"
+                className="text-[#800020] font-semibold hover:underline"
+              >
+                Login
+              </Link>
+            </p>
+            <p className="text-center text-gray-500 text-sm mt-2">
+              Forgot your password?{" "}
+              <Link
+                href="/auth/forget-password/send-otp"
+                className="text-[#800020] font-semibold"
+              >
+                Reset here
+              </Link>
+            </p>
+          </div>
         </CardContent>
       </Card>
     </div>

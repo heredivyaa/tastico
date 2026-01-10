@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLogin } from "@/hooks/auth/useLogin";
 import { toast } from "react-toastify";
+import Link from "next/link";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -40,7 +41,7 @@ export default function LoginPage() {
 
       // 🎯 Role-based redirect
       const role = data.user.role;
-      
+
       if (role === "CUSTOMER") {
         router.push("/user/dashboard/profile");
       } else if (role === "PARTNER") {
@@ -51,7 +52,7 @@ export default function LoginPage() {
         router.push("/");
       }
       // 🔄 Refresh layout (Navbar, auth state, etc.)
-      router.refresh(); 
+      router.refresh();
 
     } catch (err: any) {
       setError(
@@ -119,12 +120,26 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <p className="text-center text-gray-500 text-sm mt-4">
-          Don&apos;t have an account?{" "}
-          <a href="/auth/register" className="text-[#800020] font-semibold">
-            Register
-          </a>
-        </p>
+        <div>
+          <p className="text-center text-gray-500 text-sm mt-4">
+            Don&apos;t have an account?{" "}
+            <Link
+              href="/auth/register"
+              className="text-[#800020] font-semibold"
+            >
+              Register
+            </Link>
+          </p>
+          <p className="text-center text-gray-500 text-sm mt-2">
+            Forgot your password?{" "}
+            <Link
+              href="/auth/forget-password/send-otp"
+              className="text-[#800020] font-semibold"
+            >
+              Reset here
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );

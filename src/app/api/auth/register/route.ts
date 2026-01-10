@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { transporter } from "@/app/utils/mailer";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { z } from "zod";
+import { sendResponse } from "@/app/utils/sendResponse";
 
 /* ---------------- ZOD SCHEMA ---------------- */
 const registerSchema = z.object({
@@ -94,6 +95,22 @@ export async function POST(req: Request) {
         },
         { status: 200 }
       );
+    }
+
+
+    /* ---------------- CHECK EXISTING USER with phone no ---------------- */
+    const existingUserPhone = await prisma.user.findUnique({
+      where: { phone },
+    });
+
+    if(existingUserPhone){
+      return sendResponse({
+        status:400,
+        data:{},
+        message:'This Phone no Already Registered,Try Another no',
+        redirect:'',
+        success:true,
+      })
     }
 
     /* =====================================================

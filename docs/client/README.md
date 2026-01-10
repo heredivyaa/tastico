@@ -68,9 +68,12 @@ src/
 │   │   ├── register/page.tsx
 │   │   ├── otp/page.tsx
 │   │   └── verify-email/page.tsx
-│
 │   ├── user/                             # Customer module
 │   │   ├── dashboard/page.tsx
+    │   │   ├── booking/
+    │   │   │   └── my/
+    │   │   │       ├── page.tsx
+    │   │   │       └── [id]/page.tsx
 │   │   ├── booking/
 │   │   │   ├── create/page.tsx
 │   │   │   └── my/
