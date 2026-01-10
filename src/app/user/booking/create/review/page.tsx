@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/store";
 import { useCreateBooking } from "@/hooks/user/booking/useCreateBooking";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
 
 import ServiceSummary from "./components/ServiceSummary";
 import EventSummary from "./components/EventSummary";
@@ -18,6 +18,8 @@ export default function ReviewPage() {
   const router = useRouter();
   const { mutate, isPending } = useCreateBooking();
 
+  const [menuPrices, setMenuPrices] = useState<Record<string, number>>({});
+
   const guestCount = booking.guestCount ?? 1;
   const platformFee = 49;
 
@@ -28,34 +30,31 @@ export default function ReviewPage() {
   const { data: event } = useEvent(booking.eventTypeId ?? undefined);
   const eventPrice = event?.price ?? 0;
 
-  /**
-   * 🧮 MENU TOTAL CALCULATION
-   * Veg → 199
-   * Non-Veg → 249
-   */
+  // ✅ RECEIVE PRICE FROM CHILD
+  const handleMenuPriceLoad = useCallback(
+    (id: string, price: number) => {
+      setMenuPrices((prev) => {
+        if (prev[id] === price) return prev; // avoid re-render loop
+        return { ...prev, [id]: price };
+      });
+    },
+    []
+  );
 
+  // ✅ CALCULATE MENU TOTAL
   const menuTotal = useMemo(() => {
-    return booking.menuItems.reduce((total, item) => {
-      if (item) return total + 199;
-      return total + 249;
-    }, 0);
-  }, [booking.menuItems]);
+    return Object.values(menuPrices).reduce(
+      (sum, price) => sum + price,
+      0
+    );
+  }, [menuPrices]);
 
-  /**
-   * 👤 PER PERSON CHARGES
-   */
   const perPersonTotal = guestCount * 59;
 
-  /**
-   * 💰 FINAL TOTAL
-   */
   const totalAmount =
-    perPersonTotal +
-    menuTotal +
-    platformFee +
-    eventPrice;
+    perPersonTotal + menuTotal + platformFee + eventPrice;
 
-  // 🚨 Guards
+  // Guards
   useEffect(() => {
     if (
       !booking.cityId ||
@@ -86,7 +85,9 @@ export default function ReviewPage() {
 
   return (
     <div className="max-w-4xl mx-auto py-4 px-2 space-y-4">
-      <h1 className="text-3xl font-bold text-white">Review Booking</h1>
+      <h1 className="text-3xl font-bold text-white">
+        Review Booking
+      </h1>
 
       <ServiceSummary booking={booking} />
       <EventSummary event={event} />
@@ -94,6 +95,7 @@ export default function ReviewPage() {
       <MenuSummary
         menuItems={booking.menuItems}
         menuTotal={menuTotal}
+        onPriceLoad={handleMenuPriceLoad}
       />
 
       <BillBreakdown

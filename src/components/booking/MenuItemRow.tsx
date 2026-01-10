@@ -2,28 +2,24 @@
 
 import { useMenuDetail } from "@/hooks/services/menu/useMenuDetail";
 import { useEffect } from "react";
+
 interface Props {
   menuItemId: string;
   onPriceLoad: (id: string, price: number) => void;
 }
 
+export default function MenuItemRow({
+  menuItemId,
+  onPriceLoad,
+}: Props) {
+  const { data: menu, isLoading, isError } =
+    useMenuDetail(menuItemId);
 
-export default function MenuItemRow({ menuItemId, onPriceLoad }: Props) {
-  const {
-    data: menu,
-    isLoading,
-    isError,
-  } = useMenuDetail(menuItemId);
-
-  // ----------------------------
-  // SEND PRICE TO PARENT
-  // ----------------------------
   useEffect(() => {
-  if (menu) {
-    onPriceLoad(menuItemId, menu.price);
-  }
-}, [menu, menuItemId, onPriceLoad]);
-
+    if (menu) {
+      onPriceLoad(menuItemId, menu.price);
+    }
+  }, [menu, menuItemId, onPriceLoad]);
 
   if (isLoading) {
     return (
@@ -41,12 +37,10 @@ export default function MenuItemRow({ menuItemId, onPriceLoad }: Props) {
     );
   }
 
-  
-
   return (
     <li className="flex justify-between py-2">
       <span>
-        {menu.name}, {menu.category?.name}
+        {menu.name} ({menu.isVeg ? "Veg" : "Non-Veg"})
       </span>
       <span>₹{menu.price}</span>
     </li>

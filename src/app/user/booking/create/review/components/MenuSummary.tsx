@@ -1,16 +1,22 @@
 import MenuItemRow from "@/components/booking/MenuItemRow";
 
+interface MenuSummaryProps {
+  menuItems: { menuItemId: string }[];
+  menuTotal: number;
+  onPriceLoad: (id: string, price: number) => void;
+}
+
 export default function MenuSummary({
   menuItems,
   menuTotal,
   onPriceLoad,
-}: any) {
+}: MenuSummaryProps) {
   return (
     <div className="bg-white rounded-lg shadow p-5 space-y-4">
       <h2 className="text-xl font-semibold">Selected Menu</h2>
 
       <ul className="divide-y">
-        {menuItems.map((item: any) => (
+        {menuItems.map((item) => (
           <MenuItemRow
             key={item.menuItemId}
             menuItemId={item.menuItemId}
