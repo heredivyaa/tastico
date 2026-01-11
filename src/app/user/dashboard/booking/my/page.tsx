@@ -57,7 +57,7 @@ export default function MyBookingsPage() {
                     `/user/booking/create/payment?bookingId=${b.id}`
                   );
                 } else {
-                  router.push(`/user/booking/my/${b.id}`);
+                  router.push(`/user/dashboard/booking/my/${b.id}`);
                 }
               }}
               className="p-5 bg-white rounded-lg shadow cursor-pointer hover:shadow-md transition"

@@ -49,7 +49,7 @@ export default function ReviewPage() {
     );
   }, [menuPrices]);
 
-  const perPersonTotal = guestCount * 59;
+  const perPersonTotal = guestCount ===1?100:guestCount* 59;
 
   const totalAmount =
     perPersonTotal + menuTotal + platformFee + eventPrice;

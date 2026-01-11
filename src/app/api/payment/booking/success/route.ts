@@ -67,7 +67,7 @@ export async function GET(req: Request) {
         { status: 400 }
       );
     }
-
+    
     // ---------------- SUCCESS RESPONSE ----------------
     return NextResponse.json(
       {
@@ -82,6 +82,7 @@ export async function GET(req: Request) {
             startTime: booking.startTime,
             endTime: booking.endTime,
             totalAmount: booking.totalAmount,
+            guestCount:booking.guestCount,
           },
 
           payment: {
@@ -97,6 +98,7 @@ export async function GET(req: Request) {
             menuItemId: item.menuItemId,
             name: item.menuItem.name,
             price: item.menuItem.price,
+            isVeg:item.menuItem.isVeg,
             quantity: item.quantity,
             total: item.menuItem.price * item.quantity,
           })),
