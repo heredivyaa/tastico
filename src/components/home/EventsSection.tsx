@@ -91,7 +91,7 @@ export default function EventsSection() {
                             relative
                           "
                     style={{
-                      backgroundImage: `url(${event.image?.url})`,
+                      backgroundImage: `url(${event.image?.url || '/event.jpg'})`,
                     }}
                   >
 
