@@ -35,6 +35,7 @@ export async function PUT(
       categoryId,
       cuisineId,
       image,
+      isVeg
     } = await req.json();
 
     // ---------------- FETCH EXISTING ----------------
@@ -117,7 +118,7 @@ export async function PUT(
         weight: weight ?? existing.weight,
         categoryId: categoryId ?? existing.categoryId,
         cuisineId: cuisineId ?? existing.cuisineId,
-
+        isVeg: isVeg ?? existing.isVeg, // ✅ ADD
         // author stays unchanged
         authorId: existing.authorId,
 

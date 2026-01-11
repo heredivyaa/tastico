@@ -33,6 +33,7 @@ export default function EditMenuItemPage() {
     categoryId: "",
     cuisineId: "",
     image: null as string | null,
+    isVeg: true,
   });
 
   /* ---------------- SET FORM ---------------- */
@@ -46,9 +47,11 @@ export default function EditMenuItemPage() {
         categoryId: item.categoryId,
         cuisineId: item.cuisineId,
         image: item.image?.url || null,
+        isVeg: item.isVeg, // ✅ ADD
       });
     }
   }, [item]);
+
 
   /* ---------------- IMAGE ---------------- */
   function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -99,7 +102,7 @@ export default function EditMenuItemPage() {
 
   /* ---------------- STATES ---------------- */
   if (isLoading) return <div className="p-6">Loading...</div>;
-  if (isError){
+  if (isError) {
     console.log(isError)
     return (
       <div className="p-6 text-red-500">
@@ -194,6 +197,38 @@ export default function EditMenuItemPage() {
           </option>
         ))}
       </select>
+
+      {/* VEG / NON-VEG */}
+      <div className="space-y-1">
+        <p className="text-sm font-medium">Food Type *</p>
+
+        <div className="flex gap-6">
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="radio"
+              name="isVeg"
+              checked={form.isVeg === true}
+              onChange={() =>
+                setForm((prev) => ({ ...prev, isVeg: true }))
+              }
+            />
+            <span className="text-green-600 font-medium">Veg</span>
+          </label>
+
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="radio"
+              name="isVeg"
+              checked={form.isVeg === false}
+              onChange={() =>
+                setForm((prev) => ({ ...prev, isVeg: false }))
+              }
+            />
+            <span className="text-red-600 font-medium">Non-Veg</span>
+          </label>
+        </div>
+      </div>
+
 
       {/* IMAGE */}
       <Input type="file" accept="image/*" onChange={handleImageChange} />

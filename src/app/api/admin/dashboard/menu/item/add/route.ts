@@ -21,14 +21,16 @@ export async function POST(req: Request) {
 
     // ---------------- REQUEST BODY ----------------
     const {
-      name,
-      description,
-      price,
-      weight,
-      cuisineId,
-      categoryId,
-      image,
-    } = await req.json();
+  name,
+  description,
+  price,
+  weight,
+  cuisineId,
+  categoryId,
+  image,
+  isVeg, // ✅ ADD
+} = await req.json();
+
 
     // ---------------- VALIDATION ----------------
     if (!name || price === undefined || !cuisineId || !categoryId) {
@@ -78,6 +80,7 @@ export async function POST(req: Request) {
         weight,
         categoryId,
         cuisineId,
+        isVeg: isVeg ?? true, 
 
         // author relation
         authorId: authUser.id,

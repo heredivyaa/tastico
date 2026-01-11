@@ -31,6 +31,7 @@ interface MenuForm {
   cuisineId: string;
   categoryId: string;
   image: string | null;
+  isVeg: boolean, 
 }
 
 /* ================= PAGE ================= */
@@ -53,6 +54,7 @@ export default function AddMenuItemPage() {
     cuisineId: "",
     categoryId: "",
     image: null,
+    isVeg: true, // ✅ DEFAULT VEG
   });
 
   /* ================= IMAGE ================= */
@@ -86,16 +88,16 @@ export default function AddMenuItemPage() {
       return;
     }
 
-    try{
+    try {
       await addMenuMutation.mutateAsync({
-      ...form,
-      price: Number(form.price),
-      weight: form.weight === "" ? null : Number(form.weight),
-    });
+        ...form,
+        price: Number(form.price),
+        weight: form.weight === "" ? null : Number(form.weight),
+      });
 
-    router.back();
-    toast.success("Menu item added successfully!");
-    }catch(e){
+      router.back();
+      toast.success("Menu item added successfully!");
+    } catch (e) {
       toast.error('Somthing went Worng');
     }
   }
@@ -204,7 +206,38 @@ export default function AddMenuItemPage() {
               ))}
             </SelectContent>
           </Select>
-          
+          {/* VEG / NON-VEG */}
+          <div className="space-y-1">
+            <p className="text-sm font-medium">Food Type *</p>
+
+            <div className="flex items-center gap-6">
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="radio"
+                  name="isVeg"
+                  checked={form.isVeg === true}
+                  onChange={() =>
+                    setForm((prev) => ({ ...prev, isVeg: true }))
+                  }
+                />
+                <span className="text-green-600 font-medium">Veg</span>
+              </label>
+
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="radio"
+                  name="isVeg"
+                  checked={form.isVeg === false}
+                  onChange={() =>
+                    setForm((prev) => ({ ...prev, isVeg: false }))
+                  }
+                />
+                <span className="text-red-600 font-medium">Non-Veg</span>
+              </label>
+            </div>
+          </div>
+
+
           {/* IMAGE */}
           <div className="space-y-2">
             <Input type="file" accept="image/*" onChange={handleImage} />

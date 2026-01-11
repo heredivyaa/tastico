@@ -15,6 +15,7 @@ export default function MenuDetailPage() {
     isLoading,
     isError,
   } = useMenuDetail(id);
+  console.log(menu);
 
   /* ---------------- LOADING ---------------- */
   if (isLoading) {
@@ -60,12 +61,29 @@ export default function MenuDetailPage() {
 
         {/* ================= INFO ================= */}
         <div className="bg-card text-card-foreground rounded-2xl p-6 border border-white/20 shadow-sm space-y-4">
-          <div>
+          <div className="space-y-1">
             <h1 className="text-3xl font-bold">{menu.name}</h1>
-            <p className="text-muted-foreground">
-              {menu.category?.name} • {menu.cuisine?.name}
-            </p>
+
+            <div className="flex items-center gap-3 text-muted-foreground">
+              <span>
+                {menu.category?.name} • {menu.cuisine?.name}
+              </span>
+
+              {/* ✅ VEG / NON-VEG */}
+              {menu.isVeg ? (
+                <span className="inline-flex items-center gap-1 text-green-600 font-medium">
+                  <span className="w-2 h-2 rounded-full bg-green-600" />
+                  Veg
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 text-red-600 font-medium">
+                  <span className="w-2 h-2 rounded-full bg-red-600" />
+                  Non-Veg
+                </span>
+              )}
+            </div>
           </div>
+
 
           <div className="flex justify-between items-center">
             <p className="text-xl font-semibold text-primary">
