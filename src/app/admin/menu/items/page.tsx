@@ -1,21 +1,51 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { useMenus } from "@/hooks/menu";
+
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import GoToBackButton from "@/components/shared/GoToBackButton";
 
+import { useMenus } from "@/hooks/services/menu/useMenus";
+import MenuFilters from "@/components/booking/MenuFilters";
+import MenuItemsTable from "@/components/admin/menu/MenuItemsTable";
+import {
+  useMenuCategories,
+  useMenuCuisines,
+} from "@/hooks/services/menu/useMenuFilters";
+
+const ITEMS_PER_PAGE = 10;
+
 export default function MenuItemList() {
-  const { data, isLoading ,isError} = useMenus();
-  console.log(data);
+  /* ---------------- STATE ---------------- */
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("");
+  const [cuisine, setCuisine] = useState("");
+  const [page, setPage] = useState(1);
 
-  // ✅ SAFELY EXTRACT ITEMS
-  const items = data?.menus ?? [];
+  /* ---------------- DATA FETCH ---------------- */
+  const {
+    data,
+    isLoading,
+    isError,
+  } = useMenus({
+    search,
+    categoryId: category || undefined,
+    cuisineId: cuisine || undefined,
+    page,
+    limit: ITEMS_PER_PAGE,
+  });
+  const { data: categories = [] } = useMenuCategories();
+  const { data: cuisines = [] } = useMenuCuisines();
+  console.log(categories,cuisine);
 
-  // ---------------- LOADING ----------------
+  const menus = data?.menus ?? [];
+  const totalPages = data?.pagination?.totalPages ?? 1;
+
+  /* ---------------- LOADING ---------------- */
   if (isLoading) {
-   return (
+    return (
       <div className="flex justify-center items-center mt-20">
         <Spinner size={40} />
       </div>
@@ -32,73 +62,38 @@ export default function MenuItemList() {
 
   return (
     <div className="space-y-4">
-      <GoToBackButton/>
-      <div className="flex items-center justify-between mb-4">
+      <GoToBackButton />
+
+      {/* Header */}
+      <div className="flex items-center justify-between">
         <h2 className="text-2xl font-semibold text-white">Menu Items</h2>
 
-        <Link
-          href="/admin/menu/items/add"
-        >
+        <Link href="/admin/menu/items/add">
           <Button className="bg-blue-600 hover:bg-blue-700 text-white">
             + Add Item
           </Button>
         </Link>
       </div>
 
-      <table className="w-full border border-gray-200">
-        <thead className="bg-gray-100">
-          <tr>
-            <th className="p-2 border">Image</th>
-            <th className="p-2 border">Name</th>
-            <th className="p-2 border">Price</th>
-            <th className="p-2 border">Category</th>
-            <th className="p-2 border">Action</th>
-          </tr>
-        </thead>
+      {/* Filters */}
+      <MenuFilters
+              search={search}
+              onSearch={setSearch}
+              category={category}
+              cuisine={cuisine}
+              categories={categories}
+              cuisines={cuisines}
+              onCategoryChange={setCategory}
+              onCuisineChange={setCuisine}
+            />
 
-        <tbody>
-          {items.map((item: any) => (
-            <tr key={item.id} className="bg-white">
-              <td className="p-2 flex items-center justify-center border ">
-                {item.image?.url ? (
-                  <img
-                    src={item.image.url}
-                    alt={item.name}
-                    className="w-20 object-cover rounded"
-                  />
-                ) : (
-                  <span className="text-gray-400 text-sm">No Image</span>
-                )}
-              </td>
-
-              <td className="p-2 border border-black">{item.name}</td>
-
-              <td className="p-2 border border-black">₹{item.price}</td>
-
-              <td className="p-2 border border-black">
-                {item.category?.name || "—"}
-              </td>
-
-              <td className="p-2 border border-black">
-                <Link
-                  href={`/admin/menu/items/update/${item.id}`}
-                  className="text-blue-600 hover:underline"
-                >
-                  Edit
-                </Link>
-              </td>
-            </tr>
-          ))}
-
-          {items.length === 0 && (
-            <tr>
-              <td colSpan={5} className="p-4 text-center text-gray-500">
-                No menu items found.
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
+      {/* Table */}
+      <MenuItemsTable
+        items={menus}
+        page={page}
+        totalPages={totalPages}
+        onPageChange={setPage}
+      />
     </div>
   );
 }

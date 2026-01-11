@@ -40,7 +40,7 @@ export async function getUserFromToken() {
 
     return user;
   } catch (error) {
-    console.log("Auth Error:", error);
+    alert('Something Went Worng in Auth');
     return null;
   }
 }
