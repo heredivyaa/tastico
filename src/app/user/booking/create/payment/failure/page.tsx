@@ -38,7 +38,7 @@ export default function PaymentFailurePage() {
           </button>
 
           <button
-            onClick={() => router.push("/user/booking/my")}
+            onClick={() => router.push("/user/dashboard/booking/my")}
             className="w-full border py-3 rounded-lg font-semibold"
           >
             Go to My Bookings

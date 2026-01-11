@@ -96,7 +96,7 @@ export default function PaymentSuccessPage() {
         {/* ACTIONS */}
         <div className="flex gap-3">
           <button
-            onClick={() => router.push("/user/booking/my")}
+            onClick={() => router.push("/user/dashboard/booking/my")}
             className="flex-1 bg-black text-white py-3 rounded-lg font-semibold hover:bg-gray-900"
           >
             My Bookings
