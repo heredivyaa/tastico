@@ -38,7 +38,6 @@ export default function MenuItemList() {
   });
   const { data: categories = [] } = useMenuCategories();
   const { data: cuisines = [] } = useMenuCuisines();
-  console.log(categories,cuisine);
 
   const menus = data?.menus ?? [];
   const totalPages = data?.pagination?.totalPages ?? 1;
