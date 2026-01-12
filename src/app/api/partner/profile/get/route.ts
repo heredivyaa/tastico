@@ -83,8 +83,6 @@ export async function GET() {
 
                 staff: true,
 
-                ingredientRequests: true,
-
                 updateRequests: {
                     orderBy: { createdAt: "desc" },
                 },
