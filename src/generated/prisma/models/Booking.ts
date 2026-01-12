@@ -381,12 +381,12 @@ export type BookingWhereInput = {
   bookingOtp?: Prisma.XOR<Prisma.BookingOTPNullableScalarRelationFilter, Prisma.BookingOTPWhereInput> | null
   bookingPartners?: Prisma.BookingPartnerListRelationFilter
   bookingItems?: Prisma.BookingItemListRelationFilter
-  ingredientRequest?: Prisma.XOR<Prisma.IngredientRequestNullableScalarRelationFilter, Prisma.IngredientRequestWhereInput> | null
   staffAssignments?: Prisma.StaffAssignmentListRelationFilter
   payment?: Prisma.XOR<Prisma.PaymentNullableScalarRelationFilter, Prisma.PaymentWhereInput> | null
   ratings?: Prisma.RatingListRelationFilter
   statusHistory?: Prisma.BookingStatusHistoryListRelationFilter
   couponUsages?: Prisma.CouponUsageListRelationFilter
+  bookingIngredients?: Prisma.BookingIngredientListRelationFilter
 }
 
 export type BookingOrderByWithRelationInput = {
@@ -422,12 +422,12 @@ export type BookingOrderByWithRelationInput = {
   bookingOtp?: Prisma.BookingOTPOrderByWithRelationInput
   bookingPartners?: Prisma.BookingPartnerOrderByRelationAggregateInput
   bookingItems?: Prisma.BookingItemOrderByRelationAggregateInput
-  ingredientRequest?: Prisma.IngredientRequestOrderByWithRelationInput
   staffAssignments?: Prisma.StaffAssignmentOrderByRelationAggregateInput
   payment?: Prisma.PaymentOrderByWithRelationInput
   ratings?: Prisma.RatingOrderByRelationAggregateInput
   statusHistory?: Prisma.BookingStatusHistoryOrderByRelationAggregateInput
   couponUsages?: Prisma.CouponUsageOrderByRelationAggregateInput
+  bookingIngredients?: Prisma.BookingIngredientOrderByRelationAggregateInput
 }
 
 export type BookingWhereUniqueInput = Prisma.AtLeast<{
@@ -466,12 +466,12 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   bookingOtp?: Prisma.XOR<Prisma.BookingOTPNullableScalarRelationFilter, Prisma.BookingOTPWhereInput> | null
   bookingPartners?: Prisma.BookingPartnerListRelationFilter
   bookingItems?: Prisma.BookingItemListRelationFilter
-  ingredientRequest?: Prisma.XOR<Prisma.IngredientRequestNullableScalarRelationFilter, Prisma.IngredientRequestWhereInput> | null
   staffAssignments?: Prisma.StaffAssignmentListRelationFilter
   payment?: Prisma.XOR<Prisma.PaymentNullableScalarRelationFilter, Prisma.PaymentWhereInput> | null
   ratings?: Prisma.RatingListRelationFilter
   statusHistory?: Prisma.BookingStatusHistoryListRelationFilter
   couponUsages?: Prisma.CouponUsageListRelationFilter
+  bookingIngredients?: Prisma.BookingIngredientListRelationFilter
 }, "id">
 
 export type BookingOrderByWithAggregationInput = {
@@ -561,12 +561,12 @@ export type BookingCreateInput = {
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateInput = {
@@ -596,12 +596,12 @@ export type BookingUncheckedCreateInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUpdateInput = {
@@ -631,12 +631,12 @@ export type BookingUpdateInput = {
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateInput = {
@@ -666,12 +666,12 @@ export type BookingUncheckedUpdateInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateManyInput = {
@@ -1178,18 +1178,18 @@ export type BookingUpdateOneRequiredWithoutBookingItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BookingUpdateToOneWithWhereWithoutBookingItemsInput, Prisma.BookingUpdateWithoutBookingItemsInput>, Prisma.BookingUncheckedUpdateWithoutBookingItemsInput>
 }
 
-export type BookingCreateNestedOneWithoutIngredientRequestInput = {
-  create?: Prisma.XOR<Prisma.BookingCreateWithoutIngredientRequestInput, Prisma.BookingUncheckedCreateWithoutIngredientRequestInput>
-  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutIngredientRequestInput
+export type BookingCreateNestedOneWithoutBookingIngredientsInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutBookingIngredientsInput, Prisma.BookingUncheckedCreateWithoutBookingIngredientsInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutBookingIngredientsInput
   connect?: Prisma.BookingWhereUniqueInput
 }
 
-export type BookingUpdateOneRequiredWithoutIngredientRequestNestedInput = {
-  create?: Prisma.XOR<Prisma.BookingCreateWithoutIngredientRequestInput, Prisma.BookingUncheckedCreateWithoutIngredientRequestInput>
-  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutIngredientRequestInput
-  upsert?: Prisma.BookingUpsertWithoutIngredientRequestInput
+export type BookingUpdateOneRequiredWithoutBookingIngredientsNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutBookingIngredientsInput, Prisma.BookingUncheckedCreateWithoutBookingIngredientsInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutBookingIngredientsInput
+  upsert?: Prisma.BookingUpsertWithoutBookingIngredientsInput
   connect?: Prisma.BookingWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.BookingUpdateToOneWithWhereWithoutIngredientRequestInput, Prisma.BookingUpdateWithoutIngredientRequestInput>, Prisma.BookingUncheckedUpdateWithoutIngredientRequestInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookingUpdateToOneWithWhereWithoutBookingIngredientsInput, Prisma.BookingUpdateWithoutBookingIngredientsInput>, Prisma.BookingUncheckedUpdateWithoutBookingIngredientsInput>
 }
 
 export type BookingCreateNestedOneWithoutStaffAssignmentsInput = {
@@ -1276,12 +1276,12 @@ export type BookingCreateWithoutAssignedByInput = {
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutAssignedByInput = {
@@ -1310,12 +1310,12 @@ export type BookingUncheckedCreateWithoutAssignedByInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutAssignedByInput = {
@@ -1399,12 +1399,12 @@ export type BookingCreateWithoutCustomerInput = {
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutCustomerInput = {
@@ -1433,12 +1433,12 @@ export type BookingUncheckedCreateWithoutCustomerInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutCustomerInput = {
@@ -1493,12 +1493,12 @@ export type BookingCreateWithoutCityInput = {
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutCityInput = {
@@ -1527,12 +1527,12 @@ export type BookingUncheckedCreateWithoutCityInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutCityInput = {
@@ -1587,12 +1587,12 @@ export type BookingCreateWithoutOfferInput = {
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutOfferInput = {
@@ -1621,12 +1621,12 @@ export type BookingUncheckedCreateWithoutOfferInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutOfferInput = {
@@ -1681,12 +1681,12 @@ export type BookingCreateWithoutCouponInput = {
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutCouponInput = {
@@ -1715,12 +1715,12 @@ export type BookingUncheckedCreateWithoutCouponInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutCouponInput = {
@@ -1776,11 +1776,11 @@ export type BookingCreateWithoutCouponUsagesInput = {
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutCouponUsagesInput = {
@@ -1810,11 +1810,11 @@ export type BookingUncheckedCreateWithoutCouponUsagesInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutCouponUsagesInput = {
@@ -1860,11 +1860,11 @@ export type BookingUpdateWithoutCouponUsagesInput = {
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutCouponUsagesInput = {
@@ -1894,11 +1894,11 @@ export type BookingUncheckedUpdateWithoutCouponUsagesInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutEventTypeInput = {
@@ -1927,12 +1927,12 @@ export type BookingCreateWithoutEventTypeInput = {
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutEventTypeInput = {
@@ -1961,12 +1961,12 @@ export type BookingUncheckedCreateWithoutEventTypeInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutEventTypeInput = {
@@ -2022,11 +2022,11 @@ export type BookingCreateWithoutStatusHistoryInput = {
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutStatusHistoryInput = {
@@ -2056,11 +2056,11 @@ export type BookingUncheckedCreateWithoutStatusHistoryInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutStatusHistoryInput = {
@@ -2106,11 +2106,11 @@ export type BookingUpdateWithoutStatusHistoryInput = {
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutStatusHistoryInput = {
@@ -2140,11 +2140,11 @@ export type BookingUncheckedUpdateWithoutStatusHistoryInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutBookingPartnersInput = {
@@ -2173,12 +2173,12 @@ export type BookingCreateWithoutBookingPartnersInput = {
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutBookingPartnersInput = {
@@ -2207,12 +2207,12 @@ export type BookingUncheckedCreateWithoutBookingPartnersInput = {
   updatedAt?: Date | string
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutBookingPartnersInput = {
@@ -2257,12 +2257,12 @@ export type BookingUpdateWithoutBookingPartnersInput = {
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutBookingPartnersInput = {
@@ -2291,12 +2291,12 @@ export type BookingUncheckedUpdateWithoutBookingPartnersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutBookingItemsInput = {
@@ -2325,12 +2325,12 @@ export type BookingCreateWithoutBookingItemsInput = {
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutBookingItemsInput = {
@@ -2359,12 +2359,12 @@ export type BookingUncheckedCreateWithoutBookingItemsInput = {
   updatedAt?: Date | string
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutBookingItemsInput = {
@@ -2409,12 +2409,12 @@ export type BookingUpdateWithoutBookingItemsInput = {
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutBookingItemsInput = {
@@ -2443,15 +2443,15 @@ export type BookingUncheckedUpdateWithoutBookingItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
 }
 
-export type BookingCreateWithoutIngredientRequestInput = {
+export type BookingCreateWithoutBookingIngredientsInput = {
   id?: string
   serviceCategory: $Enums.ServiceCategory
   bookingDate: Date | string
@@ -2485,7 +2485,7 @@ export type BookingCreateWithoutIngredientRequestInput = {
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
 }
 
-export type BookingUncheckedCreateWithoutIngredientRequestInput = {
+export type BookingUncheckedCreateWithoutBookingIngredientsInput = {
   id?: string
   customerId: string
   assignedById?: string | null
@@ -2519,23 +2519,23 @@ export type BookingUncheckedCreateWithoutIngredientRequestInput = {
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
 }
 
-export type BookingCreateOrConnectWithoutIngredientRequestInput = {
+export type BookingCreateOrConnectWithoutBookingIngredientsInput = {
   where: Prisma.BookingWhereUniqueInput
-  create: Prisma.XOR<Prisma.BookingCreateWithoutIngredientRequestInput, Prisma.BookingUncheckedCreateWithoutIngredientRequestInput>
+  create: Prisma.XOR<Prisma.BookingCreateWithoutBookingIngredientsInput, Prisma.BookingUncheckedCreateWithoutBookingIngredientsInput>
 }
 
-export type BookingUpsertWithoutIngredientRequestInput = {
-  update: Prisma.XOR<Prisma.BookingUpdateWithoutIngredientRequestInput, Prisma.BookingUncheckedUpdateWithoutIngredientRequestInput>
-  create: Prisma.XOR<Prisma.BookingCreateWithoutIngredientRequestInput, Prisma.BookingUncheckedCreateWithoutIngredientRequestInput>
+export type BookingUpsertWithoutBookingIngredientsInput = {
+  update: Prisma.XOR<Prisma.BookingUpdateWithoutBookingIngredientsInput, Prisma.BookingUncheckedUpdateWithoutBookingIngredientsInput>
+  create: Prisma.XOR<Prisma.BookingCreateWithoutBookingIngredientsInput, Prisma.BookingUncheckedCreateWithoutBookingIngredientsInput>
   where?: Prisma.BookingWhereInput
 }
 
-export type BookingUpdateToOneWithWhereWithoutIngredientRequestInput = {
+export type BookingUpdateToOneWithWhereWithoutBookingIngredientsInput = {
   where?: Prisma.BookingWhereInput
-  data: Prisma.XOR<Prisma.BookingUpdateWithoutIngredientRequestInput, Prisma.BookingUncheckedUpdateWithoutIngredientRequestInput>
+  data: Prisma.XOR<Prisma.BookingUpdateWithoutBookingIngredientsInput, Prisma.BookingUncheckedUpdateWithoutBookingIngredientsInput>
 }
 
-export type BookingUpdateWithoutIngredientRequestInput = {
+export type BookingUpdateWithoutBookingIngredientsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serviceCategory?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
   bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2569,7 +2569,7 @@ export type BookingUpdateWithoutIngredientRequestInput = {
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
 }
 
-export type BookingUncheckedUpdateWithoutIngredientRequestInput = {
+export type BookingUncheckedUpdateWithoutBookingIngredientsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2630,11 +2630,11 @@ export type BookingCreateWithoutStaffAssignmentsInput = {
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestCreateNestedOneWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutStaffAssignmentsInput = {
@@ -2664,11 +2664,11 @@ export type BookingUncheckedCreateWithoutStaffAssignmentsInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedCreateNestedOneWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutStaffAssignmentsInput = {
@@ -2714,11 +2714,11 @@ export type BookingUpdateWithoutStaffAssignmentsInput = {
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUpdateOneWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutStaffAssignmentsInput = {
@@ -2748,11 +2748,11 @@ export type BookingUncheckedUpdateWithoutStaffAssignmentsInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedUpdateOneWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutPaymentInput = {
@@ -2782,11 +2782,11 @@ export type BookingCreateWithoutPaymentInput = {
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
   ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutPaymentInput = {
@@ -2816,11 +2816,11 @@ export type BookingUncheckedCreateWithoutPaymentInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutPaymentInput = {
@@ -2866,11 +2866,11 @@ export type BookingUpdateWithoutPaymentInput = {
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutPaymentInput = {
@@ -2900,11 +2900,11 @@ export type BookingUncheckedUpdateWithoutPaymentInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutBookingOtpInput = {
@@ -2933,12 +2933,12 @@ export type BookingCreateWithoutBookingOtpInput = {
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutBookingOtpInput = {
@@ -2967,12 +2967,12 @@ export type BookingUncheckedCreateWithoutBookingOtpInput = {
   updatedAt?: Date | string
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutBookingInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutBookingOtpInput = {
@@ -3017,12 +3017,12 @@ export type BookingUpdateWithoutBookingOtpInput = {
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutBookingOtpInput = {
@@ -3051,12 +3051,12 @@ export type BookingUncheckedUpdateWithoutBookingOtpInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutRatingsInput = {
@@ -3086,11 +3086,11 @@ export type BookingCreateWithoutRatingsInput = {
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedOneWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutRatingsInput = {
@@ -3120,11 +3120,11 @@ export type BookingUncheckedCreateWithoutRatingsInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedCreateNestedOneWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutBookingInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
   couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutRatingsInput = {
@@ -3170,11 +3170,11 @@ export type BookingUpdateWithoutRatingsInput = {
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutRatingsInput = {
@@ -3204,11 +3204,11 @@ export type BookingUncheckedUpdateWithoutRatingsInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateManyAssignedByInput = {
@@ -3262,12 +3262,12 @@ export type BookingUpdateWithoutAssignedByInput = {
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutAssignedByInput = {
@@ -3296,12 +3296,12 @@ export type BookingUncheckedUpdateWithoutAssignedByInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutAssignedByInput = {
@@ -3380,12 +3380,12 @@ export type BookingUpdateWithoutCustomerInput = {
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutCustomerInput = {
@@ -3414,12 +3414,12 @@ export type BookingUncheckedUpdateWithoutCustomerInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutCustomerInput = {
@@ -3498,12 +3498,12 @@ export type BookingUpdateWithoutCityInput = {
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutCityInput = {
@@ -3532,12 +3532,12 @@ export type BookingUncheckedUpdateWithoutCityInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutCityInput = {
@@ -3616,12 +3616,12 @@ export type BookingUpdateWithoutOfferInput = {
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutOfferInput = {
@@ -3650,12 +3650,12 @@ export type BookingUncheckedUpdateWithoutOfferInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutOfferInput = {
@@ -3734,12 +3734,12 @@ export type BookingUpdateWithoutCouponInput = {
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutCouponInput = {
@@ -3768,12 +3768,12 @@ export type BookingUncheckedUpdateWithoutCouponInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutCouponInput = {
@@ -3852,12 +3852,12 @@ export type BookingUpdateWithoutEventTypeInput = {
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutEventTypeInput = {
@@ -3886,12 +3886,12 @@ export type BookingUncheckedUpdateWithoutEventTypeInput = {
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
-  ingredientRequest?: Prisma.IngredientRequestUncheckedUpdateOneWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutBookingNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutEventTypeInput = {
@@ -3931,6 +3931,7 @@ export type BookingCountOutputType = {
   ratings: number
   statusHistory: number
   couponUsages: number
+  bookingIngredients: number
 }
 
 export type BookingCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3940,6 +3941,7 @@ export type BookingCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   ratings?: boolean | BookingCountOutputTypeCountRatingsArgs
   statusHistory?: boolean | BookingCountOutputTypeCountStatusHistoryArgs
   couponUsages?: boolean | BookingCountOutputTypeCountCouponUsagesArgs
+  bookingIngredients?: boolean | BookingCountOutputTypeCountBookingIngredientsArgs
 }
 
 /**
@@ -3994,6 +3996,13 @@ export type BookingCountOutputTypeCountCouponUsagesArgs<ExtArgs extends runtime.
   where?: Prisma.CouponUsageWhereInput
 }
 
+/**
+ * BookingCountOutputType without action
+ */
+export type BookingCountOutputTypeCountBookingIngredientsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookingIngredientWhereInput
+}
+
 
 export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -4028,12 +4037,12 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   bookingOtp?: boolean | Prisma.Booking$bookingOtpArgs<ExtArgs>
   bookingPartners?: boolean | Prisma.Booking$bookingPartnersArgs<ExtArgs>
   bookingItems?: boolean | Prisma.Booking$bookingItemsArgs<ExtArgs>
-  ingredientRequest?: boolean | Prisma.Booking$ingredientRequestArgs<ExtArgs>
   staffAssignments?: boolean | Prisma.Booking$staffAssignmentsArgs<ExtArgs>
   payment?: boolean | Prisma.Booking$paymentArgs<ExtArgs>
   ratings?: boolean | Prisma.Booking$ratingsArgs<ExtArgs>
   statusHistory?: boolean | Prisma.Booking$statusHistoryArgs<ExtArgs>
   couponUsages?: boolean | Prisma.Booking$couponUsagesArgs<ExtArgs>
+  bookingIngredients?: boolean | Prisma.Booking$bookingIngredientsArgs<ExtArgs>
   _count?: boolean | Prisma.BookingCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["booking"]>
 
@@ -4138,12 +4147,12 @@ export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   bookingOtp?: boolean | Prisma.Booking$bookingOtpArgs<ExtArgs>
   bookingPartners?: boolean | Prisma.Booking$bookingPartnersArgs<ExtArgs>
   bookingItems?: boolean | Prisma.Booking$bookingItemsArgs<ExtArgs>
-  ingredientRequest?: boolean | Prisma.Booking$ingredientRequestArgs<ExtArgs>
   staffAssignments?: boolean | Prisma.Booking$staffAssignmentsArgs<ExtArgs>
   payment?: boolean | Prisma.Booking$paymentArgs<ExtArgs>
   ratings?: boolean | Prisma.Booking$ratingsArgs<ExtArgs>
   statusHistory?: boolean | Prisma.Booking$statusHistoryArgs<ExtArgs>
   couponUsages?: boolean | Prisma.Booking$couponUsagesArgs<ExtArgs>
+  bookingIngredients?: boolean | Prisma.Booking$bookingIngredientsArgs<ExtArgs>
   _count?: boolean | Prisma.BookingCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BookingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4175,12 +4184,12 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     bookingOtp: Prisma.$BookingOTPPayload<ExtArgs> | null
     bookingPartners: Prisma.$BookingPartnerPayload<ExtArgs>[]
     bookingItems: Prisma.$BookingItemPayload<ExtArgs>[]
-    ingredientRequest: Prisma.$IngredientRequestPayload<ExtArgs> | null
     staffAssignments: Prisma.$StaffAssignmentPayload<ExtArgs>[]
     payment: Prisma.$PaymentPayload<ExtArgs> | null
     ratings: Prisma.$RatingPayload<ExtArgs>[]
     statusHistory: Prisma.$BookingStatusHistoryPayload<ExtArgs>[]
     couponUsages: Prisma.$CouponUsagePayload<ExtArgs>[]
+    bookingIngredients: Prisma.$BookingIngredientPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4609,12 +4618,12 @@ export interface Prisma__BookingClient<T, Null = never, ExtArgs extends runtime.
   bookingOtp<T extends Prisma.Booking$bookingOtpArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$bookingOtpArgs<ExtArgs>>): Prisma.Prisma__BookingOTPClient<runtime.Types.Result.GetResult<Prisma.$BookingOTPPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   bookingPartners<T extends Prisma.Booking$bookingPartnersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$bookingPartnersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPartnerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bookingItems<T extends Prisma.Booking$bookingItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$bookingItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  ingredientRequest<T extends Prisma.Booking$ingredientRequestArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$ingredientRequestArgs<ExtArgs>>): Prisma.Prisma__IngredientRequestClient<runtime.Types.Result.GetResult<Prisma.$IngredientRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   staffAssignments<T extends Prisma.Booking$staffAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$staffAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payment<T extends Prisma.Booking$paymentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$paymentArgs<ExtArgs>>): Prisma.Prisma__PaymentClient<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   ratings<T extends Prisma.Booking$ratingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$ratingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   statusHistory<T extends Prisma.Booking$statusHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$statusHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   couponUsages<T extends Prisma.Booking$couponUsagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$couponUsagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CouponUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bookingIngredients<T extends Prisma.Booking$bookingIngredientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$bookingIngredientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingIngredientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5225,25 +5234,6 @@ export type Booking$bookingItemsArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
- * Booking.ingredientRequest
- */
-export type Booking$ingredientRequestArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the IngredientRequest
-   */
-  select?: Prisma.IngredientRequestSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the IngredientRequest
-   */
-  omit?: Prisma.IngredientRequestOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.IngredientRequestInclude<ExtArgs> | null
-  where?: Prisma.IngredientRequestWhereInput
-}
-
-/**
  * Booking.staffAssignments
  */
 export type Booking$staffAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5356,6 +5346,30 @@ export type Booking$couponUsagesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.CouponUsageScalarFieldEnum | Prisma.CouponUsageScalarFieldEnum[]
+}
+
+/**
+ * Booking.bookingIngredients
+ */
+export type Booking$bookingIngredientsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BookingIngredient
+   */
+  select?: Prisma.BookingIngredientSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BookingIngredient
+   */
+  omit?: Prisma.BookingIngredientOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookingIngredientInclude<ExtArgs> | null
+  where?: Prisma.BookingIngredientWhereInput
+  orderBy?: Prisma.BookingIngredientOrderByWithRelationInput | Prisma.BookingIngredientOrderByWithRelationInput[]
+  cursor?: Prisma.BookingIngredientWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BookingIngredientScalarFieldEnum | Prisma.BookingIngredientScalarFieldEnum[]
 }
 
 /**

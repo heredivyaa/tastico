@@ -124,6 +124,14 @@ export const RequestStatus = {
 export type RequestStatus = (typeof RequestStatus)[keyof typeof RequestStatus]
 
 
+export const IngredientUnit = {
+  GM: 'GM',
+  ML: 'ML'
+} as const
+
+export type IngredientUnit = (typeof IngredientUnit)[keyof typeof IngredientUnit]
+
+
 export const CartItemType = {
   PARTNER: 'PARTNER',
   MENU_ITEM: 'MENU_ITEM',

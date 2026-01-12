@@ -60,7 +60,7 @@ export default function MenuItemList() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4"> 
       <GoToBackButton />
 
       {/* Header */}

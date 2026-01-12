@@ -87,11 +87,11 @@ export default function MenuItemsTable({
               <td className="p-2 border">
                 {item.category?.name || "—"}
                 {item.isVeg ? (
-                  <span className="inline-flex items-center gap-2 text-green-600 p-2 font-medium">
+                  <span className="inline-flex items-center text-green-600 p-2 font-medium">
                     Veg
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-2 text-red-600 p-2 font-medium">
+                  <span className="inline-flex items-center text-red-600 p-2 font-medium">
                     Non-Veg
                   </span>
                 )}
@@ -99,14 +99,22 @@ export default function MenuItemsTable({
 
 
               {/* Action */}
-              <td className="p-2 border">
+              <td className="flex flex-col p-2 border space-y-1">
+                <Link
+                  href={`/admin/menu/items/ingredients/${item.id}`}
+                  className="block text-blue-600 hover:underline"
+                >
+                  Manage Ingredient
+                </Link>
+
                 <Link
                   href={`/admin/menu/items/update/${item.id}`}
-                  className="text-blue-600 hover:underline"
+                  className="block text-blue-600 hover:underline"
                 >
                   Edit
                 </Link>
               </td>
+
             </tr>
           ))}
 

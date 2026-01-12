@@ -406,10 +406,9 @@ export const ModelName = {
   BookingStatusHistory: 'BookingStatusHistory',
   BookingPartner: 'BookingPartner',
   BookingItem: 'BookingItem',
-  IngredientRequirement: 'IngredientRequirement',
-  IngredientRequest: 'IngredientRequest',
-  IngredientRequestItem: 'IngredientRequestItem',
-  DeliveryAssignment: 'DeliveryAssignment',
+  Ingredient: 'Ingredient',
+  MenuIngredient: 'MenuIngredient',
+  BookingIngredient: 'BookingIngredient',
   Staff: 'Staff',
   StaffAssignment: 'StaffAssignment',
   Payment: 'Payment',
@@ -437,7 +436,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "image" | "user" | "customerProfile" | "partnerProfile" | "profileUpdateRequest" | "partnerDocuments" | "partnerAddress" | "partnerSkill" | "address" | "city" | "offer" | "coupon" | "couponUsage" | "eventType" | "cuisine" | "menuCategory" | "menuItem" | "menuItemPriceHistory" | "booking" | "bookingStatusHistory" | "bookingPartner" | "bookingItem" | "ingredientRequirement" | "ingredientRequest" | "ingredientRequestItem" | "deliveryAssignment" | "staff" | "staffAssignment" | "payment" | "partnerRegistration" | "bookingOTP" | "oTP" | "rating" | "review" | "notification" | "auditLog" | "heroSlide" | "userCartItem"
+    modelProps: "image" | "user" | "customerProfile" | "partnerProfile" | "profileUpdateRequest" | "partnerDocuments" | "partnerAddress" | "partnerSkill" | "address" | "city" | "offer" | "coupon" | "couponUsage" | "eventType" | "cuisine" | "menuCategory" | "menuItem" | "menuItemPriceHistory" | "booking" | "bookingStatusHistory" | "bookingPartner" | "bookingItem" | "ingredient" | "menuIngredient" | "bookingIngredient" | "staff" | "staffAssignment" | "payment" | "partnerRegistration" | "bookingOTP" | "oTP" | "rating" | "review" | "notification" | "auditLog" | "heroSlide" | "userCartItem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2069,299 +2068,225 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    IngredientRequirement: {
-      payload: Prisma.$IngredientRequirementPayload<ExtArgs>
-      fields: Prisma.IngredientRequirementFieldRefs
+    Ingredient: {
+      payload: Prisma.$IngredientPayload<ExtArgs>
+      fields: Prisma.IngredientFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.IngredientRequirementFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequirementPayload> | null
+          args: Prisma.IngredientFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.IngredientRequirementFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequirementPayload>
+          args: Prisma.IngredientFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>
         }
         findFirst: {
-          args: Prisma.IngredientRequirementFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequirementPayload> | null
+          args: Prisma.IngredientFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.IngredientRequirementFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequirementPayload>
+          args: Prisma.IngredientFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>
         }
         findMany: {
-          args: Prisma.IngredientRequirementFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequirementPayload>[]
+          args: Prisma.IngredientFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>[]
         }
         create: {
-          args: Prisma.IngredientRequirementCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequirementPayload>
+          args: Prisma.IngredientCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>
         }
         createMany: {
-          args: Prisma.IngredientRequirementCreateManyArgs<ExtArgs>
+          args: Prisma.IngredientCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.IngredientRequirementCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequirementPayload>[]
+          args: Prisma.IngredientCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>[]
         }
         delete: {
-          args: Prisma.IngredientRequirementDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequirementPayload>
+          args: Prisma.IngredientDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>
         }
         update: {
-          args: Prisma.IngredientRequirementUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequirementPayload>
+          args: Prisma.IngredientUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>
         }
         deleteMany: {
-          args: Prisma.IngredientRequirementDeleteManyArgs<ExtArgs>
+          args: Prisma.IngredientDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.IngredientRequirementUpdateManyArgs<ExtArgs>
+          args: Prisma.IngredientUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.IngredientRequirementUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequirementPayload>[]
+          args: Prisma.IngredientUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>[]
         }
         upsert: {
-          args: Prisma.IngredientRequirementUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequirementPayload>
+          args: Prisma.IngredientUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>
         }
         aggregate: {
-          args: Prisma.IngredientRequirementAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateIngredientRequirement>
+          args: Prisma.IngredientAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateIngredient>
         }
         groupBy: {
-          args: Prisma.IngredientRequirementGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.IngredientRequirementGroupByOutputType>[]
+          args: Prisma.IngredientGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IngredientGroupByOutputType>[]
         }
         count: {
-          args: Prisma.IngredientRequirementCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.IngredientRequirementCountAggregateOutputType> | number
+          args: Prisma.IngredientCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IngredientCountAggregateOutputType> | number
         }
       }
     }
-    IngredientRequest: {
-      payload: Prisma.$IngredientRequestPayload<ExtArgs>
-      fields: Prisma.IngredientRequestFieldRefs
+    MenuIngredient: {
+      payload: Prisma.$MenuIngredientPayload<ExtArgs>
+      fields: Prisma.MenuIngredientFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.IngredientRequestFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestPayload> | null
+          args: Prisma.MenuIngredientFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenuIngredientPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.IngredientRequestFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestPayload>
+          args: Prisma.MenuIngredientFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenuIngredientPayload>
         }
         findFirst: {
-          args: Prisma.IngredientRequestFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestPayload> | null
+          args: Prisma.MenuIngredientFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenuIngredientPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.IngredientRequestFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestPayload>
+          args: Prisma.MenuIngredientFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenuIngredientPayload>
         }
         findMany: {
-          args: Prisma.IngredientRequestFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestPayload>[]
+          args: Prisma.MenuIngredientFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenuIngredientPayload>[]
         }
         create: {
-          args: Prisma.IngredientRequestCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestPayload>
+          args: Prisma.MenuIngredientCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenuIngredientPayload>
         }
         createMany: {
-          args: Prisma.IngredientRequestCreateManyArgs<ExtArgs>
+          args: Prisma.MenuIngredientCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.IngredientRequestCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestPayload>[]
+          args: Prisma.MenuIngredientCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenuIngredientPayload>[]
         }
         delete: {
-          args: Prisma.IngredientRequestDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestPayload>
+          args: Prisma.MenuIngredientDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenuIngredientPayload>
         }
         update: {
-          args: Prisma.IngredientRequestUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestPayload>
+          args: Prisma.MenuIngredientUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenuIngredientPayload>
         }
         deleteMany: {
-          args: Prisma.IngredientRequestDeleteManyArgs<ExtArgs>
+          args: Prisma.MenuIngredientDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.IngredientRequestUpdateManyArgs<ExtArgs>
+          args: Prisma.MenuIngredientUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.IngredientRequestUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestPayload>[]
+          args: Prisma.MenuIngredientUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenuIngredientPayload>[]
         }
         upsert: {
-          args: Prisma.IngredientRequestUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestPayload>
+          args: Prisma.MenuIngredientUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenuIngredientPayload>
         }
         aggregate: {
-          args: Prisma.IngredientRequestAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateIngredientRequest>
+          args: Prisma.MenuIngredientAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMenuIngredient>
         }
         groupBy: {
-          args: Prisma.IngredientRequestGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.IngredientRequestGroupByOutputType>[]
+          args: Prisma.MenuIngredientGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MenuIngredientGroupByOutputType>[]
         }
         count: {
-          args: Prisma.IngredientRequestCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.IngredientRequestCountAggregateOutputType> | number
+          args: Prisma.MenuIngredientCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MenuIngredientCountAggregateOutputType> | number
         }
       }
     }
-    IngredientRequestItem: {
-      payload: Prisma.$IngredientRequestItemPayload<ExtArgs>
-      fields: Prisma.IngredientRequestItemFieldRefs
+    BookingIngredient: {
+      payload: Prisma.$BookingIngredientPayload<ExtArgs>
+      fields: Prisma.BookingIngredientFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.IngredientRequestItemFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestItemPayload> | null
+          args: Prisma.BookingIngredientFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingIngredientPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.IngredientRequestItemFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestItemPayload>
+          args: Prisma.BookingIngredientFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingIngredientPayload>
         }
         findFirst: {
-          args: Prisma.IngredientRequestItemFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestItemPayload> | null
+          args: Prisma.BookingIngredientFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingIngredientPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.IngredientRequestItemFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestItemPayload>
+          args: Prisma.BookingIngredientFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingIngredientPayload>
         }
         findMany: {
-          args: Prisma.IngredientRequestItemFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestItemPayload>[]
+          args: Prisma.BookingIngredientFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingIngredientPayload>[]
         }
         create: {
-          args: Prisma.IngredientRequestItemCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestItemPayload>
+          args: Prisma.BookingIngredientCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingIngredientPayload>
         }
         createMany: {
-          args: Prisma.IngredientRequestItemCreateManyArgs<ExtArgs>
+          args: Prisma.BookingIngredientCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.IngredientRequestItemCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestItemPayload>[]
+          args: Prisma.BookingIngredientCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingIngredientPayload>[]
         }
         delete: {
-          args: Prisma.IngredientRequestItemDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestItemPayload>
+          args: Prisma.BookingIngredientDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingIngredientPayload>
         }
         update: {
-          args: Prisma.IngredientRequestItemUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestItemPayload>
+          args: Prisma.BookingIngredientUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingIngredientPayload>
         }
         deleteMany: {
-          args: Prisma.IngredientRequestItemDeleteManyArgs<ExtArgs>
+          args: Prisma.BookingIngredientDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.IngredientRequestItemUpdateManyArgs<ExtArgs>
+          args: Prisma.BookingIngredientUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.IngredientRequestItemUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestItemPayload>[]
+          args: Prisma.BookingIngredientUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingIngredientPayload>[]
         }
         upsert: {
-          args: Prisma.IngredientRequestItemUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientRequestItemPayload>
+          args: Prisma.BookingIngredientUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingIngredientPayload>
         }
         aggregate: {
-          args: Prisma.IngredientRequestItemAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateIngredientRequestItem>
+          args: Prisma.BookingIngredientAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBookingIngredient>
         }
         groupBy: {
-          args: Prisma.IngredientRequestItemGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.IngredientRequestItemGroupByOutputType>[]
+          args: Prisma.BookingIngredientGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BookingIngredientGroupByOutputType>[]
         }
         count: {
-          args: Prisma.IngredientRequestItemCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.IngredientRequestItemCountAggregateOutputType> | number
-        }
-      }
-    }
-    DeliveryAssignment: {
-      payload: Prisma.$DeliveryAssignmentPayload<ExtArgs>
-      fields: Prisma.DeliveryAssignmentFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.DeliveryAssignmentFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryAssignmentPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.DeliveryAssignmentFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryAssignmentPayload>
-        }
-        findFirst: {
-          args: Prisma.DeliveryAssignmentFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryAssignmentPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.DeliveryAssignmentFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryAssignmentPayload>
-        }
-        findMany: {
-          args: Prisma.DeliveryAssignmentFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryAssignmentPayload>[]
-        }
-        create: {
-          args: Prisma.DeliveryAssignmentCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryAssignmentPayload>
-        }
-        createMany: {
-          args: Prisma.DeliveryAssignmentCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.DeliveryAssignmentCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryAssignmentPayload>[]
-        }
-        delete: {
-          args: Prisma.DeliveryAssignmentDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryAssignmentPayload>
-        }
-        update: {
-          args: Prisma.DeliveryAssignmentUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryAssignmentPayload>
-        }
-        deleteMany: {
-          args: Prisma.DeliveryAssignmentDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.DeliveryAssignmentUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.DeliveryAssignmentUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryAssignmentPayload>[]
-        }
-        upsert: {
-          args: Prisma.DeliveryAssignmentUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryAssignmentPayload>
-        }
-        aggregate: {
-          args: Prisma.DeliveryAssignmentAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateDeliveryAssignment>
-        }
-        groupBy: {
-          args: Prisma.DeliveryAssignmentGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.DeliveryAssignmentGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.DeliveryAssignmentCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.DeliveryAssignmentCountAggregateOutputType> | number
+          args: Prisma.BookingIngredientCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BookingIngredientCountAggregateOutputType> | number
         }
       }
     }
@@ -3577,49 +3502,43 @@ export const BookingItemScalarFieldEnum = {
 export type BookingItemScalarFieldEnum = (typeof BookingItemScalarFieldEnum)[keyof typeof BookingItemScalarFieldEnum]
 
 
-export const IngredientRequirementScalarFieldEnum = {
+export const IngredientScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  baseUnit: 'baseUnit',
+  baseWeight: 'baseWeight',
+  price: 'price',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type IngredientScalarFieldEnum = (typeof IngredientScalarFieldEnum)[keyof typeof IngredientScalarFieldEnum]
+
+
+export const MenuIngredientScalarFieldEnum = {
   id: 'id',
   menuItemId: 'menuItemId',
-  ingredientName: 'ingredientName',
+  ingredientId: 'ingredientId',
   quantity: 'quantity',
   unit: 'unit'
 } as const
 
-export type IngredientRequirementScalarFieldEnum = (typeof IngredientRequirementScalarFieldEnum)[keyof typeof IngredientRequirementScalarFieldEnum]
+export type MenuIngredientScalarFieldEnum = (typeof MenuIngredientScalarFieldEnum)[keyof typeof MenuIngredientScalarFieldEnum]
 
 
-export const IngredientRequestScalarFieldEnum = {
+export const BookingIngredientScalarFieldEnum = {
   id: 'id',
   bookingId: 'bookingId',
-  partnerId: 'partnerId',
-  totalAmount: 'totalAmount',
-  status: 'status',
+  ingredientId: 'ingredientId',
+  name: 'name',
+  unit: 'unit',
+  quantity: 'quantity',
+  price: 'price',
   createdAt: 'createdAt'
 } as const
 
-export type IngredientRequestScalarFieldEnum = (typeof IngredientRequestScalarFieldEnum)[keyof typeof IngredientRequestScalarFieldEnum]
-
-
-export const IngredientRequestItemScalarFieldEnum = {
-  id: 'id',
-  ingredientRequestId: 'ingredientRequestId',
-  name: 'name',
-  quantity: 'quantity',
-  unit: 'unit',
-  price: 'price'
-} as const
-
-export type IngredientRequestItemScalarFieldEnum = (typeof IngredientRequestItemScalarFieldEnum)[keyof typeof IngredientRequestItemScalarFieldEnum]
-
-
-export const DeliveryAssignmentScalarFieldEnum = {
-  id: 'id',
-  ingredientRequestId: 'ingredientRequestId',
-  status: 'status',
-  assignedAt: 'assignedAt'
-} as const
-
-export type DeliveryAssignmentScalarFieldEnum = (typeof DeliveryAssignmentScalarFieldEnum)[keyof typeof DeliveryAssignmentScalarFieldEnum]
+export type BookingIngredientScalarFieldEnum = (typeof BookingIngredientScalarFieldEnum)[keyof typeof BookingIngredientScalarFieldEnum]
 
 
 export const StaffScalarFieldEnum = {
@@ -3966,30 +3885,16 @@ export type ListEnumBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
- * Reference to a field of type 'IngredientRequestStatus'
+ * Reference to a field of type 'IngredientUnit'
  */
-export type EnumIngredientRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IngredientRequestStatus'>
+export type EnumIngredientUnitFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IngredientUnit'>
     
 
 
 /**
- * Reference to a field of type 'IngredientRequestStatus[]'
+ * Reference to a field of type 'IngredientUnit[]'
  */
-export type ListEnumIngredientRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IngredientRequestStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'DeliveryStatus'
- */
-export type EnumDeliveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DeliveryStatus'>
-    
-
-
-/**
- * Reference to a field of type 'DeliveryStatus[]'
- */
-export type ListEnumDeliveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DeliveryStatus[]'>
+export type ListEnumIngredientUnitFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IngredientUnit[]'>
     
 
 
@@ -4137,10 +4042,9 @@ export type GlobalOmitConfig = {
   bookingStatusHistory?: Prisma.BookingStatusHistoryOmit
   bookingPartner?: Prisma.BookingPartnerOmit
   bookingItem?: Prisma.BookingItemOmit
-  ingredientRequirement?: Prisma.IngredientRequirementOmit
-  ingredientRequest?: Prisma.IngredientRequestOmit
-  ingredientRequestItem?: Prisma.IngredientRequestItemOmit
-  deliveryAssignment?: Prisma.DeliveryAssignmentOmit
+  ingredient?: Prisma.IngredientOmit
+  menuIngredient?: Prisma.MenuIngredientOmit
+  bookingIngredient?: Prisma.BookingIngredientOmit
   staff?: Prisma.StaffOmit
   staffAssignment?: Prisma.StaffAssignmentOmit
   payment?: Prisma.PaymentOmit

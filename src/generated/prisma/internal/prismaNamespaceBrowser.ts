@@ -73,10 +73,9 @@ export const ModelName = {
   BookingStatusHistory: 'BookingStatusHistory',
   BookingPartner: 'BookingPartner',
   BookingItem: 'BookingItem',
-  IngredientRequirement: 'IngredientRequirement',
-  IngredientRequest: 'IngredientRequest',
-  IngredientRequestItem: 'IngredientRequestItem',
-  DeliveryAssignment: 'DeliveryAssignment',
+  Ingredient: 'Ingredient',
+  MenuIngredient: 'MenuIngredient',
+  BookingIngredient: 'BookingIngredient',
   Staff: 'Staff',
   StaffAssignment: 'StaffAssignment',
   Payment: 'Payment',
@@ -392,49 +391,43 @@ export const BookingItemScalarFieldEnum = {
 export type BookingItemScalarFieldEnum = (typeof BookingItemScalarFieldEnum)[keyof typeof BookingItemScalarFieldEnum]
 
 
-export const IngredientRequirementScalarFieldEnum = {
+export const IngredientScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  baseUnit: 'baseUnit',
+  baseWeight: 'baseWeight',
+  price: 'price',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type IngredientScalarFieldEnum = (typeof IngredientScalarFieldEnum)[keyof typeof IngredientScalarFieldEnum]
+
+
+export const MenuIngredientScalarFieldEnum = {
   id: 'id',
   menuItemId: 'menuItemId',
-  ingredientName: 'ingredientName',
+  ingredientId: 'ingredientId',
   quantity: 'quantity',
   unit: 'unit'
 } as const
 
-export type IngredientRequirementScalarFieldEnum = (typeof IngredientRequirementScalarFieldEnum)[keyof typeof IngredientRequirementScalarFieldEnum]
+export type MenuIngredientScalarFieldEnum = (typeof MenuIngredientScalarFieldEnum)[keyof typeof MenuIngredientScalarFieldEnum]
 
 
-export const IngredientRequestScalarFieldEnum = {
+export const BookingIngredientScalarFieldEnum = {
   id: 'id',
   bookingId: 'bookingId',
-  partnerId: 'partnerId',
-  totalAmount: 'totalAmount',
-  status: 'status',
+  ingredientId: 'ingredientId',
+  name: 'name',
+  unit: 'unit',
+  quantity: 'quantity',
+  price: 'price',
   createdAt: 'createdAt'
 } as const
 
-export type IngredientRequestScalarFieldEnum = (typeof IngredientRequestScalarFieldEnum)[keyof typeof IngredientRequestScalarFieldEnum]
-
-
-export const IngredientRequestItemScalarFieldEnum = {
-  id: 'id',
-  ingredientRequestId: 'ingredientRequestId',
-  name: 'name',
-  quantity: 'quantity',
-  unit: 'unit',
-  price: 'price'
-} as const
-
-export type IngredientRequestItemScalarFieldEnum = (typeof IngredientRequestItemScalarFieldEnum)[keyof typeof IngredientRequestItemScalarFieldEnum]
-
-
-export const DeliveryAssignmentScalarFieldEnum = {
-  id: 'id',
-  ingredientRequestId: 'ingredientRequestId',
-  status: 'status',
-  assignedAt: 'assignedAt'
-} as const
-
-export type DeliveryAssignmentScalarFieldEnum = (typeof DeliveryAssignmentScalarFieldEnum)[keyof typeof DeliveryAssignmentScalarFieldEnum]
+export type BookingIngredientScalarFieldEnum = (typeof BookingIngredientScalarFieldEnum)[keyof typeof BookingIngredientScalarFieldEnum]
 
 
 export const StaffScalarFieldEnum = {

@@ -433,38 +433,21 @@ export type EnumBookingStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumBookingStatusFilter<$PrismaModel>
 }
 
-export type EnumIngredientRequestStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.IngredientRequestStatus | Prisma.EnumIngredientRequestStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.IngredientRequestStatus[] | Prisma.ListEnumIngredientRequestStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.IngredientRequestStatus[] | Prisma.ListEnumIngredientRequestStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumIngredientRequestStatusFilter<$PrismaModel> | $Enums.IngredientRequestStatus
+export type EnumIngredientUnitFilter<$PrismaModel = never> = {
+  equals?: $Enums.IngredientUnit | Prisma.EnumIngredientUnitFieldRefInput<$PrismaModel>
+  in?: $Enums.IngredientUnit[] | Prisma.ListEnumIngredientUnitFieldRefInput<$PrismaModel>
+  notIn?: $Enums.IngredientUnit[] | Prisma.ListEnumIngredientUnitFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumIngredientUnitFilter<$PrismaModel> | $Enums.IngredientUnit
 }
 
-export type EnumIngredientRequestStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.IngredientRequestStatus | Prisma.EnumIngredientRequestStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.IngredientRequestStatus[] | Prisma.ListEnumIngredientRequestStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.IngredientRequestStatus[] | Prisma.ListEnumIngredientRequestStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumIngredientRequestStatusWithAggregatesFilter<$PrismaModel> | $Enums.IngredientRequestStatus
+export type EnumIngredientUnitWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.IngredientUnit | Prisma.EnumIngredientUnitFieldRefInput<$PrismaModel>
+  in?: $Enums.IngredientUnit[] | Prisma.ListEnumIngredientUnitFieldRefInput<$PrismaModel>
+  notIn?: $Enums.IngredientUnit[] | Prisma.ListEnumIngredientUnitFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumIngredientUnitWithAggregatesFilter<$PrismaModel> | $Enums.IngredientUnit
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumIngredientRequestStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumIngredientRequestStatusFilter<$PrismaModel>
-}
-
-export type EnumDeliveryStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.DeliveryStatus | Prisma.EnumDeliveryStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.DeliveryStatus[] | Prisma.ListEnumDeliveryStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.DeliveryStatus[] | Prisma.ListEnumDeliveryStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumDeliveryStatusFilter<$PrismaModel> | $Enums.DeliveryStatus
-}
-
-export type EnumDeliveryStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.DeliveryStatus | Prisma.EnumDeliveryStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.DeliveryStatus[] | Prisma.ListEnumDeliveryStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.DeliveryStatus[] | Prisma.ListEnumDeliveryStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumDeliveryStatusWithAggregatesFilter<$PrismaModel> | $Enums.DeliveryStatus
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumDeliveryStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumDeliveryStatusFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumIngredientUnitFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumIngredientUnitFilter<$PrismaModel>
 }
 
 export type FloatFilter<$PrismaModel = never> = {
@@ -895,38 +878,21 @@ export type NestedEnumBookingStatusWithAggregatesFilter<$PrismaModel = never> = 
   _max?: Prisma.NestedEnumBookingStatusFilter<$PrismaModel>
 }
 
-export type NestedEnumIngredientRequestStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.IngredientRequestStatus | Prisma.EnumIngredientRequestStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.IngredientRequestStatus[] | Prisma.ListEnumIngredientRequestStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.IngredientRequestStatus[] | Prisma.ListEnumIngredientRequestStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumIngredientRequestStatusFilter<$PrismaModel> | $Enums.IngredientRequestStatus
+export type NestedEnumIngredientUnitFilter<$PrismaModel = never> = {
+  equals?: $Enums.IngredientUnit | Prisma.EnumIngredientUnitFieldRefInput<$PrismaModel>
+  in?: $Enums.IngredientUnit[] | Prisma.ListEnumIngredientUnitFieldRefInput<$PrismaModel>
+  notIn?: $Enums.IngredientUnit[] | Prisma.ListEnumIngredientUnitFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumIngredientUnitFilter<$PrismaModel> | $Enums.IngredientUnit
 }
 
-export type NestedEnumIngredientRequestStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.IngredientRequestStatus | Prisma.EnumIngredientRequestStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.IngredientRequestStatus[] | Prisma.ListEnumIngredientRequestStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.IngredientRequestStatus[] | Prisma.ListEnumIngredientRequestStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumIngredientRequestStatusWithAggregatesFilter<$PrismaModel> | $Enums.IngredientRequestStatus
+export type NestedEnumIngredientUnitWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.IngredientUnit | Prisma.EnumIngredientUnitFieldRefInput<$PrismaModel>
+  in?: $Enums.IngredientUnit[] | Prisma.ListEnumIngredientUnitFieldRefInput<$PrismaModel>
+  notIn?: $Enums.IngredientUnit[] | Prisma.ListEnumIngredientUnitFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumIngredientUnitWithAggregatesFilter<$PrismaModel> | $Enums.IngredientUnit
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumIngredientRequestStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumIngredientRequestStatusFilter<$PrismaModel>
-}
-
-export type NestedEnumDeliveryStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.DeliveryStatus | Prisma.EnumDeliveryStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.DeliveryStatus[] | Prisma.ListEnumDeliveryStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.DeliveryStatus[] | Prisma.ListEnumDeliveryStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumDeliveryStatusFilter<$PrismaModel> | $Enums.DeliveryStatus
-}
-
-export type NestedEnumDeliveryStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.DeliveryStatus | Prisma.EnumDeliveryStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.DeliveryStatus[] | Prisma.ListEnumDeliveryStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.DeliveryStatus[] | Prisma.ListEnumDeliveryStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumDeliveryStatusWithAggregatesFilter<$PrismaModel> | $Enums.DeliveryStatus
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumDeliveryStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumDeliveryStatusFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumIngredientUnitFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumIngredientUnitFilter<$PrismaModel>
 }
 
 export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {

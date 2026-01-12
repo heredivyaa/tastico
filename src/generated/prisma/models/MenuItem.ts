@@ -266,9 +266,9 @@ export type MenuItemWhereInput = {
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   priceHistory?: Prisma.MenuItemPriceHistoryListRelationFilter
   bookingItems?: Prisma.BookingItemListRelationFilter
-  ingredientRequirements?: Prisma.IngredientRequirementListRelationFilter
   ratings?: Prisma.RatingListRelationFilter
   cartItems?: Prisma.UserCartItemListRelationFilter
+  ingredients?: Prisma.MenuIngredientListRelationFilter
 }
 
 export type MenuItemOrderByWithRelationInput = {
@@ -288,9 +288,9 @@ export type MenuItemOrderByWithRelationInput = {
   author?: Prisma.UserOrderByWithRelationInput
   priceHistory?: Prisma.MenuItemPriceHistoryOrderByRelationAggregateInput
   bookingItems?: Prisma.BookingItemOrderByRelationAggregateInput
-  ingredientRequirements?: Prisma.IngredientRequirementOrderByRelationAggregateInput
   ratings?: Prisma.RatingOrderByRelationAggregateInput
   cartItems?: Prisma.UserCartItemOrderByRelationAggregateInput
+  ingredients?: Prisma.MenuIngredientOrderByRelationAggregateInput
 }
 
 export type MenuItemWhereUniqueInput = Prisma.AtLeast<{
@@ -313,9 +313,9 @@ export type MenuItemWhereUniqueInput = Prisma.AtLeast<{
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   priceHistory?: Prisma.MenuItemPriceHistoryListRelationFilter
   bookingItems?: Prisma.BookingItemListRelationFilter
-  ingredientRequirements?: Prisma.IngredientRequirementListRelationFilter
   ratings?: Prisma.RatingListRelationFilter
   cartItems?: Prisma.UserCartItemListRelationFilter
+  ingredients?: Prisma.MenuIngredientListRelationFilter
 }, "id" | "imageId">
 
 export type MenuItemOrderByWithAggregationInput = {
@@ -365,9 +365,9 @@ export type MenuItemCreateInput = {
   author: Prisma.UserCreateNestedOneWithoutAuthoredMenuItemsInput
   priceHistory?: Prisma.MenuItemPriceHistoryCreateNestedManyWithoutMenuItemInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementCreateNestedManyWithoutMenuItemInput
   ratings?: Prisma.RatingCreateNestedManyWithoutMenuItemInput
   cartItems?: Prisma.UserCartItemCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateInput = {
@@ -383,9 +383,9 @@ export type MenuItemUncheckedCreateInput = {
   authorId: string
   priceHistory?: Prisma.MenuItemPriceHistoryUncheckedCreateNestedManyWithoutMenuItemInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedCreateNestedManyWithoutMenuItemInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutMenuItemInput
   cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUpdateInput = {
@@ -401,9 +401,9 @@ export type MenuItemUpdateInput = {
   author?: Prisma.UserUpdateOneRequiredWithoutAuthoredMenuItemsNestedInput
   priceHistory?: Prisma.MenuItemPriceHistoryUpdateManyWithoutMenuItemNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUpdateManyWithoutMenuItemNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutMenuItemNestedInput
   cartItems?: Prisma.UserCartItemUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateInput = {
@@ -419,9 +419,9 @@ export type MenuItemUncheckedUpdateInput = {
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   priceHistory?: Prisma.MenuItemPriceHistoryUncheckedUpdateManyWithoutMenuItemNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedUpdateManyWithoutMenuItemNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutMenuItemNestedInput
   cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemCreateManyInput = {
@@ -714,18 +714,18 @@ export type MenuItemUpdateOneRequiredWithoutBookingItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MenuItemUpdateToOneWithWhereWithoutBookingItemsInput, Prisma.MenuItemUpdateWithoutBookingItemsInput>, Prisma.MenuItemUncheckedUpdateWithoutBookingItemsInput>
 }
 
-export type MenuItemCreateNestedOneWithoutIngredientRequirementsInput = {
-  create?: Prisma.XOR<Prisma.MenuItemCreateWithoutIngredientRequirementsInput, Prisma.MenuItemUncheckedCreateWithoutIngredientRequirementsInput>
-  connectOrCreate?: Prisma.MenuItemCreateOrConnectWithoutIngredientRequirementsInput
+export type MenuItemCreateNestedOneWithoutIngredientsInput = {
+  create?: Prisma.XOR<Prisma.MenuItemCreateWithoutIngredientsInput, Prisma.MenuItemUncheckedCreateWithoutIngredientsInput>
+  connectOrCreate?: Prisma.MenuItemCreateOrConnectWithoutIngredientsInput
   connect?: Prisma.MenuItemWhereUniqueInput
 }
 
-export type MenuItemUpdateOneRequiredWithoutIngredientRequirementsNestedInput = {
-  create?: Prisma.XOR<Prisma.MenuItemCreateWithoutIngredientRequirementsInput, Prisma.MenuItemUncheckedCreateWithoutIngredientRequirementsInput>
-  connectOrCreate?: Prisma.MenuItemCreateOrConnectWithoutIngredientRequirementsInput
-  upsert?: Prisma.MenuItemUpsertWithoutIngredientRequirementsInput
+export type MenuItemUpdateOneRequiredWithoutIngredientsNestedInput = {
+  create?: Prisma.XOR<Prisma.MenuItemCreateWithoutIngredientsInput, Prisma.MenuItemUncheckedCreateWithoutIngredientsInput>
+  connectOrCreate?: Prisma.MenuItemCreateOrConnectWithoutIngredientsInput
+  upsert?: Prisma.MenuItemUpsertWithoutIngredientsInput
   connect?: Prisma.MenuItemWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MenuItemUpdateToOneWithWhereWithoutIngredientRequirementsInput, Prisma.MenuItemUpdateWithoutIngredientRequirementsInput>, Prisma.MenuItemUncheckedUpdateWithoutIngredientRequirementsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MenuItemUpdateToOneWithWhereWithoutIngredientsInput, Prisma.MenuItemUpdateWithoutIngredientsInput>, Prisma.MenuItemUncheckedUpdateWithoutIngredientsInput>
 }
 
 export type MenuItemCreateNestedOneWithoutRatingsInput = {
@@ -772,9 +772,9 @@ export type MenuItemCreateWithoutImageInput = {
   author: Prisma.UserCreateNestedOneWithoutAuthoredMenuItemsInput
   priceHistory?: Prisma.MenuItemPriceHistoryCreateNestedManyWithoutMenuItemInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementCreateNestedManyWithoutMenuItemInput
   ratings?: Prisma.RatingCreateNestedManyWithoutMenuItemInput
   cartItems?: Prisma.UserCartItemCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateWithoutImageInput = {
@@ -789,9 +789,9 @@ export type MenuItemUncheckedCreateWithoutImageInput = {
   authorId: string
   priceHistory?: Prisma.MenuItemPriceHistoryUncheckedCreateNestedManyWithoutMenuItemInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedCreateNestedManyWithoutMenuItemInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutMenuItemInput
   cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemCreateOrConnectWithoutImageInput = {
@@ -822,9 +822,9 @@ export type MenuItemUpdateWithoutImageInput = {
   author?: Prisma.UserUpdateOneRequiredWithoutAuthoredMenuItemsNestedInput
   priceHistory?: Prisma.MenuItemPriceHistoryUpdateManyWithoutMenuItemNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUpdateManyWithoutMenuItemNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutMenuItemNestedInput
   cartItems?: Prisma.UserCartItemUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateWithoutImageInput = {
@@ -839,9 +839,9 @@ export type MenuItemUncheckedUpdateWithoutImageInput = {
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   priceHistory?: Prisma.MenuItemPriceHistoryUncheckedUpdateManyWithoutMenuItemNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedUpdateManyWithoutMenuItemNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutMenuItemNestedInput
   cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemCreateWithoutAuthorInput = {
@@ -856,9 +856,9 @@ export type MenuItemCreateWithoutAuthorInput = {
   cuisine: Prisma.CuisineCreateNestedOneWithoutMenuItemsInput
   priceHistory?: Prisma.MenuItemPriceHistoryCreateNestedManyWithoutMenuItemInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementCreateNestedManyWithoutMenuItemInput
   ratings?: Prisma.RatingCreateNestedManyWithoutMenuItemInput
   cartItems?: Prisma.UserCartItemCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateWithoutAuthorInput = {
@@ -873,9 +873,9 @@ export type MenuItemUncheckedCreateWithoutAuthorInput = {
   cuisineId: string
   priceHistory?: Prisma.MenuItemPriceHistoryUncheckedCreateNestedManyWithoutMenuItemInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedCreateNestedManyWithoutMenuItemInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutMenuItemInput
   cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemCreateOrConnectWithoutAuthorInput = {
@@ -932,9 +932,9 @@ export type MenuItemCreateWithoutCuisineInput = {
   author: Prisma.UserCreateNestedOneWithoutAuthoredMenuItemsInput
   priceHistory?: Prisma.MenuItemPriceHistoryCreateNestedManyWithoutMenuItemInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementCreateNestedManyWithoutMenuItemInput
   ratings?: Prisma.RatingCreateNestedManyWithoutMenuItemInput
   cartItems?: Prisma.UserCartItemCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateWithoutCuisineInput = {
@@ -949,9 +949,9 @@ export type MenuItemUncheckedCreateWithoutCuisineInput = {
   authorId: string
   priceHistory?: Prisma.MenuItemPriceHistoryUncheckedCreateNestedManyWithoutMenuItemInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedCreateNestedManyWithoutMenuItemInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutMenuItemInput
   cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemCreateOrConnectWithoutCuisineInput = {
@@ -992,9 +992,9 @@ export type MenuItemCreateWithoutCategoryInput = {
   author: Prisma.UserCreateNestedOneWithoutAuthoredMenuItemsInput
   priceHistory?: Prisma.MenuItemPriceHistoryCreateNestedManyWithoutMenuItemInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementCreateNestedManyWithoutMenuItemInput
   ratings?: Prisma.RatingCreateNestedManyWithoutMenuItemInput
   cartItems?: Prisma.UserCartItemCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateWithoutCategoryInput = {
@@ -1009,9 +1009,9 @@ export type MenuItemUncheckedCreateWithoutCategoryInput = {
   authorId: string
   priceHistory?: Prisma.MenuItemPriceHistoryUncheckedCreateNestedManyWithoutMenuItemInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedCreateNestedManyWithoutMenuItemInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutMenuItemInput
   cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemCreateOrConnectWithoutCategoryInput = {
@@ -1052,9 +1052,9 @@ export type MenuItemCreateWithoutPriceHistoryInput = {
   cuisine: Prisma.CuisineCreateNestedOneWithoutMenuItemsInput
   author: Prisma.UserCreateNestedOneWithoutAuthoredMenuItemsInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementCreateNestedManyWithoutMenuItemInput
   ratings?: Prisma.RatingCreateNestedManyWithoutMenuItemInput
   cartItems?: Prisma.UserCartItemCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateWithoutPriceHistoryInput = {
@@ -1069,9 +1069,9 @@ export type MenuItemUncheckedCreateWithoutPriceHistoryInput = {
   cuisineId: string
   authorId: string
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedCreateNestedManyWithoutMenuItemInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutMenuItemInput
   cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemCreateOrConnectWithoutPriceHistoryInput = {
@@ -1102,9 +1102,9 @@ export type MenuItemUpdateWithoutPriceHistoryInput = {
   cuisine?: Prisma.CuisineUpdateOneRequiredWithoutMenuItemsNestedInput
   author?: Prisma.UserUpdateOneRequiredWithoutAuthoredMenuItemsNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUpdateManyWithoutMenuItemNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutMenuItemNestedInput
   cartItems?: Prisma.UserCartItemUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateWithoutPriceHistoryInput = {
@@ -1119,9 +1119,9 @@ export type MenuItemUncheckedUpdateWithoutPriceHistoryInput = {
   cuisineId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedUpdateManyWithoutMenuItemNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutMenuItemNestedInput
   cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemCreateWithoutBookingItemsInput = {
@@ -1136,9 +1136,9 @@ export type MenuItemCreateWithoutBookingItemsInput = {
   cuisine: Prisma.CuisineCreateNestedOneWithoutMenuItemsInput
   author: Prisma.UserCreateNestedOneWithoutAuthoredMenuItemsInput
   priceHistory?: Prisma.MenuItemPriceHistoryCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementCreateNestedManyWithoutMenuItemInput
   ratings?: Prisma.RatingCreateNestedManyWithoutMenuItemInput
   cartItems?: Prisma.UserCartItemCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateWithoutBookingItemsInput = {
@@ -1153,9 +1153,9 @@ export type MenuItemUncheckedCreateWithoutBookingItemsInput = {
   cuisineId: string
   authorId: string
   priceHistory?: Prisma.MenuItemPriceHistoryUncheckedCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedCreateNestedManyWithoutMenuItemInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutMenuItemInput
   cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemCreateOrConnectWithoutBookingItemsInput = {
@@ -1186,9 +1186,9 @@ export type MenuItemUpdateWithoutBookingItemsInput = {
   cuisine?: Prisma.CuisineUpdateOneRequiredWithoutMenuItemsNestedInput
   author?: Prisma.UserUpdateOneRequiredWithoutAuthoredMenuItemsNestedInput
   priceHistory?: Prisma.MenuItemPriceHistoryUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUpdateManyWithoutMenuItemNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutMenuItemNestedInput
   cartItems?: Prisma.UserCartItemUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateWithoutBookingItemsInput = {
@@ -1203,12 +1203,12 @@ export type MenuItemUncheckedUpdateWithoutBookingItemsInput = {
   cuisineId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   priceHistory?: Prisma.MenuItemPriceHistoryUncheckedUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedUpdateManyWithoutMenuItemNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutMenuItemNestedInput
   cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
-export type MenuItemCreateWithoutIngredientRequirementsInput = {
+export type MenuItemCreateWithoutIngredientsInput = {
   id?: string
   name: string
   description?: string | null
@@ -1225,7 +1225,7 @@ export type MenuItemCreateWithoutIngredientRequirementsInput = {
   cartItems?: Prisma.UserCartItemCreateNestedManyWithoutMenuItemInput
 }
 
-export type MenuItemUncheckedCreateWithoutIngredientRequirementsInput = {
+export type MenuItemUncheckedCreateWithoutIngredientsInput = {
   id?: string
   name: string
   description?: string | null
@@ -1242,23 +1242,23 @@ export type MenuItemUncheckedCreateWithoutIngredientRequirementsInput = {
   cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
-export type MenuItemCreateOrConnectWithoutIngredientRequirementsInput = {
+export type MenuItemCreateOrConnectWithoutIngredientsInput = {
   where: Prisma.MenuItemWhereUniqueInput
-  create: Prisma.XOR<Prisma.MenuItemCreateWithoutIngredientRequirementsInput, Prisma.MenuItemUncheckedCreateWithoutIngredientRequirementsInput>
+  create: Prisma.XOR<Prisma.MenuItemCreateWithoutIngredientsInput, Prisma.MenuItemUncheckedCreateWithoutIngredientsInput>
 }
 
-export type MenuItemUpsertWithoutIngredientRequirementsInput = {
-  update: Prisma.XOR<Prisma.MenuItemUpdateWithoutIngredientRequirementsInput, Prisma.MenuItemUncheckedUpdateWithoutIngredientRequirementsInput>
-  create: Prisma.XOR<Prisma.MenuItemCreateWithoutIngredientRequirementsInput, Prisma.MenuItemUncheckedCreateWithoutIngredientRequirementsInput>
+export type MenuItemUpsertWithoutIngredientsInput = {
+  update: Prisma.XOR<Prisma.MenuItemUpdateWithoutIngredientsInput, Prisma.MenuItemUncheckedUpdateWithoutIngredientsInput>
+  create: Prisma.XOR<Prisma.MenuItemCreateWithoutIngredientsInput, Prisma.MenuItemUncheckedCreateWithoutIngredientsInput>
   where?: Prisma.MenuItemWhereInput
 }
 
-export type MenuItemUpdateToOneWithWhereWithoutIngredientRequirementsInput = {
+export type MenuItemUpdateToOneWithWhereWithoutIngredientsInput = {
   where?: Prisma.MenuItemWhereInput
-  data: Prisma.XOR<Prisma.MenuItemUpdateWithoutIngredientRequirementsInput, Prisma.MenuItemUncheckedUpdateWithoutIngredientRequirementsInput>
+  data: Prisma.XOR<Prisma.MenuItemUpdateWithoutIngredientsInput, Prisma.MenuItemUncheckedUpdateWithoutIngredientsInput>
 }
 
-export type MenuItemUpdateWithoutIngredientRequirementsInput = {
+export type MenuItemUpdateWithoutIngredientsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1275,7 +1275,7 @@ export type MenuItemUpdateWithoutIngredientRequirementsInput = {
   cartItems?: Prisma.UserCartItemUpdateManyWithoutMenuItemNestedInput
 }
 
-export type MenuItemUncheckedUpdateWithoutIngredientRequirementsInput = {
+export type MenuItemUncheckedUpdateWithoutIngredientsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1305,8 +1305,8 @@ export type MenuItemCreateWithoutRatingsInput = {
   author: Prisma.UserCreateNestedOneWithoutAuthoredMenuItemsInput
   priceHistory?: Prisma.MenuItemPriceHistoryCreateNestedManyWithoutMenuItemInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementCreateNestedManyWithoutMenuItemInput
   cartItems?: Prisma.UserCartItemCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateWithoutRatingsInput = {
@@ -1322,8 +1322,8 @@ export type MenuItemUncheckedCreateWithoutRatingsInput = {
   authorId: string
   priceHistory?: Prisma.MenuItemPriceHistoryUncheckedCreateNestedManyWithoutMenuItemInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedCreateNestedManyWithoutMenuItemInput
   cartItems?: Prisma.UserCartItemUncheckedCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemCreateOrConnectWithoutRatingsInput = {
@@ -1355,8 +1355,8 @@ export type MenuItemUpdateWithoutRatingsInput = {
   author?: Prisma.UserUpdateOneRequiredWithoutAuthoredMenuItemsNestedInput
   priceHistory?: Prisma.MenuItemPriceHistoryUpdateManyWithoutMenuItemNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUpdateManyWithoutMenuItemNestedInput
   cartItems?: Prisma.UserCartItemUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateWithoutRatingsInput = {
@@ -1372,8 +1372,8 @@ export type MenuItemUncheckedUpdateWithoutRatingsInput = {
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   priceHistory?: Prisma.MenuItemPriceHistoryUncheckedUpdateManyWithoutMenuItemNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedUpdateManyWithoutMenuItemNestedInput
   cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemCreateWithoutCartItemsInput = {
@@ -1389,8 +1389,8 @@ export type MenuItemCreateWithoutCartItemsInput = {
   author: Prisma.UserCreateNestedOneWithoutAuthoredMenuItemsInput
   priceHistory?: Prisma.MenuItemPriceHistoryCreateNestedManyWithoutMenuItemInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementCreateNestedManyWithoutMenuItemInput
   ratings?: Prisma.RatingCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateWithoutCartItemsInput = {
@@ -1406,8 +1406,8 @@ export type MenuItemUncheckedCreateWithoutCartItemsInput = {
   authorId: string
   priceHistory?: Prisma.MenuItemPriceHistoryUncheckedCreateNestedManyWithoutMenuItemInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutMenuItemInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedCreateNestedManyWithoutMenuItemInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutMenuItemInput
+  ingredients?: Prisma.MenuIngredientUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemCreateOrConnectWithoutCartItemsInput = {
@@ -1439,8 +1439,8 @@ export type MenuItemUpdateWithoutCartItemsInput = {
   author?: Prisma.UserUpdateOneRequiredWithoutAuthoredMenuItemsNestedInput
   priceHistory?: Prisma.MenuItemPriceHistoryUpdateManyWithoutMenuItemNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUpdateManyWithoutMenuItemNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateWithoutCartItemsInput = {
@@ -1456,8 +1456,8 @@ export type MenuItemUncheckedUpdateWithoutCartItemsInput = {
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   priceHistory?: Prisma.MenuItemPriceHistoryUncheckedUpdateManyWithoutMenuItemNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedUpdateManyWithoutMenuItemNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemCreateManyAuthorInput = {
@@ -1484,9 +1484,9 @@ export type MenuItemUpdateWithoutAuthorInput = {
   cuisine?: Prisma.CuisineUpdateOneRequiredWithoutMenuItemsNestedInput
   priceHistory?: Prisma.MenuItemPriceHistoryUpdateManyWithoutMenuItemNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUpdateManyWithoutMenuItemNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutMenuItemNestedInput
   cartItems?: Prisma.UserCartItemUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateWithoutAuthorInput = {
@@ -1501,9 +1501,9 @@ export type MenuItemUncheckedUpdateWithoutAuthorInput = {
   cuisineId?: Prisma.StringFieldUpdateOperationsInput | string
   priceHistory?: Prisma.MenuItemPriceHistoryUncheckedUpdateManyWithoutMenuItemNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedUpdateManyWithoutMenuItemNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutMenuItemNestedInput
   cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateManyWithoutAuthorInput = {
@@ -1542,9 +1542,9 @@ export type MenuItemUpdateWithoutCuisineInput = {
   author?: Prisma.UserUpdateOneRequiredWithoutAuthoredMenuItemsNestedInput
   priceHistory?: Prisma.MenuItemPriceHistoryUpdateManyWithoutMenuItemNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUpdateManyWithoutMenuItemNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutMenuItemNestedInput
   cartItems?: Prisma.UserCartItemUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateWithoutCuisineInput = {
@@ -1559,9 +1559,9 @@ export type MenuItemUncheckedUpdateWithoutCuisineInput = {
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   priceHistory?: Prisma.MenuItemPriceHistoryUncheckedUpdateManyWithoutMenuItemNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedUpdateManyWithoutMenuItemNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutMenuItemNestedInput
   cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateManyWithoutCuisineInput = {
@@ -1600,9 +1600,9 @@ export type MenuItemUpdateWithoutCategoryInput = {
   author?: Prisma.UserUpdateOneRequiredWithoutAuthoredMenuItemsNestedInput
   priceHistory?: Prisma.MenuItemPriceHistoryUpdateManyWithoutMenuItemNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUpdateManyWithoutMenuItemNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutMenuItemNestedInput
   cartItems?: Prisma.UserCartItemUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateWithoutCategoryInput = {
@@ -1617,9 +1617,9 @@ export type MenuItemUncheckedUpdateWithoutCategoryInput = {
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   priceHistory?: Prisma.MenuItemPriceHistoryUncheckedUpdateManyWithoutMenuItemNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutMenuItemNestedInput
-  ingredientRequirements?: Prisma.IngredientRequirementUncheckedUpdateManyWithoutMenuItemNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutMenuItemNestedInput
   cartItems?: Prisma.UserCartItemUncheckedUpdateManyWithoutMenuItemNestedInput
+  ingredients?: Prisma.MenuIngredientUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateManyWithoutCategoryInput = {
@@ -1642,17 +1642,17 @@ export type MenuItemUncheckedUpdateManyWithoutCategoryInput = {
 export type MenuItemCountOutputType = {
   priceHistory: number
   bookingItems: number
-  ingredientRequirements: number
   ratings: number
   cartItems: number
+  ingredients: number
 }
 
 export type MenuItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   priceHistory?: boolean | MenuItemCountOutputTypeCountPriceHistoryArgs
   bookingItems?: boolean | MenuItemCountOutputTypeCountBookingItemsArgs
-  ingredientRequirements?: boolean | MenuItemCountOutputTypeCountIngredientRequirementsArgs
   ratings?: boolean | MenuItemCountOutputTypeCountRatingsArgs
   cartItems?: boolean | MenuItemCountOutputTypeCountCartItemsArgs
+  ingredients?: boolean | MenuItemCountOutputTypeCountIngredientsArgs
 }
 
 /**
@@ -1682,13 +1682,6 @@ export type MenuItemCountOutputTypeCountBookingItemsArgs<ExtArgs extends runtime
 /**
  * MenuItemCountOutputType without action
  */
-export type MenuItemCountOutputTypeCountIngredientRequirementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.IngredientRequirementWhereInput
-}
-
-/**
- * MenuItemCountOutputType without action
- */
 export type MenuItemCountOutputTypeCountRatingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.RatingWhereInput
 }
@@ -1698,6 +1691,13 @@ export type MenuItemCountOutputTypeCountRatingsArgs<ExtArgs extends runtime.Type
  */
 export type MenuItemCountOutputTypeCountCartItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.UserCartItemWhereInput
+}
+
+/**
+ * MenuItemCountOutputType without action
+ */
+export type MenuItemCountOutputTypeCountIngredientsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MenuIngredientWhereInput
 }
 
 
@@ -1718,9 +1718,9 @@ export type MenuItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   priceHistory?: boolean | Prisma.MenuItem$priceHistoryArgs<ExtArgs>
   bookingItems?: boolean | Prisma.MenuItem$bookingItemsArgs<ExtArgs>
-  ingredientRequirements?: boolean | Prisma.MenuItem$ingredientRequirementsArgs<ExtArgs>
   ratings?: boolean | Prisma.MenuItem$ratingsArgs<ExtArgs>
   cartItems?: boolean | Prisma.MenuItem$cartItemsArgs<ExtArgs>
+  ingredients?: boolean | Prisma.MenuItem$ingredientsArgs<ExtArgs>
   _count?: boolean | Prisma.MenuItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["menuItem"]>
 
@@ -1779,9 +1779,9 @@ export type MenuItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   priceHistory?: boolean | Prisma.MenuItem$priceHistoryArgs<ExtArgs>
   bookingItems?: boolean | Prisma.MenuItem$bookingItemsArgs<ExtArgs>
-  ingredientRequirements?: boolean | Prisma.MenuItem$ingredientRequirementsArgs<ExtArgs>
   ratings?: boolean | Prisma.MenuItem$ratingsArgs<ExtArgs>
   cartItems?: boolean | Prisma.MenuItem$cartItemsArgs<ExtArgs>
+  ingredients?: boolean | Prisma.MenuItem$ingredientsArgs<ExtArgs>
   _count?: boolean | Prisma.MenuItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MenuItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1806,9 +1806,9 @@ export type $MenuItemPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     author: Prisma.$UserPayload<ExtArgs>
     priceHistory: Prisma.$MenuItemPriceHistoryPayload<ExtArgs>[]
     bookingItems: Prisma.$BookingItemPayload<ExtArgs>[]
-    ingredientRequirements: Prisma.$IngredientRequirementPayload<ExtArgs>[]
     ratings: Prisma.$RatingPayload<ExtArgs>[]
     cartItems: Prisma.$UserCartItemPayload<ExtArgs>[]
+    ingredients: Prisma.$MenuIngredientPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2221,9 +2221,9 @@ export interface Prisma__MenuItemClient<T, Null = never, ExtArgs extends runtime
   author<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   priceHistory<T extends Prisma.MenuItem$priceHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MenuItem$priceHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MenuItemPriceHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bookingItems<T extends Prisma.MenuItem$bookingItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MenuItem$bookingItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  ingredientRequirements<T extends Prisma.MenuItem$ingredientRequirementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MenuItem$ingredientRequirementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IngredientRequirementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ratings<T extends Prisma.MenuItem$ratingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MenuItem$ratingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   cartItems<T extends Prisma.MenuItem$cartItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MenuItem$cartItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserCartItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ingredients<T extends Prisma.MenuItem$ingredientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MenuItem$ingredientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MenuIngredientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2726,30 +2726,6 @@ export type MenuItem$bookingItemsArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
- * MenuItem.ingredientRequirements
- */
-export type MenuItem$ingredientRequirementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the IngredientRequirement
-   */
-  select?: Prisma.IngredientRequirementSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the IngredientRequirement
-   */
-  omit?: Prisma.IngredientRequirementOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.IngredientRequirementInclude<ExtArgs> | null
-  where?: Prisma.IngredientRequirementWhereInput
-  orderBy?: Prisma.IngredientRequirementOrderByWithRelationInput | Prisma.IngredientRequirementOrderByWithRelationInput[]
-  cursor?: Prisma.IngredientRequirementWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.IngredientRequirementScalarFieldEnum | Prisma.IngredientRequirementScalarFieldEnum[]
-}
-
-/**
  * MenuItem.ratings
  */
 export type MenuItem$ratingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2795,6 +2771,30 @@ export type MenuItem$cartItemsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.UserCartItemScalarFieldEnum | Prisma.UserCartItemScalarFieldEnum[]
+}
+
+/**
+ * MenuItem.ingredients
+ */
+export type MenuItem$ingredientsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MenuIngredient
+   */
+  select?: Prisma.MenuIngredientSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MenuIngredient
+   */
+  omit?: Prisma.MenuIngredientOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MenuIngredientInclude<ExtArgs> | null
+  where?: Prisma.MenuIngredientWhereInput
+  orderBy?: Prisma.MenuIngredientOrderByWithRelationInput | Prisma.MenuIngredientOrderByWithRelationInput[]
+  cursor?: Prisma.MenuIngredientWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MenuIngredientScalarFieldEnum | Prisma.MenuIngredientScalarFieldEnum[]
 }
 
 /**

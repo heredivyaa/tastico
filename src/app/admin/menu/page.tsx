@@ -149,6 +149,11 @@ export default function MenuDashboard() {
           label="Manage Items"
           icon={<ListOrdered className="text-[#800020] w-10 h-10" />}
         />
+        <DashboardLink
+          href="/admin/menu/ingredient"
+          label="Manage ingredient"
+          icon={<ListOrdered className="text-[#800020] w-10 h-10" />}
+        />
 
       </div>
     </div>

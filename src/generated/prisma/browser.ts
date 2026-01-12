@@ -128,25 +128,20 @@ export type BookingPartner = Prisma.BookingPartnerModel
  */
 export type BookingItem = Prisma.BookingItemModel
 /**
- * Model IngredientRequirement
+ * Model Ingredient
  * 
  */
-export type IngredientRequirement = Prisma.IngredientRequirementModel
+export type Ingredient = Prisma.IngredientModel
 /**
- * Model IngredientRequest
+ * Model MenuIngredient
  * 
  */
-export type IngredientRequest = Prisma.IngredientRequestModel
+export type MenuIngredient = Prisma.MenuIngredientModel
 /**
- * Model IngredientRequestItem
+ * Model BookingIngredient
  * 
  */
-export type IngredientRequestItem = Prisma.IngredientRequestItemModel
-/**
- * Model DeliveryAssignment
- * 
- */
-export type DeliveryAssignment = Prisma.DeliveryAssignmentModel
+export type BookingIngredient = Prisma.BookingIngredientModel
 /**
  * Model Staff
  * 

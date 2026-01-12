@@ -1,0 +1,839 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// =====================================
+// ENUMS
+// =====================================
+
+enum UserRole {
+  CUSTOMER
+  PARTNER
+  ADMIN
+}
+
+enum BookingStatus {
+  PAYMENT_PENDING // User is on payment page
+  PAYMENT_FAILED // Payment failed
+
+  PENDING_ASSIGNMENT // Admin will assign partner
+  ASSIGNED // Partner assigned by admin
+
+  CONFIRMED // Partner accepted booking
+  REACHED // Arrival OTP verified
+
+  IN_PROGRESS // Service in progress
+  COMPLETED // Completion OTP verified
+
+  CANCELLED // Booking cancelled
+}
+
+enum IngredientRequestStatus {
+  PENDING
+  APPROVED
+  OUT_FOR_DELIVERY
+  DELIVERED
+  REJECTED
+}
+
+enum DeliveryStatus {
+  ASSIGNED
+  OUT_FOR_DELIVERY
+  DELIVERED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum ServiceCategory {
+  CHEF
+  COOK
+  BARTENDER
+  WAITER
+  CLEANER
+}
+
+enum StateName {
+  AndhraPradesh
+  ArunachalPradesh
+  Assam
+  Bihar
+  Chhattisgarh
+  Goa
+  Gujarat
+  Haryana
+  HimachalPradesh
+  Jharkhand
+  Karnataka
+  Kerala
+  MadhyaPradesh
+  Maharashtra
+  Manipur
+  Meghalaya
+  Mizoram
+  Nagaland
+  Odisha
+  Punjab
+  Rajasthan
+  Sikkim
+  TamilNadu
+  Telangana
+  Tripura
+  UttarPradesh
+  Uttarakhand
+  WestBengal
+  AndamanNicobarIslands
+  Chandigarh
+  DadraNagarHaveliDamanDiu
+  Delhi
+  JammuKashmir
+  Ladakh
+  Lakshadweep
+  Puducherry
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+// =====================================
+// CORE MODELS
+// =====================================
+
+model Image {
+  id     String @id @default(uuid())
+  url    String
+  fileId String
+
+  aadhaarFrontProfiles  PartnerDocuments? @relation("AadhaarFrontImage")
+  aadhaarBackProfiles   PartnerDocuments? @relation("AadhaarBackImage")
+  certificationProfiles PartnerDocuments? @relation("CertificationImage")
+
+  city         City?
+  eventType    EventType?
+  cuisine      Cuisine?
+  menuCategory MenuCategory?
+  menuItem     MenuItem?
+
+  // NEW inverse relation 👇
+  heroSlides HeroSlide[]
+
+  // Correct inverse relation
+  userProfileImage User? @relation("ProfileImage")
+}
+
+model User {
+  id       String   @id @default(uuid())
+  name     String
+  email    String   @unique
+  phone    String   @unique
+  password String
+  role     UserRole @default(CUSTOMER)
+
+  userImageId String? @unique // REQUIRED for one-to-one relation
+
+  userImage Image? @relation("ProfileImage", fields: [userImageId], references: [id])
+
+  isEmailVerified Boolean @default(false)
+  isPhoneVerified Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  customerProfile CustomerProfile?
+  partnerProfile  PartnerProfile?
+
+  handledUpdates   ProfileUpdateRequest[] @relation("ProfileUpdateHandledBy")
+  assignedBookings Booking[]              @relation("BookingAssignedBy")
+
+  couponUsages      CouponUsage[]
+  notifications     Notification[]
+  auditLogs         AuditLog[]
+  authoredMenuItems MenuItem[]
+  cartItems         UserCartItem[]
+}
+
+model CustomerProfile {
+  id     String @id @default(uuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id])
+
+  addressId String?
+  address   Address? @relation(fields: [addressId], references: [id])
+
+  bookings Booking[] @relation("CustomerBookings")
+  ratings  Rating[]  @relation("CustomerRating")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PartnerProfile {
+  id     String @id @default(uuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id])
+
+  yearsOfExperience  Int?
+  expertise          String?
+  serviceCategories  ServiceCategory[]
+  preferredLocations Json?
+  isPartnerApproved  Boolean           @default(false)
+
+  documents PartnerDocuments?
+  addresses PartnerAddress[]
+  skills    PartnerSkill[]
+
+  partnerRegistration PartnerRegistration?
+
+  staff              Staff[]
+  assignedPartners   BookingPartner[]
+  ratings            Rating[]            @relation("PartnerRating")
+
+  // explicit inverse of ProfileUpdateRequest (named relation "ProfileUpdateForPartner")
+  updateRequests ProfileUpdateRequest[] @relation("ProfileUpdateForPartner")
+  cartItems      UserCartItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// =====================================
+// PROFILE UPDATE REQUEST (uses explicit relation names)
+// =====================================
+
+model ProfileUpdateRequest {
+  id         String        @id @default(uuid())
+  profileId  String
+  changes    Json
+  status     RequestStatus @default(PENDING)
+  createdAt  DateTime      @default(now())
+  reviewedAt DateTime?
+  adminId    String?
+
+  // belongs to a PartnerProfile (named relation "ProfileUpdateForPartner")
+  profile PartnerProfile @relation("ProfileUpdateForPartner", fields: [profileId], references: [id])
+
+  // admin who handled it (named relation "ProfileUpdateHandledBy")
+  admin User? @relation("ProfileUpdateHandledBy", fields: [adminId], references: [id])
+}
+
+// =====================================
+// PARTNER DOCUMENTS & IMAGES
+// =====================================
+
+model PartnerDocuments {
+  id        String         @id @default(uuid())
+  profileId String         @unique
+  profile   PartnerProfile @relation(fields: [profileId], references: [id])
+
+  aadhaarFrontId String? @unique
+  aadhaarFront   Image?  @relation("AadhaarFrontImage", fields: [aadhaarFrontId], references: [id])
+
+  aadhaarBackId String? @unique
+  aadhaarBack   Image?  @relation("AadhaarBackImage", fields: [aadhaarBackId], references: [id])
+
+  certificationImageId String? @unique
+  certificationImage   Image?  @relation("CertificationImage", fields: [certificationImageId], references: [id])
+
+  aadhaarNumber     String?
+  panNumber         String?
+  bankAccountNumber String?
+  ifscCode          String?
+  upiId             String?
+}
+
+// =====================================
+// ADDRESSES & CITY
+// =====================================
+
+model PartnerAddress {
+  id        String         @id @default(uuid())
+  profileId String
+  profile   PartnerProfile @relation(fields: [profileId], references: [id])
+
+  type    String
+  line1   String
+  line2   String?
+  pinCode Int
+
+  cityId String
+  city   City   @relation(fields: [cityId], references: [id])
+}
+
+model PartnerSkill {
+  id        String         @id @default(uuid())
+  profileId String
+  profile   PartnerProfile @relation(fields: [profileId], references: [id])
+
+  category ServiceCategory
+  detail   String?
+}
+
+model Address {
+  id      String  @id @default(uuid())
+  line1   String
+  line2   String?
+  pinCode Int
+
+  customers CustomerProfile[]
+}
+
+model City {
+  id       String    @id @default(uuid())
+  state    StateName
+  district String
+  name     String    @unique
+
+  imageId String? @unique
+  image   Image?  @relation(fields: [imageId], references: [id])
+
+  partnerAddresses PartnerAddress[]
+  bookings         Booking[]
+  offers           Offer[]
+}
+
+// =====================================
+// OFFERS, COUPONS, EVENT TYPES
+// =====================================
+
+model Offer {
+  id            String   @id @default(uuid())
+  title         String
+  description   String?
+  discountType  String
+  discountValue Int
+  startDate     DateTime
+  endDate       DateTime
+  isActive      Boolean  @default(true)
+
+  cityId          String?
+  minAmount       Int?
+  serviceCategory ServiceCategory?
+
+  city     City?     @relation(fields: [cityId], references: [id])
+  bookings Booking[]
+}
+
+model Coupon {
+  id              String   @id @default(uuid())
+  code            String   @unique
+  description     String?
+  discountType    String
+  discountValue   Int
+  maxDiscount     Int?
+  minAmount       Int?
+  expiryDate      DateTime
+  active          Boolean  @default(true)
+  maxUsagePerUser Int?
+
+  usages   CouponUsage[]
+  bookings Booking[]
+}
+
+model CouponUsage {
+  id        String   @id @default(uuid())
+  couponId  String
+  userId    String
+  bookingId String
+  usedAt    DateTime @default(now())
+
+  coupon  Coupon  @relation(fields: [couponId], references: [id])
+  user    User    @relation(fields: [userId], references: [id])
+  booking Booking @relation(fields: [bookingId], references: [id])
+}
+
+model EventType {
+  id          String  @id @default(uuid())
+  name        String  @unique
+  price       Int
+  description String?
+
+  imageId String? @unique
+  image   Image?  @relation(fields: [imageId], references: [id])
+
+  iconName  String?
+  bookings  Booking[]
+  cartItems UserCartItem[]
+}
+
+// =====================================
+// MENU, CATEGORIES, PRICE HISTORY
+// =====================================
+
+model Cuisine {
+  id   String @id @default(uuid())
+  name String @unique
+
+  imageId String? @unique
+  image   Image?  @relation(fields: [imageId], references: [id])
+
+  iconName  String?
+  menuItems MenuItem[]
+}
+
+model MenuCategory {
+  id   String @id @default(uuid())
+  name String @unique
+
+  imageId String? @unique
+  image   Image?  @relation(fields: [imageId], references: [id])
+
+  menuItems MenuItem[]
+}
+
+model MenuItem {
+  id          String  @id @default(uuid())
+  name        String
+  description String?
+  price       Int
+  weight      Int? //gram
+
+  isVeg Boolean @default(true) // ✅ NEW FIELD
+
+  imageId String? @unique
+  image   Image?  @relation(fields: [imageId], references: [id])
+
+  categoryId String
+  cuisineId  String
+
+  category MenuCategory @relation(fields: [categoryId], references: [id])
+  cuisine  Cuisine      @relation(fields: [cuisineId], references: [id])
+  authorId String
+  author   User         @relation(fields: [authorId], references: [id])
+
+  priceHistory           MenuItemPriceHistory[]
+  bookingItems           BookingItem[]
+  ratings                Rating[]                @relation("MenuItemRating")
+  cartItems              UserCartItem[]
+  ingredients MenuIngredient[]
+}
+
+model MenuItemPriceHistory {
+  id          String   @id @default(uuid())
+  menuItemId  String
+  price       Int
+  effectiveAt DateTime @default(now())
+
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id])
+}
+
+// =====================================
+// BOOKINGS & RELATED
+// =====================================  
+
+model Booking {
+  id           String  @id @default(uuid())
+  customerId   String
+  assignedById String?
+
+  offerId     String?
+  couponId    String?
+  eventTypeId String?
+  cityId      String?
+
+  // ----------------------------
+  // BOOKING FLOW
+  // ----------------------------
+  serviceCategory ServiceCategory
+
+  bookingDate DateTime
+  startTime   DateTime
+  endTime     DateTime
+  guestCount  Int
+
+  // ----------------------------
+  // LOCATION SNAPSHOT
+  // ----------------------------
+  addressLine1 String
+  addressLine2 String?
+  latitude     Float?
+  longitude    Float?
+
+  // ----------------------------
+  // PRICING & STATUS
+  // ----------------------------
+  totalAmount Int
+  status      BookingStatus @default(PAYMENT_PENDING)
+
+  bookingNotes        String?
+  specialInstructions String?
+
+  chooseStaff Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // ----------------------------
+  // RELATIONS
+  // ----------------------------
+  customer   CustomerProfile @relation("CustomerBookings", fields: [customerId], references: [id])
+  assignedBy User?           @relation("BookingAssignedBy", fields: [assignedById], references: [id])
+
+  offer  Offer?  @relation(fields: [offerId], references: [id])
+  coupon Coupon? @relation(fields: [couponId], references: [id])
+
+  eventType EventType? @relation(fields: [eventTypeId], references: [id])
+  city      City?      @relation(fields: [cityId], references: [id])
+
+  bookingOtp BookingOTP?
+
+  bookingPartners   BookingPartner[]
+  bookingItems      BookingItem[]
+  staffAssignments  StaffAssignment[]
+  payment           Payment?
+  ratings           Rating[]
+  statusHistory     BookingStatusHistory[]
+  couponUsages      CouponUsage[]
+  bookingIngredients BookingIngredient[]
+}
+
+model BookingStatusHistory {
+  id        String        @id @default(uuid())
+  bookingId String
+  status    BookingStatus
+  changedAt DateTime      @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id])
+}
+
+model BookingPartner {
+  id        String @id @default(uuid())
+  bookingId String
+  partnerId String
+
+  booking Booking        @relation(fields: [bookingId], references: [id])
+  partner PartnerProfile @relation(fields: [partnerId], references: [id])
+
+  assignedAt DateTime @default(now())
+
+  @@unique([bookingId, partnerId])
+}
+
+model BookingItem {
+  id         String @id @default(uuid())
+  bookingId  String
+  menuItemId String
+  quantity   Int
+
+  booking  Booking  @relation(fields: [bookingId], references: [id])
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id])
+}
+
+// =====================================
+// INGREDIENT & DELIVERY
+// =====================================
+
+enum IngredientUnit {
+  GM
+  ML
+}
+
+model Ingredient {
+  id          String   @id @default(uuid())
+  name        String   @unique
+
+  baseUnit    IngredientUnit   // gm, ml
+  baseWeight  Int      // 1000 (gm), 500 (gm), etc.
+  price       Int      // price for baseWeight
+
+  isActive    Boolean  @default(true)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  menuIngredients MenuIngredient[]
+  bookingIngredients BookingIngredient[]
+  @@index([name])
+}
+
+
+model MenuIngredient {
+  id           String @id @default(uuid())
+
+  menuItemId   String
+  ingredientId String
+
+  quantity     Int              // default required qty (e.g. 150)
+  unit         IngredientUnit   // GM / ML
+
+  menuItem   MenuItem   @relation(fields: [menuItemId], references: [id])
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id])
+
+  @@unique([menuItemId, ingredientId])
+}
+
+
+model BookingIngredient {
+  id           String @id @default(uuid())
+
+  bookingId    String
+  ingredientId String
+
+  name         String          // ingredient name snapshot
+  unit         IngredientUnit
+  quantity     Int             // guest ke hisaab se final qty
+  price        Int             // final calculated price
+
+  booking      Booking    @relation(fields: [bookingId], references: [id])
+  ingredient   Ingredient @relation(fields: [ingredientId], references: [id])
+
+  createdAt    DateTime @default(now())
+
+  @@index([bookingId])
+}
+
+// =====================================
+// STAFF
+// =====================================
+
+model Staff {
+  id        String         @id @default(uuid())
+  profileId String
+  profile   PartnerProfile @relation(fields: [profileId], references: [id])
+
+  rating  Float @default(0)
+  reviews Int   @default(0)
+
+  assignments StaffAssignment[]
+  ratings     Rating[]          @relation("StaffRating")
+}
+
+model StaffAssignment {
+  id        String @id @default(uuid())
+  bookingId String
+  staffId   String
+
+  booking Booking @relation(fields: [bookingId], references: [id])
+  staff   Staff   @relation(fields: [staffId], references: [id])
+}
+
+// =====================================
+// PAYMENTS & PARTNER REG
+// =====================================
+
+model Payment {
+  id String @id @default(uuid())
+
+  bookingId String?  @unique
+  booking   Booking? @relation(fields: [bookingId], references: [id])
+
+  partnerRegId String?              @unique
+  partnerReg   PartnerRegistration? @relation(fields: [partnerRegId], references: [id])
+
+  razorpayOrderId   String        @unique
+  razorpayPaymentId String?
+  amount            Int
+  status            PaymentStatus @default(PENDING)
+  createdAt         DateTime      @default(now())
+}
+
+model PartnerRegistration {
+  id        String         @id @default(uuid())
+  profileId String         @unique
+  profile   PartnerProfile @relation(fields: [profileId], references: [id])
+
+  paymentId String?  @unique
+  payment   Payment?
+
+  isPartnerApproved Boolean  @default(false)
+  createdAt         DateTime @default(now())
+}
+
+// =====================================
+// OTP SYSTEM
+// =====================================
+
+model BookingOTP {
+  id        String @id @default(uuid())
+  bookingId String @unique
+
+  // Arrival verification
+  arrivalOTP  String
+  arrivalUsed Boolean @default(false)
+
+  // Completion verification
+  completionOTP  String?
+  completionUsed Boolean @default(false)
+
+  expiresAt DateTime
+
+  booking Booking @relation(fields: [bookingId], references: [id])
+}
+
+model OTP {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  phone     String?
+  otp       String
+  createdAt DateTime @default(now())
+
+  @@index([email])
+  @@index([phone])
+}
+
+// =====================================
+// RATING & REVIEW
+// =====================================
+
+model Rating {
+  id         String   @id @default(uuid())
+  customerId String?
+  partnerId  String?
+  staffId    String?
+  menuItemId String?
+  bookingId  String
+  rating     Int
+  createdAt  DateTime @default(now())
+
+  customer CustomerProfile? @relation("CustomerRating", fields: [customerId], references: [id])
+  partner  PartnerProfile?  @relation("PartnerRating", fields: [partnerId], references: [id])
+  staff    Staff?           @relation("StaffRating", fields: [staffId], references: [id])
+  menuItem MenuItem?        @relation("MenuItemRating", fields: [menuItemId], references: [id])
+  booking  Booking          @relation(fields: [bookingId], references: [id])
+
+  review Review?
+}
+
+model Review {
+  id         String   @id @default(uuid())
+  ratingId   String   @unique
+  reviewText String?
+  createdAt  DateTime @default(now())
+
+  rating Rating @relation(fields: [ratingId], references: [id])
+}
+
+// =====================================
+// NOTIFICATIONS & AUDIT
+// =====================================
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String
+  message   String
+  seen      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  action    String
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+}
+
+model HeroSlide {
+  id       String  @id @default(uuid())
+  title    String
+  subtitle String?
+  imageId  String
+  image    Image   @relation(fields: [imageId], references: [id])
+
+  order    Int
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([order])
+}
+
+enum CartItemType {
+  PARTNER
+  MENU_ITEM
+  EVENT_TYPE
+}
+
+model UserCartItem {
+  id     String       @id @default(uuid())
+  userId String
+  type   CartItemType
+
+  partnerId   String?
+  menuItemId  String?
+  eventTypeId String?
+
+  quantity Int @default(1)
+
+  user User @relation(fields: [userId], references: [id])
+
+  partner   PartnerProfile? @relation(fields: [partnerId], references: [id])
+  menuItem  MenuItem?       @relation(fields: [menuItemId], references: [id])
+  eventType EventType?      @relation(fields: [eventTypeId], references: [id])
+
+  @@unique([userId, partnerId])
+  @@unique([userId, menuItemId])
+  @@unique([userId, eventTypeId])
+  @@index([userId, type])
+}
+
+
+
+
+
+
+
+// ----------------------------------
+///////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+// model IngredientRequirement {
+//   id             String @id @default(uuid())
+//   menuItemId     String
+//   ingredientName String
+//   quantity       Int
+//   unit           String
+
+//   menuItem MenuItem @relation(fields: [menuItemId], references: [id])
+// }
+
+// model IngredientRequest {
+//   id          String                  @id @default(uuid())
+//   bookingId   String                  @unique
+//   partnerId   String
+//   totalAmount Int
+//   status      IngredientRequestStatus @default(PENDING)
+//   createdAt   DateTime                @default(now())
+
+//   booking Booking        @relation(fields: [bookingId], references: [id])
+//   partner PartnerProfile @relation(fields: [partnerId], references: [id])
+
+//   items    IngredientRequestItem[]
+//   delivery DeliveryAssignment?
+// }
+
+// model IngredientRequestItem {
+//   id                  String @id @default(uuid())
+//   ingredientRequestId String
+//   name                String
+//   quantity            Int
+//   unit                String
+//   price               Int
+
+//   request IngredientRequest @relation(fields: [ingredientRequestId], references: [id])
+// }
+
+// model DeliveryAssignment {
+//   id                  String         @id @default(uuid())
+//   ingredientRequestId String         @unique
+//   status              DeliveryStatus @default(ASSIGNED)
+//   assignedAt          DateTime       @default(now())
+
+//   ingredientRequest IngredientRequest @relation(fields: [ingredientRequestId], references: [id])
+// }

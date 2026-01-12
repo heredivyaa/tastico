@@ -195,7 +195,6 @@ model PartnerProfile {
 
   partnerRegistration PartnerRegistration?
 
-  ingredientRequests IngredientRequest[]
   staff              Staff[]
   assignedPartners   BookingPartner[]
   ratings            Rating[]            @relation("PartnerRating")
@@ -414,9 +413,9 @@ model MenuItem {
 
   priceHistory           MenuItemPriceHistory[]
   bookingItems           BookingItem[]
-  ingredientRequirements IngredientRequirement[]
   ratings                Rating[]                @relation("MenuItemRating")
   cartItems              UserCartItem[]
+  ingredients MenuIngredient[]
 }
 
 model MenuItemPriceHistory {
@@ -490,12 +489,12 @@ model Booking {
 
   bookingPartners   BookingPartner[]
   bookingItems      BookingItem[]
-  ingredientRequest IngredientRequest?
   staffAssignments  StaffAssignment[]
   payment           Payment?
   ratings           Rating[]
   statusHistory     BookingStatusHistory[]
   couponUsages      CouponUsage[]
+  bookingIngredients BookingIngredient[]
 }
 
 model BookingStatusHistory {
@@ -534,49 +533,62 @@ model BookingItem {
 // INGREDIENT & DELIVERY
 // =====================================
 
-model IngredientRequirement {
-  id             String @id @default(uuid())
-  menuItemId     String
-  ingredientName String
-  quantity       Int
-  unit           String
-
-  menuItem MenuItem @relation(fields: [menuItemId], references: [id])
+enum IngredientUnit {
+  GM
+  ML
 }
 
-model IngredientRequest {
-  id          String                  @id @default(uuid())
-  bookingId   String                  @unique
-  partnerId   String
-  totalAmount Int
-  status      IngredientRequestStatus @default(PENDING)
-  createdAt   DateTime                @default(now())
+model Ingredient {
+  id          String   @id @default(uuid())
+  name        String   @unique
 
-  booking Booking        @relation(fields: [bookingId], references: [id])
-  partner PartnerProfile @relation(fields: [partnerId], references: [id])
+  baseUnit    IngredientUnit   // gm, ml
+  baseWeight  Int      // 1000 (gm), 500 (gm), etc.
+  price       Int      // price for baseWeight
 
-  items    IngredientRequestItem[]
-  delivery DeliveryAssignment?
+  isActive    Boolean  @default(true)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  menuIngredients MenuIngredient[]
+  bookingIngredients BookingIngredient[]
+  @@index([name])
 }
 
-model IngredientRequestItem {
-  id                  String @id @default(uuid())
-  ingredientRequestId String
-  name                String
-  quantity            Int
-  unit                String
-  price               Int
 
-  request IngredientRequest @relation(fields: [ingredientRequestId], references: [id])
+model MenuIngredient {
+  id           String @id @default(uuid())
+
+  menuItemId   String
+  ingredientId String
+
+  quantity     Int              // default required qty (e.g. 150)
+  unit         IngredientUnit   // GM / ML
+
+  menuItem   MenuItem   @relation(fields: [menuItemId], references: [id])
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id])
+
+  @@unique([menuItemId, ingredientId])
 }
 
-model DeliveryAssignment {
-  id                  String         @id @default(uuid())
-  ingredientRequestId String         @unique
-  status              DeliveryStatus @default(ASSIGNED)
-  assignedAt          DateTime       @default(now())
 
-  ingredientRequest IngredientRequest @relation(fields: [ingredientRequestId], references: [id])
+model BookingIngredient {
+  id           String @id @default(uuid())
+
+  bookingId    String
+  ingredientId String
+
+  name         String          // ingredient name snapshot
+  unit         IngredientUnit
+  quantity     Int             // guest ke hisaab se final qty
+  price        Int             // final calculated price
+
+  booking      Booking    @relation(fields: [bookingId], references: [id])
+  ingredient   Ingredient @relation(fields: [ingredientId], references: [id])
+
+  createdAt    DateTime @default(now())
+
+  @@index([bookingId])
 }
 
 // =====================================
@@ -769,3 +781,59 @@ model UserCartItem {
   @@unique([userId, eventTypeId])
   @@index([userId, type])
 }
+
+
+
+
+
+
+
+// ----------------------------------
+///////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+// model IngredientRequirement {
+//   id             String @id @default(uuid())
+//   menuItemId     String
+//   ingredientName String
+//   quantity       Int
+//   unit           String
+
+//   menuItem MenuItem @relation(fields: [menuItemId], references: [id])
+// }
+
+// model IngredientRequest {
+//   id          String                  @id @default(uuid())
+//   bookingId   String                  @unique
+//   partnerId   String
+//   totalAmount Int
+//   status      IngredientRequestStatus @default(PENDING)
+//   createdAt   DateTime                @default(now())
+
+//   booking Booking        @relation(fields: [bookingId], references: [id])
+//   partner PartnerProfile @relation(fields: [partnerId], references: [id])
+
+//   items    IngredientRequestItem[]
+//   delivery DeliveryAssignment?
+// }
+
+// model IngredientRequestItem {
+//   id                  String @id @default(uuid())
+//   ingredientRequestId String
+//   name                String
+//   quantity            Int
+//   unit                String
+//   price               Int
+
+//   request IngredientRequest @relation(fields: [ingredientRequestId], references: [id])
+// }
+
+// model DeliveryAssignment {
+//   id                  String         @id @default(uuid())
+//   ingredientRequestId String         @unique
+//   status              DeliveryStatus @default(ASSIGNED)
+//   assignedAt          DateTime       @default(now())
+
+//   ingredientRequest IngredientRequest @relation(fields: [ingredientRequestId], references: [id])
+// }
