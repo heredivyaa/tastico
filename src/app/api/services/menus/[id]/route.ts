@@ -1,22 +1,23 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
+import { sendResponse } from "@/app/utils/sendResponse";
 
 export async function GET(
   _req: Request,
   context: any
 ) {
   try {
-    const { id } =await context.params;
+    const { id } = context.params;
 
-    // ---------------- FETCH MENU ITEM ----------------
+    // ---------------- FETCH MENU ITEM WITH INGREDIENTS ----------------
     const menu = await prisma.menuItem.findUnique({
       where: { id },
       select: {
         id: true,
         name: true,
         weight: true,
-        isVeg:true,
+        isVeg: true,
         description: true,
         price: true,
         image: {
@@ -36,30 +37,47 @@ export async function GET(
         },
         categoryId: true,
         cuisineId: true,
+
+        // ✅ INGREDIENTS
+        ingredients: {
+          select: {
+            id: true,
+            quantity: true,
+            unit: true,
+            ingredient: {
+              select: {
+                id: true,
+                name: true,
+                baseUnit: true,
+                baseWeight: true,
+                price: true,
+                isActive: true,
+              },
+            },
+          },
+        },
       },
     });
 
     // ---------------- NOT FOUND ----------------
     if (!menu) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Menu item not found",
-        },
-        { status: 404 }
-      );
+      return sendResponse({
+        success: false,
+        status: 404,
+        message: "Menu item not found",
+        data: {},
+      });
     }
 
     // ---------------- SUCCESS ----------------
-    return NextResponse.json(
-      {
-        success: true,
-        data: {
-          item: menu,
-        },
+    return sendResponse({
+      success: true,
+      status: 200,
+      message: "Menu item fetched successfully",
+      data: {
+        item: menu,
       },
-      { status: 200 }
-    );
+    });
   } catch (error) {
     return handlePrismaError(error, "Get Menu Item By ID");
   }
