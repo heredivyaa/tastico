@@ -8,7 +8,7 @@ export async function GET(
   context: any
 ) {
   try {
-    const { id } = context.params;
+    const { id } =await context.params;
 
     // ---------------- FETCH MENU ITEM WITH INGREDIENTS ----------------
     const menu = await prisma.menuItem.findUnique({
