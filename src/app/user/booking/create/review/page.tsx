@@ -12,6 +12,7 @@ import MenuSummary from "./components/MenuSummary";
 import ConfirmButton from "./components/ConfirmButton";
 import BillBreakdown from "./components/BillBreakdown";
 import useEvent from "@/hooks/services/event/useEvent";
+import { calculateServicePrice } from "@/app/utils/servicePriceCalculator";
 
 export default function ReviewPage() {
   const booking = useSelector((state: RootState) => state.booking);
@@ -23,25 +24,65 @@ export default function ReviewPage() {
   const guestCount = booking.guestCount ?? 1;
   const platformFee = 49;
 
+  // -----------------------------
+  // SERVICE TYPE CHECK
+  // -----------------------------
   const isChefOrCook =
     booking.serviceCategory.includes("CHEF") ||
     booking.serviceCategory.includes("COOK");
 
+  // -----------------------------
+  // EVENT PRICE
+  // -----------------------------
   const { data: event } = useEvent(booking.eventTypeId ?? undefined);
   const eventPrice = event?.price ?? 0;
 
-  // ✅ RECEIVE PRICE FROM CHILD
+  // -----------------------------
+  // SERVICE BREAKDOWN (IMPORTANT)
+  // -----------------------------
+  const serviceBreakdown = useMemo<Record<string, number>>(() => {
+  const breakdown: Record<string, number> = {};
+
+  booking.serviceCategory.forEach((category) => {
+    breakdown[category] = calculateServicePrice(
+      category,
+      guestCount
+    );
+  });
+
+  return breakdown;
+}, [booking.serviceCategory, guestCount]);
+
+
+  // -----------------------------
+  // TOTAL SERVICE PRICE
+  // -----------------------------
+  const servicePrice = useMemo(() => {
+    return Object.values(serviceBreakdown).reduce(
+      (sum, price) => sum + price,
+      0
+    );
+  }, [serviceBreakdown]);
+
+  // -----------------------------
+  // GUEST CHARGES (RULE AS-IS)
+  // -----------------------------
+  const guestCharges =
+    guestCount === 1 ? 100 : guestCount * 60;
+
+  // -----------------------------
+  // MENU PRICE HANDLING
+  // -----------------------------
   const handleMenuPriceLoad = useCallback(
     (id: string, price: number) => {
       setMenuPrices((prev) => {
-        if (prev[id] === price) return prev; // avoid re-render loop
+        if (prev[id] === price) return prev;
         return { ...prev, [id]: price };
       });
     },
     []
   );
 
-  // ✅ CALCULATE MENU TOTAL
   const menuTotal = useMemo(() => {
     return Object.values(menuPrices).reduce(
       (sum, price) => sum + price,
@@ -49,12 +90,19 @@ export default function ReviewPage() {
     );
   }, [menuPrices]);
 
-  const perPersonTotal = guestCount ===1?100:guestCount* 59;
-
+  // -----------------------------
+  // FINAL TOTAL
+  // -----------------------------
   const totalAmount =
-    perPersonTotal + menuTotal + platformFee + eventPrice;
+    servicePrice +
+    guestCharges +
+    menuTotal +
+    platformFee +
+    eventPrice;
 
-  // Guards
+  // -----------------------------
+  // GUARDS
+  // -----------------------------
   useEffect(() => {
     if (
       !booking.cityId ||
@@ -71,6 +119,9 @@ export default function ReviewPage() {
     }
   }, [booking, isChefOrCook, router]);
 
+  // -----------------------------
+  // SUBMIT
+  // -----------------------------
   const submit = () => {
     mutate(
       { ...booking, totalAmount },
@@ -92,15 +143,17 @@ export default function ReviewPage() {
       <ServiceSummary booking={booking} />
       <EventSummary event={event} />
 
-      <MenuSummary
-        menuItems={booking.menuItems}
-        menuTotal={menuTotal}
-        onPriceLoad={handleMenuPriceLoad}
-      />
+      {isChefOrCook && (
+        <MenuSummary
+          menuItems={booking.menuItems}
+          menuTotal={menuTotal}
+          onPriceLoad={handleMenuPriceLoad}
+        />
+      )}
 
       <BillBreakdown
-        guestCount={guestCount}
-        perPersonTotal={perPersonTotal}
+        serviceBreakdown={serviceBreakdown}
+        guestCharges={guestCharges}
         menuTotal={menuTotal}
         platformFee={platformFee}
         eventPrice={eventPrice}
@@ -109,7 +162,7 @@ export default function ReviewPage() {
 
       <ConfirmButton
         isPending={isPending}
-        disabled={booking.menuItems.length === 0}
+        disabled={isChefOrCook && booking.menuItems.length === 0}
         onClick={submit}
       />
     </div>

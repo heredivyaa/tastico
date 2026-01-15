@@ -95,6 +95,8 @@ export async function POST(req: Request) {
       }),
     ]);
 
+    //here i have to send mail and notification to admin
+
     return NextResponse.json({
       success: true,
       message: "Booking payment verified successfully",
