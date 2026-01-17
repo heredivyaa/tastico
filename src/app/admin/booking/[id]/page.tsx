@@ -8,25 +8,80 @@ import BookingOverview from "./components/BookingOverview";
 import AssignedPartners from "./components/AssignedPartners";
 import BookingMenuItems from "./components/BookingMenuItems";
 import CustomerDetails from "./components/CustomerDetails";
-import PaymentDetails from "./components/PaymentDetails";
 import StatusHistory from "./components/StatusHistory";
+
+import BillBreakdown from "@/components/booking/BillBreakdown";
+import PaymentDetails from "@/components/booking/PaymentDetails";
 
 export default function AdminBookingDetailsPage() {
   const { id } = useParams<{ id: string }>();
-  const { data: booking, isLoading } = useAdminBookingDetails(id);
+  const { data: booking, isLoading, isError } =
+    useAdminBookingDetails(id);
 
-  if (isLoading)
-    return <div className="pt-20 flex justify-center"><Spinner size={50} /></div>;
+  /* ---------------- LOADING ---------------- */
+  if (isLoading) {
+    return (
+      <div className="pt-20 flex justify-center">
+        <Spinner size={50} />
+      </div>
+    );
+  }
 
-  if (!booking) return <p>Booking not found</p>;
+  /* ---------------- ERROR ---------------- */
+  if (isError || !booking) {
+    return (
+      <p className="text-center text-red-600">
+        Booking not found
+      </p>
+    );
+  }
 
   return (
     <div className="space-y-6">
+
+      {/* OVERVIEW */}
       <BookingOverview booking={booking} />
+
+      {/* BILL BREAKDOWN */}
+      {booking.billBreakdown && (
+        <BillBreakdown bill={booking.billBreakdown} />
+      )}
+
+      {/* PAYMENT DETAILS */}
+      {booking.payment?.length > 0 && (
+        <PaymentDetails payments={booking.payment} />
+      )}
+
+      {/* ASSIGNED PARTNERS */}
       <AssignedPartners booking={booking} />
+
+      {/* MENU ITEMS */}
       <BookingMenuItems items={booking.bookingItems} />
+
+      {/* CUSTOMER */}
       <CustomerDetails customer={booking.customer} />
-      <PaymentDetails payment={booking.payment} />
+
+      {/* ADDRESS */}
+      <div className="bg-white rounded-xl shadow p-5 space-y-2">
+        <h2 className="text-xl font-semibold">Service Address</h2>
+
+        <p className="text-sm text-gray-700">
+          {booking.addressLine1}
+          {booking.addressLine2 && `, ${booking.addressLine2}`}
+        </p>
+
+        {booking.latitude && booking.longitude && (
+          <a
+            href={`https://www.google.com/maps?q=${booking.latitude},${booking.longitude}`}
+            target="_blank"
+            className="text-sm text-blue-600 underline"
+          >
+            View on Google Maps
+          </a>
+        )}
+      </div>
+
+      {/* STATUS HISTORY */}
       <StatusHistory history={booking.statusHistory} />
     </div>
   );

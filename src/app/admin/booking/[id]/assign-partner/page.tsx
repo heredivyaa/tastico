@@ -12,6 +12,7 @@ import {
 } from "@/hooks/admin/booking";
 import { usePartners } from "@/hooks/services/partner/usePartners";
 import Link from "next/link";
+import CustomerDetails from "../components/CustomerDetails";
 
 // ================= TYPES =================
 type Partner = {
@@ -116,12 +117,35 @@ export default function AssignPartnerPage() {
       </div>
 
       {/* ================= BOOKING SUMMARY ================= */}
-      <div className="bg-white p-6 rounded shadow text-sm">
+      <div className="bg-white p-6 rounded shadow text-sm space-y-1">
         <div className="grid grid-cols-2 gap-4">
           <p><b>Service:</b> {booking.serviceCategory}</p>
           <p><b>Guests:</b> {booking.guestCount}</p>
           <p><b>Date:</b> {new Date(booking.bookingDate).toDateString()}</p>
           <p><b>Amount:</b> ₹{booking.totalAmount}</p>
+        </div>
+
+        {/* CUSTOMER */}
+        <CustomerDetails customer={booking.customer} />
+
+        {/* ADDRESS */}
+        <div className="bg-white rounded-xl shadow p-5 space-y-2">
+          <h2 className="text-xl font-semibold">Service Address</h2>
+
+          <p className="text-sm text-gray-700">
+            {booking.addressLine1}
+            {booking.addressLine2 && `, ${booking.addressLine2}`}
+          </p>
+
+          {booking.latitude && booking.longitude && (
+            <a
+              href={`https://www.google.com/maps?q=${booking.latitude},${booking.longitude}`}
+              target="_blank"
+              className="text-sm text-blue-600 underline"
+            >
+              View on Google Maps
+            </a>
+          )}
         </div>
       </div>
 
