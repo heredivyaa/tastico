@@ -1,7 +1,8 @@
 "use client";
 
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "@/store";
+import { setBookingField } from "@/store/booking/booking.slice";
 import { useCreateBooking } from "@/hooks/user/booking/useCreateBooking";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useCallback } from "react";
@@ -13,9 +14,12 @@ import ConfirmButton from "./components/ConfirmButton";
 import BillBreakdown from "./components/BillBreakdown";
 import useEvent from "@/hooks/services/event/useEvent";
 import { calculateServicePrice } from "@/app/utils/servicePriceCalculator";
+import { BillBreakdown as BillBreakdownType } from "@/types/billBreakdown";
+
 
 export default function ReviewPage() {
   const booking = useSelector((state: RootState) => state.booking);
+  const dispatch = useDispatch();
   const router = useRouter();
   const { mutate, isPending } = useCreateBooking();
 
@@ -38,21 +42,20 @@ export default function ReviewPage() {
   const eventPrice = event?.price ?? 0;
 
   // -----------------------------
-  // SERVICE BREAKDOWN (IMPORTANT)
+  // SERVICE BREAKDOWN
   // -----------------------------
   const serviceBreakdown = useMemo<Record<string, number>>(() => {
-  const breakdown: Record<string, number> = {};
+    const breakdown: Record<string, number> = {};
 
-  booking.serviceCategory.forEach((category) => {
-    breakdown[category] = calculateServicePrice(
-      category,
-      guestCount
-    );
-  });
+    booking.serviceCategory.forEach((category) => {
+      breakdown[category] = calculateServicePrice(
+        category,
+        guestCount
+      );
+    });
 
-  return breakdown;
-}, [booking.serviceCategory, guestCount]);
-
+    return breakdown;
+  }, [booking.serviceCategory, guestCount]);
 
   // -----------------------------
   // TOTAL SERVICE PRICE
@@ -65,7 +68,7 @@ export default function ReviewPage() {
   }, [serviceBreakdown]);
 
   // -----------------------------
-  // GUEST CHARGES (RULE AS-IS)
+  // GUEST CHARGES
   // -----------------------------
   const guestCharges =
     guestCount === 1 ? 100 : guestCount * 60;
@@ -101,6 +104,40 @@ export default function ReviewPage() {
     eventPrice;
 
   // -----------------------------
+  // BILL BREAKDOWN (IMPORTANT)
+  // -----------------------------
+  const billBreakdown: BillBreakdownType = useMemo(() => {
+    return {
+      services: serviceBreakdown,
+
+      guestCharges: {
+        guestCount,
+        rate: guestCount === 1 ? 100 : 60,
+        amount: guestCharges,
+      },
+
+      menuTotal,
+
+      ingredientTotal: 0,        // ⬅️ addon later
+      ingredientsOrdered: false, // ⬅️ addon later
+      ingredientsPaid: false, // ⬅️ addon later
+
+      eventCharges: eventPrice,
+      platformFee,
+
+      totalAmount,
+    };
+  }, [
+    serviceBreakdown,
+    guestCount,
+    guestCharges,
+    menuTotal,
+    eventPrice,
+    platformFee,
+    totalAmount,
+  ]);
+
+  // -----------------------------
   // GUARDS
   // -----------------------------
   useEffect(() => {
@@ -123,8 +160,20 @@ export default function ReviewPage() {
   // SUBMIT
   // -----------------------------
   const submit = () => {
+    // Optional but recommended
+    dispatch(
+      setBookingField({
+        key: "billBreakdown",
+        value: billBreakdown,
+      })
+    );
+
     mutate(
-      { ...booking, totalAmount },
+      {
+        ...booking,
+        totalAmount,
+        billBreakdown,
+      },
       {
         onSuccess: (data) =>
           router.push(

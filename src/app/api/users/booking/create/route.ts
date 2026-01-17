@@ -3,6 +3,7 @@ import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { BookingStatus } from "@/generated/prisma/enums";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
+import { sendResponse } from "@/app/utils/sendResponse";
 
 export async function POST(req: Request) {
   try {
@@ -11,14 +12,12 @@ export async function POST(req: Request) {
     // ----------------------------
     const user = await getUserFromToken();
     if (!user) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Unauthorized access",
-          error: { code: "UNAUTHORIZED" },
-        },
-        { status: 401 }
-      );
+      return sendResponse({
+        success: false,
+        message: "Unauthorized access",
+        meta: { code: "UNAUTHORIZED" },
+        status: 401,
+      });
     }
 
     // ----------------------------
@@ -29,14 +28,12 @@ export async function POST(req: Request) {
     });
 
     if (!customer) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Customer profile not found",
-          error: { code: "CUSTOMER_NOT_FOUND" },
-        },
-        { status: 404 }
-      );
+      return sendResponse({
+        success: false,
+        message: "Customer profile not found",
+        meta: { code: "CUSTOMER_NOT_FOUND" },
+        status: 404,
+      });
     }
 
     // ----------------------------
@@ -45,17 +42,15 @@ export async function POST(req: Request) {
     const body = await req.json();
 
     // ----------------------------
-    // VALIDATE SERVICE CATEGORY
+    // SERVICE CATEGORY
     // ----------------------------
-    if (!Array.isArray(body.serviceCategory) || !body.serviceCategory.length) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "serviceCategory is required",
-          error: { code: "INVALID_SERVICE_CATEGORY" },
-        },
-        { status: 400 }
-      );
+    if (!Array.isArray(body.serviceCategory) || body.serviceCategory.length === 0) {
+      return sendResponse({
+        success: false,
+        message: "serviceCategory is required",
+        meta: { code: "INVALID_SERVICE_CATEGORY" },
+        status: 400,
+      });
     }
 
     const serviceCategory = body.serviceCategory[0];
@@ -72,39 +67,57 @@ export async function POST(req: Request) {
       isNaN(startTime.getTime()) ||
       isNaN(endTime.getTime())
     ) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Invalid bookingDate, startTime or endTime",
-          error: { code: "INVALID_DATE_TIME" },
-        },
-        { status: 400 }
-      );
+      return sendResponse({
+        success: false,
+        message: "Invalid bookingDate, startTime or endTime",
+        meta: { code: "INVALID_DATE_TIME" },
+        status: 400,
+      });
     }
 
     if (endTime <= startTime) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "endTime must be after startTime",
-          error: { code: "INVALID_TIME_RANGE" },
-        },
-        { status: 400 }
-      );
+      return sendResponse({
+        success: false,
+        message: "endTime must be after startTime",
+        meta: { code: "INVALID_TIME_RANGE" },
+        status: 400,
+      });
+    }
+
+    // ----------------------------
+    // GUEST COUNT
+    // ----------------------------
+    if (typeof body.guestCount !== "number" || body.guestCount < 1) {
+      return sendResponse({
+        success: false,
+        message: "Valid guestCount is required",
+        meta: { code: "INVALID_GUEST_COUNT" },
+        status: 400,
+      });
     }
 
     // ----------------------------
     // TOTAL AMOUNT
     // ----------------------------
     if (typeof body.totalAmount !== "number" || body.totalAmount <= 0) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Valid totalAmount is required",
-          error: { code: "INVALID_AMOUNT" },
-        },
-        { status: 400 }
-      );
+      return sendResponse({
+        success: false,
+        message: "Valid totalAmount is required",
+        meta: { code: "INVALID_AMOUNT" },
+        status: 400,
+      });
+    }
+
+    // ----------------------------
+    // BILL BREAKDOWN
+    // ----------------------------
+    if (!body.billBreakdown || typeof body.billBreakdown !== "object") {
+      return sendResponse({
+        success: false,
+        message: "billBreakdown is required",
+        meta: { code: "INVALID_BILL_BREAKDOWN" },
+        status: 400,
+      });
     }
 
     // ----------------------------
@@ -114,6 +127,7 @@ export async function POST(req: Request) {
       data: {
         customerId: customer.id,
         serviceCategory,
+
         bookingDate,
         startTime,
         endTime,
@@ -128,17 +142,21 @@ export async function POST(req: Request) {
         eventTypeId: body.eventTypeId ?? null,
 
         totalAmount: body.totalAmount,
+        billBreakdown: body.billBreakdown,
+
         bookingNotes: body.bookingNotes ?? null,
         specialInstructions: body.specialInstructions ?? null,
 
         status: BookingStatus.PAYMENT_PENDING,
 
-        bookingItems: {
-          create: body.menuItems.map((item: any) => ({
-            menuItemId: item.menuItemId,
-            quantity: item.quantity ?? 1,
-          })),
-        },
+        bookingItems: body.menuItems?.length
+          ? {
+              create: body.menuItems.map((item: any) => ({
+                menuItemId: item.menuItemId,
+                quantity: item.quantity ?? 1,
+              })),
+            }
+          : undefined,
 
         statusHistory: {
           create: {
@@ -149,20 +167,19 @@ export async function POST(req: Request) {
     });
 
     // ----------------------------
-    // SUCCESS RESPONSE
+    // SUCCESS
     // ----------------------------
-    return NextResponse.json(
-      {
-        success: true,
-        message: "Booking created successfully",
-        data: {
-          bookingId: booking.id,
-          status: booking.status,
-        },
+    
+    return sendResponse({
+      success: true,
+      message: "Booking created successfully",
+      data: {
+        bookingId: booking.id,
+        status: booking.status,
       },
-      { status: 201 }
-    );
+      status: 201,
+    });
   } catch (error) {
-    return handlePrismaError(error, "Booking create error:");
+    return handlePrismaError(error, "Booking create error");
   }
 }

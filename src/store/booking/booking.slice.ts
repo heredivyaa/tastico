@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { BillBreakdown } from "@/types/billBreakdown";
 
 /* ---------------------------------------
    TYPES
@@ -36,6 +37,8 @@ export interface BookingState {
 
   bookingNotes: string;
   specialInstructions: string;
+
+  billBreakdown: BillBreakdown | null;
 }
 
 /* ---------------------------------------
@@ -63,6 +66,8 @@ const initialState: BookingState = {
 
   bookingNotes: "",
   specialInstructions: "",
+
+  billBreakdown: null,
 };
 
 /* ---------------------------------------
@@ -91,8 +96,8 @@ const bookingSlice = createSlice({
 
       state.serviceCategory = exists
         ? state.serviceCategory.filter(
-          (s) => s !== action.payload
-        )
+            (s) => s !== action.payload
+          )
         : [...state.serviceCategory, action.payload];
     },
 
@@ -109,7 +114,6 @@ const bookingSlice = createSlice({
         state.menuItems.push(action.payload);
       }
     },
-
 
     removeMenuItem(
       state: BookingState,

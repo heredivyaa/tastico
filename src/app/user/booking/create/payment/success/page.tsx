@@ -3,6 +3,7 @@
 import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
+import IngredientOrder from "@/components/booking/IngredientOrder";
 
 export default function PaymentSuccessPage() {
   const params = useSearchParams();
@@ -12,7 +13,7 @@ export default function PaymentSuccessPage() {
   const [loading, setLoading] = useState(true);
   const [booking, setBooking] = useState<any>(null);
   const [payment, setPayment] = useState<any>(null);
-  const [items, setItems] = useState<any[]>([]);
+  const [menuItems, setMenuItems] = useState<any[]>([]);
 
   useEffect(() => {
     if (!bookingId) return;
@@ -23,10 +24,11 @@ export default function PaymentSuccessPage() {
           params: { bookingId },
         });
 
-        // ✅ CORRECT DATA MAPPING
-        setBooking(res.data.booking);
-        setPayment(res.data.payment);
-        setItems(res.data.items);
+        const data = res.data;
+
+        setBooking(data.booking);
+        setPayment(data.payment);
+        setMenuItems(data.menuItems);
       } catch (err) {
         console.error(err);
       } finally {
@@ -37,6 +39,7 @@ export default function PaymentSuccessPage() {
     loadBooking();
   }, [bookingId]);
 
+  /* ---------------- LOADING ---------------- */
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -45,6 +48,7 @@ export default function PaymentSuccessPage() {
     );
   }
 
+  /* ---------------- ERROR ---------------- */
   if (!booking) {
     return (
       <div className="min-h-screen flex items-center justify-center text-red-500">
@@ -53,50 +57,134 @@ export default function PaymentSuccessPage() {
     );
   }
 
+  const bill = booking.billBreakdown;
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="bg-white rounded-xl shadow-lg p-8 max-w-md w-full space-y-6 text-center">
-        <h1 className="text-3xl font-bold text-green-600">
+      <div className="bg-white rounded-xl shadow-lg p-8 max-w-md w-full space-y-6">
+        <h1 className="text-3xl font-bold text-green-600 text-center">
           Payment Successful 🎉
         </h1>
 
-        <p className="text-gray-600">
+        <p className="text-gray-600 text-center">
           Your booking has been confirmed.
         </p>
 
         {/* BOOKING INFO */}
-        <div className="bg-gray-50 p-4 rounded text-left space-y-1">
+        <div className="bg-gray-50 p-4 rounded text-sm space-y-1">
           <p>
-            <strong>Booking ID:</strong> {booking.id}
+            <strong>Booking ID:</strong>{" "}
+            {booking.id.slice(0, 8).toUpperCase()}
           </p>
           <p>
             <strong>Status:</strong> {booking.status}
           </p>
           <p>
-            <strong>Amount Paid:</strong> ₹{booking.totalAmount}
+            <strong>Guests:</strong> {booking.guestCount}
           </p>
         </div>
 
-        {/* ITEMS */}
-        <div className="bg-gray-50 p-4 rounded text-left space-y-2">
-          <p className="font-semibold">Items</p>
-          {items.map((item) => (
-            <div
-              key={item.menuItemId}
-              className="flex justify-between text-sm"
-            >
+        {/* BILL BREAKDOWN */}
+        {bill && (
+          <div className="bg-gray-50 p-4 rounded text-sm space-y-2">
+            <p className="font-semibold">Bill Breakdown</p>
+
+            {/* Services */}
+            {bill.services &&
+              Object.entries(bill.services).map(
+                ([service, price]: any) =>
+                (price > 0 && (
+                  <div key={service} className="flex justify-between">
+                    <span>{service}</span>
+                    <span>₹{price}</span>
+                  </div>
+                )
+                )
+              )
+            }
+
+            {/* Guest Charges */}
+            <div className="flex justify-between">
               <span>
-                {item.name} × {item.quantity}
+                Guests ({bill.guestCharges.guestCount} × ₹
+                {bill.guestCharges.rate})
               </span>
-              <span>₹{item.total}</span>
+              <span>₹{bill.guestCharges.amount}</span>
             </div>
-          ))}
-        </div>
+
+            {/* Menu */}
+            {bill.menuTotal > 0 && (
+              <div className="flex justify-between">
+                <span>Menu Total</span>
+                <span>₹{bill.menuTotal}</span>
+              </div>
+            )}
+
+            {/* Event */}
+            {bill.eventCharges > 0 && (
+              <div className="flex justify-between">
+                <span>Event Charges</span>
+                <span>₹{bill.eventCharges}</span>
+              </div>
+            )}
+
+            {/* Ingredients */}
+            {bill.ingredientsOrdered && (
+              <div className="flex justify-between">
+                <span>Ingredients</span>
+                <span>₹{bill.ingredientTotal}</span>
+              </div>
+            )}
+
+            {/* Platform */}
+            <div className="flex justify-between">
+              <span>Platform Fee</span>
+              <span>₹{bill.platformFee}</span>
+            </div>
+
+            <div className="flex justify-between font-bold border-t pt-2">
+              <span>Total Paid</span>
+              <span>₹{bill.totalAmount}</span>
+            </div>
+          </div>
+        )}
+
+        {/* MENU ITEMS */}
+        {menuItems.length > 0 && (
+          <div className="bg-gray-50 p-4 rounded text-sm space-y-2">
+            <p className="font-semibold">Selected Menu</p>
+
+            {menuItems.map((item) => (
+              <div
+                key={item.menuItemId}
+                className="flex justify-between"
+              >
+                <span>
+                  {item.name} × {item.quantity}
+                </span>
+                <span>₹{item.total}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* INGREDIENT ORDER (ONLY IF NOT ORDERED & NOT PAID) */}
+        {bookingId &&
+          bill &&
+          bill.ingredientsPaid !== true && (
+            <IngredientOrder
+              booking={booking}
+              onSuccess={() => router.refresh()}
+            />
+          )}
+
 
         {/* ACTIONS */}
         <div className="flex gap-3">
           <button
-            onClick={() => router.push("/user/dashboard/booking/my")}
+            onClick={() =>
+              router.push("/user/dashboard/booking/my")
+            }
             className="flex-1 bg-black text-white py-3 rounded-lg font-semibold hover:bg-gray-900"
           >
             My Bookings

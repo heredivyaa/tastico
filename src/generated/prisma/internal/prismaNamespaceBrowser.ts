@@ -350,6 +350,7 @@ export const BookingScalarFieldEnum = {
   latitude: 'latitude',
   longitude: 'longitude',
   totalAmount: 'totalAmount',
+  billBreakdown: 'billBreakdown',
   status: 'status',
   bookingNotes: 'bookingNotes',
   specialInstructions: 'specialInstructions',
@@ -452,6 +453,7 @@ export type StaffAssignmentScalarFieldEnum = (typeof StaffAssignmentScalarFieldE
 export const PaymentScalarFieldEnum = {
   id: 'id',
   bookingId: 'bookingId',
+  purpose: 'purpose',
   partnerRegId: 'partnerRegId',
   razorpayOrderId: 'razorpayOrderId',
   razorpayPaymentId: 'razorpayPaymentId',

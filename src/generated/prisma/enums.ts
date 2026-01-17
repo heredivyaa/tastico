@@ -132,6 +132,16 @@ export const IngredientUnit = {
 export type IngredientUnit = (typeof IngredientUnit)[keyof typeof IngredientUnit]
 
 
+export const PaymentPurpose = {
+  BOOKING: 'BOOKING',
+  INGREDIENT: 'INGREDIENT',
+  PARTNERREG: 'PARTNERREG',
+  REFUND: 'REFUND'
+} as const
+
+export type PaymentPurpose = (typeof PaymentPurpose)[keyof typeof PaymentPurpose]
+
+
 export const CartItemType = {
   PARTNER: 'PARTNER',
   MENU_ITEM: 'MENU_ITEM',

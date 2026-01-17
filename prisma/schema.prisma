@@ -463,6 +463,7 @@ model Booking {
   // PRICING & STATUS
   // ----------------------------
   totalAmount Int
+  billBreakdown Json?     
   status      BookingStatus @default(PAYMENT_PENDING)
 
   bookingNotes        String?
@@ -490,7 +491,7 @@ model Booking {
   bookingPartners   BookingPartner[]
   bookingItems      BookingItem[]
   staffAssignments  StaffAssignment[]
-  payment           Payment?
+  payment           Payment[]
   ratings           Rating[]
   statusHistory     BookingStatusHistory[]
   couponUsages      CouponUsage[]
@@ -620,11 +621,20 @@ model StaffAssignment {
 // PAYMENTS & PARTNER REG
 // =====================================
 
+enum PaymentPurpose {
+  BOOKING
+  INGREDIENT
+  PARTNERREG
+  REFUND
+}
+
 model Payment {
   id String @id @default(uuid())
 
-  bookingId String?  @unique
+  bookingId String?  
   booking   Booking? @relation(fields: [bookingId], references: [id])
+
+  purpose PaymentPurpose?   
 
   partnerRegId String?              @unique
   partnerReg   PartnerRegistration? @relation(fields: [partnerRegId], references: [id])
@@ -634,6 +644,7 @@ model Payment {
   amount            Int
   status            PaymentStatus @default(PENDING)
   createdAt         DateTime      @default(now())
+  @@index([bookingId, purpose])
 }
 
 model PartnerRegistration {

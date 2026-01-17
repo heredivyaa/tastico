@@ -2,7 +2,11 @@ import { NextResponse } from "next/server";
 import crypto from "crypto";
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
-import { BookingStatus, PaymentStatus } from "@/generated/prisma/enums";
+import {
+  BookingStatus,
+  PaymentStatus,
+  PaymentPurpose,
+} from "@/generated/prisma/enums";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export const runtime = "nodejs";
@@ -18,6 +22,7 @@ export async function POST(req: Request) {
       );
     }
 
+    // ---------------- BODY ----------------
     const {
       razorpayOrderId,
       razorpayPaymentId,
@@ -34,7 +39,7 @@ export async function POST(req: Request) {
     // ---------------- VERIFY SIGNATURE ----------------
     const secret = process.env.RAZORPAY_KEY_SECRET;
     if (!secret) {
-      throw new Error("Razorpay secret missing");
+      throw new Error("Razorpay secret not configured");
     }
 
     const generatedSignature = crypto
@@ -44,21 +49,36 @@ export async function POST(req: Request) {
 
     if (generatedSignature !== razorpaySignature) {
       return NextResponse.json(
-        { success: false, message: "Invalid signature" },
+        { success: false, message: "Invalid payment signature" },
         { status: 400 }
       );
     }
 
-    // ---------------- FIND PAYMENT ----------------
+    // ---------------- FETCH PAYMENT ----------------
     const payment = await prisma.payment.findUnique({
       where: { razorpayOrderId },
-      include: { booking: true },
     });
 
-    if (!payment || !payment.bookingId) {
+    if (!payment) {
       return NextResponse.json(
         { success: false, message: "Payment record not found" },
         { status: 404 }
+      );
+    }
+
+    // ---------------- PURPOSE CHECK ----------------
+    if (payment.purpose !== PaymentPurpose.BOOKING) {
+      return NextResponse.json(
+        { success: false, message: "Invalid payment purpose" },
+        { status: 400 }
+      );
+    }
+
+    // ---------------- BOOKING ID GUARD ----------------
+    if (!payment.bookingId) {
+      return NextResponse.json(
+        { success: false, message: "Booking ID missing in payment" },
+        { status: 400 }
       );
     }
 
@@ -95,7 +115,9 @@ export async function POST(req: Request) {
       }),
     ]);
 
-    //here i have to send mail and notification to admin
+    // 🔔 (optional) notify admin here
+    // await sendAdminNotification(...)
+    // await sendAdminEmail(...)
 
     return NextResponse.json({
       success: true,

@@ -5,6 +5,7 @@ import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import razorpay from "@/app/utils/razorpay";
+import { PaymentPurpose } from "@/generated/prisma/enums";
 
 export async function POST(req: Request) {
   try {
@@ -100,6 +101,7 @@ export async function POST(req: Request) {
       payment = await prisma.payment.create({
         data: {
           partnerRegId: profile.partnerRegistration.id,
+          purpose: PaymentPurpose.PARTNERREG,
           razorpayOrderId: order.id,
           amount,
           status: "PENDING",
