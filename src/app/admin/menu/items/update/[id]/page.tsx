@@ -15,14 +15,18 @@ import {
   useMenuCuisines,
   useUpdateMenuItem,
 } from "@/hooks/admin/menu/useMenuItem";
+import { useCategories, useCuisines } from "@/hooks/menu";
 
 export default function EditMenuItemPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
 
   const { data: item, isLoading, isError } = useMenuItem(id);
-  const { data: categories = [] } = useMenuCategories();
-  const { data: cuisines = [] } = useMenuCuisines();
+  const { data: cuisineData, isLoading: cuisineLoading } = useCuisines();
+  const { data: categoryData, isLoading: categoryLoading } = useCategories();
+
+  const cuisines = cuisineData?.cuisines ?? [];
+  const categories = categoryData?.categories ?? [];
   const updateMutation = useUpdateMenuItem();
 
   const [form, setForm] = useState({

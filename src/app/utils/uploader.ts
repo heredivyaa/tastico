@@ -33,6 +33,20 @@ function base64ToBuffer(base64: string) {
   return Buffer.from(base64Part!, "base64");
 }
 
+
+
+export async function deleteImage(previousFileId: string) {
+  try {
+    if (!previousFileId) return;
+
+    await imagekit.deleteFile(previousFileId);
+  } catch (error: any) {
+    throw new Error(error.message || "Image delete failed");
+  }
+}
+
+
+
 export async function uploadImage(
   file: File | string,
   previousFileId?: string | null
@@ -74,11 +88,7 @@ export async function uploadImage(
     // DELETE PREVIOUS IMAGE IF EXISTS
     // ------------------------------------------
     if (previousFileId) {
-      try {
-        await imagekit.deleteFile(previousFileId);
-      } catch (e) {
-        console.log("Delete old image failed (non-critical).", e);
-      }
+      await deleteImage(previousFileId);
     }
 
     // ------------------------------------------

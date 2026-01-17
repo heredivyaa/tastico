@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import axios from "axios";
 
 import {
   Pagination,
@@ -10,6 +12,8 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { toast } from "react-toastify";
+import api from "@/lib/api";
 
 type Props = {
   items: any[];
@@ -24,6 +28,29 @@ export default function MenuItemsTable({
   totalPages,
   onPageChange,
 }: Props) {
+  const router = useRouter();
+
+  // ---------------- DELETE HANDLER (AXIOS) ----------------
+  const handleDelete = async (id: string) => {
+    const confirmed = confirm("Are you sure you want to delete this menu item?");
+    if (!confirmed) return;
+
+    try {
+      const { data } = await api.delete(
+        `/admin/dashboard/menu/item/delete/${id}`
+      );
+
+      toast.info(data.message || "Menu item deleted successfully");
+      router.refresh(); // ✅ refresh server data
+    } catch (error: any) {
+      console.error(error);
+      toast.info(
+        error?.response?.data?.message ||
+          "Failed to delete menu item"
+      );
+    }
+  };
+
   const getPages = () => {
     const pages: (number | "...")[] = [];
 
@@ -32,16 +59,11 @@ export default function MenuItemsTable({
     }
 
     pages.push(1);
-
     if (page > 3) pages.push("...");
-
     const start = Math.max(2, page - 1);
     const end = Math.min(totalPages - 1, page + 1);
-
     for (let i = start; i <= end; i++) pages.push(i);
-
     if (page < totalPages - 2) pages.push("...");
-
     pages.push(totalPages);
 
     return pages;
@@ -64,7 +86,6 @@ export default function MenuItemsTable({
         <tbody>
           {items.map((item) => (
             <tr key={item.id} className="bg-white">
-              {/* Image */}
               <td className="p-2 border text-center">
                 {item.image?.url ? (
                   <img
@@ -77,48 +98,49 @@ export default function MenuItemsTable({
                 )}
               </td>
 
-              {/* Name */}
               <td className="p-2 border">{item.name}</td>
-
-              {/* Price */}
               <td className="p-2 border">₹{item.price}</td>
 
-              {/* Category */}
               <td className="p-2 border">
                 {item.category?.name || "—"}
                 {item.isVeg ? (
-                  <span className="inline-flex items-center text-green-600 p-2 font-medium">
+                  <span className="inline-flex ml-2 text-green-600 font-medium">
                     Veg
                   </span>
                 ) : (
-                  <span className="inline-flex items-center text-red-600 p-2 font-medium">
+                  <span className="inline-flex ml-2 text-red-600 font-medium">
                     Non-Veg
                   </span>
                 )}
               </td>
 
-
-              {/* Action */}
-              <td className="flex flex-col p-2 border space-y-1">
+              {/* ACTIONS */}
+              <td className="flex flex-col p-1 border space-y-1">
                 <Link
                   href={`/admin/menu/items/ingredients/${item.id}`}
-                  className="block text-blue-600 hover:underline"
+                  className="text-blue-600 hover:underline"
                 >
                   Manage Ingredient
                 </Link>
 
                 <Link
                   href={`/admin/menu/items/update/${item.id}`}
-                  className="block text-blue-600 hover:underline"
+                  className="text-blue-600 hover:underline"
                 >
                   Edit
                 </Link>
-              </td>
 
+                {/* DELETE */}
+                <button
+                  onClick={() => handleDelete(item.id)}
+                  className="text-red-600 hover:underline text-left"
+                >
+                  Delete
+                </button>
+              </td>
             </tr>
           ))}
 
-          {/* EMPTY STATE */}
           {items.length === 0 && (
             <tr>
               <td colSpan={6} className="p-4 text-center text-gray-500">
