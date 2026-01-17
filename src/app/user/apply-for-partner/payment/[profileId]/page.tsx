@@ -16,7 +16,6 @@ export default function PaymentPage() {
 
   const pay = async () => {
     try {
-      // ✅ 1. Create order
       const res = await api.post("/payment/create-order", {
         type: "PARTNER_REG",
       });
@@ -28,10 +27,9 @@ export default function PaymentPage() {
         return;
       }
 
-      // ✅ 2. Open checkout
       const rzp = new window.Razorpay({
         key: razorpayKey,
-        amount, // ✅ already in paise
+        amount,
         currency,
         name: "Tastico",
         description: "Partner Registration Fee",
@@ -57,13 +55,17 @@ export default function PaymentPage() {
   };
 
   return (
-    <div className="max-w-md p-4">
-      <div className=" bg-white mx-auto text-center space-y-6 p-2 rounded-2xl">
-        <h2 className="text-xl font-semibold">Partner Registration Fee</h2>
-        <p className="text-gray-600">
+    <div className="min-h-screen flex items-center justify-center px-4">
+      <div className="w-full max-w-md bg-white text-center space-y-6 p-6 rounded-2xl shadow-lg">
+        <h2 className="text-xl font-semibold">
+          Partner Registration Fee ₹149
+        </h2>
+
+        <p className="text-gray-600 text-sm">
           Complete payment to submit your application.
         </p>
-        <Button onClick={pay} className="w-full mb-6">
+
+        <Button onClick={pay} className="w-full">
           Pay Now
         </Button>
       </div>

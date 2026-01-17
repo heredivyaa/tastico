@@ -13,8 +13,8 @@ export default function Step1() {
   };
 
   return (
-    <div className=" flex items-center justify-center px-4">
-      <div className="w-full max-w-2xl bg-white rounded-2xl mt-4 shadow-lg p-2 space-y-6">
+    <div className="flex items-center justify-center px-4">
+      <div className="w-full max-w-2xl bg-white rounded-2xl mt-4 shadow-lg p-4 space-y-6">
 
         {/* Header */}
         <div className="text-center">
@@ -27,7 +27,9 @@ export default function Step1() {
         </div>
 
         {/* Terms Box */}
-        <div className="h-80 overflow-y-auto border rounded-xl p-4 space-y-4 text-sm text-gray-700 bg-gray-50">
+        <div className="h-96 overflow-y-auto border rounded-xl p-4 space-y-4 text-sm text-gray-700 bg-gray-50">
+
+          {/* English */}
           <p className="font-semibold text-gray-900">
             TASTICO – Taste At Service
           </p>
@@ -39,29 +41,67 @@ export default function Step1() {
           </p>
 
           <p>
-            We bring taste at home and premium hospitality to your comfort —
-            for daily meals, birthdays, anniversaries, pooja ceremonies,
-            get-togethers, festivals, and corporate events.
+            We provide premium hospitality services for daily meals,
+            birthdays, anniversaries, pooja ceremonies, festivals,
+            get-togethers, and corporate events.
+          </p>
+
+          <p className="font-semibold text-gray-900">
+            Registration Fee
+          </p>
+          <p>
+            To become a TASTICO Partner / Chef, a one-time registration fee of
+            <span className="font-semibold"> ₹149 </span>
+            is required. This fee is non-refundable and helps us maintain
+            verification, onboarding, and platform quality.
+          </p>
+
+          <p>
+            All service partners must follow TASTICO’s hygiene, safety,
+            punctuality, and customer satisfaction guidelines.
+          </p>
+
+          <hr />
+
+          {/* Hindi */}
+          <p className="font-semibold text-gray-900">
+            नियम और शर्तें (Hindi)
+          </p>
+
+          <p>
+            TASTICO भारत का एक भरोसेमंद होम-सर्विस प्लेटफॉर्म है, जहाँ
+            प्रोफेशनल शेफ, कुक, वेटर, बारटेंडर, क्लीनर और अन्य सेवाएँ
+            बुक की जाती हैं।
+          </p>
+
+          <p>
+            हम घर पर स्वाद और प्रीमियम हॉस्पिटैलिटी सेवाएँ प्रदान करते हैं,
+            जैसे – रोज़मर्रा का खाना, बर्थडे, पूजा, त्योहार, पारिवारिक
+            कार्यक्रम और कॉर्पोरेट इवेंट।
+          </p>
+
+          <p className="font-semibold text-gray-900">
+            पंजीकरण शुल्क
+          </p>
+
+          <p>
+            TASTICO पार्टनर / शेफ बनने के लिए
+            <span className="font-semibold"> ₹149 </span>
+            का एक बार का पंजीकरण शुल्क देना अनिवार्य है।
+            यह शुल्क वापस नहीं किया जाएगा और इसका उपयोग
+            वेरिफिकेशन व ऑनबोर्डिंग प्रक्रिया के लिए किया जाता है।
+          </p>
+
+          <p>
+            सभी पार्टनर्स को TASTICO की
+            स्वच्छता, सुरक्षा, समयपालन और
+            ग्राहक संतुष्टि नीतियों का पालन करना होगा।
           </p>
 
           <div>
             <p className="font-semibold text-gray-900 mb-1">
-              Serving Cities
+              संपर्क करें
             </p>
-            <p>
-              Delhi, Noida, Greater Noida, Gurugram, Ghaziabad, Hyderabad,
-              Pune, Chandigarh, Lucknow, Mumbai, Bengaluru, Patna
-            </p>
-          </div>
-
-          <p>
-            All service partners are verified and trained in hygiene and
-            safety standards. By applying, you agree to follow TASTICO’s
-            service quality, safety, and customer satisfaction policies.
-          </p>
-
-          <div>
-            <p className="font-semibold text-gray-900 mb-1">Contact</p>
             <p>Customer Support: 📞 +91-XXXXXXXXXX</p>
             <p>Experts Support: 📞 +91-XXXXXXXXXX</p>
             <p>Email: ✉ hello.tastico@gmail.com</p>
