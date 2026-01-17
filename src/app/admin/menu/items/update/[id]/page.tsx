@@ -11,8 +11,6 @@ import { toast } from "react-toastify";
 
 import {
   useMenuItem,
-  useMenuCategories,
-  useMenuCuisines,
   useUpdateMenuItem,
 } from "@/hooks/admin/menu/useMenuItem";
 import { useCategories, useCuisines } from "@/hooks/menu";
