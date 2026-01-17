@@ -69,14 +69,23 @@ export default function AdminPartnerListPage() {
                 </p>
 
                 <span
-                  className={`inline-block w-fit mt-2 text-xs px-2 py-1 rounded ${
-                    p.isPartnerApproved
+                  className={`inline-block w-fit mt-2 text-xs px-2 py-1 rounded ${p.isPartnerApproved
                       ? "bg-green-100 text-green-700"
                       : "bg-yellow-100 text-yellow-700"
-                  }`}
+                    }`}
                 >
                   {p.isPartnerApproved ? "Approved" : "Pending"}
                 </span>
+                <p className="mt-2 font-semibold">
+                  Status:{" "}
+                  <span
+                    className={
+                      p.isPartnerApproved ? "text-green-600" : "text-red-600"
+                    }
+                  >
+                    {p.isPartnerApproved ? "Active" : "Not Active"}
+                  </span>
+                </p>
               </div>
 
               {/* ACTION */}

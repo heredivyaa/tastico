@@ -39,6 +39,14 @@ export const adminService = {
     return res;
   },
 
+  // TOGGLE APPROVE / REVOKE
+  async togglePartnerApproval(profileId: string) {
+    return api.patch(
+      `/admin/dashboard/partner/${profileId}/toggle-approve`
+    );
+  },
+
+
   async rejectPartner(profileId: string, reason: string) {
     const res = await api.post(
       `/admin/dashboard/partner/${profileId}/reject`,
@@ -47,19 +55,19 @@ export const adminService = {
     return res;
   },
 
-  // ===============================
-  // BOOKINGS
-  // ===============================
-  async listBookings() {
-    const res = await api.get("/admin/dashboard/booking/list");
-    return res;
-  },
+    // ===============================
+    // BOOKINGS
+    // ===============================
+    async listBookings() {
+  const res = await api.get("/admin/dashboard/booking/list");
+  return res;
+},
 
   async assignPartner(bookingId: string, data: any) {
-    const res = await api.put(
-      `/admin/dashboard/booking/assign-partner/${bookingId}`,
-      data
-    );
-    return res;
-  },
+  const res = await api.put(
+    `/admin/dashboard/booking/assign-partner/${bookingId}`,
+    data
+  );
+  return res;
+},
 };

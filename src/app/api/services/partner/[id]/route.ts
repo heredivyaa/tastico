@@ -8,7 +8,6 @@ export async function GET(
   try {
 
     const { id } = await context.params;
-    console.log('id: - ', id);
     const partner = await prisma.partnerProfile.findFirst({
       where: {
         id: id,
