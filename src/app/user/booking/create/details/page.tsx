@@ -1,5 +1,4 @@
 "use client";
-
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/store";
 import {
@@ -29,6 +28,7 @@ import { DateAndTime } from "@/components/user/booking/DateAndTime";
 import { AddressSection } from "@/components/user/booking/AddressSection";
 import { LocationPicker } from "@/components/user/booking/LocationPicker";
 import { toast } from "react-toastify";
+import { useEffect, useMemo } from "react";
 
 
 /* ---------------- SERVICES ---------------- */
@@ -85,16 +85,63 @@ export default function BookingDetailsPage() {
   const { data, isLoading } = useCities();
   const cities: City[] = data?.cities ?? [];
 
-  const isDisabled =
-    !booking.cityId ||
-    booking.serviceCategory.length === 0 ||
-    !booking.bookingDate ||
-    !booking.startTime ||
-    !booking.endTime ||
-    !booking.addressLine1 ||
-    booking.guestCount < 1 ||
-    booking.latitude === null ||
-    booking.longitude === null;
+  let isDisabled = false;
+
+  const validation = useMemo(() => {
+    if (!booking.cityId) {
+      return { disabled: true, reason: "Please select a city" };
+    }
+
+    if (booking.serviceCategory.length === 0) {
+      return { disabled: true, reason: "Please select a service" };
+    }
+
+    if (!booking.bookingDate) {
+      return { disabled: true, reason: "Please select booking date" };
+    }
+
+    if (!booking.startTime || !booking.endTime) {
+      return { disabled: true, reason: "Please select start and end time" };
+    }
+
+    // 🔴 INVALID DATE/TIME (example: backend rule mirrored)
+    const start = new Date(`${booking.bookingDate}T${booking.startTime}`);
+    const now = new Date();
+    const ONE_DAY_IN_MS = 24 * 60 * 60 * 1000;
+
+    if (start.getTime() - now.getTime() < ONE_DAY_IN_MS) {
+      return {
+        disabled: true,
+        reason: "Booking must be done at least 24 hours before service time",
+      };
+    }
+
+    if (!booking.addressLine1) {
+      return { disabled: true, reason: "Please enter address" };
+    }
+
+    if (booking.guestCount < 1) {
+      return { disabled: true, reason: "Guest count must be at least 1" };
+    }
+
+    if (booking.latitude === null || booking.longitude === null) {
+      return { disabled: true, reason: "Please select location on map" };
+    }
+
+    // 🔴 SERVICE vs GUEST RULE
+    if (
+      booking.guestCount >= COOK_MAX_GUESTS &&
+      booking.serviceCategory.includes("COOK")
+    ) {
+      return {
+        disabled: true,
+        reason: "Cook service is not allowed for 8 or more guests. Please choose Chef.",
+      };
+    }
+
+    return { disabled: false, reason: "" };
+  }, [booking]);
+
 
   return (
     <div className="max-w-3xl mx-auto p-2">
@@ -129,10 +176,14 @@ export default function BookingDetailsPage() {
           <LocationPicker booking={booking} dispatch={dispatch} />
 
           <Separator />
-
+          {validation.disabled && validation.reason && (
+            <p className="text-red-500 text-sm font-medium">
+              {validation.reason}
+            </p>
+          )}
           <Button
             className="w-full h-12 text-lg"
-            disabled={isDisabled}
+            disabled={validation.disabled}
             onClick={() => {
               // 🔴 VALIDATION HERE
               if (
@@ -150,7 +201,6 @@ export default function BookingDetailsPage() {
           >
             Continue
           </Button>
-
         </CardContent>
       </Card>
     </div>
