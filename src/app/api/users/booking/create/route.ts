@@ -1,9 +1,9 @@
-import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { BookingStatus } from "@/generated/prisma/enums";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendResponse } from "@/app/utils/sendResponse";
+import { notifyAdmins } from "@/app/utils/helpers/notifyAdmins";
 
 export async function POST(req: Request) {
   try {
@@ -44,7 +44,10 @@ export async function POST(req: Request) {
     // ----------------------------
     // SERVICE CATEGORY
     // ----------------------------
-    if (!Array.isArray(body.serviceCategory) || body.serviceCategory.length === 0) {
+    if (
+      !Array.isArray(body.serviceCategory) ||
+      body.serviceCategory.length === 0
+    ) {
       return sendResponse({
         success: false,
         message: "serviceCategory is required",
@@ -80,6 +83,22 @@ export async function POST(req: Request) {
         success: false,
         message: "endTime must be after startTime",
         meta: { code: "INVALID_TIME_RANGE" },
+        status: 400,
+      });
+    }
+
+    // ----------------------------
+    // 🔥 24 HOURS ADVANCE BOOKING VALIDATION
+    // ----------------------------
+    const ONE_DAY_IN_MS = 24 * 60 * 60 * 1000;   //24 hours
+    const now = new Date();
+
+    if (startTime.getTime() - now.getTime() < ONE_DAY_IN_MS) {
+      return sendResponse({
+        success: false,
+        message:
+          "Booking must be done at least 24 hours before service start time",
+        meta: { code: "BOOKING_TOO_LATE" },
         status: 400,
       });
     }
@@ -151,11 +170,11 @@ export async function POST(req: Request) {
 
         bookingItems: body.menuItems?.length
           ? {
-              create: body.menuItems.map((item: any) => ({
-                menuItemId: item.menuItemId,
-                quantity: item.quantity ?? 1,
-              })),
-            }
+            create: body.menuItems.map((item: any) => ({
+              menuItemId: item.menuItemId,
+              quantity: item.quantity ?? 1,
+            })),
+          }
           : undefined,
 
         statusHistory: {
@@ -166,10 +185,15 @@ export async function POST(req: Request) {
       },
     });
 
+    // AFTER booking is created
+    await notifyAdmins({
+      title: "New Booking Created",
+      message: `Booking ${booking.id} has been created and is pending assignment.`,
+    });
+
     // ----------------------------
     // SUCCESS
     // ----------------------------
-    
     return sendResponse({
       success: true,
       message: "Booking created successfully",
@@ -179,6 +203,7 @@ export async function POST(req: Request) {
       },
       status: 201,
     });
+    
   } catch (error) {
     return handlePrismaError(error, "Booking create error");
   }
