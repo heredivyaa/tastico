@@ -7,6 +7,7 @@ import PartnerAccept from "./components/PartnerAccept";
 import ReachLocationOtp from "./components/ReachLocationOtp";
 import CompleteWorkOtp from "./components/CompleteWorkOtp";
 import { Spinner } from "@/components/ui/spinner";
+import GoToBackButton from "@/components/shared/GoToBackButton";
 
 
 export default function BookingDetailsPage() {
@@ -23,11 +24,15 @@ export default function BookingDetailsPage() {
   if (!data) return <p>Booking not found</p>;
 
   return (
-    <div className="space-y-6  flex flex-col items-center justify-center">
+    <div className="p-2 flex flex-col items-center justify-center">
+      
+    <div className="space-y-2 bg-gray-100 rounded-2xl p-2 flex flex-col items-center justify-center">
+      <GoToBackButton/>
       <BookingInfo booking={data} />
       <PartnerAccept booking={data} />
       <ReachLocationOtp booking={data} />
       <CompleteWorkOtp booking={data} />
+    </div>
     </div>
   );
 }

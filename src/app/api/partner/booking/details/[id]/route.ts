@@ -7,13 +7,14 @@ export async function GET(
   context: any
 ) {
   try {
-    const { id } = context.params;
+    const { id } =await context.params;
 
     const booking = await prisma.booking.findUnique({
       where: { id },
       include: {
         customer: { include: { user: true } },
         city: true,
+        bookingItems:true,
       },
     });
 

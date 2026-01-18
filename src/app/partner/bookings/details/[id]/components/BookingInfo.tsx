@@ -1,9 +1,11 @@
+import BillBreakdown from "@/components/booking/BillBreakdown";
+
 export default function BookingInfo({ booking }: any) {
   const customer = booking.customer?.user;
   const city = booking.city;
 
   return (
-    <div className="border rounded-lg p-5 space-y-4 bg-gray-100 mt-5">
+    <div className="border rounded-lg p-2 space-y-2">
       <h2 className="text-xl font-bold border-b pb-2">
         Booking Details
       </h2>
@@ -30,6 +32,8 @@ export default function BookingInfo({ booking }: any) {
           {booking.chooseStaff ? "Yes" : "No"}
         </p>
       </div>
+
+      <BillBreakdown bill={booking?.billBreakdown}/>
 
       {/* ================= DATE & TIME ================= */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm bg-white p-6 rounded-2xl">

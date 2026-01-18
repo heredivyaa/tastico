@@ -49,37 +49,16 @@ export default function PartnerDashboardPage() {
   console.log(bookings);
 
   return (
-    <div className="p-6 space-y-6 bg-amber-200 min-h-screen">
+    <div className="p-6 space-y-4 min-h-screen">
       {/* HEADER */}
-      <header className="flex justify-between items-center">
+      <header className="flex justify-between p-2 rounded-md items-center">
         <div>
-          <h1 className="text-3xl font-bold text-[#800020]">
+          <h1 className="text-3xl font-bold text-white">
             Partner Dashboard
           </h1>
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-200">
             Bookings, earnings & notifications
           </p>
-        </div>
-
-        <div className="flex gap-3">
-          <button
-            className="relative p-2 rounded hover:bg-gray-100"
-            onClick={() => setShowNotifications(true)}
-          >
-            <Bell className="w-6 h-6" />
-            {unread > 0 && (
-              <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full px-1.5">
-                {unread}
-              </span>
-            )}
-          </button>
-
-          <Link
-            href="/partner/menu"
-            className="px-4 py-2 bg-[#800020] text-white rounded"
-          >
-            My Menu
-          </Link>
         </div>
       </header>
 

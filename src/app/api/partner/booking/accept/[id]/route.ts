@@ -95,7 +95,7 @@ export async function PUT(
     if (new Date(booking.endTime) <= new Date()) {
       return sendResponse({
         success: false,
-        message: "Invalid booking end time",
+        message: "Invalid Booking end time or expire Date",
         status: 400,
         route: "PUT /api/bookings/[id]/accept",
       });

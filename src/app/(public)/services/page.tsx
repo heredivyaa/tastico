@@ -76,35 +76,7 @@ export default function ServicesOverviewPage() {
         </section>
 
         
-
-        {/* ================= MENUS ================= */}
-        <section className="space-y-6">
-          <div className="flex justify-between items-center text-white">
-            <h2 className="text-2xl font-bold">
-              Popular Menus
-            </h2>
-            <Link href="/services/menus" className="underline">
-              View All
-            </Link>
-          </div>
-
-          {/* MENU GRID  */}
-          <div>
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {menus.map((menu: any) => (
-              <MenuCard key={menu.id} menu={menu} />
-            ))}
-          </div>
-
-          {!menus.length && (
-            <p className="text-center text-gray-500">
-              No menus found
-            </p>
-          )}
-          </div>
-        </section>
-
-        {/* ================= EVENTS ================= */}
+                {/* ================= EVENTS ================= */}
         <section className="space-y-6">
           <div className="flex justify-between items-center text-white">
             <h2 className="text-2xl font-bold">
@@ -130,6 +102,34 @@ export default function ServicesOverviewPage() {
           </div>
         </section>
 
+        {/* ================= MENUS ================= */}
+        <section className="space-y-6">
+          <div className="flex justify-between items-center text-white">
+            <h2 className="text-2xl font-bold">
+              Popular Menus
+            </h2>
+            <Link href="/services/menus" className="underline">
+              View All
+            </Link>
+          </div>
+
+          
+
+          {/* MENU GRID  */}
+          <div>
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {menus.map((menu: any) => (
+              <MenuCard key={menu.id} menu={menu} />
+            ))}
+          </div>
+
+          {!menus.length && (
+            <p className="text-center text-gray-500">
+              No menus found
+            </p>
+          )}
+          </div>
+        </section>
       </div>
     </div>
   );
