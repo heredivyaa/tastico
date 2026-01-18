@@ -1,4 +1,3 @@
-import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { BookingStatus } from "@/generated/prisma/enums";
 import { getUserFromToken } from "@/lib/getUserFromToken";
@@ -7,11 +6,11 @@ import { sendResponse } from "@/app/utils/sendResponse";
 
 export async function POST(
   req: Request,
-  context:any
+  context: any
 ) {
   try {
-    const {id}=await  context.params;
-    const bookingId=id;
+    const { id } = await context.params;
+    const bookingId = id;
     const { otp } = await req.json();
 
     // ---------------- AUTH (PARTNER) ----------------
@@ -25,11 +24,11 @@ export async function POST(
     }
 
     // ---------------- PARTNER PROFILE ----------------
-    const partner = await prisma.partnerProfile.findUnique({
+    const partnerProfile = await prisma.partnerProfile.findUnique({
       where: { userId: user.id },
     });
 
-    if (!partner) {
+    if (!partnerProfile) {
       return sendResponse({
         success: false,
         message: "Partner profile not found",
@@ -55,17 +54,20 @@ export async function POST(
     }
 
     // ---------------- VALID STATE ----------------
-    if (booking.status !== BookingStatus.IN_PROGRESS) {
+    if (
+      booking.status !== BookingStatus.REACHED &&
+      booking.status !== BookingStatus.IN_PROGRESS
+    ) {
       return sendResponse({
         success: false,
-        message: "Booking is not in progress",
+        message: "Booking is not ready for completion",
         status: 400,
       });
     }
 
     // ---------------- PARTNER OWNERSHIP ----------------
     const isAssignedPartner = booking.bookingPartners.some(
-      (bp) => bp.partnerId === partner.id
+      (bp) => bp.partnerId === partnerProfile.id
     );
 
     if (!isAssignedPartner) {
@@ -81,7 +83,7 @@ export async function POST(
 
     if (
       record.completionUsed ||
-      record.completionOTP !== otp ||
+      record.completionOTP !== String(otp) ||
       new Date(record.expiresAt) < new Date()
     ) {
       return sendResponse({
@@ -93,16 +95,23 @@ export async function POST(
 
     // ---------------- TRANSACTION ----------------
     await prisma.$transaction(async (tx) => {
+      // Mark completion OTP as used
       await tx.bookingOTP.update({
-        where: { bookingId },
-        data: { completionUsed: true },
+        where: { id: record.id }, // ✅ CORRECT
+        data: {
+          completionUsed: true,
+        },
       });
 
+      // Update booking status
       await tx.booking.update({
         where: { id: bookingId },
-        data: { status: BookingStatus.COMPLETED },
+        data: {
+          status: BookingStatus.COMPLETED,
+        },
       });
 
+      // Status history
       await tx.bookingStatusHistory.create({
         data: {
           bookingId,

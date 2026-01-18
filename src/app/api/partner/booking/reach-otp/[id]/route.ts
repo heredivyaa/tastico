@@ -10,7 +10,7 @@ export async function POST(
   context: any
 ) {
   try {
-    const { id } = context.params;
+    const { id } = await context.params;
     const { otp } = await req.json();
 
     // ---------------- AUTH (PARTNER) ----------------
@@ -23,9 +23,23 @@ export async function POST(
       });
     }
 
+
+    const partnerProfile = await prisma.partnerProfile.findUnique({
+      where: { userId: user.id },
+    })
+
+    if (!partnerProfile) {
+      return sendResponse({
+        success: false,
+        message: "Partner profile not found",
+        status: 404,
+      });
+    }
+
+
     // ---------------- BOOKING ----------------
     const booking = await prisma.booking.findUnique({
-      where: { id },
+      where: { id: id },
       include: {
         bookingPartners: true,
         customer: { include: { user: true } },
@@ -52,7 +66,7 @@ export async function POST(
 
     // ---------------- PARTNER OWNERSHIP ----------------
     const isAssignedPartner = booking.bookingPartners.some(
-      (bp) => bp.partnerId === user.id
+      (bp) => bp.partnerId === partnerProfile?.id
     );
 
     if (!isAssignedPartner) {
@@ -65,10 +79,17 @@ export async function POST(
 
     // ---------------- OTP VALIDATION ----------------
     const record = booking.bookingOtp;
+    if (!record) {
+      return sendResponse({
+        success: false,
+        message: "Otp Record Not Found",
+        status: 403,
+      });
+    }
 
     if (
       record.arrivalUsed ||
-      record.arrivalOTP !== otp ||
+      record.arrivalOTP !== String(otp) ||
       new Date(record.expiresAt) < new Date()
     ) {
       return sendResponse({
@@ -86,7 +107,7 @@ export async function POST(
     // ---------------- TRANSACTION ----------------
     await prisma.$transaction([
       prisma.bookingOTP.update({
-        where: { id },
+        where: { id: record.id }, 
         data: {
           arrivalUsed: true,
           completionOTP: completionOtp,
@@ -108,6 +129,7 @@ export async function POST(
         },
       }),
     ]);
+
 
     // ---------------- NOTIFY CUSTOMER ----------------
     await sendNotification({

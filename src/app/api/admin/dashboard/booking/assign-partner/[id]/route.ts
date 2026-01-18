@@ -6,10 +6,10 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function POST(
   req: Request,
-  context:any
+  context: any
 ) {
   try {
-    const {id}=await context.params;
+    const { id } = await context.params;
     const bookingId = id;
 
     // ---------------- AUTH ----------------
@@ -23,12 +23,25 @@ export async function POST(
 
     // ---------------- BODY ----------------
     const { partnerId } = await req.json();
+
     if (!partnerId) {
       return NextResponse.json(
         { error: "partnerId is required" },
         { status: 400 }
       );
     }
+
+    const partnerExists = await prisma.partnerProfile.findUnique({
+      where: { id: partnerId },
+    });
+
+    if (!partnerExists) {
+      return NextResponse.json(
+        { error: "Partner not found" },
+        { status: 404 }
+      );
+    }
+
 
     // ---------------- BOOKING ----------------
     const booking = await prisma.booking.findUnique({
@@ -42,6 +55,14 @@ export async function POST(
         { status: 404 }
       );
     }
+
+    if (booking.bookingPartners.length > 0) {
+      return NextResponse.json(
+        { error: "Booking already assigned" },
+        { status: 400 }
+      );
+    }
+
 
     // ✅ Booking must be ready for assignment
     if (booking.status !== BookingStatus.PENDING_ASSIGNMENT) {
@@ -69,7 +90,7 @@ export async function POST(
       prisma.bookingPartner.create({
         data: {
           bookingId,
-          partnerId,  
+          partnerId,
         },
       }),
 
@@ -90,7 +111,7 @@ export async function POST(
         },
       }),
 
-      // Audit log
+      // Audit log to Partner
       prisma.auditLog.create({
         data: {
           userId: admin.id,
