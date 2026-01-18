@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import Script from "next/script";
 import ReduxProvider from "@/store/ReduxProvider";
 import QueryProvider from "@/lib/QueryProvider";
+import ToastProvider from "@/components/providers/ToastProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -98,15 +97,8 @@ export default function RootLayout({
               {/* Toast container */}
             </main>
 
-            <ToastContainer
-              position="top-right"
-              autoClose={3000}
-              hideProgressBar={false}
-              newestOnTop
-              closeOnClick
-              pauseOnHover
-            />
-
+           {/* ✅ Toast runs ONLY on client */}
+            <ToastProvider />
             <Footer />
           </QueryProvider>
         </ReduxProvider>
