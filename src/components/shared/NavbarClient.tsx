@@ -68,7 +68,7 @@ export default function NavbarClient({
       ))}
 
       {/* NOTIFICATIONS */}
-      <Link href={`/${user.role.toLowerCase()=='customer'?'user':user.role.toLowerCase()}/notifications`} className="relative">
+      <Link href={`/${user.role.toLowerCase()=='customer'?'user/dashboard':user.role.toLowerCase()}/notifications`} className="relative">
         <Bell className="h-6 w-6" />
 
         {count > 0 && (
