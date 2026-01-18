@@ -13,7 +13,7 @@ export const useMenus = ({
   cuisineId,
   search,
   page = 1,
-  limit=12,
+  limit=16,
 }: UseMenusParams) => {
   return useQuery({
     queryKey: ["menus", categoryId, cuisineId, search, page],
