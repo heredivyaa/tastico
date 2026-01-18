@@ -11,6 +11,7 @@ import BookingTimeline from "@/components/partner/BookingTimeline";
 import OtpVerifyModal from "@/components/partner/OtpVerifyModal";
 import { useAssignedBookings } from "@/hooks/partner/useAssignedBookings";
 import { usePartnerNotifications } from "@/hooks/partner/usePartnerNotifications";
+import { BookingStatusColor } from "@/components/shared/BookingStatusColor";
 
 
 export default function PartnerDashboardPage() {
@@ -107,7 +108,11 @@ export default function PartnerDashboardPage() {
 
               </div>
 
-              <div className="flex gap-2">
+
+              <div className="flex flex-col items-center justify-center gap-2">
+              <div>
+                <span className={`${BookingStatusColor(b?.status)} font-semibold`}>{b?.status}</span>
+              </div>
                 <Link href={`bookings/details/${b.id}`}>
                   <button
                     className="text-blue-600 underline text-sm"
