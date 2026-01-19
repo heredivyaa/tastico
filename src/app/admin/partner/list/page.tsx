@@ -53,9 +53,14 @@ export default function AdminPartnerListPage() {
             >
               {/* TOP */}
               <div className="space-y-1">
-                <p className="font-semibold text-base">
-                  {p.user?.name ?? "Unnamed Partner"}
-                </p>
+                <div className="flex items-center justify-between">
+                  <p className="font-semibold text-base">
+                    {p.user?.name ?? "Unnamed Partner"}
+                  </p>
+                  <p className="text-blue-300">
+                    ID:{`${p.id.slice(0,8)}`}
+                  </p>
+                </div>
 
                 <p className="text-sm text-gray-600 break-all">
                   {p.user?.email}
@@ -70,8 +75,8 @@ export default function AdminPartnerListPage() {
 
                 <span
                   className={`inline-block w-fit mt-2 text-xs px-2 py-1 rounded ${p.isPartnerApproved
-                      ? "bg-green-100 text-green-700"
-                      : "bg-yellow-100 text-yellow-700"
+                    ? "bg-green-100 text-green-700"
+                    : "bg-yellow-100 text-yellow-700"
                     }`}
                 >
                   {p.isPartnerApproved ? "Approved" : "Pending"}

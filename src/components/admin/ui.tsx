@@ -6,7 +6,7 @@ type SectionProps = {
 };
 
 export const Section = ({ title, children }: SectionProps) => (
-  <div className="space-y-3">
+  <div className="space-y-2">
     <h2 className="text-lg sm:text-xl font-semibold">{title}</h2>
     {children}
   </div>
