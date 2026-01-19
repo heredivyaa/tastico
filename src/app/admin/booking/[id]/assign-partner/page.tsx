@@ -13,6 +13,7 @@ import {
 import { usePartners } from "@/hooks/services/partner/usePartners";
 import Link from "next/link";
 import CustomerDetails from "../components/CustomerDetails";
+import { toast } from "react-toastify";
 
 // ================= TYPES =================
 type Partner = {
@@ -98,6 +99,7 @@ export default function AssignPartnerPage() {
       {
         onSuccess: () => {
           router.push(`/admin/booking/${booking.id}`);
+          toast.success('Partner Assign Successfully');
         },
       }
     );

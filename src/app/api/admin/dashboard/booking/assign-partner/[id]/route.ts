@@ -3,27 +3,21 @@ import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { BookingStatus } from "@/generated/prisma/enums";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
+import { sendNotification } from "@/app/utils/helpers/notificationHelper";
 
-export async function POST(
-  req: Request,
-  context: any
-) {
+
+export async function POST(req: Request, context: any) {
   try {
-    const { id } = await context.params;
-    const bookingId = id;
+    const { id: bookingId } = await context.params;
 
     // ---------------- AUTH ----------------
     const admin = await getUserFromToken();
     if (!admin || admin.role !== "ADMIN") {
-      return NextResponse.json(
-        { error: "Unauthorized" },
-        { status: 401 }
-      );
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     // ---------------- BODY ----------------
     const { partnerId } = await req.json();
-
     if (!partnerId) {
       return NextResponse.json(
         { error: "partnerId is required" },
@@ -31,17 +25,14 @@ export async function POST(
       );
     }
 
-    const partnerExists = await prisma.partnerProfile.findUnique({
+    const partner = await prisma.partnerProfile.findUnique({
       where: { id: partnerId },
+      include: { user: true },
     });
 
-    if (!partnerExists) {
-      return NextResponse.json(
-        { error: "Partner not found" },
-        { status: 404 }
-      );
+    if (!partner) {
+      return NextResponse.json({ error: "Partner not found" }, { status: 404 });
     }
-
 
     // ---------------- BOOKING ----------------
     const booking = await prisma.booking.findUnique({
@@ -50,10 +41,7 @@ export async function POST(
     });
 
     if (!booking) {
-      return NextResponse.json(
-        { error: "Booking not found" },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: "Booking not found" }, { status: 404 });
     }
 
     if (booking.bookingPartners.length > 0) {
@@ -63,8 +51,6 @@ export async function POST(
       );
     }
 
-
-    // ✅ Booking must be ready for assignment
     if (booking.status !== BookingStatus.PENDING_ASSIGNMENT) {
       return NextResponse.json(
         { error: "Booking is not ready for assignment" },
@@ -72,29 +58,12 @@ export async function POST(
       );
     }
 
-    // ❌ Prevent duplicate assignment
-    const alreadyAssigned = booking.bookingPartners.some(
-      (bp) => bp.partnerId === partnerId
-    );
-
-    if (alreadyAssigned) {
-      return NextResponse.json(
-        { error: "Partner already assigned to this booking" },
-        { status: 400 }
-      );
-    }
-
     // ---------------- TRANSACTION ----------------
     await prisma.$transaction([
-      // Assign partner
       prisma.bookingPartner.create({
-        data: {
-          bookingId,
-          partnerId,
-        },
+        data: { bookingId, partnerId },
       }),
 
-      // Update booking status → ASSIGNED
       prisma.booking.update({
         where: { id: bookingId },
         data: {
@@ -103,26 +72,26 @@ export async function POST(
         },
       }),
 
-      // Status history
       prisma.bookingStatusHistory.create({
         data: {
           bookingId,
           status: BookingStatus.ASSIGNED,
         },
       }),
-
-      // Audit log to Partner
-      prisma.auditLog.create({
-        data: {
-          userId: admin.id,
-          action: "BOOKING_PARTNER_ASSIGNED",
-          meta: {
-            bookingId,
-            partnerId,
-          },
-        },
-      }),
     ]);
+
+    // ---------------- NOTIFICATION ----------------
+    try {
+      await sendNotification({
+        userId: partner.user.id,
+        title: `New Booking Assigned (#${bookingId.slice(0, 8)})`,
+        message: `Please review the booking scheduled on ${booking.bookingDate}.
+                  Address: ${booking.addressLine1}, ${booking.addressLine2}`,
+        email: partner.user.email,
+      });
+    } catch (err) {
+      console.error("Notification failed:", err);
+    }
 
     return NextResponse.json({
       success: true,
