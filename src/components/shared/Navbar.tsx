@@ -28,6 +28,7 @@ export default async function Navbar() {
     { name: "Services", href: "/services" },
     { name: "Dashboard", href: "/partner/dashboard" },
     { name: "Bookings", href: "/partner/bookings" },
+    { name: "Profile", href: "/partner/profile" },
     { name: "Contact Us", href: "/contact-us" },
   ];
 

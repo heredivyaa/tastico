@@ -9,6 +9,7 @@ import {
   formatTime,
 } from "@/components/shared/BookingStatusColor";
 import IngredientOrder from "@/components/booking/IngredientOrder";
+import PaymentDetails from "@/components/booking/PaymentDetails";
 
 export default function BookingDetailsPage() {
   const { id: bookingId } = useParams<{ id: string }>();
@@ -129,28 +130,9 @@ export default function BookingDetailsPage() {
         </div>
       )}
 
-      {/* ✅ BOOKING PAYMENT */}
-      {bookingPayment && (
-        <div className="bg-white rounded-xl shadow p-5 space-y-2">
-          <h2 className="text-xl font-semibold">Booking Payment</h2>
-          <p><strong>Status:</strong> {bookingPayment.status}</p>
-          <p><strong>Amount:</strong> ₹{bookingPayment.amount}</p>
-          <p className="text-xs text-gray-500">
-            Order ID: {bookingPayment.razorpayOrderId}
-          </p>
-        </div>
-      )}
-
-      {/* ✅ INGREDIENT PAYMENT (FUTURE SAFE) */}
-      {ingredientPayment && (
-        <div className="bg-white rounded-xl shadow p-5 space-y-2">
-          <h2 className="text-xl font-semibold">Ingredient Payment</h2>
-          <p><strong>Status:</strong> {ingredientPayment.status}</p>
-          <p><strong>Amount:</strong> ₹{ingredientPayment.amount}</p>
-          <p className="text-xs text-gray-500">
-            Order ID: {ingredientPayment.razorpayOrderId}
-          </p>
-        </div>
+      {/* PAYMENT DETAILS */}
+      {booking.payment?.length > 0 && (
+        <PaymentDetails payments={booking.payment} />
       )}
 
       {/* STATUS HISTORY */}
