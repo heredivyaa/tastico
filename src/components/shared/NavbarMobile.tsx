@@ -124,7 +124,7 @@ export default function MobileNavbar({
             <>
               <DropdownMenuItem asChild>
                 <Link
-                  href={`/${user.role.toLowerCase()}/notifications`}
+                  href={`/${user.role.toLowerCase()=='customer'?'user/dashboard':user.role.toLowerCase()}/notifications`}
                   className="flex items-center justify-between w-full"
                 >
                   <div className="flex items-center">
