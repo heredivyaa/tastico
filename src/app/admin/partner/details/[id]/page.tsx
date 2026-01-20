@@ -39,9 +39,9 @@ export default function PartnerDetailsPage() {
       <ProfessionalDetails partner={partner} />
       <DocumentsDetails documents={partner.documents} />
       <BankAndPaymentDetails
-  documents={partner.documents}
-  partnerRegistration={partner.partnerRegistration}
-/>
+        documents={partner.documents}
+        partnerRegistration={partner.partnerRegistration}
+      />
 
 
       {/* ================= ACTIONS ================= */}
@@ -49,17 +49,16 @@ export default function PartnerDetailsPage() {
         <button
           onClick={() => toggleApproval()}
           disabled={toggleLoading}
-          className={`px-6 py-2 rounded text-white ${
-            partner.isPartnerApproved
+          className={`px-6 py-2 rounded text-white ${partner.isPartnerApproved
               ? "bg-red-600"
               : "bg-green-600"
-          }`}
+            }`}
         >
           {toggleLoading
             ? "Updating..."
             : partner.isPartnerApproved
-            ? "Revoke Approval"
-            : "Approve Partner"}
+              ? "Revoke Approval"
+              : "Approve Partner"}
         </button>
 
         {!isRegistrationApproved && (
@@ -78,7 +77,7 @@ export default function PartnerDetailsPage() {
                   id,
                   "Invalid documents"
                 );
-                router.push("/admin/partner/pending");
+                router.refresh();
               }}
               className="px-6 py-2 bg-red-600 text-white rounded"
             >
