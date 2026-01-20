@@ -39,7 +39,7 @@ export default function ReviewPage() {
   // EVENT PRICE
   // -----------------------------
   const { data: event } = useEvent(booking.eventTypeId ?? undefined);
-  const eventPrice = event?.price ?? 0;
+  const eventPrice =  0;
 
   // -----------------------------
   // SERVICE BREAKDOWN

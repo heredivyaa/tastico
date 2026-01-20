@@ -16,7 +16,7 @@ export default function EventSummary({ event }: any) {
         <div>
           <p className="font-medium">{event.name}</p>
           <p className="text-sm text-gray-600">{event.description}</p>
-          <p className="font-semibold mt-1">₹{event.price}</p>
+          {/* <p className="font-semibold mt-1">₹{event.price}</p> */}
         </div>
       </div>
     </div>
