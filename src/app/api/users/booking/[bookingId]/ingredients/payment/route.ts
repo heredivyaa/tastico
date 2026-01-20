@@ -8,7 +8,7 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function POST(req: Request, context: any) {
   try {
-    const { bookingId } =await context.params;
+    const { bookingId } = await context.params;
 
     const user = await getUserFromToken();
     if (!user) {
@@ -58,19 +58,24 @@ export async function POST(req: Request, context: any) {
     // 🟢 CREATE PAYMENT ORDER
     // ==================================================
     if (action === "create") {
-      // Prevent duplicate ingredient payment
       const existingPayment = await prisma.payment.findFirst({
         where: {
           bookingId,
           purpose: PaymentPurpose.INGREDIENT,
+          status: PaymentStatus.PENDING,
         },
       });
 
       if (existingPayment) {
         return sendResponse({
-          success: false,
-          message: "Ingredient payment already created",
-          status: 409,
+          success: true,
+          message: "Ingredient payment already exists",
+          data: {
+            orderId: existingPayment.razorpayOrderId,
+            amount: existingPayment.amount,
+            key: process.env.RAZORPAY_KEY_ID,
+          },
+          status: 200,
         });
       }
 
@@ -101,6 +106,7 @@ export async function POST(req: Request, context: any) {
         status: 201,
       });
     }
+
 
     // ==================================================
     // 🔵 VERIFY PAYMENT

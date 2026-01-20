@@ -15,8 +15,7 @@ export default function BookingDetailsPage() {
   const { id: bookingId } = useParams<{ id: string }>();
   const router = useRouter();
 
-  const { data: booking, isLoading, isError } =
-    useMyBookingDetails(bookingId);
+  const { data: booking, isLoading, isError,refetch } =useMyBookingDetails(bookingId);
 
   if (isLoading) {
     return (
@@ -85,7 +84,7 @@ export default function BookingDetailsPage() {
       {/* INGREDIENT ORDER */}
       <IngredientOrder
         booking={booking}
-        onSuccess={() => router.refresh()}
+        onSuccess={refetch}
       />
 
       {/* BILL BREAKDOWN */}

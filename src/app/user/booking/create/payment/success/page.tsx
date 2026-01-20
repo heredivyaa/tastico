@@ -15,28 +15,30 @@ export default function PaymentSuccessPage() {
   const [payment, setPayment] = useState<any>(null);
   const [menuItems, setMenuItems] = useState<any[]>([]);
 
-  useEffect(() => {
+  const fetchBooking = async () => {
     if (!bookingId) return;
 
-    async function loadBooking() {
-      try {
-        const res = await api.get("/payment/booking/success", {
-          params: { bookingId },
-        });
+    try {
+      setLoading(true);
 
-        const data = res.data;
+      const res = await api.get("/payment/booking/success", {
+        params: { bookingId },
+      });
 
-        setBooking(data.booking);
-        setPayment(data.payment);
-        setMenuItems(data.menuItems);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
+      setBooking(res.data.booking);
+      setPayment(res.data.payment);
+      setMenuItems(res.data.menuItems);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
     }
+  };
 
-    loadBooking();
+
+  useEffect(() => {
+    if (!bookingId) return;
+    fetchBooking();
   }, [bookingId]);
 
   /* ---------------- LOADING ---------------- */
@@ -60,8 +62,8 @@ export default function PaymentSuccessPage() {
   const bill = booking.billBreakdown;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="bg-white rounded-xl shadow-lg p-8 max-w-md w-full space-y-6">
+    <div className="min-h-screen flex items-center justify-center p-2">
+      <div className="bg-white rounded-xl shadow-lg p-4 max-w-xl w-full space-y-2">
         <h1 className="text-3xl font-bold text-green-600 text-center">
           Payment Successful 🎉
         </h1>
@@ -174,7 +176,7 @@ export default function PaymentSuccessPage() {
           bill.ingredientsPaid !== true && (
             <IngredientOrder
               booking={booking}
-              onSuccess={() => router.refresh()}
+              onSuccess={fetchBooking}
             />
           )}
 
