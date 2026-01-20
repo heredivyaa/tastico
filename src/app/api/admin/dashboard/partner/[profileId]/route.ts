@@ -39,7 +39,19 @@ export async function GET(
     const partner = await prisma.partnerProfile.findUnique({
       where: { id: profileId },
       include: {
-        user: true,
+        user: {
+          select: {
+            id: true,
+            name: true,
+            email: true,
+            phone: true,
+            role: true,
+            createdAt: true,
+
+            // relations
+            userImage: true,
+          },
+        },
         documents: {
           include: {
             aadhaarFront: true,
@@ -52,6 +64,7 @@ export async function GET(
         partnerRegistration: { include: { payment: true } },
       },
     });
+
 
     if (!partner) {
       return NextResponse.json(
