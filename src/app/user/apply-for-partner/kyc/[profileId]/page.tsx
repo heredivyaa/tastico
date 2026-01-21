@@ -5,6 +5,11 @@ import { useParams, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import api from "@/lib/api";
 
+import KycHeader from "@/components/user/apply-for-partner/kyc/KycHeader";
+import DocumentUploadSection from "@/components/user/apply-for-partner/kyc/DocumentUploadSection";
+import IdentityDetailsSection from "@/components/user/apply-for-partner/kyc/IdentityDetailsSection";
+import BankDetailsSection from "@/components/user/apply-for-partner/kyc/BankDetailsSection";
+
 export default function KycPage() {
   const router = useRouter();
   const { profileId } = useParams<{ profileId: string }>();
@@ -37,14 +42,15 @@ export default function KycPage() {
     }
 
     setLoading(true);
-
     try {
       const fd = new FormData(e.currentTarget);
       fd.append("profileId", profileId);
 
       await api.post("/users/profile/kyc/upload", fd);
 
-      router.push(`/user/apply-for-partner/preview-details/${profileId}`);
+      router.push(
+        `/user/apply-for-partner/preview-details/${profileId}`
+      );
     } catch {
       alert("KYC upload failed. Please try again.");
     } finally {
@@ -58,102 +64,17 @@ export default function KycPage() {
         onSubmit={submit}
         className="max-w-2xl mx-auto bg-white rounded-xl shadow-sm p-6 space-y-8"
       >
-        {/* HEADER */}
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900">
-            KYC Verification
-          </h1>
-          <p className="text-sm text-gray-500">
-            Upload your documents to verify your identity
-          </p>
-        </div>
+        <KycHeader />
 
-        {/* DOCUMENT UPLOAD */}
-        <section className="space-y-4">
-          <h2 className="font-semibold text-gray-800">
-            Identity Documents
-          </h2>
+        <DocumentUploadSection
+          previews={previews}
+          onPreview={handlePreview}
+        />
 
-          {[
-            { label: "Aadhaar Front", name: "aadhaarFront", required: true },
-            { label: "Aadhaar Back", name: "aadhaarBack", required: true },
-            { label: "Certificate (optional)", name: "certificate", required: false },
-          ].map((doc) => (
-            <div key={doc.name} className="space-y-2">
-              <label className="text-sm font-medium">
-                {doc.label}
-              </label>
+        <IdentityDetailsSection />
 
-              <input
-                type="file"
-                name={doc.name}
-                accept="image/*,application/pdf"
-                required={doc.required}
-                onChange={(e) =>
-                  handlePreview(e, doc.name as any)
-                }
-                className="block w-full text-sm"
-              />
+        <BankDetailsSection />
 
-              {previews[doc.name as keyof typeof previews] && (
-                <div className="mt-2 border rounded-xl p-2 w-40">
-                  <img
-                    src={previews[doc.name as keyof typeof previews]}
-                    alt="preview"
-                    className="w-full h-28 object-cover rounded-lg"
-                  />
-                </div>
-              )}
-            </div>
-          ))}
-        </section>
-
-        {/* ID DETAILS */}
-        <section className="space-y-4">
-          <h2 className="font-semibold text-gray-800">
-            Identity Details
-          </h2>
-
-          <input
-            name="aadhaarNumber"
-            placeholder="Aadhaar Number"
-            maxLength={12}
-            className="border rounded-md p-2 w-full"
-          />
-
-          <input
-            name="panNumber"
-            placeholder="PAN Number"
-            className="border rounded-md p-2 w-full uppercase"
-          />
-        </section>
-
-        {/* BANK DETAILS */}
-        <section className="space-y-4">
-          <h2 className="font-semibold text-gray-800">
-            Payment Details
-          </h2>
-
-          <input
-            name="bankAccountNumber"
-            placeholder="Bank Account Number"
-            className="border rounded-md p-2 w-full"
-          />
-
-          <input
-            name="ifscCode"
-            placeholder="IFSC Code"
-            className="border rounded-md p-2 w-full uppercase"
-          />
-
-          <input
-            name="upiId"
-            placeholder="UPI ID (optional)"
-            className="border rounded-md p-2 w-full"
-          />
-        </section>
-
-        {/* ACTION */}
         <Button
           type="submit"
           disabled={loading}

@@ -1,5 +1,6 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { menuService } from "@/services/menu.service";
+import { cuisineService } from "@/services/cuisine.service";
 
 /* ================= GET MENU ITEM ================= */
 
@@ -30,13 +31,15 @@ export const useMenuCategories = () => {
 
 export const useMenuCuisines = () => {
   return useQuery({
-    queryKey: ["menu-cuisines"],
-    queryFn: async () => {
-      const res = await menuService.getCuisines();
-      return res.data.cuisines;
-    },
-  });
+      queryKey: ["admin-cuisines"],
+      queryFn: async () => {
+        const res = await cuisineService.list();
+        return res.data.cuisines ?? [];
+      },
+      staleTime: 1000 * 60 * 5, // 5 minutes
+    });
 };
+
 
 /* ================= UPDATE MENU ================= */
 
