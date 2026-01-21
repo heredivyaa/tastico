@@ -125,7 +125,7 @@ export default function PartnerDetailsPage() {
   };
 
   return (
-    <div className="py-4 px-4">
+    <div className="min-h-screen py-4 px-4">
       <div className="max-w-2xl mx-auto space-y-4 bg-gray-50 rounded-2xl p-2">
 
         {/* HEADER */}

@@ -33,7 +33,7 @@ export default function PreviewPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center py-10 px-4">
-      <div className="p-1 max-w-3xl p-4  bg-gray-100 rounded-2xl">
+      <div className="max-w-3xl p-4  bg-gray-100 rounded-2xl">
         <div className="mx-auto space-y-2">
 
           <PreviewHeader

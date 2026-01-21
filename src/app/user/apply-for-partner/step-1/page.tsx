@@ -13,7 +13,7 @@ export default function Step1() {
   };
 
   return (
-    <div className="flex items-center justify-center px-4">
+    <div className="min-h-screen flex items-center justify-center px-4">
       <div className="w-full max-w-2xl bg-white rounded-2xl mt-4 shadow-lg p-4 space-y-6">
 
         {/* Header */}

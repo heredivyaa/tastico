@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
-import { uploadImage } from "@/app/utils/uploader";
+import { deleteImage, uploadImage } from "@/app/utils/uploader";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function POST(req: Request) {
@@ -10,8 +10,9 @@ export async function POST(req: Request) {
     // AUTH
     // ===============================
     const user = await getUserFromToken();
-    if (!user)
+    if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
 
     const form = await req.formData();
 
@@ -20,14 +21,23 @@ export async function POST(req: Request) {
     // ===============================
     const profile = await prisma.partnerProfile.findUnique({
       where: { userId: user.id },
-      include: { documents: true },
+      include: {
+        documents: {
+          include: {
+            aadhaarFront: true,
+            aadhaarBack: true,
+            certificationImage: true,
+          },
+        },
+      },
     });
 
-    if (!profile)
+    if (!profile) {
       return NextResponse.json(
         { error: "Partner profile not found" },
         { status: 404 }
       );
+    }
 
     // ===============================
     // FILES
@@ -36,24 +46,32 @@ export async function POST(req: Request) {
     const aadhaarBack = form.get("aadhaarBack") as File | null;
     const certificate = form.get("certificate") as File | null;
 
-    if (!aadhaarFront || !aadhaarBack)
+    if (!aadhaarFront || !aadhaarBack) {
       return NextResponse.json(
         { error: "Aadhaar front & back required" },
         { status: 400 }
       );
+    }
 
     // ===============================
-    // DELETE OLD IMAGES (DB ONLY)
+    // DELETE OLD CLOUD IMAGES FIRST
     // ===============================
     if (profile.documents) {
+      const oldImages = [
+        profile.documents.aadhaarFront,
+        profile.documents.aadhaarBack,
+        profile.documents.certificationImage,
+      ].filter(Boolean);
+
+      for (const image of oldImages) {
+        await deleteImage(image!.fileId);
+      }
+
+      // delete DB rows after cloud delete
       await prisma.image.deleteMany({
         where: {
           id: {
-            in: [
-              profile.documents.aadhaarFrontId,
-              profile.documents.aadhaarBackId,
-              profile.documents.certificationImageId,
-            ].filter(Boolean) as string[],
+            in: oldImages.map((img) => img!.id),
           },
         },
       });
@@ -62,11 +80,11 @@ export async function POST(req: Request) {
     // ===============================
     // UPLOAD NEW IMAGES
     // ===============================
-    const frontUpload = await uploadImage(aadhaarFront);
-    const backUpload = await uploadImage(aadhaarBack);
-    const certUpload = certificate
-      ? await uploadImage(certificate)
-      : null;
+    const [frontUpload, backUpload, certUpload] = await Promise.all([
+      uploadImage(aadhaarFront),
+      uploadImage(aadhaarBack),
+      certificate ? uploadImage(certificate) : null,
+    ]);
 
     // ===============================
     // CREATE IMAGE ROWS

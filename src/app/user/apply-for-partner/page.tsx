@@ -36,7 +36,7 @@ export default function ApplyPartnerIndex() {
       }
 
       if (!paymentCompleted) {
-        router.replace(`/user/apply-for-partner/payment/${profileId}`);
+        router.replace(`/user/apply-for-partner/preview-details/${profileId}`);
         return;
       }
 
@@ -47,7 +47,7 @@ export default function ApplyPartnerIndex() {
   }, [router]);
 
   return (
-    <div className=" flex items-center justify-center  px-4 py-10">
+    <div className="min-h-screen flex items-center justify-center  px-4 py-10">
       <div className="bg-white rounded-2xl shadow-sm p-8 max-w-sm w-full text-center space-y-4">
 
         {/* Spinner */}
