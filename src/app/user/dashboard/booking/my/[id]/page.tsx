@@ -10,12 +10,14 @@ import {
 } from "@/components/shared/BookingStatusColor";
 import IngredientOrder from "@/components/booking/IngredientOrder";
 import PaymentDetails from "@/components/booking/PaymentDetails";
+import ReviewRating from "@/components/booking/ReviewRating";
+import SubmittedReview from "@/components/booking/SubmittedReview";
 
 export default function BookingDetailsPage() {
   const { id: bookingId } = useParams<{ id: string }>();
   const router = useRouter();
 
-  const { data: booking, isLoading, isError,refetch } =useMyBookingDetails(bookingId);
+  const { data: booking, isLoading, isError, refetch } = useMyBookingDetails(bookingId);
 
   if (isLoading) {
     return (
@@ -44,8 +46,16 @@ export default function BookingDetailsPage() {
     (p: any) => p.purpose === "INGREDIENT"
   );
 
+  const partnerId = booking.bookingPartners?.[0]?.partnerId;
+
+  // find partner review (if exists)
+  const partnerReview = booking.reviews?.find(
+    (r: any) => r.partnerId === partnerId
+  );
+
+
   return (
-    <div className="max-w-4xl mx-auto p-6 space-y-6 bg-gray-50 rounded-2xl">
+    <div className="max-w-4xl sm:mx-auto p-2 m-2 space-y-4 bg-gray-50 rounded-2xl">
       {/* BACK */}
       <button
         onClick={() => router.back()}
@@ -80,6 +90,28 @@ export default function BookingDetailsPage() {
         </p>
         <p><strong>Guests:</strong> {booking.guestCount}</p>
       </div>
+
+      {/* REVIEW SECTION */}
+      {booking.status === "COMPLETED" &&
+        booking.bookingPartners?.length > 0 && (
+          <>
+            {/* SHOW SUBMITTED REVIEW */}
+            {partnerReview ? (
+              <SubmittedReview
+                rating={partnerReview.rating}
+                reviewText={partnerReview.reviewText}
+              />
+            ) : (
+              /* SHOW REVIEW FORM */
+              <ReviewRating
+                bookingId={booking.id}
+                partnerId={partnerId}
+                onSuccess={refetch}
+              />
+            )}
+          </>
+        )}
+
 
       {/* INGREDIENT ORDER */}
       <IngredientOrder

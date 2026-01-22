@@ -5,10 +5,7 @@ import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendResponse } from "@/app/utils/sendResponse";
 
-export async function GET(
-  _req: Request,
-  context: any
-) {
+export async function GET(_req: Request, context: any) {
   try {
     // ----------------------------
     // AUTH
@@ -23,7 +20,7 @@ export async function GET(
       });
     }
 
-    const { id } =await context.params;
+    const { id } = await context.params;
 
     // ----------------------------
     // FETCH BOOKING
@@ -49,12 +46,12 @@ export async function GET(
               },
             },
           },
-          
         },
 
-        eventType:true,
+        // ✅ EVENT TYPE
+        eventType: true,
 
-        // ✅ PARTNER ASSIGNMENT (IF ANY)
+        // ✅ PARTNER ASSIGNMENT
         bookingPartners: {
           include: {
             partner: {
@@ -73,9 +70,22 @@ export async function GET(
           },
         },
 
+        // ✅ PAYMENTS & STATUS
         payment: true,
         statusHistory: true,
         bookingOtp: true,
+
+        // ✅ USER RATINGS & REVIEWS
+        ratings: {
+          where: {
+            customer: {
+              userId: user.id,
+            },
+          },
+          include: {
+            review: true,
+          },
+        },
       },
     });
 
@@ -92,15 +102,15 @@ export async function GET(
     }
 
     // ----------------------------
-    // RESPONSE SHAPING (IMPORTANT)
+    // RESPONSE SHAPING
     // ----------------------------
     const responseData = {
       ...booking,
 
-      // ✅ PARTNER TYPE (WHAT USER BOOKED)
+      // ✅ PARTNER TYPE (SERVICE CATEGORY)
       partnerType: booking.serviceCategory,
 
-      // ✅ MENU SUMMARY (CLEAN)
+      // ✅ MENU SUMMARY
       selectedMenus: booking.bookingItems.map((item) => ({
         menuItemId: item.menuItem.id,
         name: item.menuItem.name,
@@ -109,13 +119,24 @@ export async function GET(
         quantity: item.quantity,
       })),
 
-      // ✅ ASSIGNED PARTNERS (IF ASSIGNED)
+      // ✅ ASSIGNED PARTNERS
       assignedPartners: booking.bookingPartners.map((bp) => ({
         partnerId: bp.partner.id,
         name: bp.partner.user.name,
         phone: bp.partner.user.phone,
         serviceCategories: bp.partner.serviceCategories,
         experience: bp.partner.yearsOfExperience,
+      })),
+
+      // ✅ REVIEWS & RATINGS (CURRENT USER)
+      reviews: booking.ratings.map((r) => ({
+        ratingId: r.id,
+        rating: r.rating,
+        reviewText: r.review?.reviewText || null,
+        partnerId: r.partnerId,
+        staffId: r.staffId,
+        menuItemId: r.menuItemId,
+        createdAt: r.createdAt,
       })),
     };
 

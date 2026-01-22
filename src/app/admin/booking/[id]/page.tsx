@@ -37,10 +37,11 @@ export default function AdminBookingDetailsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-2 bg-gray-50 p-2 rounded-md">
 
       {/* OVERVIEW */}
       <BookingOverview booking={booking} />
+
 
       {/* BILL BREAKDOWN */}
       {booking.billBreakdown && (
