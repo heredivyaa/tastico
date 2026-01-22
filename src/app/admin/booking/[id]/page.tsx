@@ -12,6 +12,7 @@ import StatusHistory from "./components/StatusHistory";
 
 import BillBreakdown from "@/components/booking/BillBreakdown";
 import PaymentDetails from "@/components/booking/PaymentDetails";
+import GoToBackButton from "@/components/shared/GoToBackButton";
 
 export default function AdminBookingDetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -38,6 +39,7 @@ export default function AdminBookingDetailsPage() {
 
   return (
     <div className="space-y-2 bg-gray-50 p-2 rounded-md">
+      <GoToBackButton/>
 
       {/* OVERVIEW */}
       <BookingOverview booking={booking} />

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useAdminBookings } from "@/hooks/admin/booking";
 import { BookingStatus } from "@/generated/prisma/enums";
 import { Spinner } from "@/components/ui/spinner";
+import GoToBackButton from "@/components/shared/GoToBackButton";
 
 /* ---------------- HELPERS ---------------- */
 
@@ -67,11 +68,11 @@ export default function AdminBookingsPage() {
     return <p className="text-center">No bookings found</p>;
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-xl md:text-2xl font-bold">
+    <div className="space-y-2">
+      <h1 className="text-xl md:text-2xl font-bold text-white">
         All Bookings
       </h1>
-
+        <GoToBackButton/>
       {/* ================= DESKTOP TABLE ================= */}
       <div className="hidden md:block bg-white rounded-lg shadow overflow-x-auto">
         <table className="w-full border text-sm">

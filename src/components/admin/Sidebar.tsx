@@ -71,7 +71,7 @@ export default function Sidebar() {
       <div className="flex items-center justify-between px-4 py-5 mt-12 border-b border-white/10">
         {!collapsed && (
           <span className="text-2xl font-bold tracking-wide">
-            TASTICO
+            Admin
           </span>
         )}
 
