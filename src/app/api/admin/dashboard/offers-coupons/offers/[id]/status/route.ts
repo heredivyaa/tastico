@@ -9,7 +9,7 @@ import { isAdmin } from "@/lib/isAdmin";
 // ============================
 export async function PATCH(
   req: Request,
-  { params }: { params: { id: string } }
+  context:any
 ) {
   try {
     // -------- ADMIN AUTH --------
@@ -21,7 +21,7 @@ export async function PATCH(
         status: 403,
       });
     }
-
+    const {id}=await context.params;
     const body = await req.json();
 
     if (typeof body.active !== "boolean") {
@@ -33,7 +33,7 @@ export async function PATCH(
     }
 
     const coupon = await prisma.coupon.update({
-      where: { id: params.id },
+      where: { id: id },
       data: { active: body.active },
     });
 
