@@ -1,13 +1,12 @@
+'use client'
 import NotificationsPage from '@/components/shared/Notifications'
-import React from 'react'
 
 const page = () => {
   return (
-    <div>
-        <h1>Partner Notifications Page</h1>
+    <div className='min-h-screen p-2'>
         <NotificationsPage/>
     </div>
   )
 }
 
-export default page
+export default page;

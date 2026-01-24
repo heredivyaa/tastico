@@ -19,7 +19,7 @@ type BillBreakdownProps = {
 };
 
 export default function BillBreakdown({ bill }: BillBreakdownProps) {
-  const ingredientAmount = bill.ingredientTotal ?? 0;
+  const ingredientAmount = bill?.ingredientTotal ?? 0;
 
   return (
     <div className="bg-white rounded-xl shadow p-5 space-y-3">

@@ -42,7 +42,7 @@ const manageMenu: MenuItem[] = [
   { name: "Menu Manager", icon: MenuIcon, href: "/admin/menu" },
   { name: "City Manager", icon: MapPin, href: "/admin/city/list" },
   { name: "Event Manager", icon: Calendar, href: "/admin/event/list" },
-  { name: "Offer Manager", icon: Gift, href: "/admin/offers/list" },
+  { name: "Offer&Coupones", icon: Gift, href: "/admin/offers-coupons" },
   { name: "Hero Slider", icon: Image, href: "/admin/hero-slide" },
 ];
 

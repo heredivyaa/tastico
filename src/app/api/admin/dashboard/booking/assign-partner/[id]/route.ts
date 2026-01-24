@@ -84,9 +84,10 @@ export async function POST(req: Request, context: any) {
     try {
       await sendNotification({
         userId: partner.user.id,
-        title: `New Booking Assigned (#${bookingId.slice(0, 8)})`,
-        message: `Please review the booking scheduled on ${booking.bookingDate}.
-                  Address: ${booking.addressLine1}, ${booking.addressLine2}`,
+        title: `New Booking Assigned ID:${bookingId.slice(0, 8)}`,
+        message: `Please review the booking scheduled on ${new Date(booking.bookingDate).toLocaleString()}.
+                  Address: ${booking.addressLine1}, ${booking.addressLine2} ,check details for more info. 
+                  and Accept or Reject the booking.`,
         email: partner.user.email,
       });
     } catch (err) {

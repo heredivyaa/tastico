@@ -63,9 +63,9 @@ export default function PaymentSuccessPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-2">
-      <div className="bg-white rounded-xl shadow-lg p-4 max-w-xl w-full space-y-2">
+      <div className="bg-white rounded-xl shadow-lg p-4 max-w-2xl w-full space-y-2">
         <h1 className="text-3xl font-bold text-green-600 text-center">
-          Payment Successful 🎉
+         Booking Payment Successful 🎉
         </h1>
 
         <p className="text-gray-600 text-center">

@@ -1,3 +1,5 @@
+'use client';
+import GoToBackButton from "@/components/shared/GoToBackButton";
 import Link from "next/link";
 
 export default function NotFoundPage() {
@@ -8,6 +10,7 @@ export default function NotFoundPage() {
       <p className="mt-4 text-gray-600 text-lg text-center max-w-md">
         The page you are looking for doesn't exist.
       </p>
+      <GoToBackButton/>
 
       <Link
         href="/"

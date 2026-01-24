@@ -85,77 +85,79 @@ export default function MenuPage() {
 
   /* ---------------- UI ---------------- */
   return (
-    <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6 bg-white rounded-lg shadow">
-      <h1 className="text-xl sm:text-2xl font-bold">Select Menu & Event</h1>
+    <div className="pt-2">
+      <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6 bg-white rounded-lg shadow">
+        <h1 className="text-xl sm:text-2xl font-bold">Select Menu & Event</h1>
 
-      {/* MENU FILTERS */}
-      <MenuFilters
-        search={search}
-        onSearch={setSearch}
-        category={category}
-        cuisine={cuisine}
-        categories={categories}
-        cuisines={cuisines}
-        onCategoryChange={setCategory}
-        onCuisineChange={setCuisine}
-      />
+        {/* MENU FILTERS */}
+        <MenuFilters
+          search={search}
+          onSearch={setSearch}
+          category={category}
+          cuisine={cuisine}
+          categories={categories}
+          cuisines={cuisines}
+          onCategoryChange={setCategory}
+          onCuisineChange={setCuisine}
+        />
 
-      {/* MENU LIST */}
-      <MenuList
-        menus={menus}
-        page={page}
-        totalPages={totalPages}
-        onPageChange={setPage}
-        isMenuAdded={isMenuAdded}
-        onView={(id) => router.push(`/services/menus/${id}`)}
-        onAdd={(id) => dispatch(addMenuItem({ menuItemId: id }))}
-        onRemove={(id) => dispatch(removeMenuItem(id))}
-      />
+        {/* MENU LIST */}
+        <MenuList
+          menus={menus}
+          page={page}
+          totalPages={totalPages}
+          onPageChange={setPage}
+          isMenuAdded={isMenuAdded}
+          onView={(id) => router.push(`/services/menus/${id}`)}
+          onAdd={(id) => dispatch(addMenuItem({ menuItemId: id }))}
+          onRemove={(id) => dispatch(removeMenuItem(id))}
+        />
 
-      <Separator />
+        <Separator />
 
-      {/* EVENT SELECTION (SINGLE SELECT) */}
-      <EventSelectList
-        events={events}
-        selectedEventId={booking.eventTypeId}
-        onSelect={(id) =>
-          dispatch(
-            setBookingField({
-              key: "eventTypeId",
-              value: id,
-            })
-          )
-        }
-      />
+        {/* EVENT SELECTION (SINGLE SELECT) */}
+        <EventSelectList
+          events={events}
+          selectedEventId={booking.eventTypeId}
+          onSelect={(id) =>
+            dispatch(
+              setBookingField({
+                key: "eventTypeId",
+                value: id,
+              })
+            )
+          }
+        />
 
 
-      <Separator />
+        <Separator />
 
-      {/* SPECIAL INSTRUCTIONS */}
-      <Textarea
-        rows={4}
-        placeholder="Special instructions..."
-        value={booking.specialInstructions}
-        onChange={(e) =>
-          dispatch(
-            setBookingField({
-              key: "specialInstructions",
-              value: e.target.value,
-            })
-          )
-        }
-      />
+        {/* SPECIAL INSTRUCTIONS */}
+        <Textarea
+          rows={4}
+          placeholder="Special instructions..."
+          value={booking.specialInstructions}
+          onChange={(e) =>
+            dispatch(
+              setBookingField({
+                key: "specialInstructions",
+                value: e.target.value,
+              })
+            )
+          }
+        />
 
-      {/* CONTINUE */}
-      <Button
-        disabled={
-          (isChefOrCook && booking.menuItems.length === 0)
-        }
-        onClick={() => router.push("/user/booking/create/review")}
-        className="w-full"
-      >
-        Continue
-      </Button>
+        {/* CONTINUE */}
+        <Button
+          disabled={
+            (isChefOrCook && booking.menuItems.length === 0)
+          }
+          onClick={() => router.push("/user/booking/create/review")}
+          className="w-full"
+        >
+          Continue
+        </Button>
+      </div>
     </div>
   );
 }
