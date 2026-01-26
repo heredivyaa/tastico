@@ -1,6 +1,9 @@
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/store";
-import { ServiceCategory,toggleServiceCategory } from "@/store/booking/booking.slice";
+import {
+  ServiceCategory,
+  toggleServiceCategory,
+} from "@/store/booking/booking.slice";
 
 type BillBreakdownProps = {
   serviceBreakdown: Record<string, number>;
@@ -36,9 +39,8 @@ export default function BillBreakdown({
   };
 
   return (
-    <div className="bg-gray-50 rounded-lg border p-5 space-y-3">
-
-      {/* SERVICES (SELECT / REMOVE) */}
+    <div className="bg-card border border-border rounded-xl p-5 space-y-4 shadow-sm">
+      {/* SERVICES */}
       {SERVICE_LIST.map((service) => {
         const selected = isSelected(service);
         const price = selected ? serviceBreakdown[service] ?? 0 : 0;
@@ -49,61 +51,74 @@ export default function BillBreakdown({
             className="flex justify-between items-center"
           >
             <div>
-              <p className="font-medium">
+              <p className="font-medium text-foreground">
                 {service} Charges
               </p>
-              {selected && (
-                <p className="text-sm text-gray-500">
-                  ₹{price}
-                </p>
-              )}
             </div>
 
-            <button
+            <div className="flex items-center gap-4">
+              <button
               onClick={() => toggleService(service)}
-              className={`px-3 py-1 rounded text-sm font-medium
+              className={`
+                px-3 py-1 rounded-md text-sm font-medium transition
                 ${
                   selected
-                    ? "bg-red-100 text-red-600"
-                    : "bg-green-100 text-green-600"
-                }`}
+                    ? "bg-destructive/10 text-destructive hover:bg-destructive/20"
+                    : "bg-primary/10 text-primary hover:bg-primary/20"
+                }
+              `}
             >
               {selected ? "Remove" : "Select"}
             </button>
+              {selected && (
+                <p className="text-sm text-muted-foreground">
+                  ₹{price}
+                </p>
+              )}
+
+            </div>
+            
+            
           </div>
         );
       })}
 
-      <hr />
+      <div className="border-t border-border pt-3 space-y-2">
+        {/* GUEST CHARGES */}
+        <div className="flex justify-between text-sm">
+          <span className="text-muted-foreground">
+            Guest Charges
+          </span>
+          <span className="text-muted-foreground">
+            {booking.guestCount === 1
+              ? "1 Guest × ₹100"
+              : `${booking.guestCount} Guests × ₹60`}
+          </span>
+          <span className="text-foreground font-medium">
+            ₹{guestCharges}
+          </span>
+        </div>
 
-      {/* GUEST CHARGES */}
-      <div className="flex justify-between">
-        <span>Guest Charges</span>
-        <span>
-          {booking.guestCount === 1
-            ? "1 Guest × 100"
-            : `${booking.guestCount} Guest × 60`}
-        </span>
-        <span>₹{guestCharges}</span>
+        {/* MENU */}
+        {menuTotal > 0 && (
+          <Row label="Menu Total" value={menuTotal} />
+        )}
+
+        {/* EVENT */}
+        {eventPrice > 0 && (
+          <Row label="Event Charges" value={eventPrice} />
+        )}
+
+        {/* PLATFORM */}
+        <Row label="Platform Fee" value={platformFee} />
       </div>
 
-      {/* MENU */}
-      {menuTotal > 0 && (
-        <Row label="Menu Total" value={menuTotal} />
-      )}
-
-      {/* EVENT */}
-      {eventPrice > 0 && (
-        <Row label="Event Charges" value={eventPrice} />
-      )}
-
-      {/* PLATFORM */}
-      <Row label="Platform Fee" value={platformFee} />
-
       {/* TOTAL */}
-      <div className="flex justify-between font-bold text-lg border-t pt-2">
+      <div className="flex justify-between font-semibold text-lg border-t border-border pt-3">
         <span>Total Amount</span>
-        <span>₹{totalAmount}</span>
+        <span className="text-primary">
+          ₹{totalAmount}
+        </span>
       </div>
     </div>
   );
@@ -115,8 +130,12 @@ type RowProps = {
 };
 
 const Row = ({ label, value }: RowProps) => (
-  <div className="flex justify-between">
-    <span>{label}</span>
-    <span>₹{value}</span>
+  <div className="flex justify-between text-sm">
+    <span className="text-muted-foreground">
+      {label}
+    </span>
+    <span className="text-foreground font-medium">
+      ₹{value}
+    </span>
   </div>
 );

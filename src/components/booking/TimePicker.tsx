@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -8,7 +9,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useState } from "react";
 
 /* ---------------- CONSTANTS ---------------- */
 const HOURS = Array.from({ length: 24 }, (_, i) =>
@@ -28,7 +28,7 @@ const timeToMinutes = (t: string) => {
 interface TimePickerProps {
   label: string;
   value: string | null;
-  minTime?: string | null; // for end time validation
+  minTime?: string | null;
   onChange: (time: string | null) => void;
 }
 
@@ -41,9 +41,32 @@ export default function TimePicker({
   const [hour, setHour] = useState<string>();
   const [minute, setMinute] = useState<string>();
 
+  /* ---------------- SYNC FROM VALUE ---------------- */
+  useEffect(() => {
+    if (value) {
+      const [h, m] = value.split(":");
+      setHour(h);
+      setMinute(m);
+    }
+  }, [value]);
+
+  /* ---------------- VALIDATE ---------------- */
+  const handleChange = (h?: string, m?: string) => {
+    const t = buildTime(h, m);
+    if (!t) return;
+
+    if (minTime && timeToMinutes(t) <= timeToMinutes(minTime)) {
+      return; // silent fail (UX handled by parent validation)
+    }
+
+    onChange(t);
+  };
+
   return (
     <div className="space-y-2">
-      <Label>{label}</Label>
+      <Label className="text-sm font-medium text-foreground">
+        {label}
+      </Label>
 
       <div className="flex gap-2">
         {/* HOUR */}
@@ -51,20 +74,26 @@ export default function TimePicker({
           value={hour}
           onValueChange={(h) => {
             setHour(h);
-            const t = buildTime(h, minute);
-
-            if (t && minTime && timeToMinutes(t) <= timeToMinutes(minTime)) {
-              alert("End time must be after start time");
-              return;
-            }
-
-            if (t) onChange(t);
+            handleChange(h, minute);
           }}
         >
-          <SelectTrigger className="w-24">
+          <SelectTrigger
+            className="
+              w-24
+              bg-background text-foreground
+              border-border
+              focus-visible:ring-ring
+            "
+          >
             <SelectValue placeholder="HH" />
           </SelectTrigger>
-          <SelectContent className="bg-gray-50">
+
+          <SelectContent
+            className="
+              bg-card text-foreground
+              border-border
+            "
+          >
             {HOURS.map((h) => (
               <SelectItem key={h} value={h}>
                 {h}
@@ -78,20 +107,26 @@ export default function TimePicker({
           value={minute}
           onValueChange={(m) => {
             setMinute(m);
-            const t = buildTime(hour, m);
-
-            if (t && minTime && timeToMinutes(t) <= timeToMinutes(minTime)) {
-              alert("End time must be after start time");
-              return;
-            }
-
-            if (t) onChange(t);
+            handleChange(hour, m);
           }}
         >
-          <SelectTrigger className="w-24">
+          <SelectTrigger
+            className="
+              w-24
+              bg-background text-foreground
+              border-border
+              focus-visible:ring-ring
+            "
+          >
             <SelectValue placeholder="MM" />
           </SelectTrigger>
-          <SelectContent>
+
+          <SelectContent
+            className="
+              bg-card text-foreground
+              border-border
+            "
+          >
             {MINUTES.map((m) => (
               <SelectItem key={m} value={m}>
                 {m}

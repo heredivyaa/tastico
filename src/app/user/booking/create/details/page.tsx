@@ -25,12 +25,11 @@ import { DateAndTime } from "@/components/user/booking/DateAndTime";
 import { AddressSection } from "@/components/user/booking/AddressSection";
 import { LocationPicker } from "@/components/user/booking/LocationPicker";
 
-import { toast } from "react-toastify";
 import { useEffect, useMemo, useRef } from "react";
 
 /* ---------------- CONSTANTS ---------------- */
-const COOK_MAX_GUESTS = 8;
-const ONE_DAY_IN_MS = 24 * 60 * 60 * 1000;
+const COOK_MAX_GUESTS = 6;
+const ONE_DAY_IN_MS = 12 * 60 * 60 * 1000;
 
 /* ---------------- GUEST INPUT ---------------- */
 function GuestInput({ booking, dispatch }: any) {
@@ -148,7 +147,7 @@ export default function BookingDetailsPage() {
 
           {/* 🔴 ERROR MESSAGE ABOVE BUTTON */}
           {validation.disabled && validation.reason && (
-            <p className="text-red-500 text-sm font-medium">
+            <p className=" text-sm font-medium">
               {validation.reason}
             </p>
           )}

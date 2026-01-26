@@ -37,16 +37,23 @@ export default function MenuFilters({
     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
       {/* SEARCH */}
       <Input
-        placeholder="Search menu items..."
+        placeholder="Search menu items…"
         value={inputValue}
         onChange={(e) => setInputValue(e.target.value)}
       />
 
       {/* CATEGORY */}
       <select
-        className="border rounded px-3 py-2 bg-white"
         value={category}
         onChange={(e) => onCategoryChange(e.target.value)}
+        className="
+          h-10 w-full rounded-md
+          bg-card text-foreground
+          border border-border
+          px-3 text-sm
+          focus:outline-none
+          focus:ring-2 focus:ring-ring
+        "
       >
         <option value="">All Categories</option>
         {categories.map((c) => (
@@ -58,9 +65,16 @@ export default function MenuFilters({
 
       {/* CUISINE */}
       <select
-        className="border rounded px-3 py-2 bg-white"
         value={cuisine}
         onChange={(e) => onCuisineChange(e.target.value)}
+        className="
+          h-10 w-full rounded-md
+          bg-card text-foreground
+          border border-border
+          px-3 text-sm
+          focus:outline-none
+          focus:ring-2 focus:ring-ring
+        "
       >
         <option value="">All Cuisines</option>
         {cuisines.map((c) => (

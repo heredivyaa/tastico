@@ -39,11 +39,8 @@ export default function MenuPage() {
   const [cuisine, setCuisine] = useState("");
   const [page, setPage] = useState(1);
 
-  /* ---------------- DATA FETCHING ---------------- */
-  const {
-    data,
-    isLoading: menusLoading,
-  } = useMenus({
+  /* ---------------- DATA ---------------- */
+  const { data, isLoading: menusLoading } = useMenus({
     search,
     categoryId: category || undefined,
     cuisineId: cuisine || undefined,
@@ -51,11 +48,7 @@ export default function MenuPage() {
     limit: ITEMS_PER_PAGE,
   });
 
-  const {
-    data: events = [],
-    isLoading: eventsLoading,
-  } = useEvents();
-
+  const { data: events = [], isLoading: eventsLoading } = useEvents();
   const { data: categories = [] } = useMenuCategories();
   const { data: cuisines = [] } = useMenuCuisines();
 
@@ -85,9 +78,20 @@ export default function MenuPage() {
 
   /* ---------------- UI ---------------- */
   return (
-    <div className="pt-2">
-      <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6 bg-white rounded-lg shadow">
-        <h1 className="text-xl sm:text-2xl font-bold">Select Menu & Event</h1>
+    <div className="pt-2 pb-6">
+      <div
+        className="
+          max-w-4xl mx-auto
+          p-4 sm:p-6 space-y-6
+          bg-card text-foreground
+          rounded-2xl border border-border
+          shadow-sm
+        "
+      >
+        {/* HEADER */}
+        <h1 className="text-xl sm:text-2xl font-bold">
+          Select Menu & Event
+        </h1>
 
         {/* MENU FILTERS */}
         <MenuFilters
@@ -115,7 +119,7 @@ export default function MenuPage() {
 
         <Separator />
 
-        {/* EVENT SELECTION (SINGLE SELECT) */}
+        {/* EVENT SELECTION */}
         <EventSelectList
           events={events}
           selectedEventId={booking.eventTypeId}
@@ -129,34 +133,44 @@ export default function MenuPage() {
           }
         />
 
-
         <Separator />
 
         {/* SPECIAL INSTRUCTIONS */}
-        <Textarea
-          rows={4}
-          placeholder="Special instructions..."
-          value={booking.specialInstructions}
-          onChange={(e) =>
-            dispatch(
-              setBookingField({
-                key: "specialInstructions",
-                value: e.target.value,
-              })
-            )
-          }
-        />
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-foreground">
+            Special Instructions
+          </label>
+
+          <Textarea
+            rows={4}
+            placeholder="Any preferences, allergies, timing notes…"
+            value={booking.specialInstructions}
+            onChange={(e) =>
+              dispatch(
+                setBookingField({
+                  key: "specialInstructions",
+                  value: e.target.value,
+                })
+              )
+            }
+          />
+        </div>
 
         {/* CONTINUE */}
         <Button
-          disabled={
-            (isChefOrCook && booking.menuItems.length === 0)
-          }
+          className="w-full h-12 text-lg"
+          disabled={isChefOrCook && booking.menuItems.length === 0}
           onClick={() => router.push("/user/booking/create/review")}
-          className="w-full"
         >
           Continue
         </Button>
+
+        {/* HELPER TEXT */}
+        {isChefOrCook && booking.menuItems.length === 0 && (
+          <p className="text-sm text-muted-foreground text-center">
+            Please select at least one menu item for Chef/Cook service
+          </p>
+        )}
       </div>
     </div>
   );

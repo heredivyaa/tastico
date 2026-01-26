@@ -34,8 +34,8 @@ export default function MenuDetailPage() {
   }
 
   return (
-    <section className="bg-primary py-4">
-      <div className="max-w-2xl mx-auto rounded-2xl space-y-4 bg-gray-100 p-4">
+    <section className=" py-4">
+      <div className="max-w-2xl mx-auto rounded-2xl space-y-4 bg-gray-200 p-4">
 
         {/* ================= IMAGE ================= */}
         <div className="bg-card rounded-2xl overflow-hidden border border-white/20 shadow-lg">

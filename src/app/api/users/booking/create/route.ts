@@ -90,7 +90,7 @@ export async function POST(req: Request) {
     // ----------------------------
     // 🔥 24 HOURS ADVANCE BOOKING VALIDATION
     // ----------------------------
-    const ONE_DAY_IN_MS = 24 * 60 * 60 * 1000;   //24 hours
+    const ONE_DAY_IN_MS = 12 * 60 * 60 * 1000;   //12 hours
     const now = new Date();
 
     if (startTime.getTime() - now.getTime() < ONE_DAY_IN_MS) {

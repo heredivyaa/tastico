@@ -11,11 +11,23 @@ export default function MenuSummary({
   menuTotal,
   onPriceLoad,
 }: MenuSummaryProps) {
-  return (
-    <div className="bg-white rounded-lg shadow p-5 space-y-4">
-      <h2 className="text-xl font-semibold">Selected Menu</h2>
+  if (!menuItems.length) return null;
 
-      <ul className="divide-y">
+  return (
+    <div className="bg-card border border-border rounded-xl shadow-sm p-5 space-y-4">
+      {/* HEADER */}
+      <div className="flex items-center justify-between">
+        <h2 className="text-lg font-semibold text-foreground">
+          Selected Menu
+        </h2>
+
+        <span className="text-sm text-muted-foreground">
+          {menuItems.length} item{menuItems.length > 1 ? "s" : ""}
+        </span>
+      </div>
+
+      {/* MENU LIST */}
+      <ul className="divide-y divide-border">
         {menuItems.map((item) => (
           <MenuItemRow
             key={item.menuItemId}
@@ -25,9 +37,10 @@ export default function MenuSummary({
         ))}
       </ul>
 
-      <div className="flex justify-between font-medium pt-2">
-        <span>Menu Total</span>
-        <span>₹{menuTotal}</span>
+      {/* TOTAL */}
+      <div className="flex justify-between items-center pt-3 border-t border-border font-semibold">
+        <span className="text-foreground">Menu Total</span>
+        <span className="text-primary">₹{menuTotal}</span>
       </div>
     </div>
   );

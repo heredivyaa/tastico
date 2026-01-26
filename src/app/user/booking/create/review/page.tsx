@@ -12,10 +12,10 @@ import EventSummary from "./components/EventSummary";
 import MenuSummary from "./components/MenuSummary";
 import ConfirmButton from "./components/ConfirmButton";
 import BillBreakdown from "./components/BillBreakdown";
+
 import useEvent from "@/hooks/services/event/useEvent";
 import { calculateServicePrice } from "@/app/utils/servicePriceCalculator";
 import { BillBreakdown as BillBreakdownType } from "@/types/billBreakdown";
-
 
 export default function ReviewPage() {
   const booking = useSelector((state: RootState) => state.booking);
@@ -28,22 +28,16 @@ export default function ReviewPage() {
   const guestCount = booking.guestCount ?? 1;
   const platformFee = 49;
 
-  // -----------------------------
-  // SERVICE TYPE CHECK
-  // -----------------------------
+  /* ---------------- SERVICE TYPE ---------------- */
   const isChefOrCook =
     booking.serviceCategory.includes("CHEF") ||
     booking.serviceCategory.includes("COOK");
 
-  // -----------------------------
-  // EVENT PRICE
-  // -----------------------------
+  /* ---------------- EVENT ---------------- */
   const { data: event } = useEvent(booking.eventTypeId ?? undefined);
-  const eventPrice =  0;
+  const eventPrice = 0;
 
-  // -----------------------------
-  // SERVICE BREAKDOWN
-  // -----------------------------
+  /* ---------------- SERVICE BREAKDOWN ---------------- */
   const serviceBreakdown = useMemo<Record<string, number>>(() => {
     const breakdown: Record<string, number> = {};
 
@@ -57,45 +51,39 @@ export default function ReviewPage() {
     return breakdown;
   }, [booking.serviceCategory, guestCount]);
 
-  // -----------------------------
-  // TOTAL SERVICE PRICE
-  // -----------------------------
-  const servicePrice = useMemo(() => {
-    return Object.values(serviceBreakdown).reduce(
-      (sum, price) => sum + price,
-      0
-    );
-  }, [serviceBreakdown]);
+  const servicePrice = useMemo(
+    () =>
+      Object.values(serviceBreakdown).reduce(
+        (sum, price) => sum + price,
+        0
+      ),
+    [serviceBreakdown]
+  );
 
-  // -----------------------------
-  // GUEST CHARGES
-  // -----------------------------
+  /* ---------------- GUEST CHARGES ---------------- */
   const guestCharges =
     guestCount === 1 ? 100 : guestCount * 60;
 
-  // -----------------------------
-  // MENU PRICE HANDLING
-  // -----------------------------
+  /* ---------------- MENU ---------------- */
   const handleMenuPriceLoad = useCallback(
     (id: string, price: number) => {
-      setMenuPrices((prev) => {
-        if (prev[id] === price) return prev;
-        return { ...prev, [id]: price };
-      });
+      setMenuPrices((prev) =>
+        prev[id] === price ? prev : { ...prev, [id]: price }
+      );
     },
     []
   );
 
-  const menuTotal = useMemo(() => {
-    return Object.values(menuPrices).reduce(
-      (sum, price) => sum + price,
-      0
-    );
-  }, [menuPrices]);
+  const menuTotal = useMemo(
+    () =>
+      Object.values(menuPrices).reduce(
+        (sum, price) => sum + price,
+        0
+      ),
+    [menuPrices]
+  );
 
-  // -----------------------------
-  // FINAL TOTAL
-  // -----------------------------
+  /* ---------------- TOTAL ---------------- */
   const totalAmount =
     servicePrice +
     guestCharges +
@@ -103,11 +91,9 @@ export default function ReviewPage() {
     platformFee +
     eventPrice;
 
-  // -----------------------------
-  // BILL BREAKDOWN (IMPORTANT)
-  // -----------------------------
-  const billBreakdown: BillBreakdownType = useMemo(() => {
-    return {
+  /* ---------------- BILL ---------------- */
+  const billBreakdown: BillBreakdownType = useMemo(
+    () => ({
       services: serviceBreakdown,
 
       guestCharges: {
@@ -118,28 +104,26 @@ export default function ReviewPage() {
 
       menuTotal,
 
-      ingredientTotal: 0,        // ⬅️ addon later
-      ingredientsOrdered: false, // ⬅️ addon later
-      ingredientsPaid: false, // ⬅️ addon later
+      ingredientTotal: 0,
+      ingredientsOrdered: false,
+      ingredientsPaid: false,
 
       eventCharges: eventPrice,
       platformFee,
-
       totalAmount,
-    };
-  }, [
-    serviceBreakdown,
-    guestCount,
-    guestCharges,
-    menuTotal,
-    eventPrice,
-    platformFee,
-    totalAmount,
-  ]);
+    }),
+    [
+      serviceBreakdown,
+      guestCount,
+      guestCharges,
+      menuTotal,
+      eventPrice,
+      platformFee,
+      totalAmount,
+    ]
+  );
 
-  // -----------------------------
-  // GUARDS
-  // -----------------------------
+  /* ---------------- GUARDS ---------------- */
   useEffect(() => {
     if (
       !booking.cityId ||
@@ -156,11 +140,8 @@ export default function ReviewPage() {
     }
   }, [booking, isChefOrCook, router]);
 
-  // -----------------------------
-  // SUBMIT
-  // -----------------------------
+  /* ---------------- SUBMIT ---------------- */
   const submit = () => {
-    // Optional but recommended
     dispatch(
       setBookingField({
         key: "billBreakdown",
@@ -183,32 +164,38 @@ export default function ReviewPage() {
     );
   };
 
+  /* ---------------- UI ---------------- */
   return (
-    <div className="max-w-4xl mx-auto py-4 px-2 space-y-4">
-      <h1 className="text-3xl font-bold text-white">
+    <div className="max-w-4xl mx-auto py-2 px-3 space-y-4 bg-gray-100 rounded-2xl mt-2">
+      {/* TITLE */}
+      <h1 className="text-3xl font-bold text-primary-foreground">
         Review Booking
       </h1>
 
-      <ServiceSummary booking={booking} />
-      <EventSummary event={event} />
+      {/* SECTIONS */}
+      <div className="space-y-2">
+        <ServiceSummary booking={booking} />
+        <EventSummary event={event} />
 
-      {isChefOrCook && (
-        <MenuSummary
-          menuItems={booking.menuItems}
+        {isChefOrCook && (
+          <MenuSummary
+            menuItems={booking.menuItems}
+            menuTotal={menuTotal}
+            onPriceLoad={handleMenuPriceLoad}
+          />
+        )}
+
+        <BillBreakdown
+          serviceBreakdown={serviceBreakdown}
+          guestCharges={guestCharges}
           menuTotal={menuTotal}
-          onPriceLoad={handleMenuPriceLoad}
+          platformFee={platformFee}
+          eventPrice={eventPrice}
+          totalAmount={totalAmount}
         />
-      )}
+      </div>
 
-      <BillBreakdown
-        serviceBreakdown={serviceBreakdown}
-        guestCharges={guestCharges}
-        menuTotal={menuTotal}
-        platformFee={platformFee}
-        eventPrice={eventPrice}
-        totalAmount={totalAmount}
-      />
-
+      {/* CTA */}
       <ConfirmButton
         isPending={isPending}
         disabled={isChefOrCook && booking.menuItems.length === 0}

@@ -90,10 +90,10 @@ export default function StaffSlidersSection() {
 
   return (
     <section className="bg-background py-24 relative overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-6 space-y-32">
+      <div className="max-w-[1400px] mx-auto px-6 space-y-8">
 
         {/* HERO */}
-        <div className="max-w-3xl space-y-6">
+        <div className="max-w-3xl space-y-2">
           <h2 className="text-5xl md:text-7xl font-black text-foreground leading-none">
             OUR PRO <span className="text-primary">NETWORK.</span>
           </h2>

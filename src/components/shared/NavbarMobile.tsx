@@ -18,6 +18,11 @@ export default function MobileNavbar({ user, roleLinks, publicLinks }: any) {
   const avatarUrl = user?.userImage?.url ?? null;
   const { data: count = 0 } = useUnreadNotificationCount();
 
+  const getInitials = (name: string) =>
+    name.split(" ").length === 1
+      ? name.slice(0, 2).toUpperCase()
+      : (name[0] + name.split(" ")[1][0]).toUpperCase();
+
   return (
     <div className="md:hidden">
       <DropdownMenu>
@@ -25,7 +30,7 @@ export default function MobileNavbar({ user, roleLinks, publicLinks }: any) {
           <button className="relative">
             <Avatar className="h-10 w-10 bg-gray-100 text-[#800020]">
               {user ? (
-                avatarUrl ? <AvatarImage src={avatarUrl} /> : <AvatarFallback>{user.name.slice(0,2)}</AvatarFallback>
+                avatarUrl ? <AvatarImage src={avatarUrl} /> : <AvatarFallback className="text-white">{getInitials(user.name)}</AvatarFallback>
               ) : (
                 <AvatarFallback className="bg-[#800020] text-white">
                   <Menu className="h-5 w-5" />
