@@ -65,23 +65,26 @@ export default function UpdateProfilePage() {
     router.push("/user/dashboard/profile");
   };
 
+  /* ---------------- LOADING ---------------- */
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-primary flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <Spinner size={44} />
       </div>
     );
   }
 
   return (
-    <section className="min-h-screen bg-primary py-2">
-      <div className="max-w-xl mx-auto px-2 space-y-2">
+    <section className="min-h-screen bg-background py-2">
+      <div className="max-w-xl mx-auto px-4 space-y-2">
 
-        <h1 className="text-4xl font-extrabold text-center text-primary-foreground">
+        {/* HEADING */}
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-center text-foreground">
           Update Profile
         </h1>
 
-        <div className="bg-card text-card-foreground rounded-2xl py-2 px-8 shadow-xl border border-white/10 space-y-2">
+        {/* CARD */}
+        <div className="bg-card text-card-foreground rounded-2xl p-6 sm:p-8 shadow-lg border border-border space-y-4">
 
           {/* PROFILE IMAGE */}
           <div className="flex justify-center">
@@ -91,7 +94,7 @@ export default function UpdateProfilePage() {
                 alt="Preview"
                 width={140}
                 height={140}
-                className="rounded-full object-cover border-4 border-primary shadow"
+                className="rounded-full object-cover border-4 border-primary shadow-md"
               />
             ) : user?.userImage?.url ? (
               <Image
@@ -99,24 +102,23 @@ export default function UpdateProfilePage() {
                 alt="Profile"
                 width={140}
                 height={140}
-                className="rounded-full object-cover border-4 border-primary shadow"
+                className="rounded-full object-cover border-4 border-primary shadow-md"
               />
             ) : (
-              <div className="w-36 h-36 rounded-full bg-primary text-primary-foreground text-4xl font-bold flex items-center justify-center shadow">
-                {user?.name?.[0]}
+              <div className="w-36 h-36 rounded-full bg-primary text-primary-foreground text-4xl font-bold flex items-center justify-center shadow-md">
+                {user?.name?.[0]+(user?.name?.split(" ")[1]?.[0] || "")}
               </div>
             )}
           </div>
 
           {/* FORM */}
-          <form onSubmit={handleSubmit} className="space-x-0.5">
+          <form onSubmit={handleSubmit} className="space-y-4">
 
-            {/* IMAGE */}
             <FormField label="Profile Image">
               <Input type="file" accept="image/*" onChange={handleImage} />
             </FormField>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <FormField label="Full Name">
                 <Input
                   name="name"
@@ -166,7 +168,7 @@ export default function UpdateProfilePage() {
 
             <Button
               size="lg"
-              className="w-full mt-2"
+              className="w-full"
               disabled={updateProfile.isPending}
             >
               {updateProfile.isPending ? "Saving..." : "Update Profile"}
@@ -178,7 +180,7 @@ export default function UpdateProfilePage() {
   );
 }
 
-/* ================= FORM FIELD WRAPPER ================= */
+/* ================= FORM FIELD ================= */
 
 function FormField({
   label,
