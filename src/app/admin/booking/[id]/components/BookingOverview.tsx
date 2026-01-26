@@ -9,16 +9,17 @@ import { Star } from "lucide-react";
 
 export default function BookingOverview({ booking }: any) {
   const isPartnerAssigned = booking.bookingPartners?.length > 0;
-
-  const review = booking.reviews?.[0]; // one review per booking (customer)
+  const review = booking.reviews?.[0];
 
   return (
-    <div className="bg-white p-6 rounded-xl shadow space-y-4">
-      {/* HEADER */}
+    <div className="bg-card text-card-foreground p-6 rounded-xl border border-border shadow-sm space-y-6">
+      {/* ================= HEADER ================= */}
       <div className="flex justify-between items-start gap-4">
         <div>
-          <h2 className="text-xl font-bold">Booking Overview</h2>
-          <p className="text-sm text-gray-500">
+          <h2 className="text-xl font-bold">
+            Booking Overview
+          </h2>
+          <p className="text-sm text-muted-foreground">
             #{booking.id.slice(0, 8).toUpperCase()}
           </p>
         </div>
@@ -32,9 +33,10 @@ export default function BookingOverview({ booking }: any) {
         </span>
       </div>
 
-      {/* REVIEW & RATING (ADMIN VIEW) */}
+      {/* ================= REVIEW ================= */}
       {review && (
-        <div className="border rounded-xl p-4 bg-gray-50 space-y-3">
+        <div className="border border-border rounded-xl p-4 bg-muted space-y-3">
+          {/* Rating */}
           <div className="flex items-center gap-2">
             {[1, 2, 3, 4, 5].map((star) => (
               <Star
@@ -42,64 +44,75 @@ export default function BookingOverview({ booking }: any) {
                 size={18}
                 className={
                   star <= review.rating
-                    ? "fill-yellow-400 text-yellow-400"
-                    : "text-gray-300"
+                    ? "fill-warning-500 text-warning-500"
+                    : "text-muted-foreground"
                 }
               />
             ))}
-            <span className="text-sm text-gray-600">
+            <span className="text-sm text-muted-foreground">
               ({review.rating}/5)
             </span>
           </div>
 
-          <p className="text-sm text-gray-700">
+          {/* Review text */}
+          <p className="text-sm">
             {review.reviewText || (
-              <span className="italic text-gray-400">
+              <span className="italic text-muted-foreground">
                 No written review provided
               </span>
             )}
           </p>
 
-          <div className="flex flex-wrap gap-4 text-xs text-gray-500">
+          {/* Meta */}
+          <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
             <span>
               👤 Customer:{" "}
-              <strong>{review.customer?.name || "N/A"}</strong>
+              <strong className="text-foreground">
+                {review.customer?.name || "N/A"}
+              </strong>
             </span>
 
             {review.partner && (
               <span>
                 👨‍🍳 Partner:{" "}
-                <strong>{review.partner.name}</strong>
+                <strong className="text-foreground">
+                  {review.partner.name}
+                </strong>
               </span>
             )}
           </div>
         </div>
       )}
 
-      {/* BOOKING INFO */}
+      {/* ================= BOOKING INFO ================= */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-sm">
         <Info label="Date" value={formatDate(booking.bookingDate)} />
+
         <Info
           label="Time"
           value={`${formatTime(booking.startTime)} – ${formatTime(
             booking.endTime
           )}`}
         />
+
         <Info label="Guests" value={booking.guestCount} />
         <Info label="Amount" value={`₹${booking.totalAmount}`} />
 
-        <div>
-          <p className="text-gray-500">Partner</p>
+        {/* Partner */}
+        <div className="space-y-1">
+          <p className="text-muted-foreground">Partner</p>
+
           {isPartnerAssigned ? (
-            <span className="px-2 py-1 rounded text-xs bg-green-100 text-green-800">
+            <span className="inline-block px-2 py-1 rounded text-xs font-medium bg-success-500/15 text-success-500">
               Assigned
             </span>
           ) : (
-            <div className="space-y-1 flex gap-2">
-              <span className="px-2 py-1 rounded flex items-center text-xs bg-red-100 text-red-800">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="px-2 py-1 rounded text-xs font-medium bg-error-500/15 text-error-500">
                 Pending
               </span>
-              <Button className="rounded-md px-4" asChild>
+
+              <Button size="sm" className="btn-primary" asChild>
                 <Link href={`/admin/booking/${booking.id}/assign-partner`}>
                   Assign
                 </Link>
@@ -112,9 +125,11 @@ export default function BookingOverview({ booking }: any) {
   );
 }
 
+/* ================= INFO ITEM ================= */
+
 const Info = ({ label, value }: any) => (
-  <div>
-    <p className="text-gray-500">{label}</p>
+  <div className="space-y-1">
+    <p className="text-muted-foreground">{label}</p>
     <p className="font-medium">{value}</p>
   </div>
 );

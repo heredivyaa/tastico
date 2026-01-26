@@ -1,12 +1,21 @@
 export default function StatusHistory({ history }: any) {
   return (
-    <div className="bg-white p-6 rounded shadow">
-      <h2 className="text-xl font-bold mb-4">Status History</h2>
-      <ul className="text-sm space-y-1">
+    <div className="bg-card text-card-foreground p-6 rounded-xl border border-border shadow-sm space-y-4">
+      <h2 className="text-xl font-bold">
+        Status History
+      </h2>
+
+      <ul className="space-y-2 text-sm">
         {history.map((h: any) => (
-          <li key={h.id}>
-            {h.status} —{" "}
-            <span className="text-gray-500">
+          <li
+            key={h.id}
+            className="flex justify-between items-center gap-4"
+          >
+            <span className="font-medium">
+              {h.status}
+            </span>
+
+            <span className="text-xs text-muted-foreground">
               {new Date(h.changedAt).toLocaleString()}
             </span>
           </li>

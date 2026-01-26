@@ -8,17 +8,18 @@ export const useTogglePartnerApproval = (profileId: string) => {
   return useMutation({
     mutationFn: () => adminService.togglePartnerApproval(profileId),
 
-    onSuccess: (res) => {
-      toast.success(res.data.message || "Partner status updated");
+    onSuccess: () => {
+      toast.success("Partner status updated");
 
-      // Update cache instantly
-      queryClient.setQueryData(
-        ["admin-partner-details", profileId],
-        (old: any) => ({
-          ...old,
-          isPartnerApproved: res.data.isPartnerApproved,
-        })
-      );
+      // 🔥 Force refetch of details
+      queryClient.invalidateQueries({
+        queryKey: ["admin-partner-details", profileId],
+      });
+
+      // 🔥 Update list page too
+      queryClient.invalidateQueries({
+        queryKey: ["admin", "partners"],
+      });
     },
 
     onError: () => {

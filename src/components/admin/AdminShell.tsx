@@ -24,7 +24,7 @@ export default function AdminShell({
           ${collapsed ? "md:ml-16" : "md:ml-64"}
         `}
       >
-        <Topbar />
+        {/* <Topbar /> */}
 
         {/* MAIN CONTENT */}
         <main className="p-4 pb-20 md:pb-4">

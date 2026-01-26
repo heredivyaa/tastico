@@ -6,8 +6,10 @@ type SectionProps = {
 };
 
 export const Section = ({ title, children }: SectionProps) => (
-  <div className="space-y-2">
-    <h2 className="text-lg sm:text-xl font-semibold">{title}</h2>
+  <div className="space-y-3 bg-card border border-border p-4 rounded-2xl">
+    <h2 className="text-lg sm:text-xl font-semibold text-foreground">
+      {title}
+    </h2>
     {children}
   </div>
 );
@@ -28,9 +30,13 @@ type ItemProps = {
 };
 
 export const Item = ({ label, children }: ItemProps) => (
-  <div>
-    <p className="text-xs text-gray-500">{label}</p>
-    <p className="font-medium text-sm">{children ?? "-"}</p>
+  <div className="space-y-0.5">
+    <p className="text-xs text-muted-foreground">
+      {label}
+    </p>
+    <p className="font-medium text-sm text-foreground">
+      {children ?? "-"}
+    </p>
   </div>
 );
 
@@ -40,16 +46,22 @@ type ImageBoxProps = {
 };
 
 export const ImageBox = ({ label, url }: ImageBoxProps) => (
-  <div>
-    <p className="text-xs text-gray-500 mb-1">{label}</p>
+  <div className="space-y-1">
+    <p className="text-xs text-muted-foreground">
+      {label}
+    </p>
+
     {url ? (
       <img
         src={url}
         alt={label}
-        className="w-full h-40 sm:h-48 object-cover rounded border"
+        className="w-full h-40 sm:h-56 object-cover rounded-lg
+          border border-border bg-muted"
       />
     ) : (
-      <p className="text-gray-400 text-sm">Not uploaded</p>
+      <p className="text-muted-foreground text-sm">
+        Not uploaded
+      </p>
     )}
   </div>
 );

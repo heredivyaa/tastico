@@ -2,13 +2,13 @@ import Image from "next/image";
 
 export default function BookingMenuItems({ items }: any) {
   return (
-    <div className="bg-white p-6 rounded-xl shadow-sm border">
-      <h2 className="text-xl font-bold mb-4 text-gray-800">
+    <div className="bg-card text-card-foreground p-6 rounded-xl border border-border shadow-sm space-y-4">
+      <h2 className="text-xl font-bold">
         Menu Items
       </h2>
 
       {!items.length ? (
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-muted-foreground">
           No menu items added for this booking.
         </p>
       ) : (
@@ -21,9 +21,9 @@ export default function BookingMenuItems({ items }: any) {
             return (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-4 p-4 border rounded-lg hover:bg-gray-50 transition"
+                className="flex items-center justify-between gap-4 p-4 border border-border rounded-lg hover:bg-muted transition"
               >
-                {/* Left */}
+                {/* ================= LEFT ================= */}
                 <div className="flex items-center gap-4 min-w-0">
                   {/* Image */}
                   {item.menuItem.image?.url ? (
@@ -32,28 +32,28 @@ export default function BookingMenuItems({ items }: any) {
                       alt={item.menuItem.name}
                       width={84}
                       height={56}
-                      className="rounded-md object-cover border"
+                      className="rounded-md object-cover border border-border"
                     />
                   ) : (
-                    <div className="w-14 h-14 rounded-md bg-gray-100 flex items-center justify-center text-gray-400 text-xs">
+                    <div className="w-14 h-14 rounded-md bg-muted flex items-center justify-center text-muted-foreground text-xs">
                       No Image
                     </div>
                   )}
 
-                  {/* Text */}
+                  {/* Name */}
                   <div className="min-w-0">
-                    <p className="font-semibold text-gray-800 truncate">
+                    <p className="font-semibold truncate">
                       {item.menuItem.name}
                     </p>
                   </div>
                 </div>
 
-                {/* Right */}
-                <div className="text-right">
-                  <p className="font-semibold text-gray-800">
+                {/* ================= RIGHT ================= */}
+                <div className="text-right space-y-0.5">
+                  <p className="font-semibold">
                     ₹{subtotal}
                   </p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-muted-foreground">
                     Qty: {qty}
                   </p>
                 </div>

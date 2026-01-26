@@ -39,7 +39,7 @@ export default function AdminBookingDetailsPage() {
 
   return (
     <div className="space-y-2 bg-gray-50 p-2 rounded-md">
-      <GoToBackButton/>
+      <GoToBackButton />
 
       {/* OVERVIEW */}
       <BookingOverview booking={booking} />
@@ -65,10 +65,12 @@ export default function AdminBookingDetailsPage() {
       <CustomerDetails customer={booking.customer} />
 
       {/* ADDRESS */}
-      <div className="bg-white rounded-xl shadow p-5 space-y-2">
-        <h2 className="text-xl font-semibold">Service Address</h2>
+      <div className="bg-card text-card-foreground rounded-xl border border-border shadow-sm p-5 space-y-2">
+        <h2 className="text-xl font-semibold">
+          Service Address
+        </h2>
 
-        <p className="text-sm text-gray-700">
+        <p className="text-sm text-muted-foreground">
           {booking.addressLine1}
           {booking.addressLine2 && `, ${booking.addressLine2}`}
         </p>
@@ -77,12 +79,14 @@ export default function AdminBookingDetailsPage() {
           <a
             href={`https://www.google.com/maps?q=${booking.latitude},${booking.longitude}`}
             target="_blank"
-            className="text-sm text-blue-600 underline"
+            rel="noopener noreferrer"
+            className="inline-block text-sm font-medium text-primary underline-offset-4 hover:underline"
           >
             View on Google Maps
           </a>
         )}
       </div>
+
 
       {/* STATUS HISTORY */}
       <StatusHistory history={booking.statusHistory} />

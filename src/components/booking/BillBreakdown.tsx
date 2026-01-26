@@ -22,72 +22,99 @@ export default function BillBreakdown({ bill }: BillBreakdownProps) {
   const ingredientAmount = bill?.ingredientTotal ?? 0;
 
   return (
-    <div className="bg-white rounded-xl shadow p-5 space-y-3">
-      <h2 className="text-xl font-semibold">Bill Breakdown</h2>
+    <div className="bg-card text-card-foreground rounded-xl border border-border shadow-sm p-5 space-y-4">
+      <h2 className="text-xl font-semibold">
+        Bill Breakdown
+      </h2>
 
-      {/* SERVICES */}
+      {/* ================= SERVICES ================= */}
       {bill.services &&
         Object.entries(bill.services).map(
           ([service, price]) =>
             price > 0 && (
-              <div key={service} className="flex justify-between text-sm">
-                <span>{service}</span>
-                <span>₹{price}</span>
+              <div
+                key={service}
+                className="flex justify-between text-sm"
+              >
+                <span className="text-muted-foreground">
+                  {service}
+                </span>
+                <span className="font-medium">
+                  ₹{price}
+                </span>
               </div>
             )
         )}
 
-      {/* GUEST CHARGES */}
+      {/* ================= GUEST CHARGES ================= */}
       <div className="flex justify-between text-sm">
-        <span>
+        <span className="text-muted-foreground">
           Guests ({bill.guestCharges.guestCount} × ₹
           {bill.guestCharges.rate})
         </span>
-        <span>₹{bill.guestCharges.amount}</span>
+        <span className="font-medium">
+          ₹{bill.guestCharges.amount}
+        </span>
       </div>
 
-      {/* MENU */}
+      {/* ================= MENU ================= */}
       {bill.menuTotal > 0 && (
         <div className="flex justify-between text-sm">
-          <span>Menu Total</span>
-          <span>₹{bill.menuTotal}</span>
+          <span className="text-muted-foreground">
+            Menu Total
+          </span>
+          <span className="font-medium">
+            ₹{bill.menuTotal}
+          </span>
         </div>
       )}
 
-      {/* EVENT */}
+      {/* ================= EVENT ================= */}
       {bill.eventCharges > 0 && (
         <div className="flex justify-between text-sm">
-          <span>Event Charges</span>
-          <span>₹{bill.eventCharges}</span>
+          <span className="text-muted-foreground">
+            Event Charges
+          </span>
+          <span className="font-medium">
+            ₹{bill.eventCharges}
+          </span>
         </div>
       )}
 
-      {/* INGREDIENTS */}
+      {/* ================= INGREDIENTS ================= */}
       {bill.ingredientsOrdered && (
         <div className="flex justify-between text-sm">
-          <span className="flex items-center gap-2">
+          <span className="flex items-center gap-2 text-muted-foreground">
             Ingredients
             {bill.ingredientsPaid ? (
-              <span className="text-green-600 text-xs font-medium">(Paid)</span>
+              <span className="text-xs font-medium text-success-500">
+                (Paid)
+              </span>
             ) : (
-              <span className="text-red-500 text-xs font-medium">(Not Paid)</span>
+              <span className="text-xs font-medium text-error-500">
+                (Not Paid)
+              </span>
             )}
           </span>
 
-          <span>
+          <span className="font-medium">
             {bill.ingredientsPaid ? `₹${ingredientAmount}` : "-"}
           </span>
         </div>
       )}
 
-      {/* PLATFORM */}
+      {/* ================= PLATFORM ================= */}
       <div className="flex justify-between text-sm">
-        <span>Platform Fee</span>
-        <span>₹{bill.platformFee}</span>
+        <span className="text-muted-foreground">
+          Platform Fee
+        </span>
+        <span className="font-medium">
+          ₹{bill.platformFee}
+        </span>
       </div>
 
-      {/* TOTAL */}
-      <div className="flex justify-between font-bold border-t pt-2">
+      {/* ================= TOTAL ================= */}
+      <div className="flex justify-between font-semibold border-t border-border pt-3 text-base">
         <span>Total Amount</span>
         <span>
           ₹

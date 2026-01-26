@@ -1,31 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import { adminService } from "@/services/admin.service";
+import { useRouter } from "next/navigation";
 import { Spinner } from "@/components/ui/spinner";
+import { useAdminPartners } from "@/hooks/admin/partner/useAdminPartners";
 
 export default function AdminPartnerListPage() {
-  const [partners, setPartners] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function loadPartners() {
-      try {
-        const res: any = await adminService.getAllPartners();
-        setPartners(res?.partners ?? []);
-      } catch (error) {
-        console.error("Failed to load partners:", error);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadPartners();
-  }, []);
+  const router = useRouter();
+  const {
+    data: partners = [],
+    isLoading,
+    isError,
+  } = useAdminPartners();
 
   /* ---------------- LOADING ---------------- */
-  if (loading) {
+  if (isLoading) {
     return (
       <div className="flex justify-center items-center h-40">
         <Spinner size={40} />
@@ -33,75 +21,97 @@ export default function AdminPartnerListPage() {
     );
   }
 
+  /* ---------------- ERROR ---------------- */
+  if (isError) {
+    return (
+      <p className="text-error-500">
+        Failed to load partners.
+      </p>
+    );
+  }
+
   return (
-    <div className=" space-y-4">
-      <h1 className="text-2xl sm:text-2xl font-bold text-white">
-        All Partners
-      </h1>
+    <div className="space-y-4">
+      <h1 className="text-2xl font-bold">All Partners</h1>
 
       {/* EMPTY */}
       {partners.length === 0 ? (
-        <p className="text-gray-500">
+        <p className="text-muted-foreground">
           No partners found.
         </p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {partners.map((p) => (
-            <div
-              key={p.id}
-              className="bg-white border rounded-xl p-4 flex flex-col justify-between hover:shadow transition"
-            >
-              {/* TOP */}
-              <div className="space-y-1">
-                <div className="flex items-center justify-between">
-                  <p className="font-semibold text-base">
-                    {p.user?.name ?? "Unnamed Partner"}
+          {partners.map((p: any) => {
+            const isActive = p.isPartnerApproved;
+
+            return (
+              <div
+                key={p.id}
+                onClick={() =>
+                  router.push(`/admin/partner/details/${p.id}`)
+                }
+                className={`border rounded-xl p-4 flex flex-col justify-between cursor-pointer transition
+                  ${
+                    isActive
+                      ? "bg-green-800 border-success-500/30 hover:bg-success-500/15"
+                      : "bg-card border-border hover:bg-muted"
+                  }
+                `}
+              >
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-semibold text-base truncate">
+                      {p.user?.name ?? "Unnamed Partner"}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      ID: {p.id.slice(0, 8)}
+                    </p>
+                  </div>
+
+                  <p className="text-sm text-muted-foreground break-all">
+                    {p.user?.email}
                   </p>
-                  <p className="text-blue-300">
-                    ID:{`${p.id.slice(0,8)}`}
+
+                  <p className="text-sm">
+                    <span className="text-muted-foreground">
+                      Experience:
+                    </span>{" "}
+                    <span className="font-medium">
+                      {p.yearsOfExperience ?? 0} yrs
+                    </span>
+                  </p>
+
+                  {/* Approval Badge */}
+                  <p>
+                    Partner Reg:{" "}
+                    <span
+                      className={`inline-block mt-2 text-xs px-2 py-1 rounded font-medium ${
+                        isActive
+                          ? "bg-success-500/20 text-success-500"
+                          : "bg-warning-500/15 text-warning-500"
+                      }`}
+                    >
+                      {isActive ? "Approved" : "Pending"}
+                    </span>
+                  </p>
+
+                  {/* Status */}
+                  <p className="mt-2 text-sm font-medium">
+                    Status:{" "}
+                    <span
+                      className={
+                        isActive
+                          ? "text-success-500"
+                          : "text-error-500"
+                      }
+                    >
+                      {isActive ? "Active" : "Not Active"}
+                    </span>
                   </p>
                 </div>
-
-                <p className="text-sm text-gray-600 break-all">
-                  {p.user?.email}
-                </p>
-
-                <p className="text-sm text-gray-700">
-                  Experience:{" "}
-                  <span className="font-medium">
-                    {p.yearsOfExperience ?? 0} yrs
-                  </span>
-                </p>
-
-                <span
-                  className={`inline-block w-fit mt-2 text-xs px-2 py-1 rounded ${p.isPartnerApproved
-                    ? "bg-green-100 text-green-700"
-                    : "bg-yellow-100 text-yellow-700"
-                    }`}
-                >
-                  {p.isPartnerApproved ? "Approved" : "Pending"}
-                </span>
-                <p className="mt-2 font-semibold">
-                  Status:{" "}
-                  <span
-                    className={
-                      p.isPartnerApproved ? "text-green-600" : "text-red-600"
-                    }
-                  >
-                    {p.isPartnerApproved ? "Active" : "Not Active"}
-                  </span>
-                </p>
               </div>
-
-              {/* ACTION */}
-              <Link
-                href={`/admin/partner/details/${p.id}`}
-                className="mt-4 inline-block text-center text-sm font-medium text-blue-600 hover:underline"
-              >
-                View Details →
-              </Link>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

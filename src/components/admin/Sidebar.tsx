@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   Users,
@@ -42,7 +43,7 @@ const manageMenu: MenuItem[] = [
   { name: "Menu Manager", icon: MenuIcon, href: "/admin/menu" },
   { name: "City Manager", icon: MapPin, href: "/admin/city/list" },
   { name: "Event Manager", icon: Calendar, href: "/admin/event/list" },
-  { name: "Offer&Coupones", icon: Gift, href: "/admin/offers-coupons" },
+  { name: "Offers & Coupons", icon: Gift, href: "/admin/offers-coupons" },
   { name: "Hero Slider", icon: Image, href: "/admin/hero-slide" },
 ];
 
@@ -55,29 +56,31 @@ const supportMenu: MenuItem[] = [
 
 export default function Sidebar() {
   const { collapsed, toggle } = useSidebar();
+  const pathname = usePathname();
 
   return (
     <aside
       className={`
         fixed top-0 left-0 z-40 h-screen
-        hidden md:flex              /* ✅ hide on mobile */
+        hidden md:flex
         ${collapsed ? "w-16" : "w-64"}
-        bg-[#0f172a] text-white
+        bg-card text-foreground
+        border-r border-border
         flex-col
         transition-all duration-300
       `}
     >
       {/* LOGO + TOGGLE */}
-      <div className="flex items-center justify-between px-4 py-5 mt-12 border-b border-white/10">
+      <div className="flex items-center justify-between px-4 py-4 border-b border-border">
         {!collapsed && (
-          <span className="text-2xl font-bold tracking-wide">
-            Admin
+          <span className="text-xl font-bold tracking-wide">
+            Admin Panel
           </span>
         )}
 
         <button
           onClick={toggle}
-          className="text-gray-300 hover:text-white"
+          className="text-muted-foreground hover:text-foreground transition"
         >
           {collapsed ? <ChevronRight /> : <ChevronLeft />}
         </button>
@@ -85,14 +88,29 @@ export default function Sidebar() {
 
       {/* MENU */}
       <nav className="flex-1 px-2 py-4 overflow-y-auto space-y-6">
-        <MenuSection title="MAIN" items={mainMenu} collapsed={collapsed} />
-        <MenuSection title="MANAGE" items={manageMenu} collapsed={collapsed} />
-        <MenuSection title="SUPPORT" items={supportMenu} collapsed={collapsed} />
+        <MenuSection
+          title="Main"
+          items={mainMenu}
+          collapsed={collapsed}
+          pathname={pathname}
+        />
+        <MenuSection
+          title="Manage"
+          items={manageMenu}
+          collapsed={collapsed}
+          pathname={pathname}
+        />
+        <MenuSection
+          title="Support"
+          items={supportMenu}
+          collapsed={collapsed}
+          pathname={pathname}
+        />
       </nav>
 
       {/* LOGOUT */}
-      <div className="p-4 border-t border-white/10">
-        <button className="flex items-center gap-3 text-red-400 hover:text-red-500">
+      <div className="p-4 border-t border-border">
+        <button className="flex items-center gap-3 text-destructive hover:opacity-80 transition">
           <LogOut size={20} />
           {!collapsed && <span>Logout</span>}
         </button>
@@ -107,21 +125,24 @@ function MenuSection({
   title,
   items,
   collapsed,
+  pathname,
 }: {
   title: string;
   items: MenuItem[];
   collapsed: boolean;
+  pathname: string;
 }) {
   return (
     <div className="space-y-2">
       {!collapsed && (
-        <p className="px-3 text-xs text-gray-400 uppercase tracking-wide">
+        <p className="px-3 text-xs text-muted-foreground uppercase tracking-wide">
           {title}
         </p>
       )}
 
       {items.map((item) => {
         const Icon = item.icon;
+        const active = pathname.startsWith(item.href);
 
         return (
           <Link
@@ -129,13 +150,19 @@ function MenuSection({
             href={item.href}
             className={`
               flex items-center
-              ${collapsed ? "justify-center" : "gap-2"}
-              px-2 py-1.5 rounded-md
-              hover:bg-primary/90 transition
+              ${collapsed ? "justify-center" : "gap-3"}
+              px-2 py-2 rounded-lg
+              transition
+              ${
+                active
+                  ? "bg-primary text-primary-foreground"
+                  : "hover:bg-muted text-muted-foreground hover:text-foreground"
+              }
             `}
+            title={collapsed ? item.name : undefined}
           >
             <div className="w-9 h-9 flex items-center justify-center">
-              <Icon size={22} />
+              <Icon size={20} />
             </div>
 
             {!collapsed && (

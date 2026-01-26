@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useAdminBookings } from "@/hooks/admin/booking";
-import { BookingStatus } from "@/generated/prisma/enums";
 import { Spinner } from "@/components/ui/spinner";
 import GoToBackButton from "@/components/shared/GoToBackButton";
+import { BookingStatusColor } from "@/components/shared/BookingStatusColor";
 
 /* ---------------- HELPERS ---------------- */
 
@@ -22,117 +22,124 @@ const formatTime = (date: string | Date) =>
     hour12: true,
   });
 
-const statusColor = (status: BookingStatus) => {
-  switch (status) {
-    case BookingStatus.PAYMENT_PENDING:
-      return "bg-orange-100 text-orange-800";
-    case BookingStatus.PAYMENT_FAILED:
-      return "bg-red-100 text-red-800";
-    case BookingStatus.PENDING_ASSIGNMENT:
-      return "bg-yellow-100 text-yellow-800";
-    case BookingStatus.ASSIGNED:
-      return "bg-indigo-100 text-indigo-800";
-    case BookingStatus.CONFIRMED:
-      return "bg-blue-100 text-blue-800";
-    case BookingStatus.REACHED:
-      return "bg-purple-100 text-purple-800";
-    case BookingStatus.IN_PROGRESS:
-      return "bg-violet-100 text-violet-800";
-    case BookingStatus.COMPLETED:
-      return "bg-green-100 text-green-800";
-    case BookingStatus.CANCELLED:
-      return "bg-red-100 text-red-800";
-    default:
-      return "bg-gray-100 text-gray-700";
-  }
-};
-
 export default function AdminBookingsPage() {
+  const router = useRouter();
   const { data, isLoading, isError } = useAdminBookings();
 
-  if (isLoading)
+  /* ---------------- STATES ---------------- */
+
+  if (isLoading) {
     return (
       <div className="flex justify-center items-center h-40">
         <Spinner size={50} />
       </div>
     );
+  }
 
-  if (isError)
+  if (isError) {
     return (
-      <p className="text-center text-red-600">
+      <p className="text-center text-error-500">
         Failed to load bookings
       </p>
     );
+  }
 
-  if (!data || data.length === 0)
-    return <p className="text-center">No bookings found</p>;
+  if (!data || data.length === 0) {
+    return (
+      <p className="text-center text-muted-foreground">
+        No bookings found
+      </p>
+    );
+  }
 
   return (
-    <div className="space-y-2">
-      <h1 className="text-xl md:text-2xl font-bold text-white">
-        All Bookings
-      </h1>
-        <GoToBackButton/>
+    <div className="space-y-4">
+      {/* ---------------- HEADER ---------------- */}
+      <div className="flex items-center justify-between">
+        <h1 className="text-xl md:text-2xl font-bold text-foreground">
+          All Bookings
+        </h1>
+        <GoToBackButton />
+      </div>
+
       {/* ================= DESKTOP TABLE ================= */}
-      <div className="hidden md:block bg-white rounded-lg shadow overflow-x-auto">
-        <table className="w-full border text-sm">
-          <thead className="bg-gray-100">
+      <div className="hidden md:block bg-card border border-border rounded-xl shadow-sm overflow-x-auto">
+        <table className="w-full text-sm border-collapse">
+          <thead className="bg-muted">
             <tr>
-              <th className="p-2 border text-left">Customer</th>
-              <th className="p-2 border text-center">Date & Time</th>
-              <th className="p-2 border text-center">Service</th>
-              <th className="p-2 border text-center">Assigned</th>
-              <th className="p-2 border text-center">Status</th>
-              <th className="p-2 border text-center">Amount</th>
-              <th className="p-2 border text-center">Action</th>
+              <th className="p-3 border-b border-border text-left">
+                Customer
+              </th>
+              <th className="p-3 border-b border-border text-center">
+                Date & Time
+              </th>
+              <th className="p-3 border-b border-border text-center">
+                Service
+              </th>
+              <th className="p-3 border-b border-border text-center">
+                Assigned
+              </th>
+              <th className="p-3 border-b border-border text-center">
+                Status
+              </th>
+              <th className="p-3 border-b border-border text-center">
+                Amount
+              </th>
             </tr>
           </thead>
 
           <tbody>
             {data.map((b: any) => {
-              const isAssigned =
-                b.bookingPartners?.length > 0;
+              const isAssigned = b.bookingPartners?.length > 0;
 
               return (
-                <tr key={b.id} className="hover:bg-gray-50">
-                  <td className="p-2 border">
-                    <div className="font-medium">
+                <tr
+                  key={b.id}
+                  onClick={() => router.push(`/admin/booking/${b.id}`)}
+                  className="cursor-pointer hover:bg-muted/60 transition"
+                >
+                  {/* Customer */}
+                  <td className="p-3 border-b border-border">
+                    <div className="font-medium text-foreground">
                       {b.customer.user.name}
                     </div>
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-muted-foreground">
                       {b.customer.user.phone}
                     </div>
                   </td>
 
-                  <td className="p-2 border text-center text-xs">
+                  {/* Date & Time */}
+                  <td className="p-3 border-b border-border text-center text-xs">
                     <div className="font-medium">
                       {formatDate(b.bookingDate)}
                     </div>
-                    <div className="text-gray-500">
-                      {formatTime(b.startTime)} –{" "}
-                      {formatTime(b.endTime)}
+                    <div className="text-muted-foreground">
+                      {formatTime(b.startTime)} – {formatTime(b.endTime)}
                     </div>
                   </td>
 
-                  <td className="p-2 border text-center">
+                  {/* Service */}
+                  <td className="p-3 border-b border-border text-center">
                     {b.serviceCategory}
                   </td>
 
-                  <td className="p-2 border text-center">
+                  {/* Assigned */}
+                  <td className="p-3 border-b border-border text-center">
                     <span
                       className={`px-2 py-1 rounded text-xs font-semibold ${
                         isAssigned
-                          ? "bg-green-100 text-green-800"
-                          : "bg-red-100 text-red-800"
+                          ? "bg-success-500/15 text-success-500"
+                          : "bg-error-500/15 text-error-500"
                       }`}
                     >
                       {isAssigned ? "Yes" : "No"}
                     </span>
                   </td>
 
-                  <td className="p-2 border text-center">
+                  {/* Status */}
+                  <td className="p-3 border-b border-border text-center">
                     <span
-                      className={`px-2 py-1 rounded text-xs font-semibold ${statusColor(
+                      className={`px-2 py-1 rounded text-xs font-semibold ${BookingStatusColor(
                         b.status
                       )}`}
                     >
@@ -140,17 +147,9 @@ export default function AdminBookingsPage() {
                     </span>
                   </td>
 
-                  <td className="p-2 border text-center">
+                  {/* Amount */}
+                  <td className="p-3 border-b border-border text-center font-medium">
                     ₹{b.totalAmount}
-                  </td>
-
-                  <td className="p-2 border text-center">
-                    <Link
-                      href={`/admin/booking/${b.id}`}
-                      className="text-blue-600 font-medium"
-                    >
-                      View
-                    </Link>
                   </td>
                 </tr>
               );
@@ -162,26 +161,26 @@ export default function AdminBookingsPage() {
       {/* ================= MOBILE CARDS ================= */}
       <div className="md:hidden space-y-4">
         {data.map((b: any) => {
-          const isAssigned =
-            b.bookingPartners?.length > 0;
+          const isAssigned = b.bookingPartners?.length > 0;
 
           return (
             <div
               key={b.id}
-              className="bg-white rounded-lg shadow p-4 space-y-2"
+              onClick={() => router.push(`/admin/booking/${b.id}`)}
+              className="cursor-pointer bg-card border border-border rounded-xl shadow-sm p-4 space-y-2 hover:bg-muted/50 transition"
             >
-              <div className="flex justify-between">
+              <div className="flex justify-between items-start">
                 <div>
-                  <p className="font-semibold">
+                  <p className="font-semibold text-foreground">
                     {b.customer.user.name}
                   </p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-muted-foreground">
                     {b.customer.user.phone}
                   </p>
                 </div>
 
                 <span
-                  className={`text-xs px-2 py-1 rounded ${statusColor(
+                  className={`text-xs px-2 py-1 rounded ${BookingStatusColor(
                     b.status
                   )}`}
                 >
@@ -189,43 +188,28 @@ export default function AdminBookingsPage() {
                 </span>
               </div>
 
-              <p className="text-sm text-gray-600">
-                {formatDate(b.bookingDate)} •{" "}
-                {formatTime(b.startTime)}
+              <p className="text-sm text-muted-foreground">
+                {formatDate(b.bookingDate)} • {formatTime(b.startTime)}
               </p>
 
               <p className="text-sm">
-                <span className="font-medium">
-                  Service:
-                </span>{" "}
+                <span className="font-medium">Service:</span>{" "}
                 {b.serviceCategory}
               </p>
 
               <p className="text-sm">
-                <span className="font-medium">
-                  Amount:
-                </span>{" "}
-                ₹{b.totalAmount}
+                <span className="font-medium">Amount:</span> ₹{b.totalAmount}
               </p>
 
-              <div className="flex justify-between items-center pt-2">
-                <span
-                  className={`text-xs px-2 py-1 rounded ${
-                    isAssigned
-                      ? "bg-green-100 text-green-800"
-                      : "bg-red-100 text-red-800"
-                  }`}
-                >
-                  Assigned: {isAssigned ? "Yes" : "No"}
-                </span>
-
-                <Link
-                  href={`/admin/booking/${b.id}`}
-                  className="text-blue-600 font-medium text-sm"
-                >
-                  View →
-                </Link>
-              </div>
+              <span
+                className={`inline-block text-xs px-2 py-1 rounded ${
+                  isAssigned
+                    ? "bg-success-500/15 text-success-500"
+                    : "bg-error-500/15 text-error-500"
+                }`}
+              >
+                Assigned: {isAssigned ? "Yes" : "No"}
+              </span>
             </div>
           );
         })}

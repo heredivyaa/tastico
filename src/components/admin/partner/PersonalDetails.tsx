@@ -9,8 +9,8 @@ export default function PersonalDetails({ partner }: { partner: any }) {
     partnerRegistration?.isPartnerApproved;
 
   return (
-    <Section title="Personal Details">
-      <div className="space-y-4 border-b pb-6">
+    <Section title="Personal Details" >
+      <div className="space-y-4 border-b border-border pb-6 rounded-2xl p-2">
         {/* Avatar + Info */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">
           <Image
@@ -18,20 +18,20 @@ export default function PersonalDetails({ partner }: { partner: any }) {
             alt="User profile"
             width={80}
             height={80}
-            className="rounded-full object-cover border mx-auto sm:mx-0"
+            className="rounded-full object-cover border border-border mx-auto sm:mx-0"
           />
 
           <div className="flex-1 space-y-2">
             <div className="flex flex-row justify-between items-center gap-1">
-              <h2 className="text-xl font-bold text-gray-900 text-center sm:text-left">
+              <h2 className="text-xl font-bold text-foreground text-center sm:text-left">
                 {user.name}
               </h2>
-              <span className="text-xs text-blue-500 font-medium text-center sm:text-right">
+              <span className="text-xs text-muted-foreground font-medium text-center sm:text-right">
                 ID: {id.slice(0, 8)}
               </span>
             </div>
 
-            <div className="flex flex-row justify-between items-center gap-1 text-sm text-gray-700">
+            <div className="flex flex-row justify-between items-center gap-1 text-sm text-muted-foreground">
               <p className="text-center sm:text-left">
                 {user.email}
               </p>
@@ -45,18 +45,21 @@ export default function PersonalDetails({ partner }: { partner: any }) {
         {/* Status Section */}
         <div className="flex flex-row justify-between items-center gap-2">
           {isRegistrationApproved && (
-            <span className="px-3 py-1 text-xs rounded-full bg-green-100 text-green-700 font-semibold w-fit mx-auto sm:mx-0">
+            <span className="px-3 py-1 text-xs rounded-full
+              bg-success-500/15 text-success-500 font-semibold
+              w-fit mx-auto sm:mx-0"
+            >
               ✔ Registration Approved
             </span>
           )}
 
-          <p className="text-sm font-semibold text-center sm:text-right">
+          <p className="text-sm font-semibold text-center sm:text-right text-foreground">
             Status:&nbsp;
             <span
               className={
                 isPartnerApproved
-                  ? "text-green-600"
-                  : "text-red-600"
+                  ? "text-success-500"
+                  : "text-error-500"
               }
             >
               {isPartnerApproved ? "Active" : "Not Active"}
@@ -72,20 +75,22 @@ export default function PersonalDetails({ partner }: { partner: any }) {
             {addresses.map((a: any) => (
               <div
                 key={a.id}
-                className="border rounded-lg p-4 text-sm space-y-1"
+                className="border border-border rounded-lg p-4 text-sm space-y-1 bg-card"
               >
-                <p className="font-medium">{a.line1}</p>
-                <p className="text-gray-600">
+                <p className="font-medium text-foreground">
+                  {a.line1}
+                </p>
+                <p className="text-muted-foreground">
                   {a.city?.name}, {a.city?.state}
                 </p>
-                <p className="text-gray-600">
+                <p className="text-muted-foreground">
                   Pincode: {a.pinCode}
                 </p>
               </div>
             ))}
           </div>
         ) : (
-          <p className="text-gray-500 text-sm">
+          <p className="text-muted-foreground text-sm">
             No address added
           </p>
         )}
