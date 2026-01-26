@@ -11,32 +11,40 @@ export default function SubmittedReview({
   reviewText?: string | null;
 }) {
   return (
-    <Card className="rounded-xl shadow bg-white">
-      <CardHeader className="font-semibold text-lg">
+    <Card className="border border-border rounded-xl shadow-sm">
+      <CardHeader className="font-semibold text-lg text-foreground">
         Your Feedback
       </CardHeader>
 
-      <CardContent className="space-y-1">
+      <CardContent className="space-y-3">
         {/* STARS */}
         <div className="flex gap-1">
-          {[1, 2, 3, 4, 5].map((star) => (
-            <Star
-              key={star}
-              size={22}
-              className={
-                star <= rating
-                  ? "fill-yellow-400 text-yellow-400"
-                  : "text-gray-300"
-              }
-            />
-          ))}
+          {[1, 2, 3, 4, 5].map((star) => {
+            const active = star <= rating;
+
+            return (
+              <Star
+                key={star}
+                size={22}
+                className={`
+                  ${
+                    active
+                      ? "fill-accent text-accent"
+                      : "text-muted-foreground"
+                  }
+                `}
+              />
+            );
+          })}
         </div>
 
         {/* REVIEW TEXT */}
         {reviewText ? (
-          <p className="text-gray-700 text-sm">{reviewText}</p>
+          <p className="text-sm text-foreground leading-relaxed">
+            {reviewText}
+          </p>
         ) : (
-          <p className="text-gray-400 text-sm italic">
+          <p className="text-sm italic text-muted-foreground">
             No written review provided
           </p>
         )}

@@ -48,7 +48,7 @@ export default async function Navbar() {
 
         {/* LOGO */}
         <Link href="/">
-          <div className="relative w-[120px] sm:w-[150px] md:w-[180px] h-[30px] sm:h-[36px] md:h-[40px]">
+          <div className="relative w-[120px] sm:w-[150px] md:w-[180px] h-[30px] sm:h-8 md:h-10">
             <Image
               src="/tasticologo.png"
               alt="TASTICO"

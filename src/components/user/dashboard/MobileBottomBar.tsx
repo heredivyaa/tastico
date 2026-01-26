@@ -8,7 +8,14 @@ export default function MobileBottomBar() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t flex md:hidden">
+    <nav
+      className="
+        fixed bottom-0 left-0 right-0 z-50
+        bg-card border-t border-border
+        flex md:hidden
+        backdrop-blur-md
+      "
+    >
       {dashboardMenu.map((item) => {
         const active = pathname.startsWith(item.href);
         const Icon = item.icon;
@@ -17,12 +24,19 @@ export default function MobileBottomBar() {
           <Link
             key={item.href}
             href={item.href}
-            className={`flex-1 flex flex-col items-center py-2 text-xs
-              ${active ? "text-black" : "text-gray-400"}
+            className={`
+              flex-1 flex flex-col items-center justify-center
+              py-2 text-xs font-medium
+              transition
+              ${
+                active
+                  ? "text-primary bg-muted"
+                  : "text-muted-foreground hover:text-foreground"
+              }
             `}
           >
             <Icon size={22} />
-            {item.label}
+            <span className="mt-0.5">{item.label}</span>
           </Link>
         );
       })}

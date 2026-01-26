@@ -98,7 +98,7 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
           {roleLinks.map((link: any) => (
             <DropdownMenuItem key={link.name} asChild>
               <Link href={link.href} className="flex items-center text-[#800020]">
-                <User className="h-4 w-4 mr-2 opacity-70" />
+                <User className="h-4 w-4 mr-2 opacity-70 text-[#800020]"/>
                 {link.name}
               </Link>
             </DropdownMenuItem>

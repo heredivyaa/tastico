@@ -17,27 +17,35 @@ export default function BookingDetailsPage() {
   const { id: bookingId } = useParams<{ id: string }>();
   const router = useRouter();
 
-  const { data: booking, isLoading, isError, refetch } = useMyBookingDetails(bookingId);
+  const {
+    data: booking,
+    isLoading,
+    isError,
+    refetch,
+  } = useMyBookingDetails(bookingId);
 
+  /* ---------------- LOADING ---------------- */
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <Spinner size={50} />
       </div>
     );
   }
 
+  /* ---------------- ERROR ---------------- */
   if (isError || !booking) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-red-500">
-        Booking not found
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <p className="text-destructive font-medium">
+          Booking not found
+        </p>
       </div>
     );
   }
 
   const bill = booking.billBreakdown;
 
-  // ✅ IMPORTANT FIX
   const bookingPayment = booking.payment?.find(
     (p: any) => p.purpose === "BOOKING"
   );
@@ -48,33 +56,33 @@ export default function BookingDetailsPage() {
 
   const partnerId = booking.bookingPartners?.[0]?.partnerId;
 
-  // find partner review (if exists)
   const partnerReview = booking.reviews?.find(
     (r: any) => r.partnerId === partnerId
   );
 
-
   return (
-    <div className="max-w-4xl sm:mx-auto p-2 m-2 space-y-4 bg-gray-50 rounded-2xl">
+    <div className="max-w-4xl mx-auto px-4 py-6 space-y-6 bg-background">
       {/* BACK */}
       <button
         onClick={() => router.back()}
-        className="text-sm underline text-gray-600"
+        className="text-sm underline text-muted-foreground hover:text-foreground transition"
       >
         ← Back to bookings
       </button>
 
       {/* TITLE */}
-      <h1 className="text-3xl font-bold">
+      <h1 className="text-3xl font-bold text-foreground">
         Booking #{booking.id.slice(0, 8).toUpperCase()}
       </h1>
 
       {/* SUMMARY */}
-      <div className="bg-white rounded-xl shadow p-5 space-y-2">
+      <div className="bg-card border border-border rounded-xl p-5 space-y-3 shadow-sm">
         <div className="flex items-center gap-3">
-          <span className="font-medium">Status</span>
+          <span className="font-medium text-foreground">
+            Status
+          </span>
           <span
-            className={`px-3 py-1 rounded-full text-sm ${BookingStatusColor(
+            className={`px-3 py-1 rounded-full text-sm font-medium ${BookingStatusColor(
               booking.status
             )}`}
           >
@@ -82,27 +90,31 @@ export default function BookingDetailsPage() {
           </span>
         </div>
 
-        <p><strong>Service:</strong> {booking.partnerType}</p>
-        <p><strong>Date:</strong> {formatDate(booking.bookingDate)}</p>
-        <p>
+        <p className="text-sm">
+          <strong>Service:</strong> {booking.partnerType}
+        </p>
+        <p className="text-sm">
+          <strong>Date:</strong> {formatDate(booking.bookingDate)}
+        </p>
+        <p className="text-sm">
           <strong>Time:</strong>{" "}
           {formatTime(booking.startTime)} – {formatTime(booking.endTime)}
         </p>
-        <p><strong>Guests:</strong> {booking.guestCount}</p>
+        <p className="text-sm">
+          <strong>Guests:</strong> {booking.guestCount}
+        </p>
       </div>
 
       {/* REVIEW SECTION */}
       {booking.status === "COMPLETED" &&
         booking.bookingPartners?.length > 0 && (
           <>
-            {/* SHOW SUBMITTED REVIEW */}
             {partnerReview ? (
               <SubmittedReview
                 rating={partnerReview.rating}
                 reviewText={partnerReview.reviewText}
               />
             ) : (
-              /* SHOW REVIEW FORM */
               <ReviewRating
                 bookingId={booking.id}
                 partnerId={partnerId}
@@ -112,29 +124,30 @@ export default function BookingDetailsPage() {
           </>
         )}
 
-
       {/* INGREDIENT ORDER */}
-      <IngredientOrder
-        booking={booking}
-        onSuccess={refetch}
-      />
+      <IngredientOrder booking={booking} onSuccess={refetch} />
 
       {/* BILL BREAKDOWN */}
       {bill && (
-        <div className="bg-white rounded-xl shadow p-5 space-y-3">
-          <h2 className="text-xl font-semibold">Bill Breakdown</h2>
+        <div className="bg-card border border-border rounded-xl p-5 space-y-3 shadow-sm">
+          <h2 className="text-xl font-semibold text-foreground">
+            Bill Breakdown
+          </h2>
 
           {Object.entries(bill.services).map(
             ([service, price]: any) =>
               price > 0 && (
-                <div key={service} className="flex justify-between text-sm">
+                <div
+                  key={service}
+                  className="flex justify-between text-sm text-muted-foreground"
+                >
                   <span>{service}</span>
                   <span>₹{price}</span>
                 </div>
               )
           )}
 
-          <div className="flex justify-between text-sm">
+          <div className="flex justify-between text-sm text-muted-foreground">
             <span>
               Guests ({bill.guestCharges.guestCount} × ₹
               {bill.guestCharges.rate})
@@ -143,18 +156,18 @@ export default function BookingDetailsPage() {
           </div>
 
           {bill.ingredientsOrdered && (
-            <div className="flex justify-between text-sm">
+            <div className="flex justify-between text-sm text-muted-foreground">
               <span>Ingredients</span>
               <span>₹{bill.ingredientTotal}</span>
             </div>
           )}
 
-          <div className="flex justify-between text-sm">
+          <div className="flex justify-between text-sm text-muted-foreground">
             <span>Platform Fee</span>
             <span>₹{bill.platformFee}</span>
           </div>
 
-          <div className="flex justify-between font-bold border-t pt-2">
+          <div className="flex justify-between font-bold border-t border-border pt-2 text-foreground">
             <span>Total</span>
             <span>₹{bill.totalAmount}</span>
           </div>
@@ -167,11 +180,18 @@ export default function BookingDetailsPage() {
       )}
 
       {/* STATUS HISTORY */}
-      <div className="bg-white rounded-xl shadow p-5 space-y-3">
-        <h2 className="text-xl font-semibold">Status Timeline</h2>
+      <div className="bg-card border border-border rounded-xl p-5 space-y-3 shadow-sm">
+        <h2 className="text-xl font-semibold text-foreground">
+          Status Timeline
+        </h2>
+
         {booking.statusHistory.map((s: any) => (
-          <div key={s.id} className="text-sm text-gray-600">
-            {s.status} — {new Date(s.changedAt).toLocaleString()}
+          <div
+            key={s.id}
+            className="text-sm text-muted-foreground"
+          >
+            {s.status} —{" "}
+            {new Date(s.changedAt).toLocaleString()}
           </div>
         ))}
       </div>

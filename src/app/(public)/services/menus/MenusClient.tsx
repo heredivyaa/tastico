@@ -33,10 +33,8 @@ export default function MenusClient() {
   const page = Number(searchParams.get("page") || 1);
   const search = searchParams.get("search") ?? "";
 
-  /* ---------------- LOCAL SEARCH STATE (DEBOUNCE) ---------------- */
   const [searchInput, setSearchInput] = useState(search);
 
-  /* ---------------- QUERIES ---------------- */
   const { data: categories = [] } = useMenuCategories();
   const { data: cuisines = [] } = useMenuCuisines();
 
@@ -51,14 +49,10 @@ export default function MenusClient() {
   const pagination = data?.pagination;
 
   /* ---------------- HELPERS ---------------- */
-
   function updateFilter(key: string, value: string) {
     const params = new URLSearchParams(searchParams.toString());
 
-    if (key !== "page") {
-      params.delete("page");
-    }
-
+    if (key !== "page") params.delete("page");
     value ? params.set(key, value) : params.delete(key);
 
     router.replace(`/services/menus?${params.toString()}`, {
@@ -75,7 +69,7 @@ export default function MenusClient() {
     });
   }
 
-  /* ---------------- DEBOUNCED SEARCH ---------------- */
+  /* ---------------- DEBOUNCE SEARCH ---------------- */
   useEffect(() => {
     const timer = setTimeout(() => {
       updateFilter("search", searchInput);
@@ -87,14 +81,14 @@ export default function MenusClient() {
   /* ---------------- LOADING ---------------- */
   if (isLoading) {
     return (
-      <div className="pt-32 min-h-screen flex justify-center">
+      <div className="pt-32 min-h-screen flex justify-center bg-background">
         <Spinner size={50} />
       </div>
     );
   }
 
   return (
-    <div className="max-w-7xl mx-auto p-2 space-y-4 min-h-screen">
+    <div className="max-w-7xl mx-auto p-2 space-y-6 min-h-screen bg-background">
       <GoToBackButton />
 
       {/* ---------------- FILTER BAR ---------------- */}
@@ -105,12 +99,16 @@ export default function MenusClient() {
           placeholder="Search menus..."
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
-          className="border p-2 rounded w-full"
         />
 
         {/* CATEGORY */}
         <select
-          className="border p-2 rounded bg-white"
+          className="
+            w-full rounded-md px-3 py-2
+            bg-card text-foreground
+            border border-border
+            focus:outline-none focus:ring-2 focus:ring-ring
+          "
           value={categoryId}
           onChange={(e) => updateFilter("categoryId", e.target.value)}
         >
@@ -124,7 +122,12 @@ export default function MenusClient() {
 
         {/* CUISINE */}
         <select
-          className="border p-2 rounded bg-white"
+          className="
+            w-full rounded-md px-3 py-2
+            bg-card text-foreground
+            border border-border
+            focus:outline-none focus:ring-2 focus:ring-ring
+          "
           value={cuisineId}
           onChange={(e) => updateFilter("cuisineId", e.target.value)}
         >
@@ -139,22 +142,27 @@ export default function MenusClient() {
 
       {/* ---------------- MENU GRID ---------------- */}
       <div className="relative">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
           {menus.map((menu: any) => (
             <MenuCard key={menu.id} menu={menu} />
           ))}
         </div>
 
         {isFetching && (
-          <div className="absolute inset-0 flex justify-center items-center bg-white/60 backdrop-blur-sm rounded-lg">
+          <div className="
+            absolute inset-0
+            flex items-center justify-center
+            bg-background/60 backdrop-blur-sm
+            rounded-xl
+          ">
             <Spinner size={40} />
           </div>
         )}
       </div>
 
-      {/* ---------------- NO DATA ---------------- */}
+      {/* ---------------- EMPTY STATE ---------------- */}
       {!menus.length && (
-        <p className="text-center text-gray-500 pt-10">
+        <p className="text-center text-muted-foreground pt-10">
           {search
             ? `No results found for "${search}"`
             : "No menus found"}

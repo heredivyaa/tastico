@@ -53,7 +53,7 @@ export default function IngredientOrder({
     setTotal(sum);
   }, [items]);
 
-  /* ---------------- SAVE INGREDIENTS ONLY ---------------- */
+  /* ---------------- SAVE INGREDIENTS ---------------- */
   const saveIngredients = async () => {
     try {
       setLoading(true);
@@ -103,11 +103,13 @@ export default function IngredientOrder({
 
           onSuccess?.();
         },
-        theme: { color: "#000000" },
+        theme: {
+          color: "#800020", // 🔥 Mehrun – consistent branding
+        },
       });
 
       razorpay.open();
-    } catch (err) {
+    } catch {
       alert("Ingredient payment failed");
     } finally {
       setLoading(false);
@@ -116,29 +118,41 @@ export default function IngredientOrder({
 
   /* ---------------- UI ---------------- */
   return (
-    <div className="bg-white rounded-xl shadow p-5 space-y-4">
-      <h2 className="text-xl font-semibold">Ingredients</h2>
+    <div className="bg-card border border-border rounded-2xl p-5 space-y-4 shadow-sm">
+      <h2 className="text-xl font-semibold text-foreground">
+        Ingredients
+      </h2>
 
-      {items.map((item) => (
-        <div
-          key={item.ingredientId}
-          className="flex justify-between text-sm border-b pb-2"
-        >
-          <span>
-            {item.name} ({item.quantity} {item.unit})
-          </span>
-          <span>₹{item.pricePreview}</span>
-        </div>
-      ))}
+      {/* ITEMS */}
+      <div className="space-y-2">
+        {items.map((item) => (
+          <div
+            key={item.ingredientId}
+            className="flex justify-between text-sm border-b border-border pb-2"
+          >
+            <span className="text-foreground">
+              {item.name}
+              <span className="text-muted-foreground">
+                {" "}
+                ({item.quantity} {item.unit})
+              </span>
+            </span>
+            <span className="font-medium text-foreground">
+              ₹{item.pricePreview}
+            </span>
+          </div>
+        ))}
+      </div>
 
-      <div className="flex justify-between font-bold">
+      {/* TOTAL */}
+      <div className="flex justify-between font-bold text-lg border-t border-border pt-3">
         <span>Total</span>
         <span>₹{total}</span>
       </div>
 
-      {/* ---------------- BUTTON LOGIC ---------------- */}
+      {/* ---------------- ACTIONS ---------------- */}
 
-      {/* CASE 1: Not ordered yet */}
+      {/* CASE 1: Not ordered */}
       {bill.ingredientsOrdered === false && (
         <Button
           onClick={saveIngredients}
@@ -160,8 +174,6 @@ export default function IngredientOrder({
             {loading ? "Processing..." : "Pay Ingredients"}
           </Button>
         )}
-
-      {/* CASE 3: Paid → NO BUTTON */}
     </div>
   );
 }

@@ -31,7 +31,6 @@ function StaffRowSlider({ title, data, speed = 6000 }: RowSliderProps) {
 
       {/* SLIDER */}
       <div className="relative">
-        <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-16 bg-gradient-to-l from-background to-transparent" />
 
         <Swiper
           modules={[Autoplay]}

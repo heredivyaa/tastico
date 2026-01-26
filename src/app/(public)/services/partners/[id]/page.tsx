@@ -6,6 +6,7 @@ import Image from "next/image";
 import axios from "axios";
 import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
+import GoToBackButton from "@/components/shared/GoToBackButton";
 
 export default function PartnerProfilePage() {
   const { id } = useParams<{ id: string }>();
@@ -30,18 +31,20 @@ export default function PartnerProfilePage() {
     loadPartner();
   }, [id]);
 
+  /* ================= LOADING ================= */
   if (loading) {
     return (
-      <div className="min-h-screen bg-primary flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <Spinner size={60} />
       </div>
     );
   }
 
+  /* ================= NOT FOUND ================= */
   if (!partner) {
     return (
-      <div className="min-h-screen bg-primary flex items-center justify-center">
-        <p className="text-primary-foreground/80 text-lg">
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <p className="text-muted-foreground text-lg">
           Partner not found
         </p>
       </div>
@@ -49,11 +52,12 @@ export default function PartnerProfilePage() {
   }
 
   return (
-    <section className="bg-primary py-4">
-      <div className="max-w-5xl mx-auto p-2 space-y-4 bg-gray-100 rounded-md py-2">
+    <section className="bg-background py-4">
+      <div className="max-w-5xl mx-auto p-4 space-y-2 bg-gray-100 rounded-2xl">
+        <GoToBackButton/>
 
-        {/* ================= HERO ================= */}
-        <div className="bg-card border border-white/20 rounded-3xl p-4 flex flex-col md:flex-row items-center gap-4 shadow-xl">
+        {/* ================= HERO CARD ================= */}
+        <div className="bg-card border border-border rounded-3xl p-6 flex flex-col md:flex-row items-center gap-6 shadow-lg">
           <Image
             src={partner.user?.userImage?.url || "/placeholder.png"}
             alt={partner.user?.name}
@@ -64,7 +68,7 @@ export default function PartnerProfilePage() {
           />
 
           <div className="flex-1 text-center md:text-left space-y-2">
-            <h1 className="text-3xl font-bold">
+            <h1 className="text-3xl font-bold text-foreground">
               {partner.user?.name}
             </h1>
 
@@ -72,14 +76,14 @@ export default function PartnerProfilePage() {
               {partner.expertise || "Professional Service Provider"}
             </p>
 
-            <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-4">
+            <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-4">
               <Stat label="Experience" value={`${partner.yearsOfExperience}+ yrs`} />
               <Stat label="Rating" value="New ⭐" />
             </div>
           </div>
 
-          <Button size="lg" className="mt-2 md:mt-0">
-            Add to Card
+          <Button size="lg">
+            Add to Cart
           </Button>
         </div>
 
@@ -115,9 +119,11 @@ export default function PartnerProfilePage() {
               {partner.addresses.map((a: any, i: number) => (
                 <div
                   key={i}
-                  className="bg-muted rounded-xl p-4 text-center text-sm"
+                  className="bg-muted border border-border rounded-xl p-4 text-center"
                 >
-                  <p className="font-medium">{a.city.name}</p>
+                  <p className="font-medium text-foreground">
+                    {a.city.name}
+                  </p>
                   <p className="text-xs text-muted-foreground">
                     {a.city.state}
                   </p>
@@ -131,7 +137,7 @@ export default function PartnerProfilePage() {
   );
 }
 
-/* ================= SMALL UI HELPERS ================= */
+/* ================= UI HELPERS ================= */
 
 function Section({
   title,
@@ -141,7 +147,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-card border border-white/20 rounded-2xl p-6 shadow-sm">
+    <div className="bg-card border border-border rounded-2xl p-6 shadow-sm">
       <h2 className="text-lg font-semibold mb-4 text-primary">
         {title}
       </h2>
@@ -152,7 +158,11 @@ function Section({
 
 function Chip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="bg-muted text-muted-foreground px-3 py-1 rounded-full text-xs font-medium">
+    <span className="
+      bg-muted text-muted-foreground
+      px-3 py-1
+      rounded-full text-xs font-medium
+    ">
       {children}
     </span>
   );
@@ -160,9 +170,9 @@ function Chip({ children }: { children: React.ReactNode }) {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-muted px-4 py-2 rounded-xl text-center">
+    <div className="bg-muted border border-border px-4 py-2 rounded-xl text-center">
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="font-semibold">{value}</p>
+      <p className="font-semibold text-foreground">{value}</p>
     </div>
   );
 }

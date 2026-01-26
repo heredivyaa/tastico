@@ -50,41 +50,52 @@ export default function ReviewRating({
   };
 
   return (
-    <Card className="rounded-xl shadow">
-      <CardHeader className="font-semibold text-lg">
+    <Card className="bg-card border border-border rounded-xl shadow-sm">
+      <CardHeader className="font-semibold text-lg text-foreground">
         Rate Your Experience
       </CardHeader>
 
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-5">
         {/* STAR RATING */}
         <div className="flex gap-2">
-          {[1, 2, 3, 4, 5].map((star) => (
-            <Star
-              key={star}
-              size={28}
-              className={`cursor-pointer transition ${
-                (hover || rating) >= star
-                  ? "fill-yellow-400 text-yellow-400"
-                  : "text-gray-300"
-              }`}
-              onMouseEnter={() => setHover(star)}
-              onMouseLeave={() => setHover(0)}
-              onClick={() => setRating(star)}
-            />
-          ))}
+          {[1, 2, 3, 4, 5].map((star) => {
+            const active = (hover || rating) >= star;
+
+            return (
+              <Star
+                key={star}
+                size={28}
+                className={`
+                  cursor-pointer transition
+                  ${
+                    active
+                      ? "fill-accent text-accent"
+                      : "text-muted-foreground"
+                  }
+                `}
+                onMouseEnter={() => setHover(star)}
+                onMouseLeave={() => setHover(0)}
+                onClick={() => setRating(star)}
+              />
+            );
+          })}
         </div>
 
-        {/* REVIEW */}
+        {/* REVIEW INPUT */}
         <Textarea
           placeholder="Write your review here..."
           value={reviewText}
           onChange={(e) => setReviewText(e.target.value)}
           rows={4}
-          required
+          className="resize-none"
         />
 
         {/* SUBMIT */}
-        <Button onClick={submitReview} disabled={loading}>
+        <Button
+          onClick={submitReview}
+          disabled={loading}
+          className="w-fit"
+        >
           {loading ? "Submitting..." : "Submit Review"}
         </Button>
       </CardContent>

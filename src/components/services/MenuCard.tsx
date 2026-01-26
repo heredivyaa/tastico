@@ -22,19 +22,25 @@ type MenuCardProps = {
       name?: string;
     } | null;
 
-    // 👇 cart-related fields from API
     alreadyInCart: boolean;
     cartQuantity: number;
   };
 };
 
-
 const MenuCard = ({ menu }: MenuCardProps) => {
   return (
-    <div className="border rounded-xl p-3 hover:shadow-md transition bg-white flex flex-col gap-2">
-
-      {/* Clickable Area */}
-      <Link href={`/services/menus/${menu.id}`}>
+    <div
+      className="
+        border border-border
+        rounded-xl p-3
+        bg-card text-card-foreground
+        flex flex-col gap-2
+        transition
+        hover:shadow-md
+      "
+    >
+      {/* CLICKABLE AREA */}
+      <Link href={`/services/menus/${menu.id}`} className="space-y-2">
         <div className="relative w-full h-32 sm:h-48 rounded-lg overflow-hidden">
           <Image
             src={menu.image?.url || "/demoMenu.png"}
@@ -45,19 +51,19 @@ const MenuCard = ({ menu }: MenuCardProps) => {
           />
         </div>
 
-        <h3 className="font-semibold text-sm line-clamp-1 mt-2">
+        <h3 className="font-semibold text-sm line-clamp-1">
           {menu.name}
         </h3>
 
-        <p className="text-xs text-gray-500 line-clamp-1">
+        <p className="text-xs text-muted-foreground line-clamp-1">
           {menu.category?.name}
           {menu.cuisine?.name && ` • ${menu.cuisine.name}`}
         </p>
       </Link>
 
-      {/* Price + Cart Button (NO LINK) */}
-      <div className="flex items-center justify-between mt-auto">
-        <p className="text-sm font-medium text-gray-800">
+      {/* PRICE + CART */}
+      <div className="flex items-center justify-between mt-auto pt-2">
+        <p className="text-sm font-semibold text-foreground">
           ₹{menu.price}
         </p>
 
@@ -67,7 +73,6 @@ const MenuCard = ({ menu }: MenuCardProps) => {
           alreadyInCart={menu.alreadyInCart}
           cartQuantity={menu.cartQuantity}
         />
-
       </div>
     </div>
   );

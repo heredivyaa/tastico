@@ -80,7 +80,7 @@ export function StaffCard({ staff }: { staff: any }) {
 
         {/* CTA */}
         <Link
-          href={`/user/profile/${staff.id}`}
+          href={`/services/partners/${staff.id}`}
           className="
             group/cta flex items-center justify-between
             w-full px-5 py-4 rounded-2xl

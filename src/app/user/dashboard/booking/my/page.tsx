@@ -16,7 +16,7 @@ export default function MyBookingsPage() {
   /* ---------------- LOADING ---------------- */
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <Spinner size={50} />
       </div>
     );
@@ -25,8 +25,10 @@ export default function MyBookingsPage() {
   /* ---------------- ERROR ---------------- */
   if (isError) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-red-500">
-        Failed to load bookings
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <p className="text-destructive font-medium">
+          Failed to load bookings
+        </p>
       </div>
     );
   }
@@ -34,15 +36,19 @@ export default function MyBookingsPage() {
   /* ---------------- EMPTY ---------------- */
   if (!bookings.length) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-gray-500">
-        No bookings found
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <p className="text-muted-foreground">
+          No bookings found
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-5xl mx-auto p-6 space-y-6">
-      <h1 className="text-3xl font-bold">My Bookings</h1>
+    <div className="max-w-5xl mx-auto px-4 py-6 space-y-6">
+      <h1 className="text-3xl font-bold text-foreground">
+        My Bookings
+      </h1>
 
       <div className="space-y-4">
         {bookings.map((b: any) => {
@@ -60,32 +66,44 @@ export default function MyBookingsPage() {
                   router.push(`/user/dashboard/booking/my/${b.id}`);
                 }
               }}
-              className="p-5 bg-white rounded-lg shadow cursor-pointer hover:shadow-md transition"
+              className="
+                p-5 rounded-xl
+                bg-card border border-border
+                cursor-pointer
+                transition
+                hover:shadow-md
+              "
             >
-              <div className="flex justify-between items-center">
+              <div className="flex justify-between items-center gap-4">
                 {/* LEFT */}
                 <div>
-                  <p className="font-semibold">
-                    Id: {b.id.slice(0, 8)}
+                  <p className="font-semibold text-foreground">
+                    ID: {b.id.slice(0, 8)}
                   </p>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-muted-foreground">
                     {new Date(b.bookingDate).toDateString()}
                   </p>
                 </div>
 
                 {/* RIGHT */}
                 <div className="text-right">
-                  <p className="font-semibold">₹{b.totalAmount}</p>
+                  <p className="font-semibold text-foreground">
+                    ₹{b.totalAmount}
+                  </p>
+
                   <p
-                    className={`text-sm font-medium ${
-                      b.status === "CONFIRMED"
-                        ? "text-green-600"
-                        : b.status === "PAYMENT_PENDING"
-                        ? "text-yellow-600"
-                        : b.status === "COMPLETED"
-                        ? "text-blue-600"
-                        : "text-gray-600"
-                    }`}
+                    className={`
+                      text-sm font-medium
+                      ${
+                        b.status === "CONFIRMED"
+                          ? "text-success-500"
+                          : b.status === "PAYMENT_PENDING"
+                          ? "text-warning-500"
+                          : b.status === "COMPLETED"
+                          ? "text-primary"
+                          : "text-muted-foreground"
+                      }
+                    `}
                   >
                     {b.status.replace("_", " ")}
                   </p>
@@ -93,7 +111,7 @@ export default function MyBookingsPage() {
               </div>
 
               {isPaymentPending && (
-                <p className="mt-2 text-sm text-yellow-600 font-medium">
+                <p className="mt-2 text-sm font-medium text-warning-500">
                   ⚠ Payment pending — tap to complete payment
                 </p>
               )}

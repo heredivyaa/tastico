@@ -18,53 +18,62 @@ export default function PaymentDetails({
   if (!payments || payments.length === 0) return null;
 
   return (
-    <div className="bg-white rounded-xl shadow p-5 space-y-4">
-      <h2 className="text-xl font-semibold">
+    <div className="bg-card border border-border rounded-xl p-5 space-y-4 shadow-sm">
+      <h2 className="text-xl font-semibold text-foreground">
         Payments
       </h2>
 
-      {payments.map((p) => (
-        <div
-          key={p.id}
-          className="border rounded-lg p-3 text-sm space-y-1"
-        >
-          <div className="flex justify-between">
-            <span className="font-medium">
-              {p.purpose === "BOOKING"
-                ? "Booking Payment"
-                : "Ingredient Payment"}
-            </span>
+      {payments.map((p) => {
+        const isCompleted = p.status === "COMPLETED";
 
-            <span
-              className={`px-2 py-1 rounded text-xs ${
-                p.status === "COMPLETED"
-                  ? "bg-green-100 text-green-700"
-                  : "bg-yellow-100 text-yellow-700"
-              }`}
-            >
-              {p.status}
-            </span>
-          </div>
+        return (
+          <div
+            key={p.id}
+            className="border border-border rounded-lg p-4 text-sm space-y-2 bg-background"
+          >
+            {/* HEADER */}
+            <div className="flex items-center justify-between">
+              <span className="font-medium text-foreground">
+                {p.purpose === "BOOKING"
+                  ? "Booking Payment"
+                  : "Ingredient Payment"}
+              </span>
 
-          <p>
-            <strong>Amount:</strong> ₹{p.amount}
-          </p>
+              <span
+                className={`px-2 py-1 rounded-full text-xs font-medium
+                  ${
+                    isCompleted
+                      ? "bg-[var(--success-500)]/15 text-[var(--success-500)]"
+                      : "bg-[var(--warning-500)]/15 text-[var(--warning-500)]"
+                  }
+                `}
+              >
+                {p.status}
+              </span>
+            </div>
 
-          <p className="text-xs text-gray-500">
-            Order ID: {p.razorpayOrderId}
-          </p>
-
-          {p.razorpayPaymentId && (
-            <p className="text-xs text-gray-500">
-              Payment ID: {p.razorpayPaymentId}
+            {/* BODY */}
+            <p className="text-muted-foreground">
+              <strong className="text-foreground">Amount:</strong>{" "}
+              ₹{p.amount}
             </p>
-          )}
 
-          <p className="text-xs text-gray-400">
-            {new Date(p.createdAt).toLocaleString()}
-          </p>
-        </div>
-      ))}
+            <p className="text-xs text-muted-foreground break-all">
+              Order ID: {p.razorpayOrderId}
+            </p>
+
+            {p.razorpayPaymentId && (
+              <p className="text-xs text-muted-foreground break-all">
+                Payment ID: {p.razorpayPaymentId}
+              </p>
+            )}
+
+            <p className="text-xs text-muted-foreground">
+              {new Date(p.createdAt).toLocaleString()}
+            </p>
+          </div>
+        );
+      })}
     </div>
   );
 }
