@@ -1,17 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { cuisineService } from "@/services/cuisine.service";
+import { useRouter } from "next/navigation";
+import { X } from "lucide-react";
+
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { X } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
+import { useAddCuisine } from "@/hooks/admin/menu/useAddCuisine";
 
 export default function AddCuisinePage() {
-  const router=useRouter();
+  const router = useRouter();
+
   const [name, setName] = useState("");
   const [image, setImage] = useState<string | null>(null);
+
+  const { mutate: addCuisine, isPending } = useAddCuisine();
+
+  /* ================= IMAGE ================= */
 
   function handleImage(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -22,31 +27,38 @@ export default function AddCuisinePage() {
     reader.readAsDataURL(file);
   }
 
-  async function handleSubmit() {
+  /* ================= SUBMIT ================= */
+
+  function handleSubmit() {
     if (!name || !image) {
-      alert("Please provide name and image");
       return;
     }
 
-    try{
-      await cuisineService.add({ name, image });
-    setName("");
-    setImage(null);
-    toast.success('Cuisine Added successfully')
-    }catch(error){
-      toast.error('Something Went Worng');
-    }
+    addCuisine(
+      { name, image },
+      {
+        onSuccess: () => {
+          setName("");
+          setImage(null);
+          router.back();
+        },
+      }
+    );
   }
 
   return (
-    <div className="p-4 sm:p-6 max-w-lg mx-auto bg-white rounded-2xl shadow space-y-4">
+    <div className="p-4 sm:p-6 max-w-lg mx-auto space-y-4
+      bg-card border border-border rounded-2xl shadow-sm">
+
+      {/* BACK */}
       <button
         onClick={() => router.back()}
-        className="text-sm text-gray-600 hover:underline"
+        className="text-sm text-muted-foreground hover:underline"
       >
         ← Go Back
       </button>
-      <h2 className="text-lg sm:text-xl font-semibold">
+
+      <h2 className="text-lg sm:text-xl font-semibold text-foreground">
         Add Cuisine
       </h2>
 
@@ -57,27 +69,29 @@ export default function AddCuisinePage() {
         onChange={(e) => setName(e.target.value)}
       />
 
-      {/* IMAGE UPLOAD */}
+      {/* IMAGE */}
       <Input
         type="file"
         accept="image/*"
         onChange={handleImage}
       />
 
-      {/* IMAGE PREVIEW */}
+      {/* PREVIEW */}
       {image && (
         <div className="relative w-full max-w-xs">
           <img
             src={image}
             alt="Cuisine Preview"
-            className="w-full h-40 object-cover rounded-lg border"
+            className="w-full h-40 object-cover rounded-lg
+              border border-border"
           />
 
-          {/* REMOVE IMAGE */}
           <button
             type="button"
             onClick={() => setImage(null)}
-            className="absolute top-2 right-2 bg-black/70 text-white rounded-full p-1 hover:bg-black"
+            className="absolute top-2 right-2
+              bg-black/70 text-white rounded-full p-1
+              hover:bg-black"
           >
             <X size={14} />
           </button>
@@ -85,8 +99,12 @@ export default function AddCuisinePage() {
       )}
 
       {/* ACTION */}
-      <Button className="w-full sm:w-auto" onClick={handleSubmit}>
-        Create Cuisine
+      <Button
+        onClick={handleSubmit}
+        disabled={isPending}
+        className="w-full sm:w-auto"
+      >
+        {isPending ? "Creating..." : "Create Cuisine"}
       </Button>
     </div>
   );

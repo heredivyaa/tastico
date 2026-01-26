@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
@@ -24,6 +24,11 @@ export default function MenuItemList() {
   const [cuisine, setCuisine] = useState("");
   const [page, setPage] = useState(1);
 
+  /* ---------------- RESET PAGE ON FILTER CHANGE ---------------- */
+  useEffect(() => {
+    setPage(1);
+  }, [search, category, cuisine]);
+
   /* ---------------- DATA FETCH ---------------- */
   const {
     data,
@@ -36,6 +41,7 @@ export default function MenuItemList() {
     page,
     limit: ITEMS_PER_PAGE,
   });
+
   const { data: categories = [] } = useMenuCategories();
   const { data: cuisines = [] } = useMenuCuisines();
 
@@ -51,42 +57,45 @@ export default function MenuItemList() {
     );
   }
 
+  /* ---------------- ERROR ---------------- */
   if (isError) {
     return (
-      <p className="text-center mt-10 text-red-500">
+      <p className="text-center mt-10 text-error-500">
         Failed to load menu items
       </p>
     );
   }
 
   return (
-    <div className="space-y-4"> 
+    <div className=" max-w-6xl mx-auto space-y-4">
       <GoToBackButton />
 
-      {/* Header */}
+      {/* ================= HEADER ================= */}
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-semibold text-white">Menu Items</h2>
+        <h2 className="text-2xl font-semibold text-foreground">
+          Menu Items
+        </h2>
 
         <Link href="/admin/menu/items/add">
-          <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+          <Button>
             + Add Item
           </Button>
         </Link>
       </div>
 
-      {/* Filters */}
+      {/* ================= FILTERS ================= */}
       <MenuFilters
-              search={search}
-              onSearch={setSearch}
-              category={category}
-              cuisine={cuisine}
-              categories={categories}
-              cuisines={cuisines}
-              onCategoryChange={setCategory}
-              onCuisineChange={setCuisine}
-            />
+        search={search}
+        onSearch={setSearch}
+        category={category}
+        cuisine={cuisine}
+        categories={categories}
+        cuisines={cuisines}
+        onCategoryChange={setCategory}
+        onCuisineChange={setCuisine}
+      />
 
-      {/* Table */}
+      {/* ================= TABLE ================= */}
       <MenuItemsTable
         items={menus}
         page={page}

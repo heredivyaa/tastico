@@ -3,6 +3,16 @@
 import { useState } from "react";
 import { useParams } from "next/navigation";
 import GoToBackButton from "@/components/shared/GoToBackButton";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectItem,
+  SelectContent,
+} from "@/components/ui/select";
+import { toast } from "react-toastify";
 
 // ✅ TanStack hooks
 import { useMenuIngredients } from "@/hooks/admin/ingredient/useMenuIngredients";
@@ -15,16 +25,12 @@ type IngredientUnit = "GM" | "ML";
 export default function MenuIngredientsPage() {
   const { menuItemId } = useParams<{ menuItemId: string }>();
 
-  // ============================
-  // STATE
-  // ============================
+  /* ================= STATE ================= */
   const [ingredientId, setIngredientId] = useState("");
   const [quantity, setQuantity] = useState<number | "">("");
   const [unit, setUnit] = useState<IngredientUnit>("GM");
 
-  // ============================
-  // QUERIES
-  // ============================
+  /* ================= QUERIES ================= */
   const {
     data: menuIngredients = [],
     isLoading: menuLoading,
@@ -35,17 +41,16 @@ export default function MenuIngredientsPage() {
     isLoading: ingredientLoading,
   } = useActiveIngredients();
 
-  // ============================
-  // MUTATIONS
-  // ============================
+  /* ================= MUTATIONS ================= */
   const addIngredientMutation = useAddMenuIngredient();
   const removeIngredientMutation = useRemoveMenuIngredient();
 
-  // ============================
-  // HANDLERS
-  // ============================
+  /* ================= HANDLERS ================= */
   const addIngredient = () => {
-    if (!ingredientId || !quantity) return;
+    if (!ingredientId || !quantity) {
+      toast.error("Please select ingredient and quantity");
+      return;
+    }
 
     addIngredientMutation.mutate(
       {
@@ -71,100 +76,130 @@ export default function MenuIngredientsPage() {
     });
   };
 
+  /* ================= UI ================= */
   return (
-    <div className="p-2 space-y-4 bg-white rounded-2xl">
-      <GoToBackButton />
-      <h1 className="text-2xl font-semibold">Menu Ingredients</h1>
+    <div className="p-4 max-w-2xl mx-auto space-y-4">
+      <div className="bg-card border border-border rounded-2xl p-4 space-y-4">
+        <GoToBackButton />
 
-      {/* ============================
-          INGREDIENT LIST
-      ============================ */}
-      <div className="space-y-3">
-        {menuLoading && (
-          <p className="text-sm text-gray-500">Loading ingredients...</p>
-        )}
+        <h1 className="text-2xl font-semibold text-foreground">
+          Menu Ingredients
+        </h1>
 
-        {!menuLoading && menuIngredients.length === 0 && (
-          <p className="text-sm text-gray-500">
-            No ingredients added yet.
-          </p>
-        )}
-
-        {menuIngredients.map((item: any) => (
-          <div
-            key={item.id}
-            className="flex justify-between items-center border rounded p-3"
-          >
-            <div>
-              <p className="font-medium">{item.ingredient.name}</p>
-              <p className="text-sm text-gray-500">
-                {item.quantity} {item.unit}
-              </p>
-            </div>
-
-            <button
-              onClick={() => removeIngredient(item.ingredient.id)}
-              disabled={removeIngredientMutation.isPending}
-              className="text-red-600 text-sm hover:underline disabled:opacity-50"
-            >
-              Remove
-            </button>
-          </div>
-        ))}
-      </div>
-
-      {/* ============================
-          ADD INGREDIENT FORM
-      ============================ */}
-      <div className="border rounded p-4 space-y-4">
-        <h2 className="font-semibold">Add Ingredient</h2>
-
-        <select
-          value={ingredientId}
-          onChange={(e) => setIngredientId(e.target.value)}
-          className="w-full border rounded p-2"
-        >
-          <option value="">Select Ingredient</option>
-
-          {ingredientLoading && (
-            <option disabled>Loading...</option>
+        {/* ================= INGREDIENT LIST ================= */}
+        <div className="space-y-3">
+          {menuLoading && (
+            <p className="text-sm text-muted-foreground">
+              Loading ingredients…
+            </p>
           )}
 
-          {allIngredients.map((ing: any) => (
-            <option key={ing.id} value={ing.id}>
-              {ing.name}
-            </option>
+          {!menuLoading && menuIngredients.length === 0 && (
+            <p className="text-sm text-muted-foreground">
+              No ingredients added yet.
+            </p>
+          )}
+
+          {menuIngredients.map((item: any) => (
+            <div
+              key={item.id}
+              className="flex items-center justify-between
+                border border-border rounded-lg p-3"
+            >
+              <div>
+                <p className="font-medium text-foreground">
+                  {item.ingredient.name}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  {item.quantity} {item.unit}
+                </p>
+              </div>
+
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={removeIngredientMutation.isPending}
+                onClick={() =>
+                  removeIngredient(item.ingredient.id)
+                }
+                className="text-error-500 hover:text-error-500"
+              >
+                Remove
+              </Button>
+            </div>
           ))}
-        </select>
-
-        <div className="flex gap-3">
-          <input
-            type="number"
-            placeholder="Quantity"
-            value={quantity}
-            onChange={(e) => setQuantity(Number(e.target.value))}
-            className="flex-1 border rounded p-2"
-          />
-
-          <select
-            value={unit}
-            onChange={(e) => setUnit(e.target.value as IngredientUnit)}
-            className="border rounded p-2"
-          >
-            <option value="GM">GM</option>
-            <option value="ML">ML</option>
-          </select>
         </div>
 
-        <button
-          onClick={addIngredient}
-          disabled={addIngredientMutation.isPending}
-          className="bg-black text-white px-4 py-2 rounded disabled:opacity-50"
-        >
-          {addIngredientMutation.isPending
-            ? "Adding..."
-            : "Add Ingredient"}
-        </button>
+        {/* ================= ADD INGREDIENT ================= */}
+        <div className="border border-border rounded-xl p-4 space-y-4">
+          <h2 className="font-semibold text-foreground">
+            Add Ingredient
+          </h2>
+
+          {/* INGREDIENT SELECT */}
+          <Select
+            value={ingredientId}
+            onValueChange={setIngredientId}
+          >
+            <SelectTrigger>
+              <SelectValue placeholder="Select Ingredient" />
+            </SelectTrigger>
+            <SelectContent className="bg-primary-foreground">
+              {ingredientLoading && (
+                <SelectItem value="loading" disabled>
+                  Loading…
+                </SelectItem>
+              )}
+
+              {allIngredients.map((ing: any) => (
+                <SelectItem key={ing.id} value={ing.id}>
+                  {ing.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
+          {/* QUANTITY + UNIT */}
+          <div className="flex gap-3">
+            <Input
+              type="number"
+              placeholder="Quantity"
+              value={quantity}
+              onChange={(e) =>
+                setQuantity(
+                  e.target.value === ""
+                    ? ""
+                    : Number(e.target.value)
+                )
+              }
+            />
+
+            <Select
+              value={unit}
+              onValueChange={(v) =>
+                setUnit(v as IngredientUnit)
+              }
+            >
+              <SelectTrigger className="w-24">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="GM">GM</SelectItem>
+                <SelectItem value="ML">ML</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* ACTION */}
+          <Button
+            onClick={addIngredient}
+            disabled={addIngredientMutation.isPending}
+          >
+            {addIngredientMutation.isPending
+              ? "Adding…"
+              : "Add Ingredient"}
+          </Button>
+        </div>
       </div>
     </div>
   );

@@ -14,13 +14,11 @@ export default function MenuDashboard() {
     categoryId: "",
   });
 
-  // 🔹 Filters (cuisines + categories)
-  const {
-    data: filterData,
-    isLoading: filtersLoading,
-  } = useMenuFilters();
+  /* ================= DATA ================= */
 
-  // 🔹 Stats (depends on filters)
+  const { data: filterData, isLoading: filtersLoading } =
+    useMenuFilters();
+
   const {
     data: stats = {
       totalCuisines: 0,
@@ -30,7 +28,28 @@ export default function MenuDashboard() {
     isLoading: statsLoading,
   } = useMenuStats(filters);
 
-  // ---------------- LOADING ----------------
+  /* ================= EVENTS ================= */
+
+  const handleCuisineChange = (
+    e: React.ChangeEvent<HTMLSelectElement>
+  ) => {
+    setFilters((prev) => ({
+      ...prev,
+      cuisineId: e.target.value,
+    }));
+  };
+
+  const handleCategoryChange = (
+    e: React.ChangeEvent<HTMLSelectElement>
+  ) => {
+    setFilters((prev) => ({
+      ...prev,
+      categoryId: e.target.value,
+    }));
+  };
+
+  /* ================= LOADING ================= */
+
   if (filtersLoading || statsLoading) {
     return (
       <div className="flex justify-center items-center mt-20">
@@ -43,36 +62,33 @@ export default function MenuDashboard() {
   const categories = filterData?.categories ?? [];
 
   return (
-    <div className="p-2 max-w-6xl mx-auto space-y-10">
+    <div className="p-4 max-w-6xl mx-auto space-y-10">
 
       {/* ================= HEADER ================= */}
       <div>
-        <h1 className="text-4xl font-bold text-white">
+        <h1 className="text-4xl font-bold">
           Menu Management
         </h1>
-        <p className="text-gray-300">
+        <p className="text-muted-foreground">
           Manage cuisines, categories, and menu items.
         </p>
       </div>
 
-      {/* ================= FILTER SECTION ================= */}
-      <div className="bg-white shadow-lg p-5 rounded-xl border space-y-4">
+      {/* ================= FILTERS ================= */}
+      <div className="bg-card border border-border p-5 rounded-xl space-y-4">
         <div className="flex items-center gap-2">
-          <Filter className="text-[#800020]" />
-          <h2 className="text-xl font-semibold">Filters</h2>
+          <Filter className="text-primary" />
+          <h2 className="text-xl font-semibold">
+            Filters
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {/* Cuisine Filter */}
+          {/* Cuisine */}
           <select
-            className="border p-2 rounded"
+            className="border border-border p-2 rounded bg-background"
             value={filters.cuisineId}
-            onChange={(e) =>
-              setFilters((prev) => ({
-                ...prev,
-                cuisineId: e.target.value,
-              }))
-            }
+            onChange={handleCuisineChange}
           >
             <option value="">All Cuisines</option>
             {cuisines.map((c: any) => (
@@ -82,16 +98,11 @@ export default function MenuDashboard() {
             ))}
           </select>
 
-          {/* Category Filter */}
+          {/* Category */}
           <select
-            className="border p-2 rounded"
+            className="border border-border p-2 rounded bg-background"
             value={filters.categoryId}
-            onChange={(e) =>
-              setFilters((prev) => ({
-                ...prev,
-                categoryId: e.target.value,
-              }))
-            }
+            onChange={handleCategoryChange}
           >
             <option value="">All Categories</option>
             {categories.map((cat: any) => (
@@ -105,62 +116,51 @@ export default function MenuDashboard() {
 
       {/* ================= STATS ================= */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-
-        {/* Cuisines */}
         <StatCard
           label="Cuisines"
           value={stats.totalCuisines}
-          icon={<Utensils className="text-[#800020] w-10 h-10" />}
+          icon={<Utensils className="w-10 h-10 text-primary" />}
         />
-
-        {/* Categories */}
         <StatCard
           label="Categories"
           value={stats.totalCategories}
-          icon={<BookOpen className="text-[#800020] w-10 h-10" />}
+          icon={<BookOpen className="w-10 h-10 text-primary" />}
         />
-
-        {/* Menu Items */}
         <StatCard
           label="Menu Items"
           value={stats.totalMenuItems}
-          icon={<ListOrdered className="text-[#800020] w-10 h-10" />}
+          icon={<ListOrdered className="w-10 h-10 text-primary" />}
         />
-
       </div>
 
-      {/* ================= MANAGEMENT LINKS ================= */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-10">
-
+      {/* ================= LINKS ================= */}
+      <div className="grid grid-cols-1 sm:grid-cols-4 gap-6">
         <DashboardLink
           href="/admin/menu/cuisine/list"
           label="Manage Cuisines"
-          icon={<Utensils className="text-[#800020] w-10 h-10" />}
+          icon={<Utensils className="w-10 h-10 text-primary" />}
         />
-
         <DashboardLink
           href="/admin/menu/category/list"
           label="Manage Categories"
-          icon={<BookOpen className="text-[#800020] w-10 h-10" />}
+          icon={<BookOpen className="w-10 h-10 text-primary" />}
         />
-
         <DashboardLink
           href="/admin/menu/items"
           label="Manage Items"
-          icon={<ListOrdered className="text-[#800020] w-10 h-10" />}
+          icon={<ListOrdered className="w-10 h-10 text-primary" />}
         />
         <DashboardLink
           href="/admin/menu/ingredient"
-          label="Manage ingredient"
-          icon={<ListOrdered className="text-[#800020] w-10 h-10" />}
+          label="Manage Ingredients"
+          icon={<ListOrdered className="w-10 h-10 text-primary" />}
         />
-
       </div>
     </div>
   );
 }
 
-/* ================= REUSABLE COMPONENTS ================= */
+/* ================= COMPONENTS ================= */
 
 function StatCard({
   label,
@@ -172,14 +172,16 @@ function StatCard({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="bg-white shadow-lg rounded-xl p-6 border hover:shadow-xl transition">
+    <div className="bg-card border border-border rounded-xl p-6 transition hover:shadow-lg">
       <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-gray-800 text-lg">
+        <h3 className="font-semibold text-lg">
           {label}
         </h3>
         {icon}
       </div>
-      <p className="text-3xl font-bold mt-2">{value}</p>
+      <p className="text-3xl font-bold mt-2">
+        {value}
+      </p>
     </div>
   );
 }
@@ -196,10 +198,10 @@ function DashboardLink({
   return (
     <Link
       href={href}
-      className="bg-white shadow-lg rounded-xl p-6 border hover:shadow-xl transition"
+      className="bg-card border border-border rounded-xl p-6 transition hover:shadow-lg"
     >
       <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-gray-800 text-lg">
+        <h3 className="font-semibold text-lg">
           {label}
         </h3>
         {icon}

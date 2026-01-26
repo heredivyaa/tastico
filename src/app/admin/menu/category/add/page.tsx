@@ -3,19 +3,20 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { categoryService } from "@/services/category.service";
+import { X } from "lucide-react";
+
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { toast } from "react-toastify";
-import { X } from "lucide-react";
 import GoToBackButton from "@/components/shared/GoToBackButton";
+import { useAddCategory } from "@/hooks/admin/menu/useAddCategory";
 
 export default function AddCategoryPage() {
   const router = useRouter();
 
   const [name, setName] = useState("");
   const [imageBase64, setImageBase64] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+
+  const { mutate: addCategory, isPending } = useAddCategory();
 
   /* ---------------- IMAGE HANDLER ---------------- */
   function handleImage(e: React.ChangeEvent<HTMLInputElement>) {
@@ -23,7 +24,6 @@ export default function AddCategoryPage() {
     if (!file) return;
 
     if (file.size > 2 * 1024 * 1024) {
-      toast.error("Image size must be less than 2MB");
       return;
     }
 
@@ -34,33 +34,32 @@ export default function AddCategoryPage() {
   }
 
   /* ---------------- SUBMIT ---------------- */
-  async function handleSubmit() {
-    if (!name.trim()) {
-      toast.error("Category name is required");
-      return;
-    }
+  function handleSubmit() {
+    if (!name.trim()) return;
 
-    try {
-      setLoading(true);
-
-      await categoryService.add({
+    addCategory(
+      {
         name: name.trim(),
         image: imageBase64,
-      });
-      setName('');
-      setImageBase64(null);
-      toast.success("Category added successfully");
-    } catch (error) {
-      toast.error("Failed to add category");
-    } finally {
-      setLoading(false);
-    }
+      },
+      {
+        onSuccess: () => {
+          setName("");
+          setImageBase64(null);
+          router.back();
+        },
+      }
+    );
   }
 
   return (
-    <div className="p-4 sm:p-6 max-w-lg mx-auto bg-white rounded-2xl shadow space-y-4">
-      <GoToBackButton/>
-      <h2 className="text-lg sm:text-xl font-semibold">
+    <div
+      className="p-4 sm:p-6 max-w-lg mx-auto space-y-4
+        bg-card border border-border rounded-2xl shadow-sm"
+    >
+      <GoToBackButton />
+
+      <h2 className="text-lg sm:text-xl font-semibold text-foreground">
         Add Category
       </h2>
 
@@ -86,14 +85,16 @@ export default function AddCategoryPage() {
             alt="Category Preview"
             width={400}
             height={200}
-            className="w-full h-40 object-cover rounded-lg border"
+            className="w-full h-40 object-cover rounded-lg
+              border border-border"
           />
 
-          {/* REMOVE IMAGE */}
           <button
             type="button"
             onClick={() => setImageBase64(null)}
-            className="absolute top-2 right-2 bg-black/70 text-white rounded-full p-1 hover:bg-black"
+            className="absolute top-2 right-2
+              bg-black/70 text-white rounded-full p-1
+              hover:bg-black"
           >
             <X size={14} />
           </button>
@@ -102,11 +103,11 @@ export default function AddCategoryPage() {
 
       {/* ACTION */}
       <Button
-        className="w-full sm:w-auto"
         onClick={handleSubmit}
-        disabled={loading}
+        disabled={isPending}
+        className="w-full sm:w-auto"
       >
-        {loading ? "Creating..." : "Create Category"}
+        {isPending ? "Creating..." : "Create Category"}
       </Button>
     </div>
   );

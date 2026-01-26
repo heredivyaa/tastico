@@ -14,7 +14,7 @@ export default function CuisineListPage() {
     isError,
   } = useCuisineList();
 
-  // ---------------- LOADING ----------------
+  /* ---------------- LOADING ---------------- */
   if (isLoading) {
     return (
       <div className="flex justify-center items-center mt-20">
@@ -23,83 +23,98 @@ export default function CuisineListPage() {
     );
   }
 
-  // ---------------- ERROR ----------------
+  /* ---------------- ERROR ---------------- */
   if (isError) {
     return (
-      <p className="text-center mt-10 text-red-500">
+      <p className="text-center mt-10 text-error-500">
         Failed to load cuisines
       </p>
     );
   }
 
   return (
-    <div >
-      <GoToBackButton/>
-      <h2 className="text-xl font-semibold mb-4 text-white">
-        Cuisines
-      </h2>
+    <div className="p-4 max-w-5xl mx-auto space-y-4">
+      <GoToBackButton />
 
-      <div className="mb-4 flex justify-end">
-        <Link
-          href="/admin/menu/cuisine/add"
-          className="bg-blue-600 text-white px-4 py-2 rounded"
-        >
-          + Add Cuisine
+      {/* ================= HEADER ================= */}
+      <div className="flex items-center justify-between">
+        <h2 className="text-xl font-semibold text-foreground">
+          Cuisines
+        </h2>
+
+        <Link href="/admin/menu/cuisine/add">
+          <Button>
+            + Add Cuisine
+          </Button>
         </Link>
       </div>
 
-      <table className="w-full border rounded-md bg-white">
-        <thead className="bg-gray-100">
-          <tr>
-            <th className="p-2 border">Image</th>
-            <th className="p-2 border">Name</th>
-            <th className="p-2 border">Action</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {cuisines.length === 0 ? (
+      {/* ================= TABLE ================= */}
+      <div className="border border-border rounded-xl overflow-hidden bg-card">
+        <table className="w-full text-sm">
+          <thead className="bg-muted">
             <tr>
-              <td
-                colSpan={3}
-                className="p-4 text-center text-gray-500"
-              >
-                No cuisines found
-              </td>
+              <th className="p-3 text-left font-medium text-muted-foreground">
+                Image
+              </th>
+              <th className="p-3 text-left font-medium text-muted-foreground">
+                Name
+              </th>
+              <th className="p-3 text-left font-medium text-muted-foreground">
+                Action
+              </th>
             </tr>
-          ) : (
-            cuisines.map((cu: any) => (
-              <tr key={cu.id}>
-                <td className="p-2 border border-black">
-                  {cu.image?.url ? (
-                    <img
-                      src={cu.image.url}
-                      alt={cu.name}
-                      className="w-16 h-10 object-cover rounded"
-                    />
-                  ) : (
-                    <span className="text-gray-500">
-                      No Image
-                    </span>
-                  )}
-                </td>
+          </thead>
 
-                <td className="p-2 border border-black">
-                  {cu.name}
-                </td>
-
-                <td className="p-2 border border-black">
-                  <Link href={`/admin/menu/cuisine/update/${cu.id}`}>
-                    <Button size="sm">
-                      Edit
-                    </Button>
-                  </Link>
+          <tbody>
+            {cuisines.length === 0 ? (
+              <tr>
+                <td
+                  colSpan={3}
+                  className="p-6 text-center text-muted-foreground"
+                >
+                  No cuisines found
                 </td>
               </tr>
-            ))
-          )}
-        </tbody>
-      </table>
+            ) : (
+              cuisines.map((cu: any) => (
+                <tr
+                  key={cu.id}
+                  className="border-t border-border hover:bg-muted/50 transition"
+                >
+                  <td className="p-3">
+                    {cu.image?.url ? (
+                      <img
+                        src={cu.image.url}
+                        alt={cu.name}
+                        className="w-20 h-12 object-cover rounded-md border border-border"
+                      />
+                    ) : (
+                      <span className="text-muted-foreground">
+                        No Image
+                      </span>
+                    )}
+                  </td>
+
+                  <td className="p-3 font-medium text-foreground">
+                    {cu.name}
+                  </td>
+
+                  <td className="p-3">
+                    <Link
+                      href={`/admin/menu/cuisine/update/${cu.id}`}
+                    >
+                      <Button size="sm" variant="outline">
+                        Edit
+                      </Button>
+                    </Link>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

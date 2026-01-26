@@ -43,7 +43,7 @@ export default async function Navbar() {
   if (role === "ADMIN") roleLinks = ADMIN_LINKS;
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-white backdrop-blur-md">
+    <header className="sticky  top-0 z-50 border-b bg-white backdrop-blur-md">
       <nav className="mx-auto flex items-center justify-between sm:mx-20 p-2 sm:px-1">
 
         {/* LOGO */}

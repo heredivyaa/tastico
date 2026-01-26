@@ -2,16 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
+import { X } from "lucide-react";
+
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { toast } from "react-toastify";
-import { X } from "lucide-react";
+import GoToBackButton from "@/components/shared/GoToBackButton";
 
 import {
   useCategory,
   useUpdateCategory,
 } from "@/hooks/admin/menu/useCategory";
-import GoToBackButton from "@/components/shared/GoToBackButton";
 
 export default function EditCategoryPage() {
   const { id } = useParams<{ id: string }>();
@@ -28,7 +28,7 @@ export default function EditCategoryPage() {
     image: null,
   });
 
-  /* ---------------- SET FORM FROM QUERY ---------------- */
+  /* ---------------- SET FORM ---------------- */
   useEffect(() => {
     if (data) {
       setForm({
@@ -38,15 +38,12 @@ export default function EditCategoryPage() {
     }
   }, [data]);
 
-  /* ---------------- IMAGE HANDLER ---------------- */
+  /* ---------------- IMAGE ---------------- */
   function handleImage(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.size > 2 * 1024 * 1024) {
-      toast.error("Image must be less than 2MB");
-      return;
-    }
+    if (file.size > 2 * 1024 * 1024) return;
 
     const reader = new FileReader();
     reader.onloadend = () =>
@@ -59,20 +56,13 @@ export default function EditCategoryPage() {
 
   /* ---------------- UPDATE ---------------- */
   function handleUpdate() {
-    if (!form.name.trim()) {
-      toast.error("Category name is required");
-      return;
-    }
+    if (!form.name.trim()) return;
 
     updateCategory.mutate(
       { id, data: form },
       {
         onSuccess: () => {
-          toast.success("Category updated successfully");
           router.back();
-        },
-        onError: () => {
-          toast.error("Failed to update category");
         },
       }
     );
@@ -80,21 +70,29 @@ export default function EditCategoryPage() {
 
   /* ---------------- STATES ---------------- */
   if (isLoading) {
-    return <div className="p-6">Loading...</div>;
+    return (
+      <div className="p-6 text-muted-foreground">
+        Loading category…
+      </div>
+    );
   }
 
   if (isError) {
     return (
-      <div className="p-6 text-red-500">
+      <div className="p-6 text-error-500">
         Failed to load category
       </div>
     );
   }
 
   return (
-    <div className="p-4 sm:p-6 max-w-lg mx-auto bg-white rounded-2xl shadow space-y-4">
-      <GoToBackButton/>
-      <h2 className="text-lg sm:text-xl font-semibold">
+    <div
+      className="p-4 sm:p-6 max-w-lg mx-auto space-y-4
+        bg-card border border-border rounded-2xl shadow-sm"
+    >
+      <GoToBackButton />
+
+      <h2 className="text-lg sm:text-xl font-semibold text-foreground">
         Edit Category
       </h2>
 
@@ -103,7 +101,10 @@ export default function EditCategoryPage() {
         placeholder="Category Name"
         value={form.name}
         onChange={(e) =>
-          setForm((prev) => ({ ...prev, name: e.target.value }))
+          setForm((prev) => ({
+            ...prev,
+            name: e.target.value,
+          }))
         }
       />
 
@@ -120,7 +121,8 @@ export default function EditCategoryPage() {
           <img
             src={form.image}
             alt="Category Preview"
-            className="w-full h-40 object-cover rounded-lg border"
+            className="w-full h-40 object-cover rounded-lg
+              border border-border"
           />
 
           <button
@@ -128,7 +130,9 @@ export default function EditCategoryPage() {
             onClick={() =>
               setForm((prev) => ({ ...prev, image: null }))
             }
-            className="absolute top-2 right-2 bg-black/70 text-white rounded-full p-1 hover:bg-black"
+            className="absolute top-2 right-2
+              bg-black/70 text-white rounded-full p-1
+              hover:bg-black"
           >
             <X size={14} />
           </button>
@@ -137,9 +141,9 @@ export default function EditCategoryPage() {
 
       {/* ACTION */}
       <Button
-        className="w-full sm:w-auto"
         onClick={handleUpdate}
         disabled={updateCategory.isPending}
+        className="w-full sm:w-auto"
       >
         {updateCategory.isPending
           ? "Updating..."

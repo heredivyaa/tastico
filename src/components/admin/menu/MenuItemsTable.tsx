@@ -1,8 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import axios from "axios";
 
 import {
   Pagination,
@@ -12,8 +10,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import { toast } from "react-toastify";
-import api from "@/lib/api";
+import { useDeleteMenuItem } from "@/hooks/admin/menu/useDeleteMenuItem";
 
 type Props = {
   items: any[];
@@ -28,27 +25,12 @@ export default function MenuItemsTable({
   totalPages,
   onPageChange,
 }: Props) {
-  const router = useRouter();
+  const { mutate: deleteItem, isPending } =
+    useDeleteMenuItem();
 
-  // ---------------- DELETE HANDLER (AXIOS) ----------------
-  const handleDelete = async (id: string) => {
-    const confirmed = confirm("Are you sure you want to delete this menu item?");
-    if (!confirmed) return;
-
-    try {
-      const { data } = await api.delete(
-        `/admin/dashboard/menu/item/delete/${id}`
-      );
-
-      toast.info(data.message || "Menu item deleted successfully");
-      router.refresh(); // ✅ refresh server data
-    } catch (error: any) {
-      console.error(error);
-      toast.info(
-        error?.response?.data?.message ||
-          "Failed to delete menu item"
-      );
-    }
+  const handleDelete = (id: string) => {
+    if (!confirm("Are you sure you want to delete this menu item?")) return;
+    deleteItem(id);
   };
 
   const getPages = () => {
@@ -71,87 +53,122 @@ export default function MenuItemsTable({
 
   return (
     <>
-      {/* TABLE */}
-      <table className="w-full border border-gray-200">
-        <thead className="bg-gray-100">
-          <tr>
-            <th className="p-2 border">Image</th>
-            <th className="p-2 border">Name</th>
-            <th className="p-2 border">Price</th>
-            <th className="p-2 border">Category</th>
-            <th className="p-2 border">Action</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {items.map((item) => (
-            <tr key={item.id} className="bg-white">
-              <td className="p-2 border text-center">
-                {item.image?.url ? (
-                  <img
-                    src={item.image.url}
-                    alt={item.name}
-                    className="w-20 mx-auto rounded object-cover"
-                  />
-                ) : (
-                  <span className="text-gray-400 text-sm">No Image</span>
-                )}
-              </td>
-
-              <td className="p-2 border">{item.name}</td>
-              <td className="p-2 border">₹{item.price}</td>
-
-              <td className="p-2 border">
-                {item.category?.name || "—"}
-                {item.isVeg ? (
-                  <span className="inline-flex ml-2 text-green-600 font-medium">
-                    Veg
-                  </span>
-                ) : (
-                  <span className="inline-flex ml-2 text-red-600 font-medium">
-                    Non-Veg
-                  </span>
-                )}
-              </td>
-
-              {/* ACTIONS */}
-              <td className="flex flex-col p-1 border space-y-1">
-                <Link
-                  href={`/admin/menu/items/ingredients/${item.id}`}
-                  className="text-blue-600 hover:underline"
-                >
-                  Manage Ingredient
-                </Link>
-
-                <Link
-                  href={`/admin/menu/items/update/${item.id}`}
-                  className="text-blue-600 hover:underline"
-                >
-                  Edit
-                </Link>
-
-                {/* DELETE */}
-                <button
-                  onClick={() => handleDelete(item.id)}
-                  className="text-red-600 hover:underline text-left"
-                >
-                  Delete
-                </button>
-              </td>
-            </tr>
-          ))}
-
-          {items.length === 0 && (
+      {/* ================= TABLE ================= */}
+      <div className="border border-border rounded-xl overflow-hidden bg-card p-0">
+        <table className="w-full text-sm">
+          <thead className="bg-muted">
             <tr>
-              <td colSpan={6} className="p-4 text-center text-gray-500">
-                No menu items found.
-              </td>
+              <th className="p-3 text-center text-muted-foreground">
+                Image
+              </th>
+              <th className="p-3 text-left text-muted-foreground">
+                Name
+              </th>
+              <th className="p-3 text-left text-muted-foreground">
+                Price
+              </th>
+              <th className="p-3 text-left text-muted-foreground">
+                Category
+              </th>
+              <th className="p-3 text-left text-muted-foreground">
+                Action
+              </th>
             </tr>
-          )}
-        </tbody>
-      </table>
+          </thead>
 
-      {/* PAGINATION */}
+          <tbody>
+            {items.map((item) => (
+              <tr
+                key={item.id}
+                className="border-t border-border hover:bg-muted/50 transition"
+              >
+                {/* IMAGE */}
+                <td className="p-3 text-center align-middle">
+                  {item.image?.url ? (
+                    <img
+                      src={item.image.url}
+                      alt={item.name}
+                      className="w-20 h-12 object-cover rounded-md mx-auto"
+                    />
+                  ) : (
+                    <span className="text-muted-foreground text-sm">
+                      No Image
+                    </span>
+                  )}
+                </td>
+
+                {/* NAME */}
+                <td className="p-3 font-medium text-foreground align-middle">
+                  {item.name}
+                </td>
+
+                {/* PRICE */}
+                <td className="p-3 align-middle">
+                  ₹{item.price}
+                </td>
+
+                {/* CATEGORY */}
+                <td className="p-3 align-middle ">
+                  <div className="flex flex-col items-center">
+                    <span>
+                      {item.category?.name || "—"}
+                    </span>
+                    <span
+                      className={`text-xs font-semibold ${item.isVeg
+                          ? "text-success-500"
+                          : "text-error-500"
+                        }`}
+                    >
+                      {item.isVeg ? "Veg" : "Non-Veg"}
+                    </span>
+                  </div>
+                </td>
+
+                {/* ACTIONS */}
+                <td className="p-3 align-middle">
+                  <div className="flex flex-col items-center space-y-1 text-sm">
+                    <Link
+                      href={`/admin/menu/items/ingredients/${item.id}`}
+                      className="text-primary hover:underline"
+                    >
+                      Manage Ingredient
+                    </Link>
+
+                    <Link
+                      href={`/admin/menu/items/update/${item.id}`}
+                      className="text-primary hover:underline"
+                    >
+                      Edit
+                    </Link>
+
+                    <button
+                      disabled={isPending}
+                      onClick={() => handleDelete(item.id)}
+                      className="text-error-500 hover:underline disabled:opacity-50"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+
+            {items.length === 0 && (
+              <tr>
+                <td
+                  colSpan={5}
+                  className="p-6 text-center text-muted-foreground"
+                >
+                  No menu items found
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+
+
+      {/* ================= PAGINATION ================= */}
       {totalPages > 1 && (
         <div className="flex justify-center pt-4">
           <Pagination>
@@ -159,14 +176,20 @@ export default function MenuItemsTable({
               <PaginationItem>
                 <PaginationPrevious
                   onClick={() => onPageChange(page - 1)}
-                  className={page === 1 ? "pointer-events-none opacity-50" : ""}
+                  className={
+                    page === 1
+                      ? "pointer-events-none opacity-50"
+                      : ""
+                  }
                 />
               </PaginationItem>
 
               {getPages().map((p, i) => (
                 <PaginationItem key={i}>
                   {p === "..." ? (
-                    <span className="px-3 py-1 text-muted-foreground">...</span>
+                    <span className="px-3 py-1 text-muted-foreground">
+                      ...
+                    </span>
                   ) : (
                     <PaginationLink
                       isActive={p === page}

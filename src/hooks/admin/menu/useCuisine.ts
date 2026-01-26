@@ -1,5 +1,6 @@
-import { useQuery, useMutation } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { cuisineService } from "@/services/cuisine.service";
+import { toast } from "react-toastify";
 
 export const useCuisine = (id: string) => {
   return useQuery({
@@ -13,6 +14,8 @@ export const useCuisine = (id: string) => {
 };
 
 export const useUpdateCuisine = () => {
+  const queryClient = useQueryClient();
+
   return useMutation({
     mutationFn: async ({
       id,
@@ -22,6 +25,24 @@ export const useUpdateCuisine = () => {
       data: any;
     }) => {
       return cuisineService.update(id, data);
+    },
+
+    onSuccess: (_, { id }) => {
+      toast.success("Cuisine updated successfully");
+
+      // 🔥 detail page update
+      queryClient.invalidateQueries({
+        queryKey: ["cuisine", id],
+      });
+
+      // 🔥 list page update
+      queryClient.invalidateQueries({
+        queryKey: ["cuisine-list"],
+      });
+    },
+
+    onError: () => {
+      toast.error("Failed to update cuisine");
     },
   });
 };
