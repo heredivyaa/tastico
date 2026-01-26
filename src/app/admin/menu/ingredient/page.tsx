@@ -69,7 +69,7 @@ export default function IngredientAdminPage() {
   /* ================= UI ================= */
   return (
     <div className="mx-auto space-y-6">
-      <div className="bg-card border border-border rounded-2xl  p-1 sm:p-2 space-y-6">
+      <div className="bg-card border border-border rounded-2xl  p-1 sm:p-4 space-y-6">
         <GoToBackButton />
 
         <h1 className="text-2xl font-semibold text-foreground">
