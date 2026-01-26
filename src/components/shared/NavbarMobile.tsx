@@ -2,12 +2,7 @@
 
 import Link from "next/link";
 import { Menu, User, Bell } from "lucide-react";
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@/components/ui/avatar";
-
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -16,196 +11,54 @@ import {
   DropdownMenuSeparator,
   DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu";
-
 import LogoutButton from "./LogoutButton";
 import { useUnreadNotificationCount } from "@/hooks/notifications/useUnreadNotificationCount";
 
-// ------------------------------------------------------
-// TYPES
-// ------------------------------------------------------
-export interface RoleLink {
-  name: string;
-  href: string;
-}
-
-export interface MobileNavbarProps {
-  user: {
-    id: string;
-    name: string;
-    role: string;
-    userImage?: {
-      url: string | null;
-    } | null;
-  } | null;
-
-  roleLinks: RoleLink[];
-  publicLinks: RoleLink[];
-}
-
-// ------------------------------------------------------
-// HELPER
-// ------------------------------------------------------
-function getInitials(name: string) {
-  if (!name) return "??";
-  const parts = name.split(" ").filter(Boolean);
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-}
-
-// ------------------------------------------------------
-// COMPONENT
-// ------------------------------------------------------
-export default function MobileNavbar({
-  user,
-  roleLinks,
-  publicLinks,
-}: MobileNavbarProps) {
+export default function MobileNavbar({ user, roleLinks, publicLinks }: any) {
   const avatarUrl = user?.userImage?.url ?? null;
   const { data: count = 0 } = useUnreadNotificationCount();
 
   return (
     <div className="md:hidden">
       <DropdownMenu>
-        {/* TRIGGER */}
         <DropdownMenuTrigger asChild>
           <button className="relative">
-            <Avatar className="h-10 w-10 bg-gray-200">
+            <Avatar className="h-10 w-10 bg-gray-100 text-[#800020]">
               {user ? (
-                avatarUrl ? (
-                  <AvatarImage src={avatarUrl} alt={user.name} />
-                ) : (
-                  <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
-                )
+                avatarUrl ? <AvatarImage src={avatarUrl} /> : <AvatarFallback>{user.name.slice(0,2)}</AvatarFallback>
               ) : (
-                <AvatarFallback className="bg-[#800020] text-white flex items-center justify-center">
+                <AvatarFallback className="bg-[#800020] text-white">
                   <Menu className="h-5 w-5" />
                 </AvatarFallback>
               )}
             </Avatar>
 
-            {/* 🔔 BADGE */}
             {user && count > 0 && (
-              <span
-                className="
-                  absolute -top-1 -right-1
-                  min-w-[18px] h-[18px]
-                  px-1
-                  flex items-center justify-center
-                  text-[11px] font-bold
-                  text-white
-                  bg-red-600
-                  rounded-full
-                "
-              >
+              <span className="absolute top-1 -right-1 min-w-[18px] h-[18px] bg-[#800020] text-white text-xs font-bold rounded-full flex items-center justify-center">
                 {count > 9 ? "9+" : count}
               </span>
             )}
           </button>
         </DropdownMenuTrigger>
 
-        {/* CONTENT */}
-        <DropdownMenuContent
-          align="end"
-          className="w-56 mr-3 border shadow-lg rounded-xl bg-white/60 backdrop-blur-md"
-        >
-          {/* HEADER */}
-          <DropdownMenuLabel className="font-bold">
+        <DropdownMenuContent className="bg-white border rounded-xl shadow-lg w-56">
+          <DropdownMenuLabel className="text-[#800020] font-bold">
             {user ? `Hi, ${user.name}` : "Welcome to TASTICO"}
           </DropdownMenuLabel>
 
-          {user && (
-            <p className="px-3 pb-2 text-xs text-gray-500">{user.role}</p>
-          )}
-
           <DropdownMenuSeparator />
 
-          {/* NOTIFICATIONS */}
-          {user && (
-            <>
-              <DropdownMenuItem asChild>
-                <Link
-                  href={`/${user.role.toLowerCase()=='customer'?'user/dashboard':user.role.toLowerCase()}/notifications`}
-                  className="flex items-center justify-between w-full"
-                >
-                  <div className="flex items-center">
-                    <Bell className="mr-2 h-4 w-4 opacity-70" />
-                    Notifications
-                  </div>
-
-                  {count > 0 && (
-                    <span className="min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[11px] font-bold text-white bg-red-600 rounded-full">
-                      {count > 9 ? "9+" : count}
-                    </span>
-                  )}
-                </Link>
-              </DropdownMenuItem>
-
-              <DropdownMenuSeparator />
-            </>
-          )}
-
-          {/* HOME */}
-          <DropdownMenuItem asChild>
-            <Link href="/" className="flex items-center">
-              <User className="mr-2 h-4 w-4 opacity-70" />
-              Home
-            </Link>
-          </DropdownMenuItem>
-
-          <DropdownMenuSeparator />
-
-          {/* PUBLIC LINKS */}
-          <DropdownMenuLabel className="text-xs text-gray-500">
-            Public Options
-          </DropdownMenuLabel>
-
-          {publicLinks.map((link) => (
+          {[...publicLinks, ...(user ? roleLinks : [])].map((link) => (
             <DropdownMenuItem key={link.name} asChild>
-              <Link href={link.href} className="flex items-center">
-                <User className="mr-2 h-4 w-4 opacity-70" />
+              <Link href={link.href} className="flex items-center text-[#800020]">
+                <User className="mr-2 h-4 w-4 opacity-70 text-[#800020]" />
                 {link.name}
               </Link>
             </DropdownMenuItem>
           ))}
 
           <DropdownMenuSeparator />
-
-          {/* ROLE LINKS */}
-          {user && (
-            <>
-              <DropdownMenuLabel className="text-xs text-gray-500">
-                My Dashboard
-              </DropdownMenuLabel>
-
-              {roleLinks.map((link) => (
-                <DropdownMenuItem key={link.name} asChild>
-                  <Link href={link.href} className="flex items-center">
-                    <User className="mr-2 h-4 w-4 opacity-70" />
-                    {link.name}
-                  </Link>
-                </DropdownMenuItem>
-              ))}
-
-              <DropdownMenuSeparator />
-            </>
-          )}
-
-          {/* LOGIN / LOGOUT */}
-          {!user ? (
-            <DropdownMenuItem asChild>
-              <Link
-                href="/auth/login"
-                className="flex items-center text-[#800020] font-semibold"
-              >
-                <User className="mr-2 h-4 w-4" />
-                Login / Register
-              </Link>
-            </DropdownMenuItem>
-          ) : (
-            <DropdownMenuItem asChild>
-              <LogoutButton />
-            </DropdownMenuItem>
-          )}
+          {user ? <LogoutButton /> : <Link href="/auth/login">Login</Link>}
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

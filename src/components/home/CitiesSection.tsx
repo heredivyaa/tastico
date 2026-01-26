@@ -6,29 +6,54 @@ import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/autoplay";
 
-
 import { useCities } from "@/hooks/useCities";
 import { Spinner } from "../ui/spinner";
-
+import { MapPin } from "lucide-react";
 
 const CityCard = ({ city }: { city: any }) => {
   const slug = city.name.replace(/\s+/g, "-").toLowerCase();
 
   return (
-    <a
-      href={`/city/${slug}`}
-      className="flex-shrink-0 w-40 md:w-56 cursor-pointer transition transform hover:scale-[1.05]"
-    >
-      <div className="bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100">
+    <a href={`/city/${slug}`} className="group block w-full flex-shrink-0">
+      <div
+        className="
+          relative overflow-hidden
+          rounded-xl
+          bg-card text-card-foreground
+          border border-border
+          transition-all duration-500
+          group-hover:-translate-y-2
+          group-hover:shadow-lg
+          group-hover:border-primary/50
+        "
+      >
+        {/* IMAGE */}
         <div
-          className="h-32 w-full bg-cover bg-center"
+          className="
+            h-48 w-full bg-cover bg-center
+            grayscale group-hover:grayscale-0
+            scale-110 group-hover:scale-100
+            transition-all duration-700
+          "
           style={{
-            backgroundImage: `url(${city.image?.url || '/city.jpg'})`, // ✅ FIX
+            backgroundImage: `url(${city.image?.url || "/city.jpg"})`,
           }}
         />
 
-        <div className="p-3 text-center bg-[#800020]/90">
-          <p className="text-md font-semibold text-white">
+        {/* NAME PLATE */}
+        <div
+          className="
+            flex items-center justify-center gap-2
+            p-4
+            bg-muted
+            border-t border-border
+            transition-colors duration-500
+            group-hover:bg-primary
+            group-hover:text-primary-foreground
+          "
+        >
+          <MapPin className="w-4 h-4 text-primary group-hover:text-primary-foreground" />
+          <p className="text-sm font-bold uppercase tracking-tight">
             {city.name}
           </p>
         </div>
@@ -37,26 +62,14 @@ const CityCard = ({ city }: { city: any }) => {
   );
 };
 
-
-interface City {
-  id: string;
-  name: string;
-  district: string;
-  state: string;
-  image?: {
-    url: string;
-  } | null;
-}
-
 export default function CitiesSection() {
   const { data, isLoading, error } = useCities();
-
-  const cities: City[] = data?.cities ?? [];
+  const cities = data?.cities ?? [];
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-primary flex items-center justify-center">
-        <Spinner size={60} />
+      <div className="h-96 bg-background flex items-center justify-center">
+        <Spinner size={40} className="text-primary" />
       </div>
     );
   }
@@ -64,39 +77,67 @@ export default function CitiesSection() {
   if (error || !cities.length) return null;
 
   return (
-    <section className="bg-primary py-24">
-      <div className="max-w-7xl mx-auto px-1 ms:px-6 space-y-12">
+    <section className="bg-background py-24 relative overflow-hidden">
+      {/* ACCENT GLOW */}
+      <div
+        className="
+          absolute inset-1/2
+          -translate-x-1/2 -translate-y-1/2
+          w-[800px] h-[300px]
+          bg-primary/20
+          blur-[120px]
+          rounded-full
+          pointer-events-none
+        "
+      />
 
-        {/* HEADING */}
-        <div className="text-center space-y-4">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-primary-foreground uppercase tracking-wide">
-            Serving Major Cities
-          </h2>
-          <p className="text-primary-foreground/80 max-w-2xl mx-auto">
-            We are expanding across India to bring premium home-service
-            experiences closer to you.
-          </p>
+      <div className="relative z-10 max-w-7xl mx-auto px-6 space-y-16">
+
+        {/* HEADER */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-4">
+            <h2 className="text-foreground text-5xl md:text-5xl font-black leading-none tracking-tighter">
+              NOW LIVE
+              <br />
+              IN YOUR CITY.
+            </h2>
+
+            <p className="text-muted-foreground max-w-lg text-lg">
+              Bringing India’s most talented culinary and domestic professionals
+              directly to your doorstep.
+            </p>
+          </div>
+
+          <div className="hidden md:block text-right">
+            <p className="text-primary font-black text-4xl leading-none">
+              {cities.length}
+            </p>
+            <p className="text-muted-foreground text-xs font-bold uppercase tracking-widest">
+              Active Locations
+            </p>
+          </div>
         </div>
 
         {/* SLIDER */}
         <Swiper
           modules={[Autoplay]}
           spaceBetween={24}
-          slidesPerView={1.2}
-          loop
-          speed={6000}
+          slidesPerView={1.4}
+          loop={cities.length > 4}
+          speed={5000}
           autoplay={{
             delay: 0,
             disableOnInteraction: false,
             pauseOnMouseEnter: true,
           }}
           breakpoints={{
-            640: { slidesPerView: 2.2 },
-            768: { slidesPerView: 3.2 },
-            1024: { slidesPerView: 4.2 },
+            640: { slidesPerView: 2.5 },
+            768: { slidesPerView: 3.5 },
+            1024: { slidesPerView: 5.5 },
           }}
+          className="pb-8"
         >
-          {cities.map((city) => (
+          {cities.map((city: any) => (
             <SwiperSlide key={city.id}>
               <CityCard city={city} />
             </SwiperSlide>
@@ -107,6 +148,3 @@ export default function CitiesSection() {
     </section>
   );
 }
-  
-
-

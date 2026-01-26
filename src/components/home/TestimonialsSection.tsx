@@ -1,9 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
-import { FaStar } from "react-icons/fa";
-
-
+import { FaStar, FaQuoteLeft } from "react-icons/fa";
 
 export interface Testimonial {
   name: string;
@@ -12,39 +10,87 @@ export interface Testimonial {
 }
 
 export const testimonials: Testimonial[] = [
-  { name: "Arjun S.", feedback: "The Chef and Waiter service for our anniversary was impeccable. Truly five-star dining at home!", photo: "/images/person.png" },
-  { name: "Neha R.", feedback: "I booked a bartender for my house party. He was professional, quick, and made amazing cocktails. Highly recommend TOSTIFIY!", photo: "/images/person.png" },
-  { name: "Gaurav P.", feedback: "Used the cleaner service after an event. The team was fast and thorough. Great value for money.", photo: "/images/person.png" },
+  {
+    name: "Arjun S.",
+    feedback:
+      "The Chef and Waiter service for our anniversary was impeccable. Truly five-star dining at home!",
+    photo: "https://i.pravatar.cc/150?u=arjun",
+  },
+  {
+    name: "Neha R.",
+    feedback:
+      "I booked a bartender for my house party. He was professional, quick, and made amazing cocktails.",
+    photo: "https://i.pravatar.cc/150?u=neha",
+  },
+  {
+    name: "Gaurav P.",
+    feedback:
+      "Used the cleaner service after an event. The team was fast and thorough. Great value for money.",
+    photo: "https://i.pravatar.cc/150?u=gaurav",
+  },
 ];
 
-// Testimonial Card
-export const TestimonialCard = ({ testimonial }: { testimonial: Testimonial }) => (
-  <div className="flex-shrink-0 w-80 md:w-96">
-    <div className="bg-white p-6 rounded-xl shadow-2xl border border-gray-100 min-h-[220px] flex flex-col justify-between">
-      <p className="text-gray-700 italic mb-4 text-base md:text-lg">
-        "{testimonial.feedback}"
-      </p>
-      <div className="flex items-center mt-3 pt-4 border-t border-gray-100">
-        <div className="w-12 h-12 bg-gray-300 rounded-full mr-3 overflow-hidden">
-          <div
-            className="absolute inset-0 bg-full bg-center"
-           
-          />
-        </div>
-        <div>
-          <p className="font-bold text-[#800020]">{testimonial.name}</p>
-          <div className="flex text-yellow-500 text-sm">
-            <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
+/* ================= CARD ================= */
+
+export const TestimonialCard = ({
+  testimonial,
+}: {
+  testimonial: Testimonial;
+}) => (
+  <div className="flex-shrink-0 w-[350px] md:w-[450px] group">
+    <div
+      className="
+        bg-card/70 backdrop-blur-xl
+        p-8 rounded-[2.5rem]
+        border border-border
+        min-h-[250px]
+        flex flex-col justify-between
+        transition-all duration-500
+        group-hover:bg-card
+        group-hover:border-ring/40
+      "
+    >
+      <div className="relative">
+        <FaQuoteLeft className="text-primary/20 text-4xl absolute -top-4 -left-2" />
+        <p className="text-muted-foreground italic mb-6 text-lg leading-relaxed relative z-10">
+          {testimonial.feedback}
+        </p>
+      </div>
+
+      <div className="flex items-center justify-between mt-auto pt-6 border-t border-border/60">
+        <div className="flex items-center gap-4">
+          <div className="w-14 h-14 rounded-full ring-2 ring-primary/40 p-0.5">
+            <img
+              src={testimonial.photo}
+              alt={testimonial.name}
+              className="w-full h-full rounded-full object-cover"
+            />
           </div>
+
+          <div>
+            <p className="font-black text-foreground text-lg uppercase tracking-tight">
+              {testimonial.name}
+            </p>
+
+            <div className="flex text-primary text-xs gap-1">
+              <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
+            </div>
+          </div>
+        </div>
+
+        <div className="px-3 py-1 rounded-full border border-primary/30 bg-primary/10">
+          <span className="text-[10px] font-black text-primary uppercase tracking-widest">
+            Verified Host
+          </span>
         </div>
       </div>
     </div>
   </div>
 );
 
+/* ================= MARQUEE ================= */
 
-/* CONFIG */
-const SCROLL_SPEED = 0.5; // pixels per frame
+const SCROLL_SPEED = 0.6;
 
 export default function TestimonialsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -54,73 +100,59 @@ export default function TestimonialsSection() {
     const container = containerRef.current;
     if (!container) return;
 
-    let animationFrameId: number;
+    let frame: number;
     let currentScroll = 0;
 
-    const animateScroll = () => {
-      if (isHovered) {
-        animationFrameId = requestAnimationFrame(animateScroll);
-        return;
+    const animate = () => {
+      if (!isHovered) {
+        const width = container.scrollWidth / 2;
+        currentScroll -= SCROLL_SPEED;
+        if (currentScroll <= -width) currentScroll = 0;
+        container.style.transform = `translateX(${currentScroll}px)`;
       }
-
-      const singleSetWidth = container.scrollWidth / 2;
-      currentScroll -= SCROLL_SPEED;
-
-      if (currentScroll <= -singleSetWidth) {
-        currentScroll = 0;
-      }
-
-      container.style.transform = `translateX(${currentScroll}px)`;
-      animationFrameId = requestAnimationFrame(animateScroll);
+      frame = requestAnimationFrame(animate);
     };
 
-    animationFrameId = requestAnimationFrame(animateScroll);
-
-    return () => cancelAnimationFrame(animationFrameId);
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
   }, [isHovered]);
 
   return (
     <section
-      className="bg-primary py-24"
+      className="bg-background py-24 border-t border-border overflow-hidden"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="max-w-7xl mx-auto px-1 sm:px-6 space-y-12">
-
-        {/* ================= HEADING ================= */}
-        <div className="text-center space-y-3">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-primary-foreground uppercase tracking-wide">
-            Customer Stories
+      <div className="max-w-[1440px] mx-auto space-y-20">
+        {/* Heading */}
+        <div className="text-center space-y-6 px-6">
+          <h2 className="text-5xl md:text-7xl font-black text-foreground uppercase tracking-tighter leading-none">
+            TRUSTED BY <span className="text-primary">ELITE</span> HOSTS.
           </h2>
-          <p className="text-primary-foreground/80 max-w-2xl mx-auto">
-            Real experiences from customers who trusted TASTICO
-            for their special moments.
+
+          <p className="text-muted-foreground max-w-2xl mx-auto text-xl font-medium italic">
+            “The difference between a party and an experience is Tastico.”
           </p>
         </div>
 
-        {/* ================= SLIDER ================= */}
-        <div className="relative overflow-hidden">
+        {/* Marquee */}
+        <div className="relative">
+          <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-background to-transparent z-20" />
+          <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-background to-transparent z-20" />
+
           <div
             ref={containerRef}
-            className="flex gap-8 w-max"
+            className="flex gap-8 w-max px-4"
             style={{ willChange: "transform" }}
           >
-            {/* ORIGINAL SET */}
-            {testimonials.map((t, index) => (
-              <div key={index} className="flex-shrink-0">
-                <TestimonialCard testimonial={t} />
-              </div>
+            {testimonials.map((t, i) => (
+              <TestimonialCard key={i} testimonial={t} />
             ))}
-
-            {/* DUPLICATE SET (INFINITE LOOP) */}
-            {testimonials.map((t, index) => (
-              <div key={`dup-${index}`} className="flex-shrink-0">
-                <TestimonialCard testimonial={t} />
-              </div>
+            {testimonials.map((t, i) => (
+              <TestimonialCard key={`dup-${i}`} testimonial={t} />
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );

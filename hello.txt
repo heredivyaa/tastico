@@ -837,3 +837,227 @@ model UserCartItem {
 
 //   ingredientRequest IngredientRequest @relation(fields: [ingredientRequestId], references: [id])
 // }
+
+
+
+
+
+
+
+
+
+
+
+
+/////////////////////-----------Globale CSS------------------//////////////////////////////
+
+
+
+
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Dark variant */
+@custom-variant dark (&:is(.dark *));
+
+/* ======================================================
+   RAW DESIGN TOKENS (SINGLE SOURCE OF TRUTH)
+====================================================== */
+:root {
+  /* Radius */
+  --radius-base: 1rem;
+
+  /* Brand (ORIGINAL – GREEN THEME) */
+  --green-500: oklch(0.68 0.19 162);   /* #00BC7D Primary CTA */
+  --green-900: oklch(0.24 0.04 165);   /* #17322D Forest Background */
+
+  --orange-500: oklch(0.64 0.21 42);   /* #FF6308 */
+  --pink-500: oklch(0.56 0.24 353);    /* #E60076 */
+
+  /* Semantic states */
+  --success-500: oklch(0.68 0.19 162);
+  --warning-500: oklch(0.78 0.17 85);
+  --error-500: oklch(0.60 0.24 27);
+
+  /* Neutral */
+  --white: oklch(1 0 0);
+  --gray-50: oklch(0.99 0 0);
+  --gray-100: oklch(0.92 0.02 165);
+  --gray-300: oklch(0.88 0.03 165);
+  --gray-500: oklch(0.40 0.04 165);
+  --gray-700: oklch(0.35 0.04 165);
+}
+
+/* ======================================================
+   THEME TOKENS (TAILWIND)
+====================================================== */
+@theme inline {
+  /* Radius */
+  --radius-sm: calc(var(--radius-base) - 4px);
+  --radius-md: calc(var(--radius-base) - 2px);
+  --radius-lg: var(--radius-base);
+  --radius-xl: calc(var(--radius-base) + 4px);
+
+  /* Core */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  /* Brand */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  /* UI */
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand shortcuts */
+  --color-brand-green: var(--green-500);
+  --color-brand-forest: var(--green-900);
+  --color-brand-orange: var(--orange-500);
+  --color-brand-pink: var(--pink-500);
+
+  /* Button tokens (FIXED – GREEN HUE) */
+  --color-button-primary: var(--green-500);
+  --color-button-primary-hover: oklch(0.62 0.19 162);
+  --color-button-primary-active: oklch(0.56 0.18 162);
+
+  --color-button-secondary: var(--orange-500);
+  --color-button-secondary-hover: oklch(0.58 0.21 42);
+
+  --color-button-disabled: var(--gray-300);
+  --color-button-text-disabled: var(--gray-500);
+
+  /* Status */
+  --color-success: var(--success-500);
+  --color-warning: var(--warning-500);
+  --color-error: var(--error-500);
+}
+
+/* ======================================================
+   LIGHT MODE
+====================================================== */
+:root {
+  --background: var(--gray-50);
+  --foreground: oklch(0.22 0.04 165);
+
+  --card: var(--white);
+  --card-foreground: var(--foreground);
+
+  --primary: var(--green-500);
+  --primary-foreground: var(--white);
+
+  --secondary: var(--orange-500);
+  --secondary-foreground: var(--white);
+
+  --accent: var(--pink-500);
+  --accent-foreground: var(--white);
+
+  --muted: var(--gray-100);
+  --muted-foreground: var(--gray-500);
+
+  --border: var(--gray-300);
+  --input: var(--gray-300);
+  --ring: var(--green-500);
+}
+
+/* ======================================================
+   DARK MODE (FOREST GREEN)
+====================================================== */
+.dark {
+  --background: var(--green-900);
+  --foreground: var(--white);
+
+  --card: oklch(0.28 0.04 165);
+  --card-foreground: var(--gray-100);
+
+  --primary: var(--green-500);
+  --primary-foreground: var(--white);
+
+  --secondary: var(--orange-500);
+  --secondary-foreground: var(--white);
+
+  --accent: var(--pink-500);
+  --accent-foreground: var(--white);
+
+  --muted: oklch(0.32 0.03 165);
+  --muted-foreground: oklch(0.78 0.02 165);
+
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: var(--green-500);
+}
+
+/* ======================================================
+   BASE + BUTTON STYLES
+====================================================== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased font-sans;
+  }
+
+  /* Buttons */
+  button {
+    @apply rounded-md px-4 py-2 font-medium transition-all duration-200;
+  }
+
+  .btn-primary {
+    background: var(--color-button-primary);
+    color: var(--white);
+  }
+  .btn-primary:hover {
+    background: var(--color-button-primary-hover);
+  }
+  .btn-primary:active {
+    background: var(--color-button-primary-active);
+  }
+  .btn-primary:disabled {
+    background: var(--color-button-disabled);
+    color: var(--color-button-text-disabled);
+  }
+
+  .btn-secondary {
+    background: var(--color-button-secondary);
+    color: var(--white);
+  }
+  .btn-secondary:hover {
+    background: var(--color-button-secondary-hover);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+  }
+  .btn-outline:hover {
+    background: var(--primary);
+    color: var(--white);
+  }
+
+  .btn-ghost:hover {
+    background: var(--muted);
+  }
+
+  /* Links */
+  a {
+    color: var(--primary);
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+}

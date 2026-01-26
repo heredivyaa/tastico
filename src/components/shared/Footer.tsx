@@ -1,124 +1,149 @@
 "use client";
 
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FaFacebook, FaInstagram, FaTwitter } from "react-icons/fa";
+import { FaInstagram, FaTwitter, FaLinkedin } from "react-icons/fa";
+import { Send } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground pt-10 pb-6">
-      {/* DIVIDER */}
-      <hr className="mb-8 mx-4 sm:mx-20 border-white/20" />
+    <footer className="bg-background text-foreground border-t border-border pt-20 pb-10">
+      <div className="max-w-7xl mx-auto px-6">
 
-      {/* GRID */}
-      <div
-        className="
-          max-w-7xl mx-auto
-          px-4 sm:px-6
-          grid grid-cols-2
-          md:grid-cols-2
-          lg:grid-cols-4
-          gap-10
-          text-center lg:text-left
-        "
-      >
-        {/* BRAND */}
-        <div className="space-y-4 flex flex-col items-center lg:items-start">
-          <div className="relative w-[80px] sm:w-[95px] md:w-[110px] h-[44px] sm:h-[52px] md:h-[60px]">
-            <Image
-              src="/tasticoCap.svg"
-              alt="TASTICO"
-              fill
-              sizes="(max-width: 640px) 80px,
-           (max-width: 768px) 95px,
-           110px"
-              className="object-contain"
-            />
+        {/* ================= TOP ================= */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20 items-center">
+          <div className="lg:col-span-4 space-y-6">
+            <div className="relative w-[140px] h-[50px]">
+              <Image
+                src="/tasticoCap.svg"
+                alt="TASTICO"
+                fill
+                className="object-contain"
+              />
+            </div>
+
+            <p className="text-muted-foreground text-sm leading-relaxed max-w-sm">
+              The ultimate full-stack platform for on-demand gourmet services and
+              automated ingredient delivery. Professionalism, served fresh.
+            </p>
           </div>
 
-          <p className="text-sm text-primary-foreground/80 max-w-xs">
-            Premium home-service platform for chefs, staff & catering.
+          <div className="lg:col-span-8">
+            <div className="bg-card text-card-foreground border border-border p-8 rounded-xl flex flex-col md:flex-row items-center gap-6">
+              <div className="flex-1">
+                <h4 className="text-2xl font-bold tracking-tight mb-2">
+                  Join the Taste Revolution
+                </h4>
+                <p className="text-muted-foreground text-sm">
+                  Weekly curated menus and exclusive partner offers.
+                </p>
+              </div>
+
+              <div className="w-full md:w-auto flex items-center gap-2 bg-input border border-border rounded-lg p-1">
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  className="
+                    bg-transparent px-4 py-2 text-sm outline-none w-full
+                    text-foreground placeholder:text-muted-foreground
+                  "
+                />
+                <button className="btn-primary rounded-md">
+                  <Send className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ================= LINKS ================= */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-12 border-t border-border pt-12">
+          {[
+            {
+              title: "Company",
+              links: [
+                ["Our Story", "/about"],
+                ["Elite Chefs", "/chefs"],
+                ["Careers", "/careers"],
+              ],
+            },
+            {
+              title: "Services",
+              links: [
+                ["Event Booking", "/services/events"],
+                ["Ingredient Mapping", "/services/ingredients"],
+                ["Become a Partner", "/partner"],
+              ],
+            },
+            {
+              title: "Support",
+              links: [
+                ["Help Center", "/help"],
+                ["Safety Protocols", "/safety"],
+                ["Contact Us", "/contact"],
+              ],
+            },
+          ].map((section) => (
+            <div key={section.title} className="space-y-6">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                {section.title}
+              </h4>
+              <ul className="space-y-4 text-sm">
+                {section.links.map(([label, href]) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          {/* ================= SOCIAL ================= */}
+          <div className="space-y-6">
+            <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+              Connect
+            </h4>
+            <div className="flex gap-4">
+              {[FaInstagram, FaLinkedin, FaTwitter].map((Icon, idx) => (
+                <a
+                  key={idx}
+                  className="
+                    w-10 h-10 rounded-lg
+                    bg-muted border border-border
+                    flex items-center justify-center
+                    text-muted-foreground
+                    hover:bg-accent hover:text-accent-foreground
+                    transition-all
+                  "
+                >
+                  <Icon size={18} />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* ================= BOTTOM ================= */}
+        <div className="mt-20 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="text-muted-foreground text-[11px] font-bold uppercase tracking-widest">
+            © {new Date().getFullYear()} Tastico Platform. Built for Excellence.
           </p>
-        </div>
 
-        {/* QUICK LINKS */}
-        <div>
-          <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
-          <ul className="space-y-2 text-sm text-primary-foreground/80">
-            <li>
-              <Link href="/contact-us" className="hover:text-blue-500 transition-colors">
-                About Us
-              </Link>
-            </li>
-            <li>
-              <Link href="/chefs" className="hover:text-blue-500 transition-colors">
-                Our Chefs
-              </Link>
-            </li>
-            <li>
-              <Link href="/auth/login" className="hover:text-blue-500 transition-colors">
-                Login / Register
-              </Link>
-            </li>
-            <li>
-              <Link href="/partner" className="hover:text-blue-500 transition-colors">
-                Become a Partner
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        {/* SUPPORT */}
-        <div>
-          <h4 className="text-lg font-semibold mb-4">Support</h4>
-          <ul className="space-y-2 text-sm text-primary-foreground/80">
-            <li>
-              <Link href="/contact-us" className="hover:text-blue-500 transition-colors">
-                Contact Us
-              </Link>
-            </li>
-            <li>
-              <Link href="/faq" className="hover:text-blue-500 transition-colors">
-                FAQ
-              </Link>
-            </li>
-            <li>
-              <Link href="/policy" className="hover:text-blue-500 transition-colors">
-                Policies
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        {/* SOCIAL */}
-        <div className="flex flex-col items-center lg:items-start">
-          <h4 className="text-lg font-semibold mb-4">Follow Us</h4>
-          <div className="flex gap-5 text-2xl">
-            <a
-              aria-label="Facebook"
-              className="text-primary-foreground/80 hover:text-blue-500 transition-colors"
-            >
-              <FaFacebook />
-            </a>
-            <a
-              aria-label="Instagram"
-              className="text-primary-foreground/80 hover:text-pink-500 transition-colors"
-            >
-              <FaInstagram />
-            </a>
-            <a
-              aria-label="Twitter"
-              className="text-primary-foreground/80 hover:text-sky-400 transition-colors"
-            >
-              <FaTwitter />
-            </a>
+          <div className="flex gap-8 text-[11px] font-bold uppercase tracking-widest">
+            <Link href="/privacy" className="text-muted-foreground hover:text-primary transition">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="text-muted-foreground hover:text-primary transition">
+              Terms of Service
+            </Link>
           </div>
         </div>
-      </div>
-
-      {/* COPYRIGHT */}
-      <div className="mt-12 text-center text-sm text-primary-foreground/60 px-4">
-        © {new Date().getFullYear()} TASTICO. All rights reserved.
       </div>
     </footer>
   );

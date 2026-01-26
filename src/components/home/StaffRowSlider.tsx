@@ -1,19 +1,9 @@
 "use client";
 
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
+import { FaStar, FaArrowRight } from "react-icons/fa";
 
-import "swiper/css";
-import "swiper/css/autoplay";
-import { FaStar } from "react-icons/fa";
-
-
-interface RowSliderProps {
-  title: string;
-  data: any[];
-  speed?: number;
-}
 export interface Staff {
+  id: string;
   name: string;
   role: string;
   rating: number;
@@ -21,73 +11,68 @@ export interface Staff {
   image: string;
 }
 
-
-const StaffCard = ({ staff }: { staff: Staff }) => (
-  <div className="flex-shrink-0 w-64">
-    <div className="flex flex-col items-center p-4 bg-white rounded-xl transition duration-300 hover:shadow-xl w-full border border-gray-100 min-h-[250px] shadow-lg">
-      <div className="w-24 h-24 bg-gray-200 rounded-full mb-3 border-4 border-[#800020] overflow-hidden relative">
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-gray-300"
-          style={{ backgroundImage: `url(${staff.image})` }}
-        />
-      </div>
-
-      <h3 className="font-semibold text-gray-800 text-center text-lg">{staff.name}</h3>
-      <p className="text-sm font-medium text-[#800020] mb-2">{staff.role}</p>
-
-      <div className="flex items-center text-sm mt-1">
-        <FaStar className="text-yellow-500 mr-1" />
-        <span className="font-bold text-gray-700">{staff.rating}</span>
-        <span className="text-gray-500 ml-2">({staff.reviews})</span>
-      </div>
-
-      <a
-        href={`/user/profile?id=${staff.name}`}
-        className="mt-3 text-sm text-[#800020] hover:text-[#a00030] hover:underline font-semibold"
-      >
-        View Profile
-      </a>
-    </div>
-  </div>
-);
-
-export default function StaffRowSlider({
-  title,
-  data,
-  speed = 6000,
-}: RowSliderProps) {
-  if (!data.length) return null;
-
+// Fixed the arrow function syntax here
+export const StaffCard = ({ staff }: { staff: Staff }) => {
+  console.log("Staff: ",staff);
   return (
-    <div className="space-y-8">
-      <h3 className="text-3xl md:text-4xl font-extrabold text-primary-foreground uppercase tracking-wide">
-        {title}
-      </h3>
+    <div className="flex-shrink-0 w-full group perspective-1000">
+      <div className="relative flex flex-col items-center p-8 bg-gradient-to-b from-white/10 to-white/[0.02] backdrop-blur-xl rounded-[3rem] border border-white/10 transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-brand-orange/40 hover:-translate-y-3 hover:shadow-[0_30px_60px_-15px_rgba(255,99,8,0.2)] min-h-[380px] overflow-hidden">
+        
+        {/* Dynamic Background Glow */}
+        <div className="absolute -top-24 -right-24 w-48 h-48 bg-brand-orange/10 blur-[60px] group-hover:bg-brand-orange/20 transition-colors duration-700" />
 
-      <Swiper
-        modules={[Autoplay]}
-        loop
-        slidesPerView={1.3}
-        spaceBetween={32}
-        speed={speed}
-        autoplay={{
-          delay: 0,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-        }}
-        allowTouchMove={false}
-        breakpoints={{
-          640: { slidesPerView: 2.2 },
-          768: { slidesPerView: 3.2 },
-          1024: { slidesPerView: 4.2 },
-        }}
-      >
-        {data.map((staff) => (
-          <SwiperSlide key={staff.id}>
-            <StaffCard staff={staff} />
-          </SwiperSlide>
-        ))}
-      </Swiper>
+        {/* Profile Image with "Ring of Excellence" */}
+        <div className="relative mb-6">
+          <div className="w-32 h-32 p-1.5 rounded-full bg-gradient-to-tr from-brand-orange via-brand-pink to-brand-green group-hover:rotate-180 transition-transform duration-1000">
+            <div className="w-full h-full rounded-full bg-brand-forest overflow-hidden relative">
+              <img 
+                src={staff.image || "https://via.placeholder.com/150"} 
+                alt={staff.name}
+                className="w-full h-full object-cover grayscale group-hover:grayscale-0 scale-110 group-hover:scale-100 transition-all duration-700"
+              />
+            </div>
+          </div>
+          {/* Verification Badge */}
+          <div className="absolute bottom-1 right-1 bg-brand-orange text-white p-1.5 rounded-full border-4 border-brand-forest shadow-lg">
+            <svg className="w-3 h-3 fill-current" viewBox="0 0 20 20">
+              <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293l-4 4a1 1 0 01-1.414 0l-2-2a1 1 0 111.414-1.414L9 10.586l3.293-3.293a1 1 0 111.414 1.414z"/>
+            </svg>
+          </div>
+        </div>
+
+        {/* Text Info */}
+        <div className="text-center space-y-1 mb-6">
+          <h3 className="text-white text-2xl font-black tracking-tighter group-hover:text-brand-orange transition-colors">
+            {staff.name}
+          </h3>
+          <div className="inline-block px-3 py-0.5 rounded-full bg-brand-green/10 border border-brand-green/20">
+            <p className="text-[10px] font-black text-brand-green uppercase tracking-[0.2em]">
+              {staff.role}
+            </p>
+          </div>
+        </div>
+
+        {/* Rating Section */}
+        <div className="flex items-center justify-between w-full px-4 py-3 bg-white/5 rounded-2xl border border-white/5 group-hover:border-brand-orange/20 transition-colors">
+          <div className="flex items-center">
+            <FaStar className="text-brand-orange text-sm mr-1.5" />
+            <span className="font-black text-white text-base">{staff.rating}</span>
+          </div>
+          <div className="h-4 w-[1px] bg-white/10" />
+          <span className="text-white/40 text-[10px] font-bold uppercase tracking-widest">
+            {staff.reviews} Reviews
+          </span>
+        </div>
+
+        {/* Action CTA */}
+        <a
+          href={`/user/profile?id=${staff.id}`}
+          className="mt-8 w-full py-4 rounded-2xl bg-white text-brand-forest font-black text-sm hover:bg-brand-orange hover:text-white flex items-center justify-center gap-2 transition-all duration-300 group/btn"
+        >
+          VIEW PROFILE
+          <FaArrowRight className="w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
+        </a>
+      </div>
     </div>
   );
-}
+};

@@ -92,7 +92,7 @@ export default function RootLayout({
           <QueryProvider>
             <Navbar />
 
-            <main className="bg-primary">
+            <main>
               {children}
               {/* Toast container */}
             </main>

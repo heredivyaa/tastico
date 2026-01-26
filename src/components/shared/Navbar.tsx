@@ -7,7 +7,6 @@ import NavbarClient from "./NavbarClient";
 
 export default async function Navbar() {
   const user = await getUserFromToken();
-
   const role = user?.role;
 
   const PUBLIC_LINKS = [
@@ -42,20 +41,24 @@ export default async function Navbar() {
   if (role === "CUSTOMER") roleLinks = USER_LINKS;
   if (role === "PARTNER") roleLinks = PARTNER_LINKS;
   if (role === "ADMIN") roleLinks = ADMIN_LINKS;
-  
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-white/90 backdrop-blur-md">
-      <nav className=" mx-auto flex items-center justify-between sm:mx-20 p-2 sm:px-1">
+    <header className="sticky top-0 z-50 border-b bg-white backdrop-blur-md">
+      <nav className="mx-auto flex items-center justify-between sm:mx-20 p-2 sm:px-1">
 
         {/* LOGO */}
         <Link href="/">
           <div className="relative w-[120px] sm:w-[150px] md:w-[180px] h-[30px] sm:h-[36px] md:h-[40px]">
-            <Image src="/tasticologo.png" alt="TOSTICO" fill sizes="(max-width: 640px) 120px, (max-width: 768px) 150px, 180px" className="object-contain" priority />
+            <Image
+              src="/tasticologo.png"
+              alt="TASTICO"
+              fill
+              className="object-contain"
+              priority
+            />
           </div>
         </Link>
 
-        {/* CLIENT PART */}
         <NavbarClient
           user={user}
           roleLinks={roleLinks}

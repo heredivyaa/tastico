@@ -1,13 +1,16 @@
 "use client";
 
 import React from "react";
-import { ChefHat } from "lucide-react";
+import { ChefHat, ArrowRight } from "lucide-react";
 import { FaGlassMartini, FaUserTie } from "react-icons/fa";
 import { GiCook, GiVacuumCleaner } from "react-icons/gi";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 
-import { toggleServiceCategory, ServiceCategory } from "@/store/booking/booking.slice";
+import {
+  toggleServiceCategory,
+  ServiceCategory,
+} from "@/store/booking/booking.slice";
 import { RootState } from "@/store";
 
 type Service = {
@@ -34,21 +37,27 @@ export default function BookingServicesSection() {
   );
 
   return (
-    <section className="bg-primary py-24">
-      <div className="max-w-7xl mx-auto px-1 md:px-6">
+    <section className="bg-background py-24 relative overflow-hidden">
+      {/* ACCENT BLOBS */}
+      <div className="absolute top-0 -left-20 w-72 h-72 bg-primary/15 rounded-full blur-[120px]" />
+      <div className="absolute bottom-0 -right-20 w-72 h-72 bg-primary/10 rounded-full blur-[120px]" />
 
-        {/* HEADING */}
-        <h2 className="text-4xl md:text-5xl font-extrabold text-center text-primary-foreground mb-6 uppercase tracking-wide">
-          Book The Service
-        </h2>
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
 
-        <p className="text-center text-lg text-primary-foreground/80 mb-14 max-w-3xl mx-auto">
-          Select a service to begin your personalized booking journey —
-          choose event, date, guests, and menu with ease.
-        </p>
+        {/* ================= HEADING ================= */}
+        <div className="text-center mb-16">
+          <h2 className="text-5xl md:text-6xl font-black text-foreground mb-6 tracking-tighter">
+            BOOK THE <span className="text-primary">SERVICE</span>
+          </h2>
 
-        {/* SERVICES GRID */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 max-w-6xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-medium">
+            From gourmet dinners to daily assistance—select the experts you need.
+            We handle the staff and the ingredients.
+          </p>
+        </div>
+
+        {/* ================= GRID ================= */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
           {services.map((service) => {
             const Icon = service.icon;
             const active = selectedServices.includes(service.value);
@@ -61,34 +70,57 @@ export default function BookingServicesSection() {
                   router.push("/user/booking/create");
                 }}
                 className={`
-                  bg-card text-card-foreground
-                  rounded-2xl p-6
-                  border
-                  text-center
-                  cursor-pointer
-                  transition-all
-                  hover:-translate-y-1
-                  hover:shadow-2xl
+                  relative group cursor-pointer
+                  rounded-[2rem] p-8
+                  bg-card/80 backdrop-blur-sm
+                  border-2 transition-all duration-300
+                  flex flex-col items-center
+                  hover:-translate-y-2
                   ${
                     active
-                      ? "border-primary ring-2 ring-primary"
-                      : "border-white/20"
+                      ? "border-primary shadow-[0_0_30px_oklch(0.58_0.18_20_/_0.35)]"
+                      : "border-border hover:border-primary/40"
                   }
                 `}
               >
-                <div className="flex justify-center mb-4">
-                  <div className="bg-primary/10 p-4 rounded-full">
-                    <Icon className="text-primary text-2xl" />
-                  </div>
+                {/* ICON */}
+                <div
+                  className={`
+                    mb-6 p-4 rounded-2xl transition-colors
+                    ${
+                      active
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-muted text-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                    }
+                  `}
+                >
+                  <Icon size={32} />
                 </div>
 
-                <h3 className="font-semibold text-lg mb-1">
+                {/* NAME */}
+                <h3 className="font-bold text-xl text-foreground mb-2 uppercase tracking-tight">
                   {service.name}
                 </h3>
 
-                <p className="text-sm text-muted-foreground">
-                  Starting at {service.price}
-                </p>
+                {/* PRICE */}
+                <div className="flex flex-col items-center">
+                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-1">
+                    Starts At
+                  </p>
+                  <p className="text-lg font-black text-primary transition-colors">
+                    {service.price}
+                  </p>
+                </div>
+
+                {/* ACTIVE DOT */}
+                {active && (
+                  <div className="absolute top-4 right-4 h-3 w-3 bg-primary rounded-full animate-pulse" />
+                )}
+
+                {/* ARROW */}
+                <div className="mt-6 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <ArrowRight className="text-muted-foreground w-5 h-5" />
+                </div>
               </div>
             );
           })}
