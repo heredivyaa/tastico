@@ -84,7 +84,7 @@ function MenuCard({ menu }: { menu: Category }) {
   const slug = menu.name.replace(/\s+/g, "-").toLowerCase();
 
   return (
-    <Link href={`/menu/${slug}`} className="group block text-center">
+    <Link href={`/services/menus?categoryId=${menu.id}`} className="group block text-center">
       <div className="relative mx-auto mb-8 w-36 h-36 md:w-48 md:h-48 mt-10">
         
         {/* Decorative Ring */}
