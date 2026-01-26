@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-
 import api from "@/lib/api";
 import { Button } from "@/components/ui/button";
 
@@ -29,11 +28,19 @@ export default function PartnerApplySuccessPage() {
   }, []);
 
   if (loading) {
-    return <div className="p-6 text-center">Loading...</div>;
+    return (
+      <div className="min-h-screen flex items-center justify-center text-muted-foreground">
+        Loading…
+      </div>
+    );
   }
 
   if (!data) {
-    return <div className="p-6 text-center">No data found</div>;
+    return (
+      <div className="min-h-screen flex items-center justify-center text-muted-foreground">
+        No data found
+      </div>
+    );
   }
 
   const payment = data.partnerRegistration?.payment;
@@ -41,154 +48,182 @@ export default function PartnerApplySuccessPage() {
   const documents = data.documents;
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-2">
-      <div className="max-w-3xl w-full bg-white rounded-2xl shadow-lg p-2 space-y-2 mt-2">
+    <div className="min-h-screen flex items-center justify-center px-3 py-4 bg-background">
+      <div className="max-w-3xl w-full bg-gray-200 p-2 rounded-2xl space-y-2">
 
         {/* ✅ SUCCESS HEADER */}
-        <div className="text-center space-y-2">
-          <h1 className="text-2xl font-bold text-green-600">
+        <div className="bg-card border border-border rounded-2xl p-6 text-center space-y-2 shadow-sm">
+          <h1 className="text-2xl font-bold text-primary">
             🎉 Application Submitted Successfully
           </h1>
-          <p className="text-gray-600">
+          <p className="text-muted-foreground">
             Your partner registration payment was successful.
           </p>
         </div>
 
         {/* 👤 PROFILE INFO */}
-        <section className="border rounded-xl p-4 space-y-3">
-          <h2 className="font-semibold text-lg">Profile Information</h2>
-
-          <div className="grid grid-cols-2 gap-4 text-sm">
-            <p><strong>Profile ID:</strong> {data.id}</p>
-            <p><strong>User ID:</strong> {data.userId}</p>
-            <p><strong>Experience:</strong> {data.yearsOfExperience} years</p>
-            <p><strong>Expertise:</strong> {data.expertise}</p>
-            <p>
-              <strong>Service Categories:</strong>{" "}
-              {data.serviceCategories.join(", ")}
-            </p>
-            <p>
-              <strong>Approval Status:</strong>{" "}
-              {data.isPartnerApproved ? "Approved" : "Pending"}
-            </p>
+        <Section title="Profile Information">
+          <div className="grid sm:grid-cols-2 gap-3 text-sm">
+            <Info label="Profile ID" value={data.id} />
+            <Info label="User ID" value={data.userId} />
+            <Info label="Experience" value={`${data.yearsOfExperience} years`} />
+            <Info label="Expertise" value={data.expertise} />
+            <Info
+              label="Service Categories"
+              value={data.serviceCategories.join(", ")}
+            />
+            <Info
+              label="Approval Status"
+              value={data.isPartnerApproved ? "Approved" : "Pending"}
+            />
           </div>
-        </section>
+        </Section>
 
         {/* 📍 ADDRESS */}
         {address && (
-          <section className="border rounded-xl p-4 space-y-2">
-            <h2 className="font-semibold text-lg">Address</h2>
+          <Section title="Address">
             <p className="text-sm">
-              {address.line1},{" "}
-              {address.city?.name},{" "}
-              {address.city?.district},{" "}
-              {address.city?.state}
+              {address.line1}, {address.city?.name},{" "}
+              {address.city?.district}, {address.city?.state}
             </p>
-            <p className="text-sm">Pincode: {address.pinCode}</p>
-          </section>
+            <p className="text-sm text-muted-foreground">
+              Pincode: {address.pinCode}
+            </p>
+          </Section>
         )}
 
         {/* 🛠 SKILLS */}
-        <section className="border rounded-xl p-4 space-y-2">
-          <h2 className="font-semibold text-lg">Skills</h2>
-          <ul className="list-disc ml-5 text-sm">
+        <Section title="Skills">
+          <ul className="list-disc ml-5 text-sm space-y-1">
             {data.skills.map((skill: any) => (
               <li key={skill.id}>
                 {skill.category} – {skill.detail}
               </li>
             ))}
           </ul>
-        </section>
+        </Section>
 
         {/* 📄 DOCUMENTS */}
-        <section className="border rounded-xl p-4 space-y-3">
-          <h2 className="font-semibold text-lg">Documents</h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-            <a
-              href={documents.aadhaarFront?.url}
-              target="_blank"
-              className="text-blue-600 underline"
-            >
-              Aadhaar Front
-            </a>
-            <a
-              href={documents.aadhaarBack?.url}
-              target="_blank"
-              className="text-blue-600 underline"
-            >
-              Aadhaar Back
-            </a>
-            <a
+        <Section title="Documents">
+          <div className="grid sm:grid-cols-3 gap-3 text-sm">
+            <DocLink href={documents.aadhaarFront?.url} label="Aadhaar Front" />
+            <DocLink href={documents.aadhaarBack?.url} label="Aadhaar Back" />
+            <DocLink
               href={documents.certificationImage?.url}
-              target="_blank"
-              className="text-blue-600 underline"
-            >
-              Certification Image
-            </a>
+              label="Certification"
+            />
           </div>
 
-          <div className="text-sm space-y-1">
-            <p><strong>Aadhaar No:</strong> {documents.aadhaarNumber}</p>
-            <p><strong>PAN No:</strong> {documents.panNumber}</p>
-            <p><strong>Bank Account:</strong> {documents.bankAccountNumber}</p>
+          <div className="text-xs space-y-1 mt-3 text-muted-foreground">
+            <p><strong>Aadhaar:</strong> {documents.aadhaarNumber}</p>
+            <p><strong>PAN:</strong> {documents.panNumber}</p>
+            <p><strong>Bank:</strong> {documents.bankAccountNumber}</p>
             <p><strong>IFSC:</strong> {documents.ifscCode}</p>
-            <p><strong>UPI ID:</strong> {documents.upiId}</p>
+            <p><strong>UPI:</strong> {documents.upiId}</p>
           </div>
-        </section>
+        </Section>
 
-        {/* 🧾 PAYMENT RECEIPT */}
+        {/* 🧾 PAYMENT */}
         {payment && (
-          <section className="border rounded-xl p-4 space-y-3 bg-gray-50">
-            <h2 className="font-semibold text-lg">Payment Receipt</h2>
-
-            <div className="flex justify-between text-sm">
-              <span>Status</span>
-              <span className="font-medium text-green-600">
-                {payment.status}
-              </span>
-            </div>
-
-            <div className="flex justify-between text-sm">
-              <span>Amount Paid</span>
-              <span className="font-medium">₹{payment.amount}</span>
-            </div>
-
-            <div className="text-xs break-all">
-              <p><strong>Order ID:</strong> {payment.razorpayOrderId}</p>
-              <p><strong>Payment ID:</strong> {payment.razorpayPaymentId}</p>
-            </div>
-          </section>
+          <Section title="Payment Receipt" muted>
+            <Row label="Status" value={payment.status} highlight />
+            <Row label="Amount Paid" value={`₹${payment.amount}`} />
+            <p className="text-xs break-all text-muted-foreground">
+              Order ID: {payment.razorpayOrderId}
+            </p>
+            <p className="text-xs break-all text-muted-foreground">
+              Payment ID: {payment.razorpayPaymentId}
+            </p>
+          </Section>
         )}
 
         {/* ⏳ NEXT STEPS */}
-        <section className="border rounded-xl p-4 space-y-2">
-          <h3 className="font-semibold">What happens next?</h3>
-          <ul className="list-disc ml-5 text-sm text-gray-600">
+        <Section title="What happens next?">
+          <ul className="list-disc ml-5 text-sm text-muted-foreground space-y-1">
             <li>Your profile is under admin verification</li>
             <li>KYC documents will be reviewed</li>
             <li>You’ll be notified once approved</li>
           </ul>
-          <div>
-            <div>
-              <p className="font-semibold text-gray-900 mb-1">
-                संपर्क करें
-              </p>
-              <p>Customer Support: 📞 +91-XXXXXXXXXX</p>
-              <p>Experts Support: 📞 +91-XXXXXXXXXX</p>
-              <p>Email: ✉ hello.tastico@gmail.com</p>
-            </div>
+
+          <div className="text-sm mt-3">
+            <p className="font-semibold">Contact</p>
+            <p>📞 Customer Support: +91-XXXXXXXXXX</p>
+            <p>📞 Expert Support: +91-XXXXXXXXXX</p>
+            <p>✉ hello.tastico@gmail.com</p>
           </div>
-        </section>
+        </Section>
 
         {/* ACTION */}
-        <Button
-          onClick={() => router.push("/user/dashboard")}
-          className="w-full"
-        >
+        <Button onClick={() => router.push("/user/dashboard")} className="w-full">
           Go to Dashboard
         </Button>
       </div>
     </div>
+  );
+}
+
+/* ---------------- SMALL UI HELPERS ---------------- */
+
+function Section({
+  title,
+  children,
+  muted,
+}: {
+  title: string;
+  children: React.ReactNode;
+  muted?: boolean;
+}) {
+  return (
+    <section
+      className={`border border-border rounded-2xl p-5 space-y-3 ${
+        muted ? "bg-muted" : "bg-card"
+      }`}
+    >
+      <h2 className="font-semibold text-lg text-foreground">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function Info({ label, value }: { label: string; value: string }) {
+  return (
+    <p>
+      <strong>{label}:</strong>{" "}
+      <span className="text-muted-foreground">{value}</span>
+    </p>
+  );
+}
+
+function Row({
+  label,
+  value,
+  highlight,
+}: {
+  label: string;
+  value: string;
+  highlight?: boolean;
+}) {
+  return (
+    <div className="flex justify-between text-sm">
+      <span>{label}</span>
+      <span className={highlight ? "text-primary font-medium" : ""}>
+        {value}
+      </span>
+    </div>
+  );
+}
+
+function DocLink({ href, label }: { href?: string; label: string }) {
+  if (!href) return null;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      className="text-primary underline text-sm"
+    >
+      {label}
+    </a>
   );
 }
