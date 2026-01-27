@@ -4,8 +4,9 @@
 
 # 🍽️ Tastico — On-Demand Culinary & Home Services Platform
 
-Tastico is a **full-stack service marketplace platform** that connects customers with professional chefs, bartenders, cleaners, and domestic service providers for home events and daily needs.
-It supports **real-time bookings, role-based dashboards, payments, reviews, notifications, and admin operations** — all built with a scalable architecture.
+**Tastico** is a **full-stack service marketplace platform** that connects customers with professional chefs, bartenders, cleaners, and other domestic service providers for home events and everyday needs.
+
+The platform supports **real-time bookings, role-based dashboards, secure payments, OTP verification, reviews, notifications, and admin operations**, all built with a **scalable and maintainable architecture**.
 
 ---
 
@@ -14,29 +15,29 @@ It supports **real-time bookings, role-based dashboards, payments, reviews, noti
 ### 👤 Customer
 
 * Browse services, menus, and cities
-* Add menus to cart & place bookings
+* Add menus to cart and place bookings
 * Secure online payments
-* Track booking status in real time
+* Real-time booking status tracking
 * Ingredient ordering
-* Rate & review service partners
+* Rate and review service partners
 * Notification system
 
 ### 🤝 Partner (Service Provider)
 
-* Partner onboarding & approval
+* Partner onboarding and admin approval
 * View assigned bookings
-* Accept / reject bookings
-* OTP-based arrival & completion verification
+* Accept or reject bookings
+* OTP-based arrival and completion verification
 * Booking timeline tracking
-* Earnings & performance dashboard
+* Earnings and performance dashboard
 
 ### 🛠️ Admin
 
-* User & partner management
-* Approve partners
+* User and partner management
+* Partner approval workflow
 * Assign partners to bookings
-* Revenue analytics
-* Monitor bookings & platform activity
+* Revenue and booking analytics
+* Monitor platform activity
 * Notification control
 
 ---
@@ -47,19 +48,19 @@ It supports **real-time bookings, role-based dashboards, payments, reviews, noti
 
 * **Next.js 16.0.8 (App Router)**
 * **React + TypeScript**
-* **Tailwind CSS (Design Tokens + Dark Mode)**
-* **React Query (TanStack Query)**
+* **Tailwind CSS** (Design Tokens + Dark Mode)
+* **TanStack Query (React Query)**
 * Shadcn UI
 * Swiper.js (carousels)
-* Recharts (analytics)
+* Recharts (analytics & charts)
 * Lucide Icons
 
 ### Backend
 
 * **Node.js**
 * **Express.js**
-* **Postgres**
-* **Prisma (Enums & Types)**
+* **PostgreSQL**
+* **Prisma ORM** (Enums & Type Safety)
 * JWT Authentication
 * Role-Based Access Control (RBAC)
 
@@ -67,7 +68,7 @@ It supports **real-time bookings, role-based dashboards, payments, reviews, noti
 
 * Razorpay (Payments & Refunds)
 * OTP verification (Arrival & Completion)
-* Notifications system
+* Notification system
 * Image uploads (Cloud storage)
 
 ---
@@ -76,7 +77,7 @@ It supports **real-time bookings, role-based dashboards, payments, reviews, noti
 
 ```
 tastico/
-├── app/                      # Next.js app router
+├── app/                      # Next.js App Router
 │   ├── admin/
 │   ├── partner/
 │   ├── user/
@@ -116,15 +117,15 @@ tastico/
 * Fully token-based Tailwind setup
 * OKLCH color space
 * Light & Dark mode support
-* Semantic colors (`primary`, `success`, `warning`, `error`)
-* Shared `card`, `button`, `badge` components
+* Semantic color tokens (`primary`, `success`, `warning`, `error`)
+* Reusable `Card`, `Button`, and `Badge` components
 
 ---
 
 ## 🔐 Authentication & Authorization
 
 * JWT-based authentication
-* Secure cookies
+* Secure HTTP-only cookies
 * Role-based route protection
 * Separate dashboards for:
 
@@ -145,25 +146,25 @@ tastico/
 
 ## 💳 Payments Flow
 
-1. Customer places booking
-2. Payment initiated (Razorpay)
+1. Customer places a booking
+2. Payment initiated via Razorpay
 3. Booking confirmed
 4. Partner assigned
 5. OTP verification:
 
    * Arrival OTP
    * Completion OTP
-6. Reviews & ratings
-7. Refund handling (if cancelled)
+6. Review and rating submission
+7. Refund handling (if booking is cancelled)
 
 ---
 
 ## 📦 Cart System
 
-* Add/remove menu items
-* Persistent cart
-* Optimistic updates
-* Cart summary & checkout
+* Add and remove menu items
+* Persistent cart state
+* Optimistic UI updates
+* Cart summary and checkout
 * Clean React Query hooks architecture
 
 ---
@@ -172,16 +173,15 @@ tastico/
 
 ### Admin Dashboard
 
-* User count
-* Partner count
+* Total users and partners
 * Booking analytics
 * Revenue charts
-* Pending approvals & assignments
+* Pending approvals and assignments
 
 ### Partner Dashboard
 
 * Assigned bookings
-* Timeline tracking
+* Booking timeline tracking
 * Earnings overview
 * OTP actions
 
@@ -196,12 +196,18 @@ tastico/
 
 ## ⚙️ Environment Variables
 
-Create a `.env` file:
+Create a `.env` file in the root directory:
 
 ```env
-NEXT_PUBLIC_API_URL=your_backend_url
+DATABASE_URL=
 JWT_SECRET=your_secret
-RAZORPAY_KEY_ID=your_key
+EMAIL_USER=
+EMAIL_PASS=
+IMAGEKIT_PUBLIC_KEY=
+IMAGEKIT_PRIVATE_KEY=
+IMAGEKIT_URL_ENDPOINT=
+PARTNER_REGISTRATION_FEE=
+RAZORPAY_KEY_ID=
 RAZORPAY_KEY_SECRET=your_secret
 ```
 
@@ -222,14 +228,14 @@ cd tastico
 npm install
 ```
 
-### 3️⃣ Run development server
+### 3️⃣ Start the development server
 
 ```bash
 npm run dev
 ```
 
-Open:
-👉 `http://localhost:3000`
+Open in browser:
+👉 **[http://localhost:3000](http://localhost:3000)**
 
 ---
 
@@ -247,7 +253,7 @@ Open:
 
 ## 📈 Future Enhancements
 
-* Real-time chat between user & partner
+* Real-time chat between user and partner
 * Push notifications
 * Multi-city expansion
 * Subscription plans
