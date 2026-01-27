@@ -26,7 +26,6 @@ export default function PaymentPage() {
         type: "PARTNER_REG",
       });
 
-      // Logical failure with 200 status
       if (res.data?.success === false) {
         if (res.data.message === "Payment already completed") {
           toast.success("Payment already completed");
@@ -74,7 +73,7 @@ export default function PaymentPage() {
         },
 
         theme: {
-          color: "var(--primary)", // ✅ theme-aware
+          color: "var(--primary)", // theme-aware
         },
       });
 
@@ -96,25 +95,39 @@ export default function PaymentPage() {
     <div className="min-h-screen bg-background flex items-center justify-center px-4">
       <div className="max-w-md w-full card text-center space-y-6">
 
-        <h2 className="text-xl font-semibold text-foreground">
-          Partner Registration Fee
-        </h2>
+        {/* HEADER */}
+        <div className="space-y-1">
+          <h2 className="text-xl font-semibold text-foreground">
+            Partner Registration Fee
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            One-time payment to activate your partner profile
+          </p>
+        </div>
 
-        <p className="text-3xl font-bold text-primary">
-          ₹149
-        </p>
+        {/* PRICE */}
+        <div className="space-y-1">
+          <p className="text-4xl font-bold text-primary">
+            ₹149
+          </p>
+          <p className="text-xs text-muted-foreground">
+            Inclusive of all taxes
+          </p>
+        </div>
 
-        <p className="text-sm text-muted-foreground">
-          Complete payment to submit your partner application.
-        </p>
-
+        {/* CTA */}
         <Button
           onClick={pay}
-          className="w-full h-11 rounded-xl"
           disabled={loading}
+          className="w-full h-11 rounded-xl text-base"
         >
-          {loading ? "Processing…" : "Pay Now"}
+          {loading ? "Processing…" : "Pay Securely"}
         </Button>
+
+        {/* FOOTER NOTE */}
+        <p className="text-xs text-muted-foreground">
+          Secure payments powered by Razorpay
+        </p>
       </div>
     </div>
   );

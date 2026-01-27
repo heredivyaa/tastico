@@ -30,7 +30,7 @@ export default function ManageAdminsPage() {
   const fetchAdmins = async () => {
     try {
       setLoading(true);
-      const res = await fetch("/api/admin/dashboard/manage-admins");
+      const res = await fetch("/api/admin/dashboard/manage-admins");  // tansqueay pe karna hai ise ok
       const data = await res.json();
 
       if (!res.ok) throw new Error(data.message);

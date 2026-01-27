@@ -64,8 +64,8 @@ export default function SkillsSection({
     : [];
 
   return (
-    <section className="bg-white rounded-2xl shadow-sm p-6 space-y-4">
-      <h2 className="font-semibold text-gray-800">
+    <section className="bg-card border border-border rounded-xl p-6 space-y-4">
+      <h2 className="font-semibold text-foreground">
         Skills
       </h2>
 
@@ -74,27 +74,30 @@ export default function SkillsSection({
         placeholder="Describe your skills (comma separated)"
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        className="h-11"
       />
 
       {/* Suggested Skills */}
       {suggestions.length > 0 && (
-        <div>
-          <p className="text-sm font-medium mb-2">
+        <div className="space-y-2">
+          <p className="text-sm font-medium text-muted-foreground">
             Suggested Skills
           </p>
+
           <div className="flex flex-wrap gap-2">
             {suggestions.map((skill) => {
               const active = selectedSkills.includes(skill);
+
               return (
                 <button
                   key={skill}
                   type="button"
                   onClick={() => toggleSkill(skill)}
-                  className={`px-4 py-1.5 rounded-full border text-sm transition
+                  className={`px-4 py-1.5 rounded-full text-sm border transition
                     ${
                       active
-                        ? "bg-black text-white border-black"
-                        : "bg-gray-50 hover:bg-gray-100"
+                        ? "bg-primary text-primary-foreground border-primary"
+                        : "bg-muted text-foreground border-border hover:bg-muted/70"
                     }`}
                 >
                   {skill}

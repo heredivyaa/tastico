@@ -24,8 +24,8 @@ export default function CuisineSelector({
   };
 
   return (
-    <section className="bg-white rounded-2xl shadow-sm p-6 space-y-4">
-      <h2 className="font-semibold text-gray-800">
+    <section className="bg-card border border-border rounded-xl p-6 space-y-4">
+      <h2 className="font-semibold text-foreground">
         Expertise (Cuisines)
       </h2>
 
@@ -34,27 +34,29 @@ export default function CuisineSelector({
         placeholder="Enter cuisines (comma separated)"
         value={expertise}
         onChange={(e) => onChange(e.target.value)}
+        className="h-11"
       />
 
       {/* Suggested Cuisines */}
-      <div>
-        <p className="text-sm font-medium mb-2">
+      <div className="space-y-2">
+        <p className="text-sm font-medium text-muted-foreground">
           Suggested Cuisines
         </p>
 
         <div className="flex flex-wrap gap-2">
           {cuisines.map((c) => {
             const active = selected.includes(c.name);
+
             return (
               <button
                 key={c.id}
                 type="button"
                 onClick={() => toggleCuisine(c.name)}
-                className={`px-4 py-1.5 rounded-full border text-sm transition
+                className={`px-4 py-1.5 rounded-full text-sm border transition
                   ${
                     active
-                      ? "bg-black text-white border-black"
-                      : "bg-gray-50 hover:bg-gray-100"
+                      ? "bg-primary text-primary-foreground border-primary"
+                      : "bg-muted text-foreground border-border hover:bg-muted/70"
                   }`}
               >
                 {c.name}
