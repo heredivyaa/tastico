@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import LogoutButton from "./LogoutButton";
 import { useUnreadNotificationCount } from "@/hooks/notifications/useUnreadNotificationCount";
+import { ThemeToggle } from "./ThemeToggle";
 
 export default function MobileNavbar({ user, roleLinks, publicLinks }: any) {
   const avatarUrl = user?.userImage?.url ?? null;
@@ -47,8 +48,11 @@ export default function MobileNavbar({ user, roleLinks, publicLinks }: any) {
         </DropdownMenuTrigger>
 
         <DropdownMenuContent className="bg-white border rounded-xl shadow-lg w-56">
-          <DropdownMenuLabel className="text-[#800020] font-bold">
+          <DropdownMenuLabel className="flex justify-between items-center text-[#800020] font-bold">
             {user ? `Hi, ${user.name}` : "Welcome to TASTICO"}
+            <div>
+              <ThemeToggle/>
+            </div>
           </DropdownMenuLabel>
 
           <DropdownMenuSeparator />

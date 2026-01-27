@@ -69,7 +69,7 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
         )}
       </Link>
 
-      <ThemeToggle />
+
 
       {/* Profile */}
       <DropdownMenu>
@@ -89,8 +89,13 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
         </DropdownMenuTrigger>
 
         <DropdownMenuContent className="bg-white border rounded-xl shadow-lg">
-          <DropdownMenuLabel className="text-[#800020]">
-            Hi, {userName}
+          <DropdownMenuLabel className="flex justify-between items-center gap-4 text-[#800020] font-bold">
+
+            <div>
+              {userName}
+            </div>
+            <ThemeToggle/>
+
           </DropdownMenuLabel>
 
           <DropdownMenuSeparator />
@@ -98,7 +103,7 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
           {roleLinks.map((link: any) => (
             <DropdownMenuItem key={link.name} asChild>
               <Link href={link.href} className="flex items-center text-[#800020]">
-                <User className="h-4 w-4 mr-2 opacity-70 text-[#800020]"/>
+                <User className="h-4 w-4 mr-2 opacity-70 text-[#800020]" />
                 {link.name}
               </Link>
             </DropdownMenuItem>
