@@ -7,8 +7,11 @@ import { Spinner } from "@/components/ui/spinner";
 import { useHeroSlides } from "@/hooks/admin/hero-slide/useHeroSlides";
 import { useDeleteHeroSlide } from "@/hooks/admin/hero-slide/useDeleteHeroSlide";
 import { useToggleHeroSlide } from "@/hooks/admin/hero-slide/useToggleHeroSlide";
+import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 
 export default function HeroSlideAdminPage() {
+  const router = useRouter();
   const {
     data: slides = [],
     isLoading,
@@ -32,7 +35,7 @@ export default function HeroSlideAdminPage() {
         Failed to load hero slides
       </p>
     );
-  } 
+  }
 
   return (
     <div className="space-y-6 sm:mx-20  p-4 rounded-xl ">
@@ -60,7 +63,7 @@ export default function HeroSlideAdminPage() {
           slides.map((s: any) => (
             <div
               key={s.id}
-              className="border rounded-lg p-4 space-y-3 bg-white"
+              className="border rounded-lg p-4 space-y-3 bg-card"
             >
               <Image
                 src={s.image.url}
@@ -79,25 +82,21 @@ export default function HeroSlideAdminPage() {
               </p>
 
               <div className="flex gap-4 items-center">
-                <Link
-                  href={`/admin/hero-slide/update/${s.id}`}
-                  className="text-blue-600"
-                >
+                <Button onClick={() => router.push(`/admin/hero-slide/update/${s.id}`)}>
                   Edit
-                </Link>
+                </Button>
 
-                <button
+                <Button
                   onClick={() => {
                     if (confirm("Delete this slide?")) {
                       deleteMutation.mutate(s.id);
                     }
                   }}
-                  className="text-red-600"
                 >
                   Delete
-                </button>
+                </Button>
 
-                <button
+                <Button
                   disabled={toggleMutation.isPending}
                   onClick={() =>
                     toggleMutation.mutate({
@@ -108,7 +107,7 @@ export default function HeroSlideAdminPage() {
                   className="text-sm text-gray-700"
                 >
                   {s.isActive ? "Disable" : "Enable"}
-                </button>
+                </Button>
               </div>
             </div>
           ))

@@ -2,11 +2,15 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useParams, useRouter } from "next/navigation";
+import { toast } from "react-toastify";
+import { X } from "lucide-react";
+
 import { eventService } from "@/services/event.service";
+import GoToBackButton from "@/components/shared/GoToBackButton";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { useParams, useRouter } from "next/navigation";
 
 export default function UpdateEventPage() {
   const { id }: any = useParams();
@@ -22,14 +26,12 @@ export default function UpdateEventPage() {
     image: "",
   });
 
-  // -----------------------
-  // LOAD EVENT
-  // -----------------------
+  /* ================= LOAD EVENT ================= */
   useEffect(() => {
     async function loadEvent() {
       try {
         const res = await eventService.get(id);
-        const ev = res.data.eventType; // ✅ FIXED
+        const ev = res.data.event;
 
         setForm({
           name: ev.name || "",
@@ -37,8 +39,8 @@ export default function UpdateEventPage() {
           description: ev.description || "",
           image: ev.image?.url || "",
         });
-      } catch (err) {
-        alert("Failed to load event");
+      } catch {
+        toast.error("Failed to load event");
       } finally {
         setLoading(false);
       }
@@ -47,15 +49,13 @@ export default function UpdateEventPage() {
     if (id) loadEvent();
   }, [id]);
 
-  // -----------------------
-  // IMAGE → BASE64
-  // -----------------------
+  /* ================= IMAGE ================= */
   function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
 
     if (file.size > 2 * 1024 * 1024) {
-      alert("Image must be less than 2MB");
+      toast.error("Image must be less than 2MB");
       return;
     }
 
@@ -65,12 +65,10 @@ export default function UpdateEventPage() {
     reader.readAsDataURL(file);
   }
 
-  // -----------------------
-  // UPDATE
-  // -----------------------
+  /* ================= UPDATE ================= */
   async function handleUpdate() {
-    if (!form.name || !form.price) {
-      alert("Event name and price are required");
+    if (!form.name.trim() || !form.price) {
+      toast.error("Event name and price are required");
       return;
     }
 
@@ -80,80 +78,106 @@ export default function UpdateEventPage() {
       await eventService.update(id, {
         name: form.name.trim(),
         price: Number(form.price),
-        description: form.description || null, // ✅ INCLUDED
+        description: form.description || null,
         image: form.image || null,
       });
 
-      alert("Event updated successfully!");
-      router.push("/admin/event"); // optional redirect
+      toast.success("Event updated successfully");
+      router.push("/admin/event");
     } catch (err: any) {
-      alert(err?.response?.data?.error || "Failed to update event");
+      toast.error(
+        err?.response?.data?.error || "Failed to update event"
+      );
     } finally {
       setSaving(false);
     }
   }
 
+  /* ================= LOADING ================= */
   if (loading) {
     return (
-      <div className="p-6 text-gray-500 animate-pulse">
+      <div className="flex justify-center py-20 text-muted-foreground">
         Loading event...
       </div>
     );
   }
 
+  /* ================= UI ================= */
   return (
-    <div className="p-6 max-w-lg">
-      <h2 className="text-xl font-semibold mb-4">Update Event</h2>
+    <div className="flex justify-center px-4 py-10">
+      <div className="w-full max-w-lg bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+        <GoToBackButton />
 
-      {/* Name */}
-      <Input
-        className="mb-4"
-        placeholder="Event Name"
-        value={form.name}
-        onChange={(e) => setForm({ ...form, name: e.target.value })}
-      />
+        <h2 className="text-xl font-semibold text-foreground">
+          Update Event
+        </h2>
 
-      {/* Price */}
-      <Input
-        type="number"
-        className="mb-4"
-        placeholder="Base Price"
-        value={form.price}
-        onChange={(e) => setForm({ ...form, price: e.target.value })}
-      />
-
-      {/* Description */}
-      <Textarea
-        className="mb-4"
-        placeholder="Event Description"
-        value={form.description}
-        onChange={(e) =>
-          setForm({ ...form, description: e.target.value })
-        }
-      />
-
-      {/* Image */}
-      <Input
-        type="file"
-        accept="image/*"
-        className="mb-4"
-        onChange={handleImageChange}
-      />
-
-      {/* Preview */}
-      {form.image && (
-        <Image
-          src={form.image}
-          alt="Event preview"
-          width={112}
-          height={80}
-          className="object-cover rounded border mb-4"
+        {/* NAME */}
+        <Input
+          placeholder="Event Name *"
+          value={form.name}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, name: e.target.value }))
+          }
         />
-      )}
 
-      <Button onClick={handleUpdate} disabled={saving}>
-        {saving ? "Updating..." : "Update Event"}
-      </Button>
+        {/* PRICE */}
+        <Input
+          type="number"
+          placeholder="Base Price *"
+          value={form.price}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, price: e.target.value }))
+          }
+        />
+
+        {/* DESCRIPTION */}
+        <Textarea
+          placeholder="Event Description (optional)"
+          value={form.description}
+          onChange={(e) =>
+            setForm((prev) => ({
+              ...prev,
+              description: e.target.value,
+            }))
+          }
+        />
+
+        {/* IMAGE */}
+        <Input type="file" accept="image/*" onChange={handleImageChange} />
+
+        {/* IMAGE PREVIEW */}
+        {form.image && (
+          <div className="relative w-fit">
+            <Image
+              src={form.image}
+              alt="Event preview"
+              width={140}
+              height={90}
+              className="rounded-lg border object-cover"
+            />
+
+            <button
+              type="button"
+              onClick={() =>
+                setForm((prev) => ({ ...prev, image: "" }))
+              }
+              className="absolute -top-2 -right-2 bg-black/70 text-white rounded-full p-1 hover:bg-black"
+            >
+              <X size={14} />
+            </button>
+          </div>
+        )}
+
+        {/* ACTION */}
+        <Button
+          onClick={handleUpdate}
+          disabled={saving}
+          className="w-full"
+        >
+          {saving ? "Updating..." : "Update Event"}
+        </Button>
+      </div>
     </div>
   );
 }

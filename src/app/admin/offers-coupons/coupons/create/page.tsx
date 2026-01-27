@@ -2,9 +2,31 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import GoToBackButton from "@/components/shared/GoToBackButton";
 import { toast } from "react-toastify";
+
+import GoToBackButton from "@/components/shared/GoToBackButton";
 import { useCreateCoupon } from "@/hooks/admin/offers-coupons/useCreateCoupon";
+
+// shadcn/ui
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from "@/components/ui/card";
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
 
 export default function CreateCouponPage() {
   const router = useRouter();
@@ -20,14 +42,6 @@ export default function CreateCouponPage() {
     expiryDate: "",
   });
 
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
-  ) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
   const submit = () => {
     if (!form.code || !form.discountValue || !form.expiryDate) {
       toast.error("Please fill all required fields");
@@ -36,8 +50,8 @@ export default function CreateCouponPage() {
 
     mutate(
       {
-        code: form.code,
-        description: form.description,
+        code: form.code.trim(),
+        description: form.description || undefined,
         discountType: form.discountType as "PERCENTAGE" | "FLAT",
         discountValue: Number(form.discountValue),
         minAmount: form.minAmount ? Number(form.minAmount) : null,
@@ -47,152 +61,160 @@ export default function CreateCouponPage() {
         expiryDate: form.expiryDate,
       },
       {
-        onSuccess: () => router.push("/admin/offers-coupons"),
+        onSuccess: () => {
+          toast.success("Coupon created successfully");
+          router.push("/admin/offers-coupons");
+        },
       }
     );
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="w-full max-w-3xl bg-white rounded-2xl shadow-sm border">
-        {/* Header */}
-        <div className="px-6 py-4 border-b border-b-red-700 flex items-center gap-4">
-          <GoToBackButton />
-          <div>
-            <h1 className="text-xl font-semibold">Create Coupon</h1>
-            <p className="text-sm text-gray-500">
-              Configure discount rules for users
-            </p>
+    <div className="min-h-screen flex items-center justify-center px-4">
+      <Card className="w-full max-w-3xl border border-border rounded-2xl">
+        {/* ================= HEADER ================= */}
+        <CardHeader className="border-b border-border space-y-2">
+          <div className="flex items-center gap-3">
+            <GoToBackButton />
+            <div>
+              <CardTitle>Create Coupon</CardTitle>
+              <CardDescription>
+                Configure discount rules for users
+              </CardDescription>
+            </div>
           </div>
-        </div>
+        </CardHeader>
 
-        {/* Form */}
-        <div className="p-6 space-y-6">
+        {/* ================= FORM ================= */}
+        <CardContent className="space-y-6 pt-6">
           {/* Coupon Code */}
-          <div>
-            <label className="block text-sm font-medium mb-1">
-              Coupon Code <span className="text-red-500">*</span>
-            </label>
-            <input
-              name="code"
+          <div className="space-y-1">
+            <Label>
+              Coupon Code <span className="text-error-500">*</span>
+            </Label>
+            <Input
               placeholder="COOK10"
-              className="w-full rounded-md border border-red-800 px-3 py-2 text-sm"
               value={form.code}
-              onChange={handleChange}
+              onChange={(e) =>
+                setForm({ ...form, code: e.target.value.toUpperCase() })
+              }
             />
           </div>
 
           {/* Description */}
-          <div>
-            <label className="block text-sm font-medium mb-1">
-              Description
-            </label>
-            <textarea
-              name="description"
-              placeholder="Short description for internal use"
-              className="w-full rounded-md border border-red-800 px-3 py-2 text-sm"
+          <div className="space-y-1">
+            <Label>Description</Label>
+            <Textarea
               rows={3}
+              placeholder="Short internal description"
               value={form.description}
-              onChange={handleChange}
+              onChange={(e) =>
+                setForm({ ...form, description: e.target.value })
+              }
             />
           </div>
 
-          {/* Discount Type & Value */}
+          {/* Discount */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium mb-1">
-                Discount Type
-              </label>
-              <select
-                name="discountType"
-                className="w-full rounded-md border border-red-800 px-3 py-2 text-sm"
+            <div className="space-y-1">
+              <Label>Discount Type</Label>
+              <Select
                 value={form.discountType}
-                onChange={handleChange}
+                onValueChange={(v) =>
+                  setForm({ ...form, discountType: v })
+                }
               >
-                <option value="PERCENTAGE">Percentage (%)</option>
-                <option value="FLAT">Flat Amount (₹)</option>
-              </select>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="bg-primary-foreground">
+                  <SelectItem value="PERCENTAGE">
+                    Percentage (%)
+                  </SelectItem>
+                  <SelectItem value="FLAT">
+                    Flat Amount (₹)
+                  </SelectItem>
+                </SelectContent>
+              </Select>
             </div>
 
-            <div>
-              <label className="block text-sm font-medium mb-1">
-                Discount Value <span className="text-red-500">*</span>
-              </label>
-              <input
-                name="discountValue"
+            <div className="space-y-1">
+              <Label>
+                Discount Value <span className="text-error-500">*</span>
+              </Label>
+              <Input
                 type="number"
                 placeholder="10"
-                className="w-full rounded-md border border-red-800 px-3 py-2 text-sm"
                 value={form.discountValue}
-                onChange={handleChange}
+                onChange={(e) =>
+                  setForm({ ...form, discountValue: e.target.value })
+                }
               />
             </div>
           </div>
 
           {/* Limits */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium mb-1">
-                Minimum Order Amount
-              </label>
-              <input
-                name="minAmount"
+            <div className="space-y-1">
+              <Label>Minimum Order Amount</Label>
+              <Input
                 type="number"
                 placeholder="₹500"
-                className="w-full rounded-md border border-red-800 px-3 py-2 text-sm"
                 value={form.minAmount}
-                onChange={handleChange}
+                onChange={(e) =>
+                  setForm({ ...form, minAmount: e.target.value })
+                }
               />
             </div>
 
-            <div>
-              <label className="block text-sm font-medium mb-1">
-                Max Usage Per User
-              </label>
-              <input
-                name="maxUsagePerUser"
+            <div className="space-y-1">
+              <Label>Max Usage Per User</Label>
+              <Input
                 type="number"
                 placeholder="1"
-                className="w-full rounded-md border border-red-800 px-3 py-2 text-sm"
                 value={form.maxUsagePerUser}
-                onChange={handleChange}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    maxUsagePerUser: e.target.value,
+                  })
+                }
               />
             </div>
           </div>
 
           {/* Expiry */}
-          <div>
-            <label className="block text-sm font-medium mb-1">
-              Expiry Date <span className="text-red-500">*</span>
-            </label>
-            <input
-              name="expiryDate"
+          <div className="space-y-1">
+            <Label>
+              Expiry Date <span className="text-error-500">*</span>
+            </Label>
+            <Input
               type="date"
-              className="w-full rounded-md border border-red-800 px-3 py-2 text-sm"
               value={form.expiryDate}
-              onChange={handleChange}
+              onChange={(e) =>
+                setForm({ ...form, expiryDate: e.target.value })
+              }
             />
           </div>
-        </div>
+        </CardContent>
 
-        {/* Footer Actions */}
-        <div className="px-6 py-4 border-t flex justify-end gap-3 bg-gray-50 rounded-2xl">
-          <button
+        {/* ================= FOOTER ================= */}
+        <CardFooter className="border-t border-border flex justify-end gap-3">
+          <Button
+            variant="outline"
             onClick={() => router.back()}
-            className="px-4 py-2 text-sm rounded-md border"
           >
             Cancel
-          </button>
+          </Button>
 
-          <button
+          <Button
             onClick={submit}
             disabled={isPending}
-            className="px-6 py-2 text-sm font-medium bg-black text-white rounded-2xl disabled:opacity-60"
           >
             {isPending ? "Creating..." : "Create Coupon"}
-          </button>
-        </div>
-      </div>
+          </Button>
+        </CardFooter>
+      </Card>
     </div>
   );
 }

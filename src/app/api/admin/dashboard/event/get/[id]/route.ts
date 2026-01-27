@@ -12,7 +12,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = await params; // ✅ REQUIRED
+    const { id } = await params; 
 
     if (!id) {
       return NextResponse.json(
@@ -27,6 +27,11 @@ export async function GET(
 
     const event = await prisma.eventType.findUnique({
       where: { id },
+      include: {
+        image:{
+          select: { url: true },
+        }
+      },
     });
 
     if (!event) {

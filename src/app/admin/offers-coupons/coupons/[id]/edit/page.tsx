@@ -8,6 +8,10 @@ import {
   useUpdateCoupon,
 } from "@/hooks/admin/offers-coupons/useCoupon";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
 export default function EditCouponPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
@@ -25,42 +29,51 @@ export default function EditCouponPage() {
     expiryDate: "",
   });
 
-  // Prefill form (same fields as create)
+  /* ================= PREFILL ================= */
   useEffect(() => {
-    if (data) {
-      setForm({
-        code: data.code || "",
-        description: data.description || "",
-        discountType: data.discountType || "PERCENTAGE",
-        discountValue: String(data.discountValue || ""),
-        minAmount: data.minAmount ? String(data.minAmount) : "",
-        maxUsagePerUser: data.maxUsagePerUser
-          ? String(data.maxUsagePerUser)
-          : "",
-        expiryDate: data.expiryDate?.slice(0, 10) || "",
-      });
-    }
+    if (!data) return;
+
+    setForm({
+      code: data.code || "",
+      description: data.description || "",
+      discountType: data.discountType || "PERCENTAGE",
+      discountValue: String(data.discountValue ?? ""),
+      minAmount: data.minAmount ? String(data.minAmount) : "",
+      maxUsagePerUser: data.maxUsagePerUser
+        ? String(data.maxUsagePerUser)
+        : "",
+      expiryDate: data.expiryDate
+        ? data.expiryDate.slice(0, 10)
+        : "",
+    });
   }, [data]);
 
+  /* ================= HANDLERS ================= */
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
     >
   ) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setForm((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }));
   };
 
+  /* ================= SUBMIT ================= */
   const submit = () => {
     mutate(
       {
-        code: form.code,
-        description: form.description,
-        discountType: form.discountType,
+        code: form.code.trim(),
+        description: form.description || undefined,
+        discountType: form.discountType as "PERCENTAGE" | "FLAT",
         discountValue: Number(form.discountValue),
-        minAmount: form.minAmount ? Number(form.minAmount) : null,
+        minAmount: form.minAmount
+          ? Number(form.minAmount)
+          : undefined,
         maxUsagePerUser: form.maxUsagePerUser
           ? Number(form.maxUsagePerUser)
-          : null,
+          : undefined,
         expiryDate: form.expiryDate,
       },
       {
@@ -70,143 +83,145 @@ export default function EditCouponPage() {
   };
 
   if (isLoading) {
-    return <p className="p-6 text-gray-500">Loading coupon...</p>;
+    return (
+      <p className="p-6 text-muted-foreground">
+        Loading coupon...
+      </p>
+    );
   }
 
+  /* ================= UI ================= */
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="w-full max-w-3xl bg-white rounded-2xl shadow-sm border">
-        {/* Header */}
-        <div className="px-6 py-4 border-b border-b-red-700 flex items-center gap-4">
+    <div className="min-h-screen flex justify-center px-4 py-8">
+      <div className="w-full max-w-3xl bg-card border border-border rounded-2xl overflow-hidden">
+
+        {/* ================= HEADER ================= */}
+        <div className="flex items-center gap-4 px-6 py-4 border-b border-border">
           <GoToBackButton />
           <div>
-            <h1 className="text-xl font-semibold">Edit Coupon</h1>
-            <p className="text-sm text-gray-500">
+            <h1 className="text-xl font-semibold text-foreground">
+              Edit Coupon
+            </h1>
+            <p className="text-sm text-muted-foreground">
               Update coupon configuration
             </p>
           </div>
         </div>
 
-        {/* Form (same as create) */}
+        {/* ================= FORM ================= */}
         <div className="p-6 space-y-6">
+
+          {/* CODE */}
           <div>
-            <label className="block text-sm font-medium mb-1">
+            <label className="text-sm font-medium text-foreground">
               Coupon Code
             </label>
-            <input
+            <Input
               name="code"
-              className="w-full rounded-md border border-red-300 px-3 py-2 text-sm
-              focus:ring-2 focus:ring-red-500"
               value={form.code}
               onChange={handleChange}
             />
           </div>
 
+          {/* DESCRIPTION */}
           <div>
-            <label className="block text-sm font-medium mb-1">
+            <label className="text-sm font-medium text-foreground">
               Description
             </label>
-            <textarea
+            <Textarea
               name="description"
               rows={3}
-              className="w-full rounded-md border border-red-300 px-3 py-2 text-sm
-              focus:ring-2 focus:ring-red-500"
               value={form.description}
               onChange={handleChange}
             />
           </div>
 
+          {/* DISCOUNT */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-1">
+              <label className="text-sm font-medium text-foreground">
                 Discount Type
               </label>
               <select
                 name="discountType"
-                className="w-full rounded-md border border-red-300 px-3 py-2 text-sm
-                focus:ring-2 focus:ring-red-500"
                 value={form.discountType}
                 onChange={handleChange}
+                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
               >
                 <option value="PERCENTAGE">Percentage (%)</option>
-                <option value="FLAT">Flat (₹)</option>
+                <option value="FLAT">Flat Amount (₹)</option>
               </select>
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1">
+              <label className="text-sm font-medium text-foreground">
                 Discount Value
               </label>
-              <input
+              <Input
                 name="discountValue"
                 type="number"
-                className="w-full rounded-md border border-red-300 px-3 py-2 text-sm
-                focus:ring-2 focus:ring-red-500"
                 value={form.discountValue}
                 onChange={handleChange}
               />
             </div>
           </div>
 
+          {/* LIMITS */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-1">
+              <label className="text-sm font-medium text-foreground">
                 Minimum Order Amount
               </label>
-              <input
+              <Input
                 name="minAmount"
                 type="number"
-                className="w-full rounded-md border border-red-300 px-3 py-2 text-sm"
                 value={form.minAmount}
                 onChange={handleChange}
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1">
+              <label className="text-sm font-medium text-foreground">
                 Max Usage Per User
               </label>
-              <input
+              <Input
                 name="maxUsagePerUser"
                 type="number"
-                className="w-full rounded-md border border-red-300 px-3 py-2 text-sm"
                 value={form.maxUsagePerUser}
                 onChange={handleChange}
               />
             </div>
           </div>
 
+          {/* EXPIRY */}
           <div>
-            <label className="block text-sm font-medium mb-1">
+            <label className="text-sm font-medium text-foreground">
               Expiry Date
             </label>
-            <input
+            <Input
               name="expiryDate"
               type="date"
-              className="w-full rounded-md border border-red-300 px-3 py-2 text-sm"
               value={form.expiryDate}
               onChange={handleChange}
             />
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="px-6 py-4 border-t bg-gray-50 flex justify-end gap-3 rounded-2xl">
-          <button
+        {/* ================= FOOTER ================= */}
+        <div className="flex justify-end gap-3 px-6 py-4 border-t border-border bg-muted/30">
+          <Button
+            variant="outline"
             onClick={() => router.back()}
-            className="px-4 py-2 text-sm border rounded-md"
           >
             Cancel
-          </button>
+          </Button>
 
-          <button
+          <Button
             onClick={submit}
             disabled={isPending}
-            className="px-6 py-2 text-sm font-medium bg-black text-white rounded-2xl
-            disabled:opacity-50"
           >
             {isPending ? "Updating..." : "Update Coupon"}
-          </button>
+          </Button>
         </div>
       </div>
     </div>

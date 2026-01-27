@@ -73,7 +73,7 @@ export default function AddCityPage() {
           <div className="space-y-1">
             <Label>State</Label>
             <select
-              className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-black"
+              className="w-full bg-primary-foreground border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-black"
               value={state}
               onChange={(e) => setState(e.target.value as StateName)}
             >

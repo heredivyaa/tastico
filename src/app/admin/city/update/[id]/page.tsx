@@ -10,7 +10,12 @@ import { cityService } from "@/services/city.service";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { STATE_NAMES, StateName } from "@/types/prisma-enums";
 import GoToBackButton from "@/components/shared/GoToBackButton";
 
@@ -38,9 +43,7 @@ export default function EditCityPage() {
   /* ---------------- FETCH CITY ---------------- */
   const { data, isLoading, isError } = useQuery<CityResponse>({
     queryKey: ["city", id],
-    queryFn: async () => {
-      return await cityService.get(id);
-    },
+    queryFn: async () => cityService.get(id),
     enabled: !!id,
   });
 
@@ -78,23 +81,44 @@ export default function EditCityPage() {
 
     const reader = new FileReader();
     reader.onloadend = () =>
-      setForm((prev) => ({ ...prev, image: reader.result as string }));
+      setForm((prev) => ({
+        ...prev,
+        image: reader.result as string,
+      }));
     reader.readAsDataURL(file);
   }
 
-  if (isLoading) return <p className="p-6">Loading...</p>;
-  if (isError) return <p className="p-6 text-red-500">Error loading city</p>;
+  /* ---------------- STATES ---------------- */
+  if (isLoading) {
+    return (
+      <p className="p-6 text-muted-foreground">
+        Loading city details…
+      </p>
+    );
+  }
 
+  if (isError) {
+    return (
+      <p className="p-6 text-error-500">
+        Error loading city
+      </p>
+    );
+  }
+
+  /* ---------------- UI ---------------- */
   return (
-    <div className="flex items-center justify-center mt-10 px-4">
-      <Card className="w-full max-w-md">
-        <CardHeader>
+    <div className="flex justify-center mt-2 px-4 ">
+      <Card className="w-full max-w-md bg-card border border-border rounded-2xl shadow-sm">
+        <CardHeader className="space-y-1">
           <GoToBackButton />
-          <CardTitle>Edit City</CardTitle>
+          <CardTitle className="text-xl text-foreground">
+            Edit City
+          </CardTitle>
         </CardHeader>
 
         <CardContent className="space-y-4">
-          <div>
+          {/* CITY NAME */}
+          <div className="space-y-1">
             <Label>City Name</Label>
             <Input
               value={form.name}
@@ -104,13 +128,22 @@ export default function EditCityPage() {
             />
           </div>
 
+          {/* STATE */}
           <div className="space-y-1">
             <Label>State</Label>
             <select
-              className="w-full border rounded-md px-3 py-2"
+              className="
+                w-full rounded-md px-3 py-2 text-sm
+                bg-background border border-border
+                text-foreground
+                focus:outline-none focus:ring-2 focus:ring-primary
+              "
               value={form.state}
               onChange={(e) =>
-                setForm({ ...form, state: e.target.value as StateName })
+                setForm({
+                  ...form,
+                  state: e.target.value as StateName,
+                })
               }
             >
               <option value="">Select state</option>
@@ -122,7 +155,8 @@ export default function EditCityPage() {
             </select>
           </div>
 
-          <div>
+          {/* DISTRICT */}
+          <div className="space-y-1">
             <Label>District</Label>
             <Input
               value={form.district}
@@ -132,27 +166,34 @@ export default function EditCityPage() {
             />
           </div>
 
-          <div>
+          {/* IMAGE */}
+          <div className="space-y-1">
             <Label>City Image</Label>
-            <Input type="file" accept="image/*" onChange={handleImageChange} />
+            <Input
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
+            />
           </div>
 
+          {/* PREVIEW */}
           {form.image && (
             <Image
               src={form.image}
               alt="City preview"
-              width={120}
-              height={80}
-              className="rounded border object-cover"
+              width={160}
+              height={100}
+              className="rounded-lg border border-border object-cover"
             />
           )}
 
+          {/* ACTION */}
           <Button
             className="w-full"
             disabled={isPending}
             onClick={() => updateCity()}
           >
-            {isPending ? "Updating..." : "Update City"}
+            {isPending ? "Updating…" : "Update City"}
           </Button>
         </CardContent>
       </Card>

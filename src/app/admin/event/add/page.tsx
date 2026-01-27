@@ -2,10 +2,14 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { toast } from "react-toastify";
+
 import { eventService } from "@/services/event.service";
+import GoToBackButton from "@/components/shared/GoToBackButton";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { X } from "lucide-react";
 
 export default function AddEventPage() {
   const [form, setForm] = useState({
@@ -17,15 +21,13 @@ export default function AddEventPage() {
 
   const [loading, setLoading] = useState(false);
 
-  // -----------------------
-  // IMAGE → BASE64
-  // -----------------------
+  /* ================= IMAGE ================= */
   function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
 
     if (file.size > 2 * 1024 * 1024) {
-      alert("Image must be less than 2MB");
+      toast.error("Image must be less than 2MB");
       return;
     }
 
@@ -35,12 +37,10 @@ export default function AddEventPage() {
     reader.readAsDataURL(file);
   }
 
-  // -----------------------
-  // SUBMIT
-  // -----------------------
+  /* ================= SUBMIT ================= */
   async function handleSubmit() {
-    if (!form.name || !form.price) {
-      alert("Event name and price are required");
+    if (!form.name.trim() || !form.price) {
+      toast.error("Event name and price are required");
       return;
     }
 
@@ -50,11 +50,11 @@ export default function AddEventPage() {
       await eventService.add({
         name: form.name.trim(),
         price: Number(form.price),
-        description: form.description || null, // ✅ ADDED
+        description: form.description || null,
         image: form.image || null,
       });
 
-      alert("Event created successfully!");
+      toast.success("Event created successfully");
 
       setForm({
         name: "",
@@ -63,65 +63,87 @@ export default function AddEventPage() {
         image: "",
       });
     } catch (err: any) {
-      alert(err?.response?.data?.error || "Failed to create event");
+      toast.error(
+        err?.response?.data?.error || "Failed to create event"
+      );
     } finally {
       setLoading(false);
     }
   }
 
+  /* ================= UI ================= */
   return (
-    <div className=" flex items-center justify-center ">
-      <div className="p-6 max-w-lg bg-white rounded-2xl ">
-      <Button className="px-2 font-bold">{`<-Back`}</Button>
-        <h2 className="text-xl font-semibold mb-4">Add Event</h2>
+    <div className="flex justify-center px-4 py-10">
+      <div className="w-full max-w-lg bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+        <GoToBackButton />
 
-        {/* Event Name */}
+        <h2 className="text-xl font-semibold text-foreground">
+          Add Event
+        </h2>
+
+        {/* EVENT NAME */}
         <Input
-          placeholder="Event Name"
-          className="mb-4"
+          placeholder="Event Name *"
           value={form.name}
-          onChange={(e) => setForm({ ...form, name: e.target.value })}
-        />
-
-        {/* Price */}
-        <Input
-          placeholder="Base Price"
-          type="number"
-          className="mb-4"
-          value={form.price}
-          onChange={(e) => setForm({ ...form, price: e.target.value })}
-        />
-
-        {/* Description */}
-        <Textarea
-          placeholder="Event Description (optional)"
-          className="mb-4"
-          value={form.description}
           onChange={(e) =>
-            setForm({ ...form, description: e.target.value })
+            setForm((prev) => ({ ...prev, name: e.target.value }))
           }
         />
 
-        {/* Image Upload */}
+        {/* PRICE */}
         <Input
-          type="file"
-          accept="image/*"
-          className="mb-4"
-          onChange={handleImageChange}
+          type="number"
+          placeholder="Base Price *"
+          value={form.price}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, price: e.target.value }))
+          }
         />
 
-        {/* Image Preview */}
+        {/* DESCRIPTION */}
+        <Textarea
+          placeholder="Event Description (optional)"
+          value={form.description}
+          onChange={(e) =>
+            setForm((prev) => ({
+              ...prev,
+              description: e.target.value,
+            }))
+          }
+        />
+
+        {/* IMAGE */}
+        <Input type="file" accept="image/*" onChange={handleImageChange} />
+
+        {/* IMAGE PREVIEW */}
         {form.image && (
-          <Image
-            src={form.image}
-            alt="Event preview"
-            width={112}
-            height={80}
-            className="rounded object-cover border mb-4"
-          />
+          <div className="relative w-fit">
+            <Image
+              src={form.image}
+              alt="Event preview"
+              width={140}
+              height={90}
+              className="rounded-lg border object-cover"
+            />
+
+            <button
+              type="button"
+              onClick={() =>
+                setForm((prev) => ({ ...prev, image: "" }))
+              }
+              className="absolute -top-2 -right-2 bg-black/70 text-white rounded-full p-1 hover:bg-black"
+            >
+              <X size={14} />
+            </button>
+          </div>
         )}
 
-        <Button onClick={handleSubmit} disabled={loading}>
+        {/* ACTION */}
+        <Button
+          onClick={handleSubmit}
+          disabled={loading}
+          className="w-full"
+        >
           {loading ? "Creating..." : "Add Event"}
         </Button>
       </div>
