@@ -88,17 +88,7 @@ export default function MobileNavbar({
 
             {/* 🔔 NOTIFICATION BADGE */}
             {user && count > 0 && (
-              <span
-                className="
-                  absolute -top-1 -right-1
-                  min-w-[18px] h-[18px]
-                  px-1
-                  flex items-center justify-center
-                  text-[11px] font-bold
-                  rounded-full
-                  bg-error text-error-foreground
-                "
-              >
+              <span className="absolute top-1 right-2 min-w-[18px] h-[18px] bg-[#800020]  text-xs font-bold rounded-full flex items-center justify-center">
                 {count > 9 ? "9+" : count}
               </span>
             )}
@@ -124,7 +114,7 @@ export default function MobileNavbar({
               {user ? `Hi, ${user.name}` : "Welcome to TASTICO"}
             </div>
             <div>
-              <ThemeToggle/>
+              <ThemeToggle />
             </div>
           </DropdownMenuLabel>
 
@@ -141,11 +131,10 @@ export default function MobileNavbar({
             <>
               <DropdownMenuItem asChild>
                 <Link
-                  href={`/${
-                    user.role.toLowerCase() === "customer"
+                  href={`/${user.role.toLowerCase() === "customer"
                       ? "user/dashboard"
                       : user.role.toLowerCase()
-                  }/notifications`}
+                    }/notifications`}
                   className="flex items-center justify-between w-full"
                 >
                   <div className="flex items-center">
