@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Bell, CalendarClock } from "lucide-react";
+import { CalendarClock } from "lucide-react";
 import { useState, useMemo } from "react";
 
 import EarningsChart from "@/components/partner/EarningsChart";
@@ -12,7 +12,6 @@ import OtpVerifyModal from "@/components/partner/OtpVerifyModal";
 import { useAssignedBookings } from "@/hooks/partner/useAssignedBookings";
 import { usePartnerNotifications } from "@/hooks/partner/usePartnerNotifications";
 import { BookingStatusColor } from "@/components/shared/BookingStatusColor";
-
 
 export default function PartnerDashboardPage() {
   const { data: bookings = [], isLoading } = useAssignedBookings();
@@ -37,27 +36,24 @@ export default function PartnerDashboardPage() {
 
   const completed = bookings.filter((b: any) => b.status === "COMPLETED").length;
   const pending = bookings.length - completed;
-  const unread = notifications.filter((n: any) => !n.isRead).length;
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-gray-500">Loading dashboard...</p>
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <p className="text-muted-foreground">Loading dashboard...</p>
       </div>
     );
   }
 
-  console.log(bookings);
-
   return (
-    <div className="p-6 space-y-4 min-h-screen">
+    <div className="min-h-screen bg-background p-6 space-y-6">
       {/* HEADER */}
-      <header className="flex justify-between p-2 rounded-md items-center">
+      <header className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold text-white">
+          <h1 className="text-3xl font-bold text-foreground">
             Partner Dashboard
           </h1>
-          <p className="text-sm text-gray-200">
+          <p className="text-sm text-muted-foreground">
             Bookings, earnings & notifications
           </p>
         </div>
@@ -71,65 +67,71 @@ export default function PartnerDashboardPage() {
       </div>
 
       {/* CHARTS */}
-      <div className="grid lg:grid-cols-3 gap-6">
-        <div className="col-span-2 bg-white p-4 rounded shadow">
+      <div className="grid lg:grid-cols-3 gap-6 ">
+        <div className="bg-card rounded-xl text-center p-6 shadow lg:col-span-2 border border-border">
           <EarningsChart />
         </div>
-        <div className="bg-white p-4 rounded shadow">
+        <div className="bg-card rounded-xl text-center p-6 shadow border border-border">
           <JobsBarChart />
         </div>
       </div>
 
       {/* BOOKINGS */}
       <div className="grid lg:grid-cols-3 gap-6">
-        <div className="col-span-2 bg-white p-4 rounded shadow">
-          <h4 className="font-semibold mb-4 flex gap-2 items-center">
-            <CalendarClock /> Assigned Bookings
+        <div className="card lg:col-span-2">
+          <h4 className="mb-4 flex items-center gap-2 font-semibold text-foreground">
+            <CalendarClock className="h-5 w-5 text-primary" />
+            Assigned Bookings
           </h4>
 
-          {bookings.map((b: any) => (
-            <div
-              key={b.id}
-              className="flex justify-between border p-3 rounded mb-2"
-            >
-              <div>
-                <p className="font-semibold">
-                  {b.customer?.user?.name}
-                </p>
-                <div className="flex">
-                  <p className="text-xs text-gray-500">
-                    {new Date(b.startTime).toLocaleString()}
+          <div className="space-y-3">
+            {bookings.map((b: any) => (
+              <div
+                key={b.id}
+                onClick={() => setSelectedBooking(b)}
+                className="flex justify-between items-center rounded-lg border border-border p-4
+                           bg-card hover:bg-muted/40 transition cursor-pointer"
+              >
+                <div>
+                  <p className="font-semibold text-foreground">
+                    {b.customer?.user?.name}
                   </p>
-                  <span> {`-`} </span>
-                  <p className="text-xs text-gray-500">
-                    {new Date(b.endTime).toLocaleString()}
-                  </p>
+
+                  <div className="mt-1 flex gap-1 text-xs text-muted-foreground">
+                    <span>{new Date(b.startTime).toLocaleString()}</span>
+                    <span>-</span>
+                    <span>{new Date(b.endTime).toLocaleString()}</span>
+                  </div>
                 </div>
 
-              </div>
-
-
-              <div className="flex flex-col items-center justify-center gap-2">
-              <div>
-                <span className={`${BookingStatusColor(b?.status)} font-semibold`}>{b?.status}</span>
-              </div>
-                <Link href={`bookings/details/${b.id}`}>
-                  <button
-                    className="text-blue-600 underline text-sm"
+                <div className="flex flex-col items-end gap-2">
+                  <span
+                    className={`${BookingStatusColor(
+                      b.status
+                    )} text-xs font-semibold`}
                   >
-                    Details
-                  </button>
-                </Link>
+                    {b.status}
+                  </span>
+
+                  <Link href={`bookings/details/${b.id}`}>
+                    <button className="btn btn-ghost text-primary">
+                      Details
+                    </button>
+                  </Link>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
-        <div className="bg-white p-4 rounded shadow">
+        {/* TIMELINE */}
+        <div className="card">
           {selectedBooking ? (
             <BookingTimeline bookingId={selectedBooking.id} />
           ) : (
-            <p className="text-gray-500">Select a booking</p>
+            <p className="text-muted-foreground">
+              Select a booking to view timeline
+            </p>
           )}
         </div>
       </div>
@@ -148,11 +150,13 @@ export default function PartnerDashboardPage() {
   );
 }
 
+/* ---------------- STATS CARD ---------------- */
+
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="bg-white p-4 rounded shadow">
-      <p className="text-sm text-gray-500">{label}</p>
-      <p className="text-2xl font-bold">{value}</p>
+    <div className="bg-card rounded-xl text-center p-6 shadow border border-border">
+      <p className="text-sm text-muted-foreground">{label}</p>
+      <p className="mt-1 text-2xl font-bold text-foreground">{value}</p>
     </div>
   );
 }

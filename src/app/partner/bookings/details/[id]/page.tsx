@@ -26,7 +26,7 @@ export default function BookingDetailsPage() {
   return (
     <div className="p-2 flex flex-col items-center justify-center">
       
-    <div className="space-y-2 bg-gray-100 rounded-2xl p-2 flex flex-col items-center justify-center">
+    <div className="space-y-2  rounded-2xl p-2 flex flex-col items-center justify-center border border-border bg-card ">
       <GoToBackButton/>
       <BookingInfo booking={data} />
       <PartnerAccept booking={data} />

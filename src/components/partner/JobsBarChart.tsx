@@ -12,7 +12,7 @@ export default function JobsBarChart() {
   }
 
   return (
-    <div className="text-center py-6">
+    <div className="bg-card rounded-xl text-center p-6 shadow">
       <p className="text-gray-500">Total Jobs in {year}</p>
       <p className="text-3xl font-bold text-blue-600">
         {data.length}
