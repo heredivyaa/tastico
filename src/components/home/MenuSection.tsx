@@ -37,7 +37,7 @@ export default function MenuSection() {
   if (!categories.length) return null;
 
   return (
-    <section className="bg-background py-24 relative border-t border-border ">
+    <section className="bg-background py-24 relative border-t border-border">
       {/* ================= HEADING ================= */}
       <div className="text-center space-y-4 mb-12 px-6">
         <h2 className="text-4xl md:text-5xl font-extrabold text-foreground uppercase tracking-wide">
@@ -49,8 +49,8 @@ export default function MenuSection() {
         </p>
       </div>
 
-      {/* ================= SWIPER ================= */}
-      <div className="max-w-7xl mx-10 relative z-10">
+      {/* ================= SWIPER (MATCHES CITIES WIDTH) ================= */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
         <Swiper
           modules={[Autoplay]}
           spaceBetween={40}
@@ -66,10 +66,10 @@ export default function MenuSection() {
             640: { slidesPerView: 3 },
             1024: { slidesPerView: 5 },
           }}
-          className="menu-swiper overflow-visible! pt-10 pb-10"
+          className="pt-10 pb-10"
         >
           {categories.map((menu) => (
-            <SwiperSlide key={menu.id} className="overflow-visible!">
+            <SwiperSlide key={menu.id}>
               <MenuCard menu={menu} />
             </SwiperSlide>
           ))}
