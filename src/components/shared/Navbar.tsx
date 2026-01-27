@@ -53,11 +53,13 @@ export default async function Navbar() {
               src="/tasticologo.png"
               alt="TASTICO"
               fill
-              className="object-contain"
               priority
+              sizes="(max-width: 640px) 120px, (max-width: 768px) 150px, 180px"
+              className="object-contain"
             />
           </div>
         </Link>
+
 
         <NavbarClient
           user={user}
