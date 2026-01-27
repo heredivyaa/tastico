@@ -159,7 +159,7 @@ export default function IngredientOrder({
           disabled={loading || total === 0}
           className="w-full"
         >
-          {loading ? "Saving..." : "Continue"}
+          {loading ? "Requesting..." : "Request Ingredients"}
         </Button>
       )}
 
