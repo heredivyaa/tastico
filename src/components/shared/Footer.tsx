@@ -1,10 +1,8 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { FaInstagram, FaTwitter, FaLinkedin } from "react-icons/fa";
-import { Send } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -12,49 +10,25 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6">
 
         {/* ================= TOP ================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20 items-center">
-          <div className="lg:col-span-4 space-y-6">
-            <div className="relative w-[140px] h-[50px]">
+        <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-4">
+
+          <div className="flex items-center justify-center p-0">
+            <div className="flex relative w-[85px] h-[50px]">
               <Image
                 src="/tasticoCap.svg"
-                alt="TASTICO"
+                alt="Tastico Logo"
                 fill
                 className="object-contain"
+                priority
               />
             </div>
-
-            <p className="text-muted-foreground text-sm leading-relaxed max-w-sm">
-              The ultimate full-stack platform for on-demand gourmet services and
-              automated ingredient delivery. Professionalism, served fresh.
-            </p>
+            <h3 className="text-4xl font-bold">Tastico</h3>
           </div>
 
-          <div className="lg:col-span-8">
-            <div className="bg-card text-card-foreground border border-border p-8 rounded-xl flex flex-col md:flex-row items-center gap-6">
-              <div className="flex-1">
-                <h4 className="text-2xl font-bold tracking-tight mb-2">
-                  Join the Taste Revolution
-                </h4>
-                <p className="text-muted-foreground text-sm">
-                  Weekly curated menus and exclusive partner offers.
-                </p>
-              </div>
-
-              <div className="w-full md:w-auto flex items-center gap-2 bg-input border border-border rounded-lg p-1">
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="
-                    bg-transparent px-4 py-2 text-sm outline-none w-full
-                    text-foreground placeholder:text-muted-foreground
-                  "
-                />
-                <button className="btn-primary rounded-md">
-                  <Send className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
+          <p className="text-muted-foreground min-w-1/2 text-sm leading-relaxed max-w-sm">
+            The ultimate full-stack platform for on-demand gourmet services and
+            automated ingredient delivery. Professionalism, served fresh.
+          </p>
         </div>
 
         {/* ================= LINKS ================= */}
@@ -110,9 +84,29 @@ export default function Footer() {
               Connect
             </h4>
             <div className="flex gap-4">
-              {[FaInstagram, FaLinkedin, FaTwitter].map((Icon, idx) => (
+              {[
+                {
+                  Icon: FaInstagram,
+                  href: "https://instagram.com",
+                  label: "Instagram",
+                },
+                {
+                  Icon: FaLinkedin,
+                  href: "https://linkedin.com",
+                  label: "LinkedIn",
+                },
+                {
+                  Icon: FaTwitter,
+                  href: "https://twitter.com",
+                  label: "Twitter",
+                },
+              ].map(({ Icon, href, label }) => (
                 <a
-                  key={idx}
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
                   className="
                     w-10 h-10 rounded-lg
                     bg-muted border border-border
@@ -136,10 +130,16 @@ export default function Footer() {
           </p>
 
           <div className="flex gap-8 text-[11px] font-bold uppercase tracking-widest">
-            <Link href="/privacy" className="text-muted-foreground hover:text-primary transition">
+            <Link
+              href="/privacy"
+              className="text-muted-foreground hover:text-primary transition"
+            >
               Privacy Policy
             </Link>
-            <Link href="/terms" className="text-muted-foreground hover:text-primary transition">
+            <Link
+              href="/terms"
+              className="text-muted-foreground hover:text-primary transition"
+            >
               Terms of Service
             </Link>
           </div>

@@ -14,7 +14,7 @@ const CityCard = ({ city }: { city: any }) => {
   const slug = city.name.replace(/\s+/g, "-").toLowerCase();
 
   return (
-    <a href={`/city/${slug}`} className="group block w-full flex-shrink-0">
+    <a href={`/city/${slug}`} className="group block w-full shrink-0">
       <div
         className="
           relative overflow-hidden

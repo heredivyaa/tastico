@@ -30,7 +30,7 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
   /* ---------- GUEST ---------- */
   if (!user) {
     return (
-      <div className="hidden md:flex items-center gap-6 text-[#800020]">
+      <div className="hidden md:flex items-center gap-4 text-[#800020]">
         {publicLinks.map((link: any) => (
           <Link key={link.name} href={link.href} className="font-medium hover:opacity-80 text-[#800020]">
             {link.name}
@@ -43,6 +43,7 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
         >
           Login / Register
         </Link>
+        <ThemeToggle/>
       </div>
     );
   }
