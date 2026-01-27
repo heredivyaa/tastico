@@ -45,6 +45,7 @@ const manageMenu: MenuItem[] = [
   { name: "Event Manager", icon: Calendar, href: "/admin/event/list" },
   { name: "Offers & Coupons", icon: Gift, href: "/admin/offers-coupons" },
   { name: "Hero Slider", icon: Image, href: "/admin/hero-slide" },
+  { name: "Admin Manager", icon: Users, href: "/admin/manage-admins" },
 ];
 
 const supportMenu: MenuItem[] = [
