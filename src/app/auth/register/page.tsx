@@ -2,6 +2,9 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { toast } from "react-toastify";
+
 import { useRegister } from "@/hooks/auth/useRegister";
 
 // shadcn/ui
@@ -15,8 +18,6 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
-import Link from "next/link";
-import { toast } from "react-toastify";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -30,7 +31,6 @@ export default function RegisterPage() {
   const [error, setError] = useState<string | null>(null);
 
   /* ================= SUBMIT ================= */
-
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -65,44 +65,51 @@ export default function RegisterPage() {
         router.push(url);
       }
     } catch (err: any) {
-      setError(err?.message || "Registration failed");
-      toast.error(err?.message || "Registration failed");
+      const msg = err?.message || "Registration failed";
+      setError(msg);
+      toast.error(msg);
     }
   };
 
   /* ================= UI ================= */
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#2b0010] via-[#400018] to-[#800020] px-4">
-      <Card className="w-full max-w-md shadow-xl border border-[#800020]/20">
-        <CardHeader className="text-center">
-          <CardTitle className="text-3xl font-bold text-[#800020]">
+    <div className="min-h-screen flex  items-center justify-center bg-background px-4">
+      <Card className="w-full max-w-md  border border-border shadow-xl">
+        <CardHeader className="text-center space-y-1">
+          <CardTitle className="text-3xl font-extrabold text-foreground">
             Create Account
           </CardTitle>
-          <CardDescription>
+          <CardDescription className="text-muted-foreground">
             Register to continue using the platform
           </CardDescription>
         </CardHeader>
 
-        <CardContent>
-          <form onSubmit={handleRegister} className="space-y-4">
+        <CardContent className="space-y-4">
+          <form onSubmit={handleRegister} className="space-y-2">
 
+            {/* NAME */}
             <div className="space-y-1">
               <Label>Full Name</Label>
-              <Input value={name} onChange={(e) => setName(e.target.value)} />
+              <Input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
             </div>
 
+            {/* PHONE */}
             <div className="space-y-1">
               <Label>Phone</Label>
               <Input
                 type="tel"
                 value={phone}
-                onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
                 maxLength={10}
+                onChange={(e) =>
+                  setPhone(e.target.value.replace(/\D/g, ""))
+                }
               />
-
             </div>
 
+            {/* EMAIL */}
             <div className="space-y-1">
               <Label>Email</Label>
               <Input
@@ -112,6 +119,7 @@ export default function RegisterPage() {
               />
             </div>
 
+            {/* PASSWORD */}
             <div className="space-y-1">
               <Label>Password</Label>
               <Input
@@ -121,6 +129,7 @@ export default function RegisterPage() {
               />
             </div>
 
+            {/* CONFIRM PASSWORD */}
             <div className="space-y-1">
               <Label>Confirm Password</Label>
               <Input
@@ -130,13 +139,17 @@ export default function RegisterPage() {
               />
             </div>
 
+            {/* ERROR */}
             {error && (
-              <p className="text-sm text-red-600 text-center">{error}</p>
+              <p className="text-sm text-error-500 text-center">
+                {error}
+              </p>
             )}
 
+            {/* SUBMIT */}
             <Button
               type="submit"
-              className="w-full bg-[#800020] hover:bg-[#a00030]"
+              className="w-full"
               disabled={registerMutation.isPending}
             >
               {registerMutation.isPending
@@ -145,21 +158,23 @@ export default function RegisterPage() {
             </Button>
           </form>
 
-          <div>
-            <p className="text-center text-sm text-muted-foreground mt-4">
+          {/* LINKS */}
+          <div className="space-y-2">
+            <p className="text-center text-sm text-muted-foreground">
               Already have an account?{" "}
               <Link
                 href="/auth/login"
-                className="text-[#800020] font-semibold hover:underline"
+                className="text-primary font-medium hover:underline"
               >
                 Login
               </Link>
             </p>
-            <p className="text-center text-gray-500 text-sm mt-2">
+
+            <p className="text-center text-sm text-muted-foreground">
               Forgot your password?{" "}
               <Link
                 href="/auth/forget-password/send-otp"
-                className="text-[#800020] font-semibold"
+                className="text-primary font-medium hover:underline"
               >
                 Reset here
               </Link>

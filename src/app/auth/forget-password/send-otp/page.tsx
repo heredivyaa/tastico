@@ -2,7 +2,19 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+
 import useForgetPasswordSendOtp from "@/hooks/auth/useForgetPasswordSendOtp";
+
+// shadcn/ui
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
 
 export default function SendOtpPage() {
   const router = useRouter();
@@ -32,38 +44,46 @@ export default function SendOtpPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white p-6 rounded shadow w-full max-w-md rounded-2xl"
-      >
-        <h1 className="text-2xl font-bold text-center mb-4">
-          Forgot Password
-        </h1>
+    <div className="min-h-screen flex items-center justify-center bg-background px-4">
+      <Card className="w-full max-w-md border border-border shadow-xl">
+        <CardHeader className="text-center space-y-1">
+          <CardTitle className="text-2xl font-bold text-foreground">
+            Forgot Password
+          </CardTitle>
+          <CardDescription className="text-muted-foreground">
+            Enter your email or phone number to receive an OTP
+          </CardDescription>
+        </CardHeader>
 
-        <input
-          type="text"
-          placeholder="Email or Phone"
-          value={identifier}
-          onChange={(e) => setIdentifier(e.target.value)}
-          className="w-full border p-2 rounded mb-3"
-          required
-        />
+        <CardContent className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4">
 
-        {error && (
-          <p className="text-red-500 text-sm mb-2">
-            {(error as Error).message}
-          </p>
-        )}
+            {/* IDENTIFIER */}
+            <Input
+              placeholder="Email or Phone"
+              value={identifier}
+              onChange={(e) => setIdentifier(e.target.value)}
+              required
+            />
 
-        <button
-          type="submit"
-          disabled={isPending}
-          className="w-full bg-black text-white py-2 rounded"
-        >
-          {isPending ? "Sending OTP..." : "Send OTP"}
-        </button>
-      </form>
+            {/* ERROR */}
+            {error && (
+              <p className="text-sm text-error-500 text-center">
+                {(error as Error).message}
+              </p>
+            )}
+
+            {/* SUBMIT */}
+            <Button
+              type="submit"
+              className="w-full"
+              disabled={isPending}
+            >
+              {isPending ? "Sending OTP..." : "Send OTP"}
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
     </div>
   );
 }

@@ -2,10 +2,21 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useVerifyEmailOtp } from "@/hooks/auth/useVerifyEmailOtp";
-import { useSendEmailOtp } from "@/hooks/auth/useSendEmailOtp";
 import { toast } from "react-toastify";
 
+import { useVerifyEmailOtp } from "@/hooks/auth/useVerifyEmailOtp";
+import { useSendEmailOtp } from "@/hooks/auth/useSendEmailOtp";
+
+// shadcn/ui
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
 
 export default function VerifyEmailPage() {
   const router = useRouter();
@@ -19,12 +30,12 @@ export default function VerifyEmailPage() {
   const verifyMutation = useVerifyEmailOtp();
   const resendMutation = useSendEmailOtp();
 
-  // Redirect if email missing
+  /* ---------------- REDIRECT IF EMAIL MISSING ---------------- */
   useEffect(() => {
     if (!email) router.replace("/auth/login");
   }, [email, router]);
 
-  // Countdown timer
+  /* ---------------- COUNTDOWN TIMER ---------------- */
   useEffect(() => {
     if (timer <= 0) return;
 
@@ -35,7 +46,7 @@ export default function VerifyEmailPage() {
     return () => clearInterval(interval);
   }, [timer]);
 
-  // Verify OTP
+  /* ---------------- VERIFY OTP ---------------- */
   const verifyOtp = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -51,19 +62,22 @@ export default function VerifyEmailPage() {
         onSuccess: () => {
           toast.success("Email verified successfully 🎉");
           router.replace("/");
-          // 🔄 Refresh layout (Navbar, auth state, etc.)
-          router.refresh(); 
+          router.refresh();
         },
-        onError: (err: any) =>
-          toast.error(err?.response?.data?.message || "Invalid OTP"),
+        onError: (err: any) => {
+          const msg =
+            err?.response?.data?.message || "Invalid OTP";
+          setError(msg);
+          toast.error(msg);
+        },
       }
     );
-
   };
 
-  // Resend OTP
+  /* ---------------- RESEND OTP ---------------- */
   const resendOtp = () => {
     setError(null);
+
     resendMutation.mutate(
       { email: email! },
       {
@@ -71,67 +85,87 @@ export default function VerifyEmailPage() {
           toast.info("OTP resent successfully");
           setTimer(60);
         },
-        onError: () => toast.error("Failed to resend OTP"),
+        onError: () =>
+          toast.error("Failed to resend OTP"),
       }
     );
-
   };
 
+  /* ---------------- UI ---------------- */
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#2b0010] via-[#400018] to-[#800020] px-4">
-      <div className="w-full max-w-md bg-white/95 rounded-2xl shadow-xl p-8 border border-[#800020]/20">
+    <div className="min-h-screen flex items-center justify-center bg-background px-4">
+      <Card className="w-full max-w-md border border-border shadow-xl">
+        <CardHeader className="text-center space-y-1">
+          <CardTitle className="text-3xl font-extrabold text-foreground">
+            Verify Your Email
+          </CardTitle>
+          <CardDescription className="text-muted-foreground">
+            A 6-digit OTP has been sent to{" "}
+            <span className="font-medium text-foreground">
+              {email}
+            </span>
+          </CardDescription>
+        </CardHeader>
 
-        <h1 className="text-3xl font-extrabold text-center text-[#800020]">
-          Verify Your Email
-        </h1>
+        <CardContent className="space-y-6">
+          <form onSubmit={verifyOtp} className="space-y-4">
 
-        <p className="text-center text-gray-600 text-sm mt-1 mb-6">
-          A 6-digit OTP has been sent to <strong>{email}</strong>
-        </p>
+            {/* OTP INPUT */}
+            <Input
+              inputMode="numeric"
+              pattern="[0-9]*"
+              maxLength={6}
+              placeholder="Enter 6-digit OTP"
+              value={otp}
+              onChange={(e) =>
+                setOtp(e.target.value.replace(/\D/g, ""))
+              }
+              className="text-center tracking-widest text-lg"
+            />
 
-        <form onSubmit={verifyOtp} className="space-y-5">
-          <input
-            type="text"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            maxLength={6}
-            value={otp}
-            onChange={(e) =>
-              setOtp(e.target.value.replace(/\D/g, ""))
-            }
-            placeholder="Enter 6-digit OTP"
-            className="w-full px-4 py-3 border text-black rounded-lg text-lg text-center tracking-widest focus:ring-2 focus:ring-[#800020]"
-          />
+            {/* ERROR */}
+            {error && (
+              <p className="text-sm text-error-500 text-center">
+                {error}
+              </p>
+            )}
 
-          {error && <p className="text-red-600 text-sm">{error}</p>}
-
-          <button
-            type="submit"
-            disabled={verifyMutation.isPending}
-            className="w-full py-3 bg-[#800020] text-white text-lg rounded-lg hover:bg-[#a00030] transition disabled:opacity-50"
-          >
-            {verifyMutation.isPending ? "Verifying..." : "Verify Email"}
-          </button>
-        </form>
-
-        <div className="flex items-center justify-center mt-4">
-          {timer > 0 ? (
-            <p className="text-gray-600 text-sm">Resend OTP in {timer}s</p>
-          ) : (
-            <button
-              onClick={resendOtp}
-              disabled={resendMutation.isPending}
-              className="text-[#800020] font-semibold hover:underline disabled:opacity-50"
+            {/* SUBMIT */}
+            <Button
+              type="submit"
+              className="w-full"
+              disabled={verifyMutation.isPending}
             >
-              {resendMutation.isPending ? "Sending..." : "Resend OTP"}
-            </button>
-          )}
-        </div>
+              {verifyMutation.isPending
+                ? "Verifying..."
+                : "Verify Email"}
+            </Button>
+          </form>
 
-        <p className="text-center text-gray-500 text-sm mt-6">
-          Enter the OTP to verify and automatically login.
-        </p>
-      </div>
+          {/* RESEND */}
+          <div className="text-center">
+            {timer > 0 ? (
+              <p className="text-sm text-muted-foreground">
+                Resend OTP in {timer}s
+              </p>
+            ) : (
+              <button
+                onClick={resendOtp}
+                disabled={resendMutation.isPending}
+                className="text-primary font-medium hover:underline disabled:opacity-50"
+              >
+                {resendMutation.isPending
+                  ? "Sending..."
+                  : "Resend OTP"}
+              </button>
+            )}
+          </div>
+
+          <p className="text-center text-sm text-muted-foreground">
+            Enter the OTP to verify and continue.
+          </p>
+        </CardContent>
+      </Card>
     </div>
   );
 }

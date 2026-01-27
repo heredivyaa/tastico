@@ -2,7 +2,19 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+
 import useForgetPasswordReset from "@/hooks/auth/useForgetPasswordReset";
+
+// shadcn/ui
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -38,56 +50,64 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white p-6 rounded shadow w-full max-w-md"
-      >
-        <h1 className="text-2xl font-bold text-center mb-4">
-          Reset Password
-        </h1>
+    <div className="min-h-screen flex items-center justify-center bg-background px-4">
+      <Card className="w-full max-w-md border border-border shadow-xl">
+        <CardHeader className="text-center space-y-1">
+          <CardTitle className="text-2xl font-bold text-foreground">
+            Reset Password
+          </CardTitle>
+          <CardDescription className="text-muted-foreground">
+            Enter the OTP sent to your email and choose a new password
+          </CardDescription>
+        </CardHeader>
 
-        <input
-          type="text"
-          placeholder="OTP"
-          value={otp}
-          onChange={(e) => setOtp(e.target.value)}
-          className="w-full border p-2 rounded mb-3"
-          required
-        />
+        <CardContent className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4">
 
-        <input
-          type="password"
-          placeholder="New Password"
-          value={newPassword}
-          onChange={(e) => setNewPassword(e.target.value)}
-          className="w-full border p-2 rounded mb-3"
-          required
-        />
+            {/* OTP */}
+            <Input
+              placeholder="Enter OTP"
+              value={otp}
+              onChange={(e) => setOtp(e.target.value)}
+              required
+            />
 
-        <input
-          type="password"
-          placeholder="Confirm Password"
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          className="w-full border p-2 rounded mb-3"
-          required
-        />
+            {/* NEW PASSWORD */}
+            <Input
+              type="password"
+              placeholder="New Password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              required
+            />
 
-        {error && (
-          <p className="text-red-500 text-sm mb-2">
-            {(error as Error).message}
-          </p>
-        )}
+            {/* CONFIRM PASSWORD */}
+            <Input
+              type="password"
+              placeholder="Confirm Password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              required
+            />
 
-        <button
-          type="submit"
-          disabled={isPending}
-          className="w-full bg-black text-white py-2 rounded"
-        >
-          {isPending ? "Resetting..." : "Reset Password"}
-        </button>
-      </form>
+            {/* ERROR */}
+            {error && (
+              <p className="text-sm text-error-500 text-center">
+                {(error as Error).message}
+              </p>
+            )}
+
+            {/* SUBMIT */}
+            <Button
+              type="submit"
+              className="w-full"
+              disabled={isPending}
+            >
+              {isPending ? "Resetting..." : "Reset Password"}
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
     </div>
   );
 }
