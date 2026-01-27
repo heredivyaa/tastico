@@ -4,14 +4,25 @@ type StatCardProps = {
   icon: React.ReactNode;
 };
 
-export default function StatCard({ title, value, icon }: StatCardProps) {
+export default function StatCard({
+  title,
+  value,
+  icon,
+}: StatCardProps) {
   return (
-    <div className="bg-white rounded-xl shadow p-4 sm:p-6 flex justify-between items-center">
+    <div className="bg-card flex items-center justify-between border border-border p-4 rounded-xl">
       <div>
-        <p className="text-sm text-gray-500">{title}</p>
-        <h3 className="text-xl sm:text-2xl font-bold mt-1">{value}</h3>
+        <p className="text-sm text-muted-foreground">
+          {title}
+        </p>
+        <h3 className="mt-1 text-2xl font-bold text-foreground">
+          {value}
+        </h3>
       </div>
-      <div className="text-orange-500">{icon}</div>
+
+      <div className="text-primary">
+        {icon}
+      </div>
     </div>
   );
 }

@@ -6,7 +6,7 @@ type Props = {
 
 export default function RecentActivity({ items = [] }: Props) {
   return (
-    <div className="bg-white rounded-xl shadow p-4 sm:p-6">
+    <div className="bg-card border border-border rounded-xl shadow p-4 sm:p-6">
       <h2 className="font-semibold mb-4">Recent Activity</h2>
 
       <div className="space-y-3 text-sm">

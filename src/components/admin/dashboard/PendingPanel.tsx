@@ -8,7 +8,7 @@ type Props = {
 
 export default function PendingPanel({ title, items, linkPath }: Props) {
   return (
-    <div className="bg-white rounded-xl shadow p-4 sm:p-6">
+    <div className="bg-card border border-border rounded-xl shadow p-4 sm:p-6">
       <h3 className="font-semibold mb-4">{title}</h3>
 
       {items.length > 0 ? (
