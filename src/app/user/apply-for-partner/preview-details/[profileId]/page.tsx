@@ -9,6 +9,7 @@ import BasicDetailsPreview from "@/components/user/apply-for-partner/preview/Bas
 import AddressPreview from "@/components/user/apply-for-partner/preview/AddressPreview";
 import SkillsPreview from "@/components/user/apply-for-partner/preview/SkillsPreview";
 import KycPreview from "@/components/user/apply-for-partner/preview/KycPreview";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function PreviewPage() {
   const router = useRouter();
@@ -17,25 +18,36 @@ export default function PreviewPage() {
   const { data: profile, isLoading, isError } =
     usePartnerPreview();
 
-  if (isLoading)
+  /* ---------------- LOADING ---------------- */
+  if (isLoading) {
     return (
-      <div className="p-6 text-center">
-        Loading preview… / जानकारी लोड हो रही है…
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="flex flex-col items-center gap-3">
+          <Spinner size={36} />
+          <p className="text-sm text-muted-foreground text-center">
+            Loading preview… / जानकारी लोड हो रही है…
+          </p>
+        </div>
       </div>
     );
+  }
 
-  if (isError || !profile)
+  /* ---------------- ERROR ---------------- */
+  if (isError || !profile) {
     return (
-      <div className="p-6 text-center">
-        No data found / कोई जानकारी नहीं मिली
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <p className="text-muted-foreground text-center">
+          No data found / कोई जानकारी नहीं मिली
+        </p>
       </div>
     );
+  }
 
   return (
-    <div className="min-h-screen flex items-center justify-center py-10 px-4">
-      <div className="max-w-3xl p-4  bg-gray-100 rounded-2xl">
-        <div className="mx-auto space-y-2">
-
+    <div className="min-h-screen bg-background flex items-center justify-center py-10 px-4">
+      <div className="w-full max-w-3xl space-y-4">
+        {/* MAIN CARD */}
+        <div className="card space-y-4">
           <PreviewHeader
             paymentPending={
               profile.partnerRegistration.paymentId === null
@@ -54,9 +66,13 @@ export default function PreviewPage() {
 
           <SkillsPreview skills={profile.skills} />
 
-          <KycPreview profileId={profileId} documents={profile.documents} />
+          <KycPreview
+            profileId={profileId}
+            documents={profile.documents}
+          />
 
-          <div className="flex justify-end">
+          {/* ACTION */}
+          <div className="flex justify-end pt-2">
             <Button
               onClick={() =>
                 router.push(
@@ -68,7 +84,6 @@ export default function PreviewPage() {
               Proceed to Payment / भुगतान के लिए आगे बढ़ें
             </Button>
           </div>
-
         </div>
       </div>
     </div>

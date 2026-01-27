@@ -19,7 +19,6 @@ export default function PaymentPage() {
 
   const pay = async () => {
     if (loading) return;
-
     setLoading(true);
 
     try {
@@ -27,9 +26,7 @@ export default function PaymentPage() {
         type: "PARTNER_REG",
       });
 
-      console.log("SUCCESS RESPONSE:", res.data);
-
-      // ✅ Handle logical failure with 200 status
+      // Logical failure with 200 status
       if (res.data?.success === false) {
         if (res.data.message === "Payment already completed") {
           toast.success("Payment already completed");
@@ -52,7 +49,7 @@ export default function PaymentPage() {
         key: razorpayKey,
         amount,
         currency,
-        name: "Tastico",
+        name: "TASTICO",
         description: "Partner Registration Fee",
         order_id: orderId,
 
@@ -64,26 +61,25 @@ export default function PaymentPage() {
               razorpaySignature: response.razorpay_signature,
             });
 
-            router.push(`/user/apply-for-partner/success/${profileId}`);
+            router.push(
+              `/user/apply-for-partner/success/${profileId}`
+            );
           } catch {
             toast.error("Payment verification failed");
           }
         },
 
         modal: {
-          ondismiss: () => {
-            toast.info("Payment cancelled");
-          },
+          ondismiss: () => toast.info("Payment cancelled"),
         },
 
-        theme: { color: "#000000" },
+        theme: {
+          color: "var(--primary)", // ✅ theme-aware
+        },
       });
 
       rzp.open();
     } catch (err: any) {
-      console.log(err);
-      console.log("ERROR RESPONSE:", err?.message);
-
       if (err?.message === "Payment already completed") {
         toast.success("Payment already completed");
         router.push(`/user/apply-for-partner/success/${profileId}`);
@@ -97,22 +93,27 @@ export default function PaymentPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-md bg-white text-center space-y-6 p-6 rounded-2xl shadow-lg">
-        <h2 className="text-xl font-semibold">
-          Partner Registration Fee ₹149
+    <div className="min-h-screen bg-background flex items-center justify-center px-4">
+      <div className="max-w-md w-full card text-center space-y-6">
+
+        <h2 className="text-xl font-semibold text-foreground">
+          Partner Registration Fee
         </h2>
 
-        <p className="text-gray-600 text-sm">
-          Complete payment to submit your application.
+        <p className="text-3xl font-bold text-primary">
+          ₹149
+        </p>
+
+        <p className="text-sm text-muted-foreground">
+          Complete payment to submit your partner application.
         </p>
 
         <Button
           onClick={pay}
-          className="w-full"
+          className="w-full h-11 rounded-xl"
           disabled={loading}
         >
-          {loading ? "Processing..." : "Pay Now"}
+          {loading ? "Processing…" : "Pay Now"}
         </Button>
       </div>
     </div>

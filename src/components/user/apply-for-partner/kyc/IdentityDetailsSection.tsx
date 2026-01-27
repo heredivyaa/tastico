@@ -1,7 +1,7 @@
 export default function IdentityDetailsSection() {
   return (
     <section className="space-y-4">
-      <h2 className="font-semibold text-gray-800">
+      <h2 className="font-semibold text-foreground">
         Identity Details / पहचान विवरण
       </h2>
 
@@ -9,13 +9,34 @@ export default function IdentityDetailsSection() {
         name="aadhaarNumber"
         placeholder="Aadhaar Number / आधार नंबर"
         maxLength={12}
-        className="border rounded-md p-2 w-full"
+        inputMode="numeric"
+        className="
+          w-full rounded-md
+          bg-background
+          border border-input
+          px-3 py-2
+          text-sm text-foreground
+          placeholder:text-muted-foreground
+          focus:outline-none
+          focus:ring-2
+          focus:ring-ring
+        "
       />
 
       <input
         name="panNumber"
         placeholder="PAN Number / पैन नंबर"
-        className="border rounded-md p-2 w-full uppercase"
+        className="
+          w-full rounded-md
+          bg-background
+          border border-input
+          px-3 py-2
+          text-sm text-foreground uppercase
+          placeholder:text-muted-foreground
+          focus:outline-none
+          focus:ring-2
+          focus:ring-ring
+        "
       />
     </section>
   );

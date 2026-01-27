@@ -36,7 +36,9 @@ export default function ApplyPartnerIndex() {
       }
 
       if (!paymentCompleted) {
-        router.replace(`/user/apply-for-partner/preview-details/${profileId}`);
+        router.replace(
+          `/user/apply-for-partner/preview-details/${profileId}`
+        );
         return;
       }
 
@@ -47,25 +49,33 @@ export default function ApplyPartnerIndex() {
   }, [router]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center  px-4 py-10">
-      <div className="bg-white rounded-2xl shadow-sm p-8 max-w-sm w-full text-center space-y-4">
+    <div className="min-h-screen bg-background flex items-center justify-center px-4 py-10">
+      <div className="max-w-sm w-full card text-center space-y-4">
 
         {/* Spinner */}
         <div className="flex justify-center">
-          <div className="h-10 w-10 border-4 border-gray-200 border-t-black rounded-full animate-spin" />
+          <div
+            className="
+              h-10 w-10
+              rounded-full
+              border-4
+              border-muted
+              border-t-primary
+              animate-spin
+            "
+          />
         </div>
 
         {/* Text */}
-        <h1 className="text-lg font-semibold text-gray-900">
+        <h1 className="text-lg font-semibold text-foreground">
           Checking Your Application
         </h1>
 
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-muted-foreground">
           Please wait while we verify your partner onboarding status.
         </p>
 
-        {/* Optional hint */}
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-muted-foreground">
           This usually takes just a few seconds
         </p>
       </div>

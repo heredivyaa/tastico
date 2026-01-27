@@ -1,43 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import api from "@/lib/api";
 import { Button } from "@/components/ui/button";
+import { usePartnerPreview } from "@/hooks/user/apply-for-partner/usePartnerPreview";
 
 export default function PartnerApplySuccessPage() {
-  const { profileId } = useParams<{ profileId: string }>();
   const router = useRouter();
 
-  const [data, setData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const {
+    data,
+    isLoading,
+    isError,
+  } = usePartnerPreview();
 
-  useEffect(() => {
-    async function loadPreview() {
-      try {
-        const res = await api.get("/users/apply-for-partner/preview");
-        setData(res.data.profile);
-      } catch {
-        alert("Unable to load partner details");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadPreview();
-  }, []);
-
-  if (loading) {
+  if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-muted-foreground">
+      <div className="min-h-screen bg-background flex items-center justify-center text-muted-foreground">
         Loading…
       </div>
     );
   }
 
-  if (!data) {
+  if (isError || !data) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-muted-foreground">
+      <div className="min-h-screen bg-background flex items-center justify-center text-muted-foreground">
         No data found
       </div>
     );
@@ -48,11 +36,11 @@ export default function PartnerApplySuccessPage() {
   const documents = data.documents;
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-3 py-4 bg-background">
-      <div className="max-w-3xl w-full bg-gray-200 p-2 rounded-2xl space-y-2">
+    <div className="min-h-screen bg-background flex items-center justify-center px-4 py-6">
+      <div className="max-w-3xl w-full card space-y-4">
 
-        {/* ✅ SUCCESS HEADER */}
-        <div className="bg-card border border-border rounded-2xl p-6 text-center space-y-2 shadow-sm">
+        {/* SUCCESS HEADER */}
+        <div className="bg-card border border-border rounded-2xl p-6 text-center space-y-2">
           <h1 className="text-2xl font-bold text-primary">
             🎉 Application Submitted Successfully
           </h1>
@@ -61,12 +49,15 @@ export default function PartnerApplySuccessPage() {
           </p>
         </div>
 
-        {/* 👤 PROFILE INFO */}
+        {/* PROFILE INFO */}
         <Section title="Profile Information">
           <div className="grid sm:grid-cols-2 gap-3 text-sm">
             <Info label="Profile ID" value={data.id} />
             <Info label="User ID" value={data.userId} />
-            <Info label="Experience" value={`${data.yearsOfExperience} years`} />
+            <Info
+              label="Experience"
+              value={`${data.yearsOfExperience} years`}
+            />
             <Info label="Expertise" value={data.expertise} />
             <Info
               label="Service Categories"
@@ -79,10 +70,10 @@ export default function PartnerApplySuccessPage() {
           </div>
         </Section>
 
-        {/* 📍 ADDRESS */}
+        {/* ADDRESS */}
         {address && (
           <Section title="Address">
-            <p className="text-sm">
+            <p className="text-sm text-foreground">
               {address.line1}, {address.city?.name},{" "}
               {address.city?.district}, {address.city?.state}
             </p>
@@ -92,9 +83,9 @@ export default function PartnerApplySuccessPage() {
           </Section>
         )}
 
-        {/* 🛠 SKILLS */}
+        {/* SKILLS */}
         <Section title="Skills">
-          <ul className="list-disc ml-5 text-sm space-y-1">
+          <ul className="list-disc ml-5 text-sm text-foreground space-y-1">
             {data.skills.map((skill: any) => (
               <li key={skill.id}>
                 {skill.category} – {skill.detail}
@@ -103,9 +94,9 @@ export default function PartnerApplySuccessPage() {
           </ul>
         </Section>
 
-        {/* 📄 DOCUMENTS */}
+        {/* DOCUMENTS */}
         <Section title="Documents">
-          <div className="grid sm:grid-cols-3 gap-3 text-sm">
+          <div className="grid sm:grid-cols-3 gap-3">
             <DocLink href={documents.aadhaarFront?.url} label="Aadhaar Front" />
             <DocLink href={documents.aadhaarBack?.url} label="Aadhaar Back" />
             <DocLink
@@ -123,7 +114,7 @@ export default function PartnerApplySuccessPage() {
           </div>
         </Section>
 
-        {/* 🧾 PAYMENT */}
+        {/* PAYMENT */}
         {payment && (
           <Section title="Payment Receipt" muted>
             <Row label="Status" value={payment.status} highlight />
@@ -137,7 +128,7 @@ export default function PartnerApplySuccessPage() {
           </Section>
         )}
 
-        {/* ⏳ NEXT STEPS */}
+        {/* NEXT STEPS */}
         <Section title="What happens next?">
           <ul className="list-disc ml-5 text-sm text-muted-foreground space-y-1">
             <li>Your profile is under admin verification</li>
@@ -145,7 +136,7 @@ export default function PartnerApplySuccessPage() {
             <li>You’ll be notified once approved</li>
           </ul>
 
-          <div className="text-sm mt-3">
+          <div className="text-sm mt-3 text-foreground">
             <p className="font-semibold">Contact</p>
             <p>📞 Customer Support: +91-XXXXXXXXXX</p>
             <p>📞 Expert Support: +91-XXXXXXXXXX</p>
@@ -154,7 +145,10 @@ export default function PartnerApplySuccessPage() {
         </Section>
 
         {/* ACTION */}
-        <Button onClick={() => router.push("/user/dashboard")} className="w-full">
+        <Button
+          onClick={() => router.push("/user/dashboard")}
+          className="w-full h-11 rounded-xl"
+        >
           Go to Dashboard
         </Button>
       </div>
@@ -162,7 +156,8 @@ export default function PartnerApplySuccessPage() {
   );
 }
 
-/* ---------------- SMALL UI HELPERS ---------------- */
+
+/* ---------------- UI HELPERS ---------------- */
 
 function Section({
   title,
@@ -189,7 +184,7 @@ function Section({
 
 function Info({ label, value }: { label: string; value: string }) {
   return (
-    <p>
+    <p className="text-sm text-foreground">
       <strong>{label}:</strong>{" "}
       <span className="text-muted-foreground">{value}</span>
     </p>
@@ -206,7 +201,7 @@ function Row({
   highlight?: boolean;
 }) {
   return (
-    <div className="flex justify-between text-sm">
+    <div className="flex justify-between text-sm text-foreground">
       <span>{label}</span>
       <span className={highlight ? "text-primary font-medium" : ""}>
         {value}

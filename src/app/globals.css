@@ -182,3 +182,48 @@
            hover:opacity-90;
   }
 }
+
+
+
+/* ======================================================
+   CARD SYSTEM
+====================================================== */
+@layer components {
+  .card {
+    @apply bg-card text-card-foreground
+           border border-border
+           rounded-xl
+           p-4 sm:p-5
+           shadow-sm
+           transition-colors;
+  }
+
+  .card-hover {
+    @apply hover:bg-muted/40
+           hover:shadow-md
+           transition;
+  }
+
+  .card-header {
+    @apply flex items-center justify-between
+           mb-3;
+  }
+
+  .card-title {
+    @apply text-lg font-semibold text-foreground;
+  }
+
+  .card-description {
+    @apply text-sm text-muted-foreground;
+  }
+
+  .card-content {
+    @apply space-y-3;
+  }
+
+  .card-footer {
+    @apply pt-4 mt-4
+           border-t border-border
+           flex items-center justify-end gap-3;
+  }
+}

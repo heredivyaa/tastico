@@ -11,21 +11,27 @@ type Props = {
 
 export default function AddressPreview({ address }: Props) {
   return (
-    <section className="bg-white rounded-2xl shadow-sm p-6 space-y-2">
-      <h2 className="font-semibold text-gray-800">
+    <section className="card space-y-2">
+      <h2 className="font-semibold text-foreground">
         Address / पता
       </h2>
 
       {address ? (
         <>
-          <p>{address.line1}</p>
-          <p className="text-sm text-gray-600">
-            {address.city?.name}, {address.city?.state} –{" "}
-            {address.pinCode}
+          <p className="text-sm text-foreground">
+            {address.line1 ?? "—"}
+          </p>
+
+          <p className="text-sm text-muted-foreground">
+            {address.city?.name}
+            {address.city?.state
+              ? `, ${address.city.state}`
+              : ""}
+            {address.pinCode ? ` – ${address.pinCode}` : ""}
           </p>
         </>
       ) : (
-        <p>—</p>
+        <p className="text-sm text-muted-foreground">—</p>
       )}
     </section>
   );

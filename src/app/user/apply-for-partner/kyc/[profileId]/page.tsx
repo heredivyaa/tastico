@@ -59,10 +59,10 @@ export default function KycPage() {
   };
 
   return (
-    <div className="min-h-screen py-4 px-4">
+    <div className="min-h-screen bg-background py-6 px-4">
       <form
         onSubmit={submit}
-        className="max-w-2xl mx-auto bg-white rounded-xl shadow-sm p-6 space-y-8"
+        className="max-w-2xl mx-auto card space-y-8"
       >
         <KycHeader />
 

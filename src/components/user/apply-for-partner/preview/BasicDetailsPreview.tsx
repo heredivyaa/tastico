@@ -13,19 +13,18 @@ export default function BasicDetailsPreview({
   serviceCategories,
 }: Props) {
   return (
-    <section className="bg-white rounded-2xl shadow-sm p-6 space-y-4">
-
+    <section className="card space-y-4">
       {/* HEADER + EDIT */}
       <div className="flex justify-between items-center">
-        <h2 className="font-semibold text-gray-800">
+        <h2 className="font-semibold text-foreground">
           Basic Details / मूल जानकारी
         </h2>
 
-        <Link href={`/user/apply-for-partner/step-2`}>
+        <Link href="/user/apply-for-partner/step-2">
           <Button
             variant="outline"
             size="sm"
-            className="rounded-full text-sm text-blue-600"
+            className="rounded-full text-sm"
           >
             Edit Details / बदलाव करें
           </Button>
@@ -33,7 +32,7 @@ export default function BasicDetailsPreview({
       </div>
 
       {/* CONTENT */}
-      <div className="space-y-2 text-sm">
+      <div className="space-y-2 text-sm text-foreground">
         <p>
           <span className="font-medium">
             Experience / अनुभव:

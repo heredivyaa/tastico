@@ -13,24 +13,35 @@ export default function Step1() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-2xl bg-white rounded-2xl mt-4 shadow-lg p-4 space-y-6">
+    <div className="min-h-screen bg-background flex items-center justify-center px-4">
+      <div className="w-full max-w-2xl card space-y-6">
 
-        {/* Header */}
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-800">
+        {/* HEADER */}
+        <div className="text-center space-y-1">
+          <h1 className="text-2xl font-bold text-foreground">
             Become a TASTICO Partner
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+
+          <p className="text-sm text-muted-foreground">
             Please read and accept our Terms & Conditions
           </p>
         </div>
 
-        {/* Terms Box */}
-        <div className="h-96 overflow-y-auto border rounded-xl p-4 space-y-4 text-sm text-gray-700 bg-gray-50">
-
+        {/* TERMS BOX */}
+        <div
+          className="
+            h-96 overflow-y-auto
+            rounded-xl
+            border border-border
+            bg-muted
+            p-4
+            space-y-4
+            text-sm
+            text-foreground
+          "
+        >
           {/* English */}
-          <p className="font-semibold text-gray-900">
+          <p className="font-semibold text-foreground">
             TASTICO – Taste At Service
           </p>
 
@@ -46,9 +57,10 @@ export default function Step1() {
             get-togethers, and corporate events.
           </p>
 
-          <p className="font-semibold text-gray-900">
+          <p className="font-semibold text-foreground">
             Registration Fee
           </p>
+
           <p>
             To become a TASTICO Partner / Chef, a one-time registration fee of
             <span className="font-semibold"> ₹149 </span>
@@ -61,10 +73,10 @@ export default function Step1() {
             punctuality, and customer satisfaction guidelines.
           </p>
 
-          <hr />
+          <hr className="border-border" />
 
           {/* Hindi */}
-          <p className="font-semibold text-gray-900">
+          <p className="font-semibold text-foreground">
             नियम और शर्तें (Hindi)
           </p>
 
@@ -80,7 +92,7 @@ export default function Step1() {
             कार्यक्रम और कॉर्पोरेट इवेंट।
           </p>
 
-          <p className="font-semibold text-gray-900">
+          <p className="font-semibold text-foreground">
             पंजीकरण शुल्क
           </p>
 
@@ -99,7 +111,7 @@ export default function Step1() {
           </p>
 
           <div>
-            <p className="font-semibold text-gray-900 mb-1">
+            <p className="font-semibold text-foreground mb-1">
               संपर्क करें
             </p>
             <p>Customer Support: 📞 +91-XXXXXXXXXX</p>
@@ -107,12 +119,12 @@ export default function Step1() {
             <p>Email: ✉ hello.tastico@gmail.com</p>
           </div>
 
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-muted-foreground">
             © 2025 TASTICO. All Rights Reserved.
           </p>
         </div>
 
-        {/* Action */}
+        {/* ACTION */}
         <div className="flex justify-end">
           <Button
             onClick={proceed}

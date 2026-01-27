@@ -8,21 +8,26 @@ type Props = {
 
 export default function SkillsPreview({ skills }: Props) {
   return (
-    <section className="bg-white rounded-2xl shadow-sm p-6 space-y-2">
-      <h2 className="font-semibold text-gray-800">
+    <section className="card space-y-2">
+      <h2 className="font-semibold text-foreground">
         Skills / कौशल
       </h2>
 
       {skills?.length ? (
-        <ul className="list-disc ml-5 text-sm">
+        <ul className="list-disc ml-5 text-sm text-foreground space-y-1">
           {skills.map((s) => (
             <li key={s.id}>
-              <b>{s.category}</b> – {s.detail}
+              <span className="font-medium">
+                {s.category}
+              </span>{" "}
+              <span className="text-muted-foreground">
+                – {s.detail}
+              </span>
             </li>
           ))}
         </ul>
       ) : (
-        <p>—</p>
+        <p className="text-sm text-muted-foreground">—</p>
       )}
     </section>
   );

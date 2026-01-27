@@ -57,24 +57,6 @@ export default function PartnerDetailsPage() {
     }));
   };
 
-  /* ---------------- CUISINE TOGGLE ---------------- */
-  const toggleCuisine = (name: string) => {
-    setForm((prev) => {
-      const list = prev.expertise
-        ? prev.expertise.split(",").map((c) => c.trim())
-        : [];
-
-      const updated = list.includes(name)
-        ? list.filter((c) => c !== name)
-        : [...list, name];
-
-      return {
-        ...prev,
-        expertise: updated.join(", "),
-      };
-    });
-  };
-
   /* ---------------- LOAD PROFILE ID ---------------- */
   useEffect(() => {
     async function loadStatus() {
@@ -125,18 +107,20 @@ export default function PartnerDetailsPage() {
   };
 
   return (
-    <div className="min-h-screen py-4 px-4">
-      <div className="max-w-2xl mx-auto space-y-4 bg-gray-50 rounded-2xl p-2">
+    <div className="min-h-screen bg-background py-6 px-4">
+      <div className="max-w-2xl mx-auto card space-y-4">
 
         {/* HEADER */}
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900">
+        <div className="text-center space-y-1">
+          <h1 className="text-2xl font-bold text-foreground">
             Partner Details
           </h1>
-          <p className="text-sm text-gray-500">
+
+          <p className="text-sm text-muted-foreground">
             Tell us about your experience and service details
           </p>
-          <p className="text-sm text-gray-500">
+
+          <p className="text-sm text-muted-foreground">
             अपने अनुभव और अपनी सेवाओं का विवरण हमें बताइए।
           </p>
         </div>
@@ -155,7 +139,6 @@ export default function PartnerDetailsPage() {
             setForm({ ...form, expertise: val })
           }
         />
-
 
         <ServiceCategorySelector
           categories={SERVICE_CATEGORIES}
@@ -176,12 +159,11 @@ export default function PartnerDetailsPage() {
 
         <SkillsSection
           value={form.skillDetail}
-          category={form.serviceCategories[0]} // CHEF / COOK / CLEANER
+          category={form.serviceCategories[0]}
           onChange={(val) =>
             setForm({ ...form, skillDetail: val })
           }
         />
-
 
         {/* ACTION */}
         <Button
