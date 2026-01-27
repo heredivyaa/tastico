@@ -37,25 +37,24 @@ export default function Footer() {
             {
               title: "Company",
               links: [
-                ["Our Story", "/about"],
-                ["Elite Chefs", "/chefs"],
-                ["Careers", "/careers"],
+                ["Our Story", "/contact-us"],
+                ["Careers", "/"],
               ],
             },
             {
               title: "Services",
               links: [
                 ["Event Booking", "/services/events"],
-                ["Ingredient Mapping", "/services/ingredients"],
-                ["Become a Partner", "/partner"],
+                ["services", "/services"],
+                ["Become a Partner", "/user/apply-for-partner"],
               ],
             },
             {
               title: "Support",
               links: [
-                ["Help Center", "/help"],
-                ["Safety Protocols", "/safety"],
-                ["Contact Us", "/contact"],
+                ["Help Center", "/"],
+                ["Safety Protocols", "/"],
+                ["Contact Us", "/"],
               ],
             },
           ].map((section) => (
@@ -65,7 +64,7 @@ export default function Footer() {
               </h4>
               <ul className="space-y-4 text-sm">
                 {section.links.map(([label, href]) => (
-                  <li key={href}>
+                  <li key={label}>
                     <Link
                       href={href}
                       className="text-muted-foreground hover:text-foreground transition-colors"
@@ -131,13 +130,13 @@ export default function Footer() {
 
           <div className="flex gap-8 text-[11px] font-bold uppercase tracking-widest">
             <Link
-              href="/privacy"
+              href="/"
               className="text-muted-foreground hover:text-primary transition"
             >
               Privacy Policy
             </Link>
             <Link
-              href="/terms"
+              href="/"
               className="text-muted-foreground hover:text-primary transition"
             >
               Terms of Service

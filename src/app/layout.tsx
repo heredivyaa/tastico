@@ -86,24 +86,20 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
+        suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ReduxProvider>
           <QueryProvider>
             <Navbar />
 
-            <main>
-              {children}
-              {/* Toast container */}
-            </main>
+            <main>{children}</main>
 
-           {/* ✅ Toast runs ONLY on client */}
             <ToastProvider />
             <Footer />
           </QueryProvider>
         </ReduxProvider>
 
-        {/* ✅ Razorpay Script – Loaded ONCE globally */}
         <Script
           src="https://checkout.razorpay.com/v1/checkout.js"
           strategy="afterInteractive"
@@ -112,3 +108,4 @@ export default function RootLayout({
     </html>
   );
 }
+
