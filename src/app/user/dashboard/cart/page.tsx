@@ -2,73 +2,46 @@
 "use client";
 
 import React from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import CartItemCard from "@/components/cart/CartItemCard";
 import CartSummary from "@/components/cart/CartSummary";
-import api from "@/lib/api";
-import { toast } from "react-toastify";
 
-const CartPage = () => {
-  const queryClient = useQueryClient();
+import { useCart } from "@/hooks/user/cart/useCart";
+import { useRemoveCartItem } from "@/hooks/user/cart/useRemoveCartItem";
 
-  // ---------------- FETCH CART ----------------
-  const {
-    data: cart = [],
-    isLoading,
-  } = useQuery({
-    queryKey: ["cart"],
-    queryFn: async () => {
-      const res = await api.get("/users/cart");
-      return res.data; // because interceptor returns res.data
-    },
-  });
+export default function CartPage() {
+  const { data: cart = [], isLoading } = useCart();
+  const removeMutation = useRemoveCartItem();
 
-  // ---------------- REMOVE ITEM ----------------
-  const removeMutation = useMutation({
-    mutationFn: async (menuItemId: string) => {
-      return api.delete("/users/cart/remove", {
-        data: { menuItemId },
-      });
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["cart"] });
-      toast.info("Item removed from cart");
-    },
-    onError: (err: any) => {
-      toast.error(err?.message || "Failed to remove item");
-    },
-  });
-
-  // ---------------- UI STATES ----------------
+  /* ---------------- LOADING ---------------- */
   if (isLoading) {
     return (
-      <div className="p-6 space-y-4">
-        <div className="h-6 w-40 bg-gray-200 rounded animate-pulse" />
-        <div className="h-24 bg-gray-200 rounded animate-pulse" />
-        <div className="h-24 bg-gray-200 rounded animate-pulse" />
+      <div className="max-w-6xl mx-auto p-6 space-y-4">
+        <div className="h-6 w-40 rounded bg-muted animate-pulse" />
+        <div className="h-24 rounded bg-muted animate-pulse" />
+        <div className="h-24 rounded bg-muted animate-pulse" />
       </div>
     );
   }
 
   return (
-    <div className="p-6 max-w-6xl mx-auto">
-      <h1 className="text-2xl font-bold mb-6 text-white">
+    <div className="max-w-6xl mx-auto p-6">
+      <h1 className="mb-6 text-2xl font-bold text-foreground">
         My Cart
       </h1>
 
       {cart.length === 0 ? (
-        <div className="text-center py-20">
-          <p className="text-gray-400 text-lg">
+        <div className="py-20 text-center">
+          <p className="text-lg text-muted-foreground">
             Your cart is empty 🛒
           </p>
-          <p className="text-sm text-gray-500 mt-2">
+          <p className="mt-2 text-sm text-muted-foreground">
             Add items to see them here
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Cart Items */}
-          <div className="md:col-span-2 space-y-4">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {/* ITEMS */}
+          <div className="space-y-4 md:col-span-2">
             {cart.map((item: any) => (
               <CartItemCard
                 key={item.id}
@@ -80,12 +53,10 @@ const CartPage = () => {
             ))}
           </div>
 
-          {/* Summary */}
+          {/* SUMMARY */}
           <CartSummary cart={cart} />
         </div>
       )}
     </div>
   );
-};
-
-export default CartPage;
+}

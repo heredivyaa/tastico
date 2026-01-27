@@ -3,42 +3,72 @@
 import { useNotifications } from "@/hooks/notifications/useNotifications";
 import { Button } from "@/components/ui/button";
 import GoToBackButton from "./GoToBackButton";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function NotificationsPage() {
-    const { data, isLoading, markAllRead } = useNotifications();
+    const { data = [], isLoading, markAllRead } = useNotifications();
 
-    if (isLoading) return <p className="p-6">Loading...</p>;
+    /* ---------------- LOADING ---------------- */
+    if (isLoading) {
+        return (
+            <div className="min-h-screen bg-background flex items-center justify-center">
+                <Spinner size={40} />
+            </div>
+        );
+    }
 
     return (
-        <div className="max-w-3xl mx-auto mt-4 p-6 space-y-4 bg-white rounded-lg shadow">
-            <GoToBackButton/>
-            <div className="flex justify-between items-center">
-                <h1 className="text-xl font-bold">Notifications</h1>
-                <Button
-                    variant="outline"
-                    onClick={() => markAllRead()}
-                >
-                    Mark all as read
-                </Button>
-            </div>
+        <div className="max-w-3xl mx-auto mt-6 p-6 space-y-4">
+            <div className="card space-y-4">
+                <GoToBackButton />
 
-            {data?.length === 0 && (
-                <p className="text-gray-500">No notifications</p>
-            )}
+                {/* HEADER */}
+                <div className="flex items-center justify-between">
+                    <h1 className="text-xl font-bold text-foreground">
+                        Notifications
+                    </h1>
 
-            {data?.map((n: any) => (
-                <div
-                    key={n.id}
-                    className={`p-4 rounded-lg border ${n.seen ? "bg-white" : "bg-red-50 border-red-200"
-                        }`}
-                >
-                    <p className="font-semibold">{n.title}</p>
-                    <p className="text-sm text-gray-600">{n.message}</p>
-                    <p className="text-xs text-gray-400 mt-1">
-                        {new Date(n.createdAt).toLocaleString()}
-                    </p>
+                    <Button onClick={() => markAllRead()}>
+                        Mark all as read
+                    </Button>
+
                 </div>
-            ))}
+
+                {/* EMPTY */}
+                {data.length === 0 && (
+                    <p className="text-muted-foreground text-sm">
+                        No notifications
+                    </p>
+                )}
+
+                {/* LIST */}
+                <div className="space-y-3">
+                    {data.map((n: any) => (
+                        <div
+                            key={n.id}
+                            className={`
+                rounded-lg border p-4 transition
+                ${n.seen
+                                    ? "bg-card border-border"
+                                    : "bg-error/10 border-error/30"
+                                }
+              `}
+                        >
+                            <p className="font-semibold text-foreground">
+                                {n.title}
+                            </p>
+
+                            <p className="text-sm text-muted-foreground">
+                                {n.message}
+                            </p>
+
+                            <p className="mt-1 text-xs text-muted-foreground">
+                                {new Date(n.createdAt).toLocaleString()}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </div>
         </div>
     );
 }

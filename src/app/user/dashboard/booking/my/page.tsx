@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { Spinner } from "@/components/ui/spinner";
 import { useMyBookings } from "@/hooks/user/booking/useMyBookings";
+import { BookingStatusColor } from "@/components/shared/BookingStatusColor";
 
 export default function MyBookingsPage() {
   const router = useRouter();
@@ -26,7 +27,7 @@ export default function MyBookingsPage() {
   if (isError) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <p className="text-destructive font-medium">
+        <p className="text-error font-medium">
           Failed to load bookings
         </p>
       </div>
@@ -52,26 +53,26 @@ export default function MyBookingsPage() {
 
       <div className="space-y-4">
         {bookings.map((b: any) => {
-          const isPaymentPending = b.status === "PAYMENT_PENDING";
+          const isPaymentPending =
+            b.status === "PAYMENT_PENDING";
 
           return (
             <div
               key={b.id}
               onClick={() => {
-                if (isPaymentPending) {
-                  router.push(
-                    `/user/booking/create/payment?bookingId=${b.id}`
-                  );
-                } else {
-                  router.push(`/user/dashboard/booking/my/${b.id}`);
-                }
+                router.push(
+                  isPaymentPending
+                    ? `/user/booking/create/payment?bookingId=${b.id}`
+                    : `/user/dashboard/booking/my/${b.id}`
+                );
               }}
               className="
                 p-5 rounded-xl
                 bg-card border border-border
                 cursor-pointer
                 transition
-                hover:shadow-md
+                hover:bg-muted/40
+                hover:shadow-sm
               "
             >
               <div className="flex justify-between items-center gap-4">
@@ -86,32 +87,25 @@ export default function MyBookingsPage() {
                 </div>
 
                 {/* RIGHT */}
-                <div className="text-right">
+                <div className="text-right space-y-1">
                   <p className="font-semibold text-foreground">
                     ₹{b.totalAmount}
                   </p>
 
-                  <p
+                  <span
                     className={`
-                      text-sm font-medium
-                      ${
-                        b.status === "CONFIRMED"
-                          ? "text-success-500"
-                          : b.status === "PAYMENT_PENDING"
-                          ? "text-warning-500"
-                          : b.status === "COMPLETED"
-                          ? "text-primary"
-                          : "text-muted-foreground"
-                      }
+                      inline-block px-2 py-0.5 rounded-full
+                      text-xs font-semibold
+                      ${BookingStatusColor(b.status)}
                     `}
                   >
                     {b.status.replace("_", " ")}
-                  </p>
+                  </span>
                 </div>
               </div>
 
               {isPaymentPending && (
-                <p className="mt-2 text-sm font-medium text-warning-500">
+                <p className="mt-2 text-sm font-medium text-warning">
                   ⚠ Payment pending — tap to complete payment
                 </p>
               )}

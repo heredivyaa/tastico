@@ -37,7 +37,7 @@ export default function BookingDetailsPage() {
   if (isError || !booking) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <p className="text-destructive font-medium">
+        <p className="text-error font-medium">
           Booking not found
         </p>
       </div>
@@ -65,7 +65,7 @@ export default function BookingDetailsPage() {
       {/* BACK */}
       <button
         onClick={() => router.back()}
-        className="text-sm underline text-muted-foreground hover:text-foreground transition"
+        className="text-sm text-muted-foreground hover:text-foreground transition underline"
       >
         ← Back to bookings
       </button>
@@ -76,32 +76,36 @@ export default function BookingDetailsPage() {
       </h1>
 
       {/* SUMMARY */}
-      <div className="bg-card border border-border rounded-xl p-5 space-y-3 shadow-sm">
+      <div className="card space-y-3">
         <div className="flex items-center gap-3">
           <span className="font-medium text-foreground">
             Status
           </span>
           <span
-            className={`px-3 py-1 rounded-full text-sm font-medium ${BookingStatusColor(
+            className={`px-3 py-1 rounded-full text-xs font-semibold ${BookingStatusColor(
               booking.status
             )}`}
           >
-            {booking.status}
+            {booking.status.replace("_", " ")}
           </span>
         </div>
 
-        <p className="text-sm">
-          <strong>Service:</strong> {booking.partnerType}
+        <p className="text-sm text-foreground">
+          <span className="font-semibold">Service:</span>{" "}
+          {booking.partnerType}
         </p>
-        <p className="text-sm">
-          <strong>Date:</strong> {formatDate(booking.bookingDate)}
+        <p className="text-sm text-foreground">
+          <span className="font-semibold">Date:</span>{" "}
+          {formatDate(booking.bookingDate)}
         </p>
-        <p className="text-sm">
-          <strong>Time:</strong>{" "}
-          {formatTime(booking.startTime)} – {formatTime(booking.endTime)}
+        <p className="text-sm text-foreground">
+          <span className="font-semibold">Time:</span>{" "}
+          {formatTime(booking.startTime)} –{" "}
+          {formatTime(booking.endTime)}
         </p>
-        <p className="text-sm">
-          <strong>Guests:</strong> {booking.guestCount}
+        <p className="text-sm text-foreground">
+          <span className="font-semibold">Guests:</span>{" "}
+          {booking.guestCount}
         </p>
       </div>
 
@@ -129,7 +133,7 @@ export default function BookingDetailsPage() {
 
       {/* BILL BREAKDOWN */}
       {bill && (
-        <div className="bg-card border border-border rounded-xl p-5 space-y-3 shadow-sm">
+        <div className="card space-y-3">
           <h2 className="text-xl font-semibold text-foreground">
             Bill Breakdown
           </h2>
@@ -180,7 +184,7 @@ export default function BookingDetailsPage() {
       )}
 
       {/* STATUS HISTORY */}
-      <div className="bg-card border border-border rounded-xl p-5 space-y-3 shadow-sm">
+      <div className="card space-y-3">
         <h2 className="text-xl font-semibold text-foreground">
           Status Timeline
         </h2>
@@ -188,10 +192,12 @@ export default function BookingDetailsPage() {
         {booking.statusHistory.map((s: any) => (
           <div
             key={s.id}
-            className="text-sm text-muted-foreground"
+            className="text-sm text-muted-foreground flex justify-between"
           >
-            {s.status} —{" "}
-            {new Date(s.changedAt).toLocaleString()}
+            <span>{s.status.replace("_", " ")}</span>
+            <span>
+              {new Date(s.changedAt).toLocaleString()}
+            </span>
           </div>
         ))}
       </div>

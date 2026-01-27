@@ -49,7 +49,7 @@ export default function UserDashboardPage() {
 
 function Stat({ title, value }: { title: string; value: number }) {
   return (
-    <div className="rounded-xl bg-white p-4 shadow-sm">
+    <div className="bg-card rounded-xl border border-border p-4 shadow-sm">
       <p className="text-sm text-gray-500">{title}</p>
       <p className="text-2xl font-bold">{value}</p>
     </div>
