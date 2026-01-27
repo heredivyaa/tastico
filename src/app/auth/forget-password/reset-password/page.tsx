@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { toast } from "react-toastify";
 
 import useForgetPasswordReset from "@/hooks/auth/useForgetPasswordReset";
 
@@ -25,14 +26,30 @@ export default function ResetPasswordPage() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const {
-    mutate: resetPassword,
-    isPending,
-    error,
-  } = useForgetPasswordReset();
+  const { mutate: resetPassword, isPending } =
+    useForgetPasswordReset();
 
+  /* ================= SUBMIT ================= */
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+
+    // 🔴 Required fields
+    if (!otp || !newPassword || !confirmPassword) {
+      toast.error("All fields are required.");
+      return;
+    }
+
+    // 🔴 Password length validation
+    if (newPassword.length < 6 || newPassword.length > 8) {
+      toast.error("Password must be between 6 and 8 characters.");
+      return;
+    }
+
+    // 🔴 Confirm password
+    if (newPassword !== confirmPassword) {
+      toast.error("Passwords do not match.");
+      return;
+    }
 
     resetPassword(
       {
@@ -43,12 +60,19 @@ export default function ResetPasswordPage() {
       },
       {
         onSuccess: () => {
+          toast.success("Password reset successfully!");
           router.push("/auth/login");
+        },
+        onError: (error: any) => {
+          toast.error(
+            error?.message || "Failed to reset password"
+          );
         },
       }
     );
   }
 
+  /* ================= UI ================= */
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <Card className="w-full max-w-md border border-border shadow-xl">
@@ -63,13 +87,11 @@ export default function ResetPasswordPage() {
 
         <CardContent className="space-y-4">
           <form onSubmit={handleSubmit} className="space-y-4">
-
             {/* OTP */}
             <Input
               placeholder="Enter OTP"
               value={otp}
               onChange={(e) => setOtp(e.target.value)}
-              required
             />
 
             {/* NEW PASSWORD */}
@@ -77,25 +99,23 @@ export default function ResetPasswordPage() {
               type="password"
               placeholder="New Password"
               value={newPassword}
+              minLength={6}
+              maxLength={8}
               onChange={(e) => setNewPassword(e.target.value)}
-              required
             />
+            <p className="text-xs text-muted-foreground">
+              Password must be 6–8 characters long
+            </p>
 
             {/* CONFIRM PASSWORD */}
             <Input
               type="password"
               placeholder="Confirm Password"
               value={confirmPassword}
+              minLength={6}
+              maxLength={8}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              required
             />
-
-            {/* ERROR */}
-            {error && (
-              <p className="text-sm text-error-500 text-center">
-                {(error as Error).message}
-              </p>
-            )}
 
             {/* SUBMIT */}
             <Button

@@ -28,20 +28,26 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPass, setConfirmPass] = useState("");
-  const [error, setError] = useState<string | null>(null);
 
   /* ================= SUBMIT ================= */
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError(null);
 
+    // 🔴 Required fields
     if (!name || !email || !phone || !password || !confirmPass) {
-      setError("All fields are required.");
+      toast.error("All fields are required.");
       return;
     }
 
+    // 🔴 Password length validation
+    if (password.length < 6 || password.length > 8) {
+      toast.error("Password must be between 6 and 8 characters.");
+      return;
+    }
+
+    // 🔴 Confirm password
     if (password !== confirmPass) {
-      setError("Passwords do not match.");
+      toast.error("Passwords do not match.");
       return;
     }
 
@@ -56,25 +62,24 @@ export default function RegisterPage() {
       toast.success("Registration successful!");
 
       // ✅ Backend-driven redirect
-      if (data.redirect) {
-        const url =
+      if (data?.redirect) {
+        const redirectUrl =
           data.redirect === "/auth/verify-email"
             ? `${data.redirect}?email=${encodeURIComponent(email)}`
             : data.redirect;
 
-        router.push(url);
+        router.push(redirectUrl);
       }
     } catch (err: any) {
       const msg = err?.message || "Registration failed";
-      setError(msg);
       toast.error(msg);
     }
   };
 
   /* ================= UI ================= */
   return (
-    <div className="min-h-screen flex  items-center justify-center bg-background px-4">
-      <Card className="w-full max-w-md  border border-border shadow-xl">
+    <div className="min-h-screen flex items-center justify-center bg-background px-4">
+      <Card className="w-full max-w-md border border-border shadow-xl">
         <CardHeader className="text-center space-y-1">
           <CardTitle className="text-3xl font-extrabold text-foreground">
             Create Account
@@ -85,14 +90,14 @@ export default function RegisterPage() {
         </CardHeader>
 
         <CardContent className="space-y-4">
-          <form onSubmit={handleRegister} className="space-y-2">
-
+          <form onSubmit={handleRegister} className="space-y-3">
             {/* NAME */}
             <div className="space-y-1">
               <Label>Full Name</Label>
               <Input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                placeholder="John Doe"
               />
             </div>
 
@@ -103,6 +108,7 @@ export default function RegisterPage() {
                 type="tel"
                 value={phone}
                 maxLength={10}
+                placeholder="9876543210"
                 onChange={(e) =>
                   setPhone(e.target.value.replace(/\D/g, ""))
                 }
@@ -115,6 +121,7 @@ export default function RegisterPage() {
               <Input
                 type="email"
                 value={email}
+                placeholder="rahul@example.com"
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
@@ -125,8 +132,14 @@ export default function RegisterPage() {
               <Input
                 type="password"
                 value={password}
+                minLength={6}
+                maxLength={8}
+                placeholder="******"
                 onChange={(e) => setPassword(e.target.value)}
               />
+              <p className="text-xs text-muted-foreground">
+                Password must be 6–8 characters long
+              </p>
             </div>
 
             {/* CONFIRM PASSWORD */}
@@ -135,16 +148,12 @@ export default function RegisterPage() {
               <Input
                 type="password"
                 value={confirmPass}
+                minLength={6}
+                maxLength={8}
+                placeholder="******"
                 onChange={(e) => setConfirmPass(e.target.value)}
               />
             </div>
-
-            {/* ERROR */}
-            {error && (
-              <p className="text-sm text-error-500 text-center">
-                {error}
-              </p>
-            )}
 
             {/* SUBMIT */}
             <Button
