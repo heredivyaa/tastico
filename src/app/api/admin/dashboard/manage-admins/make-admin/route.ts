@@ -12,12 +12,13 @@ export async function POST(req: NextRequest) {
     ---------------------------------------- */
     const authUser = await getUserFromToken();
 
-    if (!authUser || authUser.role !== "ADMIN") {
+    if (!authUser || authUser.role !== "SUPER_ADMIN") {
       return NextResponse.json(
-        { message: "Unauthorized" },
+        { message: "Unauthorized ,Only Super Admin Can do it" },
         { status: 403 }
       );
     }
+
 
     /* ----------------------------------------
        2. BODY VALIDATION
