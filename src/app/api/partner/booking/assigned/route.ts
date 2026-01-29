@@ -5,7 +5,7 @@ import { sendResponse } from "@/app/utils/sendResponse";
 
 export async function GET() {
   try {
-    // ---------------- AUTH ----------------
+    /* ---------------- AUTH ---------------- */
     const user = await getUserFromToken();
 
     if (!user || user.role !== "PARTNER") {
@@ -16,7 +16,7 @@ export async function GET() {
       });
     }
 
-    // ---------------- PARTNER PROFILE ----------------
+    /* ---------------- PARTNER PROFILE ---------------- */
     const partner = await prisma.partnerProfile.findUnique({
       where: { userId: user.id },
     });
@@ -29,32 +29,60 @@ export async function GET() {
       });
     }
 
-    // ---------------- BOOKINGS ----------------
-    const bookings = await prisma.booking.findMany({
+    /* ---------------- FETCH ASSIGNMENTS ---------------- */
+    const assignments = await prisma.bookingPartner.findMany({
       where: {
-        bookingPartners: {
-          some: { partnerId: partner.id },
-        },
+        partnerId: partner.id,
       },
-      orderBy: { bookingDate: "asc" },
       include: {
-        customer: {
-          include: { user: true },
-        },
-        city: true,
-        eventType: true,
-        bookingPartners: {
+        booking: {
           include: {
-            partner: {
-              include: { user: true },
+            customer: {
+              include: {
+                user: {
+                  select: {
+                    name: true,
+                    phone: true,
+                  },
+                },
+              },
             },
+            billBreakdown: true,
           },
         },
-        bookingOtp: true,
+      },
+      orderBy: {
+        assignedAt: "desc",
       },
     });
 
-    // ---------------- RESPONSE ----------------
+    /* ---------------- SHAPE RESPONSE ---------------- */
+    const bookings = assignments.map((bp) => ({
+      assignmentId: bp.id,
+      serviceCategory: bp.category,
+      accepted: bp.accepted,
+      assignedAt: bp.assignedAt,
+
+      booking: {
+        id: bp.booking.id,
+        status: bp.booking.status,
+        bookingDate: bp.booking.bookingDate,
+        startTime: bp.booking.startTime,
+        endTime: bp.booking.endTime,
+        guestCount: bp.booking.guestCount,
+        totalAmount: bp.booking.totalAmount,
+
+        addressLine1: bp.booking.addressLine1,
+        addressLine2: bp.booking.addressLine2,
+
+        customer: {
+          name: bp.booking.customer?.user?.name ?? "N/A",
+          phone: bp.booking.customer?.user?.phone ?? null,
+        },
+      },
+    }));
+
+    /* ---------------- RESPONSE ---------------- */
     return sendResponse({
       success: true,
       message: "Assigned bookings fetched successfully",
@@ -62,6 +90,7 @@ export async function GET() {
         total: bookings.length,
         bookings,
       },
+      status: 200,
     });
   } catch (error) {
     return handlePrismaError(error, "PARTNER_ASSIGNED_BOOKINGS");

@@ -2,24 +2,23 @@ import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendResponse } from "@/app/utils/sendResponse";
-import { PaymentPurpose } from "@/generated/prisma/enums";
+import { PaymentPurpose, PaymentStatus } from "@/generated/prisma/enums";
 
 export const runtime = "nodejs";
 
 export async function GET(req: Request) {
   try {
-    // ---------------- AUTH ----------------
+    /* ---------------- AUTH ---------------- */
     const user = await getUserFromToken();
     if (!user) {
       return sendResponse({
         success: false,
         message: "Unauthorized",
-        meta: { code: "UNAUTHORIZED" },
         status: 401,
       });
     }
 
-    // ---------------- QUERY PARAM ----------------
+    /* ---------------- QUERY PARAM ---------------- */
     const { searchParams } = new URL(req.url);
     const bookingId = searchParams.get("bookingId");
 
@@ -27,60 +26,59 @@ export async function GET(req: Request) {
       return sendResponse({
         success: false,
         message: "Booking ID is required",
-        meta: { code: "BOOKING_ID_REQUIRED" },
         status: 400,
       });
     }
 
-    // ---------------- FETCH BOOKING ----------------
+    /* ---------------- FETCH BOOKING ---------------- */
     const booking = await prisma.booking.findUnique({
       where: { id: bookingId },
       include: {
         customer: true,
+        billBreakdown: true, // ✅ IMPORTANT
         bookingItems: {
           include: {
             menuItem: true,
           },
         },
-        payment: true, // 👈 ARRAY
+        payment: true,
       },
     });
 
-    if (!booking) {
+    if (!booking || !booking.billBreakdown) {
       return sendResponse({
         success: false,
         message: "Booking not found",
-        meta: { code: "BOOKING_NOT_FOUND" },
         status: 404,
       });
     }
 
-    // ---------------- OWNERSHIP CHECK ----------------
+    /* ---------------- OWNERSHIP CHECK ---------------- */
     if (booking.customer.userId !== user.id) {
       return sendResponse({
         success: false,
         message: "Forbidden",
-        meta: { code: "FORBIDDEN" },
         status: 403,
       });
     }
 
-    // ---------------- PAYMENT CHECK (FIXED) ----------------
+    /* ---------------- PAYMENT CHECK ---------------- */
     const bookingPayment = booking.payment.find(
-      (p) => p.purpose === PaymentPurpose.BOOKING
+      (p) =>
+        p.purpose === PaymentPurpose.BOOKING &&
+        p.status === PaymentStatus.COMPLETED
     );
 
-    if (!bookingPayment || bookingPayment.status !== "COMPLETED") {
+    if (!bookingPayment) {
       return sendResponse({
         success: false,
         message: "Payment not completed",
-        meta: { code: "PAYMENT_NOT_COMPLETED" },
         data: { paymentSuccess: false },
         status: 400,
       });
     }
 
-    // ---------------- SUCCESS ----------------
+    /* ---------------- SUCCESS ---------------- */
     return sendResponse({
       success: true,
       message: "Payment successful",
@@ -95,6 +93,7 @@ export async function GET(req: Request) {
           endTime: booking.endTime,
           guestCount: booking.guestCount,
           totalAmount: booking.totalAmount,
+
           billBreakdown: booking.billBreakdown,
         },
 

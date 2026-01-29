@@ -1,20 +1,16 @@
 // src/app/api/bookings/[bookingId]/ingredients/route.ts
 
 
+// src/app/api/bookings/[bookingId]/ingredients/route.ts
+
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { sendResponse } from "@/app/utils/sendResponse";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
-
-export async function POST(
-  req: Request,
-  context:any
-) {
+export async function POST(req: Request, context: any) {
   try {
-    // ----------------------------
-    // AUTH
-    // ----------------------------
+    /* ---------------- AUTH ---------------- */
     const user = await getUserFromToken();
     if (!user) {
       return sendResponse({
@@ -24,7 +20,7 @@ export async function POST(
       });
     }
 
-    const { bookingId } =await  context.params;
+    const { bookingId } = await context.params;
     const body = await req.json();
 
     if (!Array.isArray(body.items) || body.items.length === 0) {
@@ -35,9 +31,7 @@ export async function POST(
       });
     }
 
-    // ----------------------------
-    // FETCH BOOKING
-    // ----------------------------
+    /* ---------------- FETCH BOOKING ---------------- */
     const booking = await prisma.booking.findFirst({
       where: {
         id: bookingId,
@@ -45,10 +39,11 @@ export async function POST(
       },
       include: {
         bookingIngredients: true,
+        billBreakdown: true,
       },
     });
 
-    if (!booking) {
+    if (!booking || !booking.billBreakdown) {
       return sendResponse({
         success: false,
         message: "Booking not found",
@@ -56,9 +51,7 @@ export async function POST(
       });
     }
 
-    // ----------------------------
-    // BUSINESS RULES
-    // ----------------------------
+    /* ---------------- BUSINESS RULES ---------------- */
     if (booking.bookingIngredients.length > 0) {
       return sendResponse({
         success: false,
@@ -75,9 +68,7 @@ export async function POST(
       });
     }
 
-    // ----------------------------
-    // FETCH INGREDIENTS
-    // ----------------------------
+    /* ---------------- FETCH INGREDIENTS ---------------- */
     const ingredientIds = body.items.map((i: any) => i.ingredientId);
 
     const ingredients = await prisma.ingredient.findMany({
@@ -95,9 +86,7 @@ export async function POST(
       });
     }
 
-    // ----------------------------
-    // CALCULATE PRICE
-    // ----------------------------
+    /* ---------------- CALCULATE INGREDIENT PRICE ---------------- */
     let ingredientTotal = 0;
 
     const bookingIngredientsData = body.items.map((item: any) => {
@@ -105,10 +94,9 @@ export async function POST(
         (i) => i.id === item.ingredientId
       )!;
 
-      const price =
-        Math.ceil(
-          (item.quantity / ingredient.baseWeight) * ingredient.price
-        );
+      const price = Math.ceil(
+        (item.quantity / ingredient.baseWeight) * ingredient.price
+      );
 
       ingredientTotal += price;
 
@@ -122,42 +110,40 @@ export async function POST(
       };
     });
 
-    // ----------------------------
-    // SAVE INGREDIENTS
-    // ----------------------------
+    /* ---------------- SAVE BOOKING INGREDIENTS ---------------- */
     await prisma.bookingIngredient.createMany({
       data: bookingIngredientsData,
     });
 
-    // ----------------------------
-    // UPDATE BILL BREAKDOWN
-    // ----------------------------
-    const existingBreakdown = (booking.billBreakdown as any) || {};
+    /* ---------------- UPDATE BILL BREAKDOWN ---------------- */
+    const newTotalAmount =
+      booking.billBreakdown.totalAmount + ingredientTotal;
 
-    const updatedBillBreakdown = {
-      ...existingBreakdown,
-      ingredientTotal,
-      ingredientsOrdered: true,
-      totalAmount: booking.totalAmount + ingredientTotal,
-    };
-
-    await prisma.booking.update({
-      where: { id: bookingId },
+    await prisma.bookingBillBreakdown.update({
+      where: { bookingId },
       data: {
-        billBreakdown: updatedBillBreakdown,
-        totalAmount: booking.totalAmount + ingredientTotal,
+        ingredientTotal,
+        ingredientsOrdered: true,
+        ingredientsPaid: false,
+        totalAmount: newTotalAmount,
       },
     });
 
-    // ----------------------------
-    // SUCCESS
-    // ----------------------------
+    /* ---------------- UPDATE BOOKING TOTAL ---------------- */
+    await prisma.booking.update({
+      where: { id: bookingId },
+      data: {
+        totalAmount: newTotalAmount,
+      },
+    });
+
+    /* ---------------- SUCCESS ---------------- */
     return sendResponse({
       success: true,
       message: "Ingredients ordered successfully",
       data: {
         ingredientTotal,
-        newTotalAmount: booking.totalAmount + ingredientTotal,
+        newTotalAmount,
       },
       status: 201,
     });
@@ -165,6 +151,7 @@ export async function POST(
     return handlePrismaError(error, "Ingredient Booking API");
   }
 }
+
 
 
 

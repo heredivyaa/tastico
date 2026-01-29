@@ -1,6 +1,18 @@
 "use client";
-import { redirect } from "next/navigation";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 export default function BookingCreateEntry() {
-  redirect("/user/booking/create/details");
+  const router = useRouter();
+
+  useEffect(() => {
+    router.push("/user/booking/create/details");
+  }, [router]);
+
+  return (
+    <div className="min-h-screen flex items-center justify-center">
+      Redirecting...
+    </div>
+  );
 }

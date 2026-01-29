@@ -84,7 +84,7 @@ export default function UpdateProfessionalProfilePage() {
         </CardHeader>
 
         <CardContent className="space-y-6">
-          <div>
+          <div className="space-y-2">
             <Label>Years of Experience</Label>
             <Input
               type="number"
@@ -98,7 +98,7 @@ export default function UpdateProfessionalProfilePage() {
             />
           </div>
 
-          <div>
+          <div className="space-y-2">
             <Label>Expertise</Label>
             <Input
               value={form.expertise}
@@ -108,7 +108,7 @@ export default function UpdateProfessionalProfilePage() {
             />
           </div>
 
-          <div>
+          <div className="space-y-2">
             <Label>Service Categories</Label>
             <div className="grid grid-cols-2 gap-3 mt-2">
               {SERVICE_CATEGORIES.map((cat) => (
@@ -126,7 +126,7 @@ export default function UpdateProfessionalProfilePage() {
             </div>
           </div>
 
-          <div>
+          <div className="space-y-2">
             <Label>Preferred Locations (comma separated)</Label>
             <Input
               value={form.preferredLocations.join(", ")}

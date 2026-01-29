@@ -1,28 +1,23 @@
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
-import { BookingStatus } from "@/generated/prisma/enums";
+import { BookingStatus, ServiceCategory } from "@/generated/prisma/enums";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendResponse } from "@/app/utils/sendResponse";
 import { notifyAdmins } from "@/app/utils/helpers/notifyAdmins";
 
 export async function POST(req: Request) {
   try {
-    // ----------------------------
-    // AUTH
-    // ----------------------------
+    /* ---------------- AUTH ---------------- */
     const user = await getUserFromToken();
     if (!user) {
       return sendResponse({
         success: false,
-        message: "Unauthorized access",
-        meta: { code: "UNAUTHORIZED" },
+        message: "Unauthorized",
         status: 401,
       });
     }
 
-    // ----------------------------
-    // CUSTOMER
-    // ----------------------------
+    /* ---------------- CUSTOMER ---------------- */
     const customer = await prisma.customerProfile.findUnique({
       where: { userId: user.id },
     });
@@ -30,127 +25,113 @@ export async function POST(req: Request) {
     if (!customer) {
       return sendResponse({
         success: false,
-        message: "Customer profile not found",
-        meta: { code: "CUSTOMER_NOT_FOUND" },
+        message: "Customer not found",
         status: 404,
       });
     }
 
-    // ----------------------------
-    // BODY
-    // ----------------------------
     const body = await req.json();
 
-    // ----------------------------
-    // SERVICE CATEGORY
-    // ----------------------------
-    if (
-      !Array.isArray(body.serviceCategory) ||
-      body.serviceCategory.length === 0
-    ) {
+    /* ---------------- SERVICES ---------------- */
+    const selectedServices: ServiceCategory[] = body.serviceCategory;
+    if (!Array.isArray(selectedServices) || selectedServices.length === 0) {
       return sendResponse({
         success: false,
-        message: "serviceCategory is required",
-        meta: { code: "INVALID_SERVICE_CATEGORY" },
+        message: "serviceCategory required",
         status: 400,
       });
     }
 
-    const serviceCategory = body.serviceCategory[0];
-
-    // ----------------------------
-    // DATE & TIME
-    // ----------------------------
+    /* ---------------- DATE & TIME ---------------- */
     const bookingDate = new Date(body.bookingDate);
     const startTime = new Date(`${body.bookingDate}T${body.startTime}`);
     const endTime = new Date(`${body.bookingDate}T${body.endTime}`);
 
-    if (
-      isNaN(bookingDate.getTime()) ||
-      isNaN(startTime.getTime()) ||
-      isNaN(endTime.getTime())
-    ) {
+    if (isNaN(startTime.getTime()) || isNaN(endTime.getTime()) || endTime <= startTime) {
       return sendResponse({
         success: false,
-        message: "Invalid bookingDate, startTime or endTime",
-        meta: { code: "INVALID_DATE_TIME" },
+        message: "Invalid time range",
         status: 400,
       });
     }
 
-    if (endTime <= startTime) {
+    /* ---------------- BILL INPUTS ---------------- */
+    const guestCount = body.guestCount;
+    const bill = body.billBreakdown;
+    const services = bill.services ?? {};
+
+    const menuTotal = bill.menuTotal ?? 0;
+    const guestRate = bill.guestCharges?.rate ?? 0;
+    const guestAmount = guestRate * guestCount;
+
+    /* ---------------- SERVICE CHARGES ---------------- */
+    let cookCharge = 0;
+    let chefCharge = 0;
+    let waiterCharge = 0;
+    let bartenderCharge = 0;
+    let cleanerCharge = 0;
+
+    // COOK & CHEF → dynamic pricing
+    if (selectedServices.includes("COOK")) {
+      cookCharge = menuTotal + guestAmount;
+    }
+
+    if (selectedServices.includes("CHEF")) {
+      chefCharge = menuTotal + guestAmount; // ✅ FIXED
+    }
+
+    // Fixed price services
+    if (selectedServices.includes("WAITER")) {
+      waiterCharge = services.WAITER ?? 0;
+    }
+
+    if (selectedServices.includes("BARTENDER")) {
+      bartenderCharge = services.BARTENDER ?? 0;
+    }
+
+    if (selectedServices.includes("CLEANER")) {
+      cleanerCharge = services.CLEANER ?? 0;
+    }
+
+    const serviceTotal =
+      cookCharge +
+      chefCharge +
+      waiterCharge +
+      bartenderCharge +
+      cleanerCharge;
+
+    const ingredientTotal = bill.ingredientTotal ?? 0;
+    const platformFee = bill.platformFee ?? 0;
+    const eventCharges = bill.eventCharges ?? 0;
+
+    const totalAmount =
+      serviceTotal +
+      ingredientTotal +
+      platformFee +
+      eventCharges;
+
+    /* ---------------- AMOUNT VALIDATION ---------------- */
+    if (totalAmount !== body.totalAmount) {
       return sendResponse({
         success: false,
-        message: "endTime must be after startTime",
-        meta: { code: "INVALID_TIME_RANGE" },
+        message: "Amount Calculation mismatch",
+        data: {
+          backend: totalAmount,
+          frontend: body.totalAmount,
+        },
         status: 400,
       });
     }
 
-    // ----------------------------
-    // 🔥 24 HOURS ADVANCE BOOKING VALIDATION
-    // ----------------------------
-    const ONE_DAY_IN_MS = 12 * 60 * 60 * 1000;   //12 hours
-    const now = new Date();
-
-    if (startTime.getTime() - now.getTime() < ONE_DAY_IN_MS) {
-      return sendResponse({
-        success: false,
-        message:
-          "Booking must be done at least 24 hours before service start time",
-        meta: { code: "BOOKING_TOO_LATE" },
-        status: 400,
-      });
-    }
-
-    // ----------------------------
-    // GUEST COUNT
-    // ----------------------------
-    if (typeof body.guestCount !== "number" || body.guestCount < 1) {
-      return sendResponse({
-        success: false,
-        message: "Valid guestCount is required",
-        meta: { code: "INVALID_GUEST_COUNT" },
-        status: 400,
-      });
-    }
-
-    // ----------------------------
-    // TOTAL AMOUNT
-    // ----------------------------
-    if (typeof body.totalAmount !== "number" || body.totalAmount <= 0) {
-      return sendResponse({
-        success: false,
-        message: "Valid totalAmount is required",
-        meta: { code: "INVALID_AMOUNT" },
-        status: 400,
-      });
-    }
-
-    // ----------------------------
-    // BILL BREAKDOWN
-    // ----------------------------
-    if (!body.billBreakdown || typeof body.billBreakdown !== "object") {
-      return sendResponse({
-        success: false,
-        message: "billBreakdown is required",
-        meta: { code: "INVALID_BILL_BREAKDOWN" },
-        status: 400,
-      });
-    }
-
-    // ----------------------------
-    // CREATE BOOKING
-    // ----------------------------
+    /* ---------------- CREATE BOOKING ---------------- */
     const booking = await prisma.booking.create({
       data: {
         customerId: customer.id,
-        serviceCategory,
-
+        serviceCategory: selectedServices[0], // primary service
         bookingDate,
         startTime,
         endTime,
-        guestCount: body.guestCount,
+        guestCount,
 
         addressLine1: body.addressLine1,
         addressLine2: body.addressLine2 ?? null,
@@ -160,50 +141,64 @@ export async function POST(req: Request) {
         cityId: body.cityId ?? null,
         eventTypeId: body.eventTypeId ?? null,
 
-        totalAmount: body.totalAmount,
-        billBreakdown: body.billBreakdown,
-
-        bookingNotes: body.bookingNotes ?? null,
-        specialInstructions: body.specialInstructions ?? null,
-
+        totalAmount,
         status: BookingStatus.PAYMENT_PENDING,
 
         bookingItems: body.menuItems?.length
           ? {
-            create: body.menuItems.map((item: any) => ({
-              menuItemId: item.menuItemId,
-              quantity: item.quantity ?? 1,
-            })),
-          }
+              create: body.menuItems.map((i: any) => ({
+                menuItemId: i.menuItemId,
+                quantity: i.quantity ?? 1,
+              })),
+            }
           : undefined,
 
         statusHistory: {
-          create: {
-            status: BookingStatus.PAYMENT_PENDING,
-          },
+          create: { status: BookingStatus.PAYMENT_PENDING },
         },
       },
     });
 
-    // AFTER booking is created
-    await notifyAdmins({
-      title: "New Booking Created",
-      message: `Booking ${booking.id} has been created and is pending assignment.`,
+    /* ---------------- BILL BREAKDOWN ---------------- */
+    await prisma.bookingBillBreakdown.create({
+      data: {
+        bookingId: booking.id,
+
+        cookCharge,
+        chefCharge,
+        waiterCharge,
+        bartenderCharge,
+        cleanerCharge,
+
+        menuTotal,
+        guestRate,
+        guestCount,
+        guestAmount,
+
+        ingredientTotal,
+        ingredientsPaid: false,
+        ingredientsOrdered: false,
+
+        platformFee,
+        eventCharges,
+        totalAmount,
+      },
     });
 
-    // ----------------------------
-    // SUCCESS
-    // ----------------------------
+    await notifyAdmins({
+      title: "New Booking Created",
+      message: `Booking ${booking.id} pending assignment`,
+    });
+
     return sendResponse({
       success: true,
       message: "Booking created successfully",
       data: {
         bookingId: booking.id,
-        status: booking.status,
+        totalAmount,
       },
       status: 201,
     });
-    
   } catch (error) {
     return handlePrismaError(error, "Booking create error");
   }

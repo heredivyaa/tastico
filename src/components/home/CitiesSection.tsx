@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -8,13 +9,35 @@ import "swiper/css/autoplay";
 
 import { useCities } from "@/hooks/useCities";
 import { Spinner } from "../ui/spinner";
-import { MapPin } from "lucide-react";
+import Link from "next/link";
+
+
+import { useDispatch } from "react-redux";
+import { useRouter } from "next/navigation";
+import { MapPin, MapPinCheck } from "lucide-react";
+
+import { setBookingField } from "@/store/booking/booking.slice";
 
 const CityCard = ({ city }: { city: any }) => {
-  const slug = city.name.replace(/\s+/g, "-").toLowerCase();
+  const dispatch = useDispatch();
+  const router = useRouter();
+
+  const handleSelectCity = () => {
+    dispatch(
+      setBookingField({
+        key: "cityId",
+        value: city.id,
+      })
+    );
+
+    router.push("/user/booking/create");
+  };
 
   return (
-    <a href={`/city/${slug}`} className="group block w-full shrink-0">
+    <button
+      onClick={handleSelectCity}
+      className="group block w-56 shrink-0 text-left"
+    >
       <div
         className="
           relative overflow-hidden
@@ -58,9 +81,11 @@ const CityCard = ({ city }: { city: any }) => {
           </p>
         </div>
       </div>
-    </a>
+    </button>
   );
 };
+
+
 
 export default function CitiesSection() {
   const { data, isLoading, error } = useCities();
@@ -148,3 +173,4 @@ export default function CitiesSection() {
     </section>
   );
 }
+

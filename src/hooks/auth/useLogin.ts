@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { authService } from "@/services/auth.service";
 
 interface LoginPayload {
-  email: string;
+  identifier: string;
   password: string;
 }
 

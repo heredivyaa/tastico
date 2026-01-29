@@ -1,0 +1,97 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { BookingStatusColor } from "@/components/shared/BookingStatusColor";
+
+const formatDate = (date: string | Date) =>
+  new Date(date).toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+
+const formatTime = (date: string | Date) =>
+  new Date(date).toLocaleTimeString("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  });
+
+export default function BookingTable({ data }: { data: any[] }) {
+  const router = useRouter();
+
+  return (
+    <div className="hidden md:block bg-card border border-border rounded-xl shadow-sm overflow-x-auto">
+      <table className="w-full text-sm border-collapse">
+        <thead className="bg-muted">
+          <tr>
+            <th className="p-3 text-left">Customer</th>
+            <th className="p-3 text-center">Date & Time</th>
+            <th className="p-3 text-center">Service</th>
+            <th className="p-3 text-center">Assigned</th>
+            <th className="p-3 text-center">Status</th>
+            <th className="p-3 text-center">Amount</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {data.map((b) => {
+            const isAssigned = b.bookingPartners?.length > 0;
+
+            return (
+              <tr
+                key={b.id}
+                onClick={() => router.push(`/admin/booking/${b.id}`)}
+                className="cursor-pointer hover:bg-muted/60 transition"
+              >
+                <td className="p-3">
+                  <div className="font-medium">{b.customer.user.name}</div>
+                  <div className="text-xs text-muted-foreground">
+                    {b.customer.user.phone}
+                  </div>
+                </td>
+
+                <td className="p-3 text-center text-xs">
+                  <div className="font-medium">
+                    {formatDate(b.bookingDate)}
+                  </div>
+                  <div className="text-muted-foreground">
+                    {formatTime(b.startTime)} – {formatTime(b.endTime)}
+                  </div>
+                </td>
+
+                <td className="p-3 text-center">{b.serviceCategory}</td>
+
+                <td className="p-3 text-center">
+                  <span
+                    className={`px-2 py-1 rounded text-xs ${
+                      isAssigned
+                        ? "bg-success-500/15 text-success-500"
+                        : "bg-error-500/15 text-error-500"
+                    }`}
+                  >
+                    {isAssigned ? "Yes" : "No"}
+                  </span>
+                </td>
+
+                <td className="p-3 text-center">
+                  <span
+                    className={`px-2 py-1 rounded text-xs ${BookingStatusColor(
+                      b.status
+                    )}`}
+                  >
+                    {b.status}
+                  </span>
+                </td>
+
+                <td className="p-3 text-center font-medium">
+                  ₹{b.totalAmount}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}

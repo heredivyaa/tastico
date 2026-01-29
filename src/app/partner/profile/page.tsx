@@ -27,13 +27,12 @@ export default function ProfilePage() {
   const profile = data.profile;
 
   return (
-    <div className="min-h-screen bg-primary text-foreground px-6 py-10">
-      <div className="max-w-6xl mx-auto space-y-2  bg-gray-100 p-4 rounded-2xl">
+    <div className="min-h-screen  text-foreground px-2 py-10">
+      <div className="max-w-6xl mx-auto space-y-2 card">
 
         {/* ================= HEADER ================= */}
-        {/* ================= HEADER ================= */}
-        <section className="bg-card border border-border rounded-xl p-6">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <section className="bg-card  border border-border rounded-xl p-6">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
 
             {/* LEFT: PROFILE INFO */}
             <div className="flex items-center flex-col justify-center   gap-6">
@@ -47,9 +46,10 @@ export default function ProfilePage() {
               </div>
 
               <div className="space-y-1">
+                <h1 className="text-2xl font-bold ">Partner Id: <span className="text-orange-500">{profile.id.slice(0, 8).toUpperCase()}</span></h1>
                 <h1 className="text-2xl font-bold">{profile.user.name}</h1>
                 <p className="text-muted-foreground">{profile.user.email}</p>
-                <p className="text-muted-foreground">{profile.user.phone}</p>
+                <p className="text-muted-foreground">Ph: {profile.user.phone}</p>
 
                 <span
                   className={`inline-flex items-center mt-2 px-3 py-1 text-sm rounded-full font-medium ${profile.isPartnerApproved

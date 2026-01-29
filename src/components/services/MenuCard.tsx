@@ -71,7 +71,6 @@ const MenuCard = ({ menu }: MenuCardProps) => {
           type="MENU_ITEM"
           menuItemId={menu.id}
           alreadyInCart={menu.alreadyInCart}
-          cartQuantity={menu.cartQuantity}
         />
       </div>
     </div>

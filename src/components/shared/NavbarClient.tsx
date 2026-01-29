@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import LogoutButton from "@/components/shared/LogoutButton";
-import { Bell, ChevronDown, User } from "lucide-react";
+import { Bell, ChevronDown, ShoppingCart, User } from "lucide-react";
 import { useUnreadNotificationCount } from "@/hooks/notifications/useUnreadNotificationCount";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -50,32 +50,43 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
 
   /* ---------- AUTH ---------- */
   return (
-    <div className="hidden md:flex items-center gap-6 text-[#800020]">
-      {roleLinks.map((link: any) => (
+    <div className="hidden md:flex items-center gap-4 text-[#800020]">
+      <div className="flex items-center gap-4">
+        {roleLinks.map((link: any) => (
         <Link key={link.name} href={link.href} className="font-medium text-[#800020] hover:opacity-80">
           {link.name}
         </Link>
       ))}
+      </div>
 
       {/* Notifications */}
       <Link
         href={`/${user.role.toLowerCase() === "customer" ? "user/dashboard" : user.role.toLowerCase()}/notifications`}
         className="relative"
       >
-        <Bell className="h-6 w-6 text-[#800020]" />
+        <Bell className="h-6 w-6 text-[#800020] hover:opacity-80" />
         {count > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-[#800020]  text-xs font-bold rounded-full flex items-center justify-center">
+          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-[#800020] text-white  hover:opacity-80 text-xs font-bold rounded-full flex items-center justify-center">
             {count > 9 ? "9+" : count}
           </span>
         )}
       </Link>
+      
+      <div>
 
-
+        {user.role.toLowerCase() === "customer"?<Link
+        href={`/user/dashboard/cart`}
+        className="relative flex items-center justify-center gap-1 hover:opacity-80"
+      >
+        <ShoppingCart className="h-6 w-6 text-[#800020]" />
+        <p className="text-[#800020]">Cart</p>
+      </Link>: null}
+      </div>
 
       {/* Profile */}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button className="flex items-center gap-2 text-[#800020]">
+          <button className="flex items-center gap-1 text-[#800020]">
             <Avatar>
               {profileImage ? (
                 <AvatarImage src={profileImage} />

@@ -224,3 +224,28 @@ export type HeroSlide = Prisma.HeroSlideModel
  * 
  */
 export type UserCartItem = Prisma.UserCartItemModel
+/**
+ * Model PartnerSettlement
+ * 
+ */
+export type PartnerSettlement = Prisma.PartnerSettlementModel
+/**
+ * Model Refund
+ * 
+ */
+export type Refund = Prisma.RefundModel
+/**
+ * Model IngredientDeliveryOTP
+ * 
+ */
+export type IngredientDeliveryOTP = Prisma.IngredientDeliveryOTPModel
+/**
+ * Model IngredientDelivery
+ * 
+ */
+export type IngredientDelivery = Prisma.IngredientDeliveryModel
+/**
+ * Model BookingBillBreakdown
+ * 
+ */
+export type BookingBillBreakdown = Prisma.BookingBillBreakdownModel

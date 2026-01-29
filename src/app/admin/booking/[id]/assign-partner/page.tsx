@@ -13,14 +13,14 @@ import {
   useAssignPartner,
 } from "@/hooks/admin/booking";
 import { usePartners } from "@/hooks/services/partner/usePartners";
-
-import CustomerDetails from "../components/CustomerDetails";
 import GoToBackButton from "@/components/shared/GoToBackButton";
+import { ServiceCategory } from "@/generated/prisma/enums";
+import AssignedPartners from "../components/AssignedPartners";
 
 /* ================= TYPES ================= */
 type Partner = {
   id: string;
-  serviceCategories: string[];
+  serviceCategories: ServiceCategory[];
   user: {
     name: string;
   };
@@ -33,6 +33,12 @@ type Partner = {
 export default function AssignPartnerPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
+
+  const [selectedService, setSelectedService] =
+    useState<ServiceCategory | null>(null);
+
+  const [selectedPartner, setSelectedPartner] =
+    useState<Partner | null>(null);
 
   /* ================= BOOKING ================= */
   const {
@@ -48,17 +54,28 @@ export default function AssignPartnerPage() {
 
   const assignPartner = useAssignPartner();
 
-  /* ================= STATE ================= */
-  const [selectedPartner, setSelectedPartner] =
-    useState<Partner | null>(null);
+  /* ================= AVAILABLE SERVICES ================= */
+  const availableServices = useMemo<ServiceCategory[]>(() => {
+    if (!booking?.billBreakdown) return [];
 
-  /* ================= FILTER ================= */
+    return (Object.entries({
+      COOK: booking.billBreakdown.cookCharge,
+      CHEF: booking.billBreakdown.chefCharge,
+      WAITER: booking.billBreakdown.waiterCharge,
+      BARTENDER: booking.billBreakdown.bartenderCharge,
+      CLEANER: booking.billBreakdown.cleanerCharge,
+    }) as [ServiceCategory, number][])
+      .filter(([_, price]) => price > 0)
+      .map(([service]) => service);
+  }, [booking]);
+
+  /* ================= FILTER PARTNERS ================= */
   const eligiblePartners = useMemo(() => {
-    if (!booking) return [];
+    if (!selectedService) return [];
     return partners.filter((p: Partner) =>
-      p.serviceCategories.includes(booking.serviceCategory)
+      p.serviceCategories.includes(selectedService)
     );
-  }, [partners, booking]);
+  }, [partners, selectedService]);
 
   /* ================= LOADING ================= */
   if (bookingLoading || partnersLoading) {
@@ -77,34 +94,21 @@ export default function AssignPartnerPage() {
     );
   }
 
-  /* ================= STATUS GUARD ================= */
-  if (
-    booking.status !== "PENDING_ASSIGNMENT" &&
-    booking.bookingPartners?.length > 0
-  ) {
-    return (
-      <div className="bg-card text-card-foreground p-6 rounded-xl border border-border shadow-sm">
-        <GoToBackButton/>
-        <p className="font-semibold text-error-500">
-          Partner can only be assigned when booking is in
-          <b> PENDING_ASSIGNMENT</b> state.
-        </p>
-      </div>
-    );
-  }
-
   /* ================= ASSIGN HANDLER ================= */
   const handleAssign = () => {
-    if (!selectedPartner) return;
+    if (!selectedPartner || !selectedService) return;
 
     assignPartner.mutate(
       {
         bookingId: booking.id,
         partnerId: selectedPartner.id,
+        serviceCategory: selectedService,
       },
       {
         onSuccess: () => {
-          toast.success("Partner assigned successfully");
+          toast.success(
+            `${selectedService} partner assigned successfully`
+          );
           router.push(`/admin/booking/${booking.id}`);
         },
       }
@@ -112,90 +116,65 @@ export default function AssignPartnerPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
-      <GoToBackButton/>
+    <div className="max-w-3xl mx-auto space-y-4">
+      <GoToBackButton />
+
       {/* ================= HEADER ================= */}
-      <div className="bg-card text-card-foreground p-6 rounded-xl border border-border shadow-sm">
-        <h1 className="text-2xl font-bold">
-          Assign Partner
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Booking ID: {booking.id}
+      <div className="card p-6">
+        <h1 className="text-2xl font-bold">Assign Partner</h1>
+        <p className="text-md text-muted-foreground">
+          Booking ID: {booking.id.substring(0, 8).toUpperCase()}
         </p>
       </div>
 
-      {/* ================= BOOKING SUMMARY ================= */}
-      <div className="bg-card text-card-foreground p-6 rounded-xl border border-border shadow-sm space-y-4 text-sm">
-        <div className="grid grid-cols-2 gap-4">
-          <p>
-            <span className="text-muted-foreground">Service:</span>{" "}
-            <b>{booking.serviceCategory}</b>
-          </p>
-          <p>
-            <span className="text-muted-foreground">Guests:</span>{" "}
-            <b>{booking.guestCount}</b>
-          </p>
-          <p>
-            <span className="text-muted-foreground">Date:</span>{" "}
-            <b>{new Date(booking.bookingDate).toDateString()}</b>
-          </p>
-          <p>
-            <span className="text-muted-foreground">Amount:</span>{" "}
-            <b>₹{booking.totalAmount}</b>
-          </p>
-        </div>
+      {/* ASSIGNED PARTNERS */}
+            <AssignedPartners booking={booking} />
 
-        <CustomerDetails customer={booking.customer} />
+      {/* ================= SERVICE SELECT ================= */}
+      <div className="card p-6 space-y-3">
+        <h2 className="text-lg font-semibold">Select Service</h2>
 
-        {/* ================= ADDRESS ================= */}
-        <div className="bg-muted rounded-xl p-5 space-y-2">
-          <h2 className="text-lg font-semibold">
-            Service Address
-          </h2>
-
-          <p className="text-sm text-muted-foreground">
-            {booking.addressLine1}
-            {booking.addressLine2 && `, ${booking.addressLine2}`}
-          </p>
-
-          {booking.latitude && booking.longitude && (
-            <a
-              href={`https://www.google.com/maps?q=${booking.latitude},${booking.longitude}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+        <div className="flex flex-wrap gap-2">
+          {availableServices.map((service) => (
+            <Button
+              key={service}
+              size="sm"
+              variant={
+                selectedService === service ? "default" : "outline"
+              }
+              onClick={() => {
+                setSelectedService(service);
+                setSelectedPartner(null);
+              }}
             >
-              View on Google Maps
-            </a>
-          )}
+              {service}
+            </Button>
+          ))}
         </div>
       </div>
 
-      {/* ================= AVAILABLE PARTNERS ================= */}
-      <div className="bg-card text-card-foreground p-6 rounded-xl border border-border shadow-sm space-y-4">
-        <h2 className="text-lg font-semibold">
-          Available Partners
-        </h2>
+      {/* ================= PARTNERS ================= */}
+      {selectedService && (
+        <div className="card p-6 space-y-3">
+          <h2 className="text-lg font-semibold">
+            Available {selectedService} Partners
+          </h2>
 
-        {eligiblePartners.length === 0 ? (
-          <p className="text-error-500">
-            No approved partners available for this service
-          </p>
-        ) : (
-          <div className="space-y-3">
-            {eligiblePartners.map((p: Partner) => {
+          {eligiblePartners.length === 0 ? (
+            <p className="text-error-500">
+              No partners available for this service
+            </p>
+          ) : ( 
+            eligiblePartners.map((p:any) => {
               const isSelected = selectedPartner?.id === p.id;
 
               return (
                 <div
                   key={p.id}
-                  className="flex items-center justify-between gap-4 border border-border rounded-lg p-3"
+                  className="flex justify-between items-center border rounded-lg p-3"
                 >
                   <div>
-                    <p className="font-medium">
-                      {p.user.name}
-                    </p>
-
+                    <p className="font-medium">{p.user.name}</p>
                     {p.ratingSummary?.average && (
                       <p className="text-xs text-muted-foreground">
                         ⭐ {p.ratingSummary.average} (
@@ -207,64 +186,45 @@ export default function AssignPartnerPage() {
                   {isSelected ? (
                     <Button
                       size="sm"
-                      className="btn-outline"
+                      variant="outline"
                       onClick={() => setSelectedPartner(null)}
                     >
                       Remove
                     </Button>
                   ) : (
-                    <div className="flex items-center gap-3">
+                    <div className="flex gap-3">
                       <Link
                         href={`/admin/partner/details/${p.id}`}
-                        className="text-sm text-primary underline-offset-4 hover:underline"
+                        className="text-sm text-primary underline"
                       >
                         Details
                       </Link>
-
                       <Button
                         size="sm"
                         onClick={() => setSelectedPartner(p)}
                       >
-                        Add
+                        Select
                       </Button>
                     </div>
                   )}
                 </div>
               );
-            })}
-          </div>
-        )}
-      </div>
+            })
+          )}
+        </div>
+      )}
 
-      {/* ================= SELECTED PARTNER ================= */}
-      {selectedPartner && (
-        <div className="bg-card text-card-foreground p-6 rounded-xl border border-border shadow-sm space-y-4">
+      {/* ================= CONFIRM ================= */}
+      {selectedPartner && selectedService && (
+        <div className="card p-6 space-y-4">
           <h2 className="text-lg font-semibold">
-            Selected Partner
+            Confirm Assignment
           </h2>
 
-          <div className="flex items-center justify-between border border-border rounded-lg p-3">
-            <div>
-              <p className="font-medium">
-                {selectedPartner.user.name}
-              </p>
-
-              {selectedPartner.ratingSummary?.average && (
-                <p className="text-xs text-muted-foreground">
-                  ⭐ {selectedPartner.ratingSummary.average} (
-                  {selectedPartner.ratingSummary.count})
-                </p>
-              )}
-            </div>
-
-            <Button
-              size="sm"
-              className="btn-outline"
-              onClick={() => setSelectedPartner(null)}
-            >
-              Remove
-            </Button>
-          </div>
+          <p>
+            Assign <b>{selectedPartner.user.name}</b> as{" "}
+            <b>{selectedService}</b>
+          </p>
 
           <div className="flex gap-3">
             <Button
@@ -277,7 +237,7 @@ export default function AssignPartnerPage() {
             </Button>
 
             <Button
-              className="btn-outline"
+              variant="outline"
               onClick={() =>
                 router.push(`/admin/booking/${booking.id}`)
               }

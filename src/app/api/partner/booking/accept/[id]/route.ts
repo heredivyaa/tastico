@@ -1,4 +1,3 @@
-import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { sendNotification } from "@/app/utils/helpers/notificationHelper";
 import { BookingStatus } from "@/generated/prisma/enums";
@@ -6,39 +5,34 @@ import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendResponse } from "@/app/utils/sendResponse";
 
-export async function PUT(
-  req: Request,
-  context:any
-) {
+export async function PUT(req: Request, context: any) {
   try {
     const { id: bookingId } =await context.params;
 
-    // ---------------- AUTH ----------------
+    /* ---------------- AUTH ---------------- */
     const user = await getUserFromToken();
     if (!user || user.role !== "PARTNER") {
       return sendResponse({
         success: false,
         message: "Unauthorized",
         status: 401,
-        route: "PUT /api/bookings/[id]/accept",
       });
     }
 
-    // ---------------- PARTNER PROFILE ----------------
-    const partnerProfile = await prisma.partnerProfile.findUnique({
+    /* ---------------- PARTNER PROFILE ---------------- */
+    const partner = await prisma.partnerProfile.findUnique({
       where: { userId: user.id },
     });
 
-    if (!partnerProfile) {
+    if (!partner) {
       return sendResponse({
         success: false,
         message: "Partner profile not found",
         status: 404,
-        route: "PUT /api/bookings/[id]/accept",
       });
     }
 
-    // ---------------- BOOKING ----------------
+    /* ---------------- BOOKING ---------------- */
     const booking = await prisma.booking.findUnique({
       where: { id: bookingId },
       include: {
@@ -48,97 +42,98 @@ export async function PUT(
       },
     });
 
+    
+
     if (!booking) {
       return sendResponse({
         success: false,
         message: "Booking not found",
         status: 404,
-        route: "PUT /api/bookings/[id]/accept",
       });
     }
 
-    // ---------------- VALID STATE ----------------
-    if (booking.status !== BookingStatus.ASSIGNED) {
-      return sendResponse({
-        success: false,
-        message: "Booking is not ready to be accepted",
-        status: 400,
-        route: "PUT /api/bookings/[id]/accept",
-      });
-    }
-
-    // ---------------- PARTNER OWNERSHIP ----------------
-    const isAssignedPartner = booking.bookingPartners.some(
-      (bp) => bp.partnerId === partnerProfile.id
+    /* ---------------- ASSIGNMENT CHECK ---------------- */
+    const assignment = booking.bookingPartners.find(
+      (bp) => bp.partnerId === partner.id
     );
 
-    if (!isAssignedPartner) {
+    if (!assignment) {
       return sendResponse({
         success: false,
         message: "You are not assigned to this booking",
         status: 403,
-        route: "PUT /api/bookings/[id]/accept",
       });
     }
 
-    // ---------------- PREVENT DUPLICATE OTP ----------------
-    if (booking.bookingOtp) {
+    /* ---------------- ALREADY ACCEPTED ---------------- */
+    if (assignment.accepted) {
       return sendResponse({
         success: false,
-        message: "Booking already accepted",
+        message: "You have already accepted this booking",
         status: 400,
-        route: "PUT /api/bookings/[id]/accept",
       });
     }
 
-    // ---------------- SAFETY: END TIME ----------------
+    /* ---------------- TIME SAFETY ---------------- */
     if (new Date(booking.endTime) <= new Date()) {
       return sendResponse({
         success: false,
-        message: "Invalid Booking end time or expire Date",
+        message: "Booking has already expired",
         status: 400,
-        route: "PUT /api/bookings/[id]/accept",
       });
     }
 
-    // ---------------- GENERATE OTP ----------------
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    /* ---------------- GENERATE OTP (ONCE) ---------------- */
+    const otp =
+      booking.bookingOtp?.arrivalOTP ??
+      Math.floor(100000 + Math.random() * 900000).toString();
 
-    // ---------------- TRANSACTION ----------------
+    /* ---------------- TRANSACTION ---------------- */
     await prisma.$transaction(async (tx) => {
-      await tx.booking.update({
-        where: { id: bookingId },
-        data: { status: BookingStatus.CONFIRMED },
+      // ✅ mark THIS partner accepted
+      await tx.bookingPartner.update({
+        where: { id: assignment.id },
+        data: { accepted: true },
       });
 
-      await tx.bookingStatusHistory.create({
-        data: {
-          bookingId,
-          status: BookingStatus.CONFIRMED,
-        },
-      });
+      // ✅ create OTP only once
+      if (!booking.bookingOtp) {
+        await tx.bookingOTP.create({
+          data: {
+            bookingId,
+            arrivalOTP: otp,
+            expiresAt: booking.endTime,
+          },
+        });
+      }
 
-      await tx.bookingOTP.create({
-        data: {
-          bookingId,
-          arrivalOTP: otp,
-          expiresAt: booking.endTime,
-        },
-      });
+      // ✅ update booking status only first time
+      if (booking.status !== BookingStatus.CONFIRMED) {
+        await tx.booking.update({
+          where: { id: bookingId },
+          data: { status: BookingStatus.CONFIRMED },
+        });
+
+        await tx.bookingStatusHistory.create({
+          data: {
+            bookingId,
+            status: BookingStatus.CONFIRMED,
+          },
+        });
+      }
     });
 
-    // ---------------- NOTIFY CUSTOMER ----------------
+    /* ---------------- NOTIFY CUSTOMER ---------------- */
     await sendNotification({
       userId: booking.customer.user.id,
-      title: "Partner is on the way",
-      message: `Your arrival OTP is ${otp}`,
+      title: "Partner Accepted Booking",
+      message: `Your service partner has accepted the booking. Arrival OTP: ${otp}`,
       email: booking.customer.user.email,
     });
 
     return sendResponse({
       success: true,
       message: "Booking accepted successfully",
-      route: "PUT /api/bookings/[id]/accept",
     });
   } catch (error) {
     return handlePrismaError(error, "PUT /api/bookings/[id]/accept");

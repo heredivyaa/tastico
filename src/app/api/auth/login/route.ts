@@ -9,9 +9,10 @@ import { createToken } from "@/app/utils/helpers/tokenHelper";
 // ZOD VALIDATION
 // ------------------------------
 const loginSchema = z.object({
-  email: z.string().email("Invalid email format"),
+  identifier: z.string().min(3, "Email or phone is required"),
   password: z.string().min(1, "Password is required"),
 });
+
 
 export async function POST(req: Request) {
   try {
@@ -32,16 +33,22 @@ export async function POST(req: Request) {
       );
     }
 
-    const { email, password } = parsed.data;
+    const { identifier, password } = parsed.data;
+
+    // detect email vs phone
+    const isEmail = identifier.includes("@");
 
     // ---------------- FIND USER ----------------
-    const user = await prisma.user.findUnique({
-      where: { email },
+    const user = await prisma.user.findFirst({
+      where: isEmail
+        ? { email: identifier }
+        : { phone: identifier },
       include: {
         customerProfile: true,
         partnerProfile: true,
       },
     });
+
 
     if (!user) {
       return NextResponse.json(
@@ -55,7 +62,7 @@ export async function POST(req: Request) {
     }
 
     // ---------------- EMAIL VERIFIED ----------------
-    if (!user.isEmailVerified) {
+    if (isEmail && !user.isEmailVerified) {
       return NextResponse.json(
         {
           success: false,
@@ -65,6 +72,7 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
+
 
     // ---------------- PASSWORD CHECK ----------------
     const isValidPassword = await bcrypt.compare(password, user.password);

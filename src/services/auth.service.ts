@@ -14,7 +14,7 @@ export const authService = {
 
   /* ================= LOGIN ================= */
   async login(data: {
-    email: string;
+    identifier: string;
     password: string;
   }) {
     return api.post("/auth/login", data);

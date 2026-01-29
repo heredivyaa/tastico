@@ -87,7 +87,12 @@ export const ModelName = {
   Notification: 'Notification',
   AuditLog: 'AuditLog',
   HeroSlide: 'HeroSlide',
-  UserCartItem: 'UserCartItem'
+  UserCartItem: 'UserCartItem',
+  PartnerSettlement: 'PartnerSettlement',
+  Refund: 'Refund',
+  IngredientDeliveryOTP: 'IngredientDeliveryOTP',
+  IngredientDelivery: 'IngredientDelivery',
+  BookingBillBreakdown: 'BookingBillBreakdown'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -350,7 +355,6 @@ export const BookingScalarFieldEnum = {
   latitude: 'latitude',
   longitude: 'longitude',
   totalAmount: 'totalAmount',
-  billBreakdown: 'billBreakdown',
   status: 'status',
   bookingNotes: 'bookingNotes',
   specialInstructions: 'specialInstructions',
@@ -376,6 +380,8 @@ export const BookingPartnerScalarFieldEnum = {
   id: 'id',
   bookingId: 'bookingId',
   partnerId: 'partnerId',
+  category: 'category',
+  accepted: 'accepted',
   assignedAt: 'assignedAt'
 } as const
 
@@ -572,6 +578,89 @@ export const UserCartItemScalarFieldEnum = {
 } as const
 
 export type UserCartItemScalarFieldEnum = (typeof UserCartItemScalarFieldEnum)[keyof typeof UserCartItemScalarFieldEnum]
+
+
+export const PartnerSettlementScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  partnerId: 'partnerId',
+  bookingAmount: 'bookingAmount',
+  partnerPercentage: 'partnerPercentage',
+  partnerAmount: 'partnerAmount',
+  platformAmount: 'platformAmount',
+  partnerUpiId: 'partnerUpiId',
+  payoutReferenceId: 'payoutReferenceId',
+  status: 'status',
+  processedByAdminId: 'processedByAdminId',
+  processedAt: 'processedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PartnerSettlementScalarFieldEnum = (typeof PartnerSettlementScalarFieldEnum)[keyof typeof PartnerSettlementScalarFieldEnum]
+
+
+export const RefundScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  paymentId: 'paymentId',
+  amount: 'amount',
+  razorpayRefundId: 'razorpayRefundId',
+  status: 'status',
+  initiatedByAdminId: 'initiatedByAdminId',
+  processedAt: 'processedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type RefundScalarFieldEnum = (typeof RefundScalarFieldEnum)[keyof typeof RefundScalarFieldEnum]
+
+
+export const IngredientDeliveryOTPScalarFieldEnum = {
+  id: 'id',
+  ingredientDeliveryId: 'ingredientDeliveryId',
+  otp: 'otp',
+  isUsed: 'isUsed',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type IngredientDeliveryOTPScalarFieldEnum = (typeof IngredientDeliveryOTPScalarFieldEnum)[keyof typeof IngredientDeliveryOTPScalarFieldEnum]
+
+
+export const IngredientDeliveryScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  partnerId: 'partnerId',
+  status: 'status',
+  assignedAt: 'assignedAt',
+  pickedUpAt: 'pickedUpAt',
+  deliveredAt: 'deliveredAt'
+} as const
+
+export type IngredientDeliveryScalarFieldEnum = (typeof IngredientDeliveryScalarFieldEnum)[keyof typeof IngredientDeliveryScalarFieldEnum]
+
+
+export const BookingBillBreakdownScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  cookCharge: 'cookCharge',
+  chefCharge: 'chefCharge',
+  waiterCharge: 'waiterCharge',
+  bartenderCharge: 'bartenderCharge',
+  cleanerCharge: 'cleanerCharge',
+  menuTotal: 'menuTotal',
+  guestRate: 'guestRate',
+  guestCount: 'guestCount',
+  guestAmount: 'guestAmount',
+  eventCharges: 'eventCharges',
+  platformFee: 'platformFee',
+  ingredientTotal: 'ingredientTotal',
+  ingredientsPaid: 'ingredientsPaid',
+  ingredientsOrdered: 'ingredientsOrdered',
+  totalAmount: 'totalAmount',
+  createdAt: 'createdAt'
+} as const
+
+export type BookingBillBreakdownScalarFieldEnum = (typeof BookingBillBreakdownScalarFieldEnum)[keyof typeof BookingBillBreakdownScalarFieldEnum]
 
 
 export const SortOrder = {

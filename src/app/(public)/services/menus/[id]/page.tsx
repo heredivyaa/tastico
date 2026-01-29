@@ -5,11 +5,13 @@ import Image from "next/image";
 import { FaWeightScale } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
 import { useMenuDetail } from "@/hooks/services/menu/useMenuDetail";
+import AddToCartButton from "@/components/cart/AddToCartButton";
 
 export default function MenuDetailPage() {
   const { id } = useParams<{ id: string }>();
 
   const { data: menu, isLoading, isError } = useMenuDetail(id);
+  console.log(menu);
 
   /* ---------------- LOADING ---------------- */
   if (isLoading) {
@@ -35,7 +37,7 @@ export default function MenuDetailPage() {
 
   return (
     <section className=" py-4">
-      <div className="max-w-2xl mx-auto rounded-2xl space-y-4 bg-gray-200 p-4">
+      <div className="max-w-2xl mx-auto rounded-2xl space-y-4 card p-4">
 
         {/* ================= IMAGE ================= */}
         <div className="bg-card rounded-2xl overflow-hidden border border-white/20 shadow-lg">
@@ -128,9 +130,11 @@ export default function MenuDetailPage() {
 
         {/* ================= CTA ================= */}
         <div className="flex justify-end">
-          <Button size="lg">
-            Book This Menu
-          </Button>
+          <AddToCartButton
+          type="MENU_ITEM"
+          menuItemId={menu.id}
+          alreadyInCart={menu.alreadyInCart}
+        />
         </div>
 
       </div>

@@ -110,7 +110,6 @@ export type BookingCountAggregateOutputType = {
   latitude: number
   longitude: number
   totalAmount: number
-  billBreakdown: number
   status: number
   bookingNotes: number
   specialInstructions: number
@@ -205,7 +204,6 @@ export type BookingCountAggregateInputType = {
   latitude?: true
   longitude?: true
   totalAmount?: true
-  billBreakdown?: true
   status?: true
   bookingNotes?: true
   specialInstructions?: true
@@ -319,7 +317,6 @@ export type BookingGroupByOutputType = {
   latitude: number | null
   longitude: number | null
   totalAmount: number
-  billBreakdown: runtime.JsonValue | null
   status: $Enums.BookingStatus
   bookingNotes: string | null
   specialInstructions: string | null
@@ -369,13 +366,13 @@ export type BookingWhereInput = {
   latitude?: Prisma.FloatNullableFilter<"Booking"> | number | null
   longitude?: Prisma.FloatNullableFilter<"Booking"> | number | null
   totalAmount?: Prisma.IntFilter<"Booking"> | number
-  billBreakdown?: Prisma.JsonNullableFilter<"Booking">
   status?: Prisma.EnumBookingStatusFilter<"Booking"> | $Enums.BookingStatus
   bookingNotes?: Prisma.StringNullableFilter<"Booking"> | string | null
   specialInstructions?: Prisma.StringNullableFilter<"Booking"> | string | null
   chooseStaff?: Prisma.BoolFilter<"Booking"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
+  billBreakdown?: Prisma.XOR<Prisma.BookingBillBreakdownNullableScalarRelationFilter, Prisma.BookingBillBreakdownWhereInput> | null
   customer?: Prisma.XOR<Prisma.CustomerProfileScalarRelationFilter, Prisma.CustomerProfileWhereInput>
   assignedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   offer?: Prisma.XOR<Prisma.OfferNullableScalarRelationFilter, Prisma.OfferWhereInput> | null
@@ -383,6 +380,9 @@ export type BookingWhereInput = {
   eventType?: Prisma.XOR<Prisma.EventTypeNullableScalarRelationFilter, Prisma.EventTypeWhereInput> | null
   city?: Prisma.XOR<Prisma.CityNullableScalarRelationFilter, Prisma.CityWhereInput> | null
   bookingOtp?: Prisma.XOR<Prisma.BookingOTPNullableScalarRelationFilter, Prisma.BookingOTPWhereInput> | null
+  partnerSettlement?: Prisma.XOR<Prisma.PartnerSettlementNullableScalarRelationFilter, Prisma.PartnerSettlementWhereInput> | null
+  refund?: Prisma.XOR<Prisma.RefundNullableScalarRelationFilter, Prisma.RefundWhereInput> | null
+  ingredientDelivery?: Prisma.XOR<Prisma.IngredientDeliveryNullableScalarRelationFilter, Prisma.IngredientDeliveryWhereInput> | null
   bookingPartners?: Prisma.BookingPartnerListRelationFilter
   bookingItems?: Prisma.BookingItemListRelationFilter
   staffAssignments?: Prisma.StaffAssignmentListRelationFilter
@@ -411,13 +411,13 @@ export type BookingOrderByWithRelationInput = {
   latitude?: Prisma.SortOrderInput | Prisma.SortOrder
   longitude?: Prisma.SortOrderInput | Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
-  billBreakdown?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   bookingNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   specialInstructions?: Prisma.SortOrderInput | Prisma.SortOrder
   chooseStaff?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  billBreakdown?: Prisma.BookingBillBreakdownOrderByWithRelationInput
   customer?: Prisma.CustomerProfileOrderByWithRelationInput
   assignedBy?: Prisma.UserOrderByWithRelationInput
   offer?: Prisma.OfferOrderByWithRelationInput
@@ -425,6 +425,9 @@ export type BookingOrderByWithRelationInput = {
   eventType?: Prisma.EventTypeOrderByWithRelationInput
   city?: Prisma.CityOrderByWithRelationInput
   bookingOtp?: Prisma.BookingOTPOrderByWithRelationInput
+  partnerSettlement?: Prisma.PartnerSettlementOrderByWithRelationInput
+  refund?: Prisma.RefundOrderByWithRelationInput
+  ingredientDelivery?: Prisma.IngredientDeliveryOrderByWithRelationInput
   bookingPartners?: Prisma.BookingPartnerOrderByRelationAggregateInput
   bookingItems?: Prisma.BookingItemOrderByRelationAggregateInput
   staffAssignments?: Prisma.StaffAssignmentOrderByRelationAggregateInput
@@ -456,13 +459,13 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   latitude?: Prisma.FloatNullableFilter<"Booking"> | number | null
   longitude?: Prisma.FloatNullableFilter<"Booking"> | number | null
   totalAmount?: Prisma.IntFilter<"Booking"> | number
-  billBreakdown?: Prisma.JsonNullableFilter<"Booking">
   status?: Prisma.EnumBookingStatusFilter<"Booking"> | $Enums.BookingStatus
   bookingNotes?: Prisma.StringNullableFilter<"Booking"> | string | null
   specialInstructions?: Prisma.StringNullableFilter<"Booking"> | string | null
   chooseStaff?: Prisma.BoolFilter<"Booking"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
+  billBreakdown?: Prisma.XOR<Prisma.BookingBillBreakdownNullableScalarRelationFilter, Prisma.BookingBillBreakdownWhereInput> | null
   customer?: Prisma.XOR<Prisma.CustomerProfileScalarRelationFilter, Prisma.CustomerProfileWhereInput>
   assignedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   offer?: Prisma.XOR<Prisma.OfferNullableScalarRelationFilter, Prisma.OfferWhereInput> | null
@@ -470,6 +473,9 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   eventType?: Prisma.XOR<Prisma.EventTypeNullableScalarRelationFilter, Prisma.EventTypeWhereInput> | null
   city?: Prisma.XOR<Prisma.CityNullableScalarRelationFilter, Prisma.CityWhereInput> | null
   bookingOtp?: Prisma.XOR<Prisma.BookingOTPNullableScalarRelationFilter, Prisma.BookingOTPWhereInput> | null
+  partnerSettlement?: Prisma.XOR<Prisma.PartnerSettlementNullableScalarRelationFilter, Prisma.PartnerSettlementWhereInput> | null
+  refund?: Prisma.XOR<Prisma.RefundNullableScalarRelationFilter, Prisma.RefundWhereInput> | null
+  ingredientDelivery?: Prisma.XOR<Prisma.IngredientDeliveryNullableScalarRelationFilter, Prisma.IngredientDeliveryWhereInput> | null
   bookingPartners?: Prisma.BookingPartnerListRelationFilter
   bookingItems?: Prisma.BookingItemListRelationFilter
   staffAssignments?: Prisma.StaffAssignmentListRelationFilter
@@ -498,7 +504,6 @@ export type BookingOrderByWithAggregationInput = {
   latitude?: Prisma.SortOrderInput | Prisma.SortOrder
   longitude?: Prisma.SortOrderInput | Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
-  billBreakdown?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   bookingNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   specialInstructions?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -533,7 +538,6 @@ export type BookingScalarWhereWithAggregatesInput = {
   latitude?: Prisma.FloatNullableWithAggregatesFilter<"Booking"> | number | null
   longitude?: Prisma.FloatNullableWithAggregatesFilter<"Booking"> | number | null
   totalAmount?: Prisma.IntWithAggregatesFilter<"Booking"> | number
-  billBreakdown?: Prisma.JsonNullableWithAggregatesFilter<"Booking">
   status?: Prisma.EnumBookingStatusWithAggregatesFilter<"Booking"> | $Enums.BookingStatus
   bookingNotes?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
   specialInstructions?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
@@ -554,13 +558,13 @@ export type BookingCreateInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
   customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
@@ -568,6 +572,9 @@ export type BookingCreateInput = {
   eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
@@ -596,14 +603,17 @@ export type BookingUncheckedCreateInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
@@ -626,13 +636,13 @@ export type BookingUpdateInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
   customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
@@ -640,6 +650,9 @@ export type BookingUpdateInput = {
   eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
@@ -668,14 +681,17 @@ export type BookingUncheckedUpdateInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
@@ -704,7 +720,6 @@ export type BookingCreateManyInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
@@ -725,7 +740,6 @@ export type BookingUpdateManyMutationInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -752,7 +766,6 @@ export type BookingUncheckedUpdateManyInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -794,7 +807,6 @@ export type BookingCountOrderByAggregateInput = {
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
-  billBreakdown?: Prisma.SortOrder
   status?: Prisma.SortOrder
   bookingNotes?: Prisma.SortOrder
   specialInstructions?: Prisma.SortOrder
@@ -1266,6 +1278,62 @@ export type BookingUpdateOneRequiredWithoutRatingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BookingUpdateToOneWithWhereWithoutRatingsInput, Prisma.BookingUpdateWithoutRatingsInput>, Prisma.BookingUncheckedUpdateWithoutRatingsInput>
 }
 
+export type BookingCreateNestedOneWithoutPartnerSettlementInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutPartnerSettlementInput, Prisma.BookingUncheckedCreateWithoutPartnerSettlementInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutPartnerSettlementInput
+  connect?: Prisma.BookingWhereUniqueInput
+}
+
+export type BookingUpdateOneRequiredWithoutPartnerSettlementNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutPartnerSettlementInput, Prisma.BookingUncheckedCreateWithoutPartnerSettlementInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutPartnerSettlementInput
+  upsert?: Prisma.BookingUpsertWithoutPartnerSettlementInput
+  connect?: Prisma.BookingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookingUpdateToOneWithWhereWithoutPartnerSettlementInput, Prisma.BookingUpdateWithoutPartnerSettlementInput>, Prisma.BookingUncheckedUpdateWithoutPartnerSettlementInput>
+}
+
+export type BookingCreateNestedOneWithoutRefundInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutRefundInput, Prisma.BookingUncheckedCreateWithoutRefundInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutRefundInput
+  connect?: Prisma.BookingWhereUniqueInput
+}
+
+export type BookingUpdateOneRequiredWithoutRefundNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutRefundInput, Prisma.BookingUncheckedCreateWithoutRefundInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutRefundInput
+  upsert?: Prisma.BookingUpsertWithoutRefundInput
+  connect?: Prisma.BookingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookingUpdateToOneWithWhereWithoutRefundInput, Prisma.BookingUpdateWithoutRefundInput>, Prisma.BookingUncheckedUpdateWithoutRefundInput>
+}
+
+export type BookingCreateNestedOneWithoutIngredientDeliveryInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutIngredientDeliveryInput, Prisma.BookingUncheckedCreateWithoutIngredientDeliveryInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutIngredientDeliveryInput
+  connect?: Prisma.BookingWhereUniqueInput
+}
+
+export type BookingUpdateOneRequiredWithoutIngredientDeliveryNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutIngredientDeliveryInput, Prisma.BookingUncheckedCreateWithoutIngredientDeliveryInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutIngredientDeliveryInput
+  upsert?: Prisma.BookingUpsertWithoutIngredientDeliveryInput
+  connect?: Prisma.BookingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookingUpdateToOneWithWhereWithoutIngredientDeliveryInput, Prisma.BookingUpdateWithoutIngredientDeliveryInput>, Prisma.BookingUncheckedUpdateWithoutIngredientDeliveryInput>
+}
+
+export type BookingCreateNestedOneWithoutBillBreakdownInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutBillBreakdownInput, Prisma.BookingUncheckedCreateWithoutBillBreakdownInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutBillBreakdownInput
+  connect?: Prisma.BookingWhereUniqueInput
+}
+
+export type BookingUpdateOneRequiredWithoutBillBreakdownNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutBillBreakdownInput, Prisma.BookingUncheckedCreateWithoutBillBreakdownInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutBillBreakdownInput
+  upsert?: Prisma.BookingUpsertWithoutBillBreakdownInput
+  connect?: Prisma.BookingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookingUpdateToOneWithWhereWithoutBillBreakdownInput, Prisma.BookingUpdateWithoutBillBreakdownInput>, Prisma.BookingUncheckedUpdateWithoutBillBreakdownInput>
+}
+
 export type BookingCreateWithoutAssignedByInput = {
   id?: string
   serviceCategory: $Enums.ServiceCategory
@@ -1278,19 +1346,22 @@ export type BookingCreateWithoutAssignedByInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
   customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
   offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
   coupon?: Prisma.CouponCreateNestedOneWithoutBookingsInput
   eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
@@ -1318,14 +1389,17 @@ export type BookingUncheckedCreateWithoutAssignedByInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
@@ -1383,7 +1457,6 @@ export type BookingScalarWhereInput = {
   latitude?: Prisma.FloatNullableFilter<"Booking"> | number | null
   longitude?: Prisma.FloatNullableFilter<"Booking"> | number | null
   totalAmount?: Prisma.IntFilter<"Booking"> | number
-  billBreakdown?: Prisma.JsonNullableFilter<"Booking">
   status?: Prisma.EnumBookingStatusFilter<"Booking"> | $Enums.BookingStatus
   bookingNotes?: Prisma.StringNullableFilter<"Booking"> | string | null
   specialInstructions?: Prisma.StringNullableFilter<"Booking"> | string | null
@@ -1404,19 +1477,22 @@ export type BookingCreateWithoutCustomerInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
   coupon?: Prisma.CouponCreateNestedOneWithoutBookingsInput
   eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
@@ -1444,14 +1520,17 @@ export type BookingUncheckedCreateWithoutCustomerInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
@@ -1500,19 +1579,22 @@ export type BookingCreateWithoutCityInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
   customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
   coupon?: Prisma.CouponCreateNestedOneWithoutBookingsInput
   eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
@@ -1540,14 +1622,17 @@ export type BookingUncheckedCreateWithoutCityInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
@@ -1596,19 +1681,22 @@ export type BookingCreateWithoutOfferInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
   customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   coupon?: Prisma.CouponCreateNestedOneWithoutBookingsInput
   eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
@@ -1636,14 +1724,17 @@ export type BookingUncheckedCreateWithoutOfferInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
@@ -1692,19 +1783,22 @@ export type BookingCreateWithoutCouponInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
   customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
   eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
@@ -1732,14 +1826,17 @@ export type BookingUncheckedCreateWithoutCouponInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
@@ -1788,13 +1885,13 @@ export type BookingCreateWithoutCouponUsagesInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
   customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
@@ -1802,6 +1899,9 @@ export type BookingCreateWithoutCouponUsagesInput = {
   eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
@@ -1829,14 +1929,17 @@ export type BookingUncheckedCreateWithoutCouponUsagesInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
@@ -1874,13 +1977,13 @@ export type BookingUpdateWithoutCouponUsagesInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
   customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
@@ -1888,6 +1991,9 @@ export type BookingUpdateWithoutCouponUsagesInput = {
   eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
@@ -1915,14 +2021,17 @@ export type BookingUncheckedUpdateWithoutCouponUsagesInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
@@ -1944,19 +2053,22 @@ export type BookingCreateWithoutEventTypeInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
   customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
   coupon?: Prisma.CouponCreateNestedOneWithoutBookingsInput
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
@@ -1984,14 +2096,17 @@ export type BookingUncheckedCreateWithoutEventTypeInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
@@ -2040,13 +2155,13 @@ export type BookingCreateWithoutStatusHistoryInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
   customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
@@ -2054,6 +2169,9 @@ export type BookingCreateWithoutStatusHistoryInput = {
   eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
@@ -2081,14 +2199,17 @@ export type BookingUncheckedCreateWithoutStatusHistoryInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
@@ -2126,13 +2247,13 @@ export type BookingUpdateWithoutStatusHistoryInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
   customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
@@ -2140,6 +2261,9 @@ export type BookingUpdateWithoutStatusHistoryInput = {
   eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
@@ -2167,14 +2291,17 @@ export type BookingUncheckedUpdateWithoutStatusHistoryInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
@@ -2196,13 +2323,13 @@ export type BookingCreateWithoutBookingPartnersInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
   customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
@@ -2210,6 +2337,9 @@ export type BookingCreateWithoutBookingPartnersInput = {
   eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedManyWithoutBookingInput
@@ -2237,14 +2367,17 @@ export type BookingUncheckedCreateWithoutBookingPartnersInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingInput
@@ -2282,13 +2415,13 @@ export type BookingUpdateWithoutBookingPartnersInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
   customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
@@ -2296,6 +2429,9 @@ export type BookingUpdateWithoutBookingPartnersInput = {
   eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
@@ -2323,14 +2459,17 @@ export type BookingUncheckedUpdateWithoutBookingPartnersInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateManyWithoutBookingNestedInput
@@ -2352,13 +2491,13 @@ export type BookingCreateWithoutBookingItemsInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
   customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
@@ -2366,6 +2505,9 @@ export type BookingCreateWithoutBookingItemsInput = {
   eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedManyWithoutBookingInput
@@ -2393,14 +2535,17 @@ export type BookingUncheckedCreateWithoutBookingItemsInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingInput
@@ -2438,13 +2583,13 @@ export type BookingUpdateWithoutBookingItemsInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
   customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
@@ -2452,6 +2597,9 @@ export type BookingUpdateWithoutBookingItemsInput = {
   eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
@@ -2479,14 +2627,17 @@ export type BookingUncheckedUpdateWithoutBookingItemsInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateManyWithoutBookingNestedInput
@@ -2508,13 +2659,13 @@ export type BookingCreateWithoutBookingIngredientsInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
   customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
@@ -2522,6 +2673,9 @@ export type BookingCreateWithoutBookingIngredientsInput = {
   eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
@@ -2549,14 +2703,17 @@ export type BookingUncheckedCreateWithoutBookingIngredientsInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
@@ -2594,13 +2751,13 @@ export type BookingUpdateWithoutBookingIngredientsInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
   customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
@@ -2608,6 +2765,9 @@ export type BookingUpdateWithoutBookingIngredientsInput = {
   eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
@@ -2635,14 +2795,17 @@ export type BookingUncheckedUpdateWithoutBookingIngredientsInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
@@ -2664,13 +2827,13 @@ export type BookingCreateWithoutStaffAssignmentsInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
   customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
@@ -2678,6 +2841,9 @@ export type BookingCreateWithoutStaffAssignmentsInput = {
   eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentCreateNestedManyWithoutBookingInput
@@ -2705,14 +2871,17 @@ export type BookingUncheckedCreateWithoutStaffAssignmentsInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingInput
@@ -2750,13 +2919,13 @@ export type BookingUpdateWithoutStaffAssignmentsInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
   customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
@@ -2764,6 +2933,9 @@ export type BookingUpdateWithoutStaffAssignmentsInput = {
   eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
@@ -2791,14 +2963,17 @@ export type BookingUncheckedUpdateWithoutStaffAssignmentsInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateManyWithoutBookingNestedInput
@@ -2820,13 +2995,13 @@ export type BookingCreateWithoutPaymentInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
   customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
@@ -2834,6 +3009,9 @@ export type BookingCreateWithoutPaymentInput = {
   eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
@@ -2861,14 +3039,17 @@ export type BookingUncheckedCreateWithoutPaymentInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
@@ -2906,13 +3087,13 @@ export type BookingUpdateWithoutPaymentInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
   customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
@@ -2920,6 +3101,9 @@ export type BookingUpdateWithoutPaymentInput = {
   eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
@@ -2947,14 +3131,17 @@ export type BookingUncheckedUpdateWithoutPaymentInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
@@ -2976,19 +3163,22 @@ export type BookingCreateWithoutBookingOtpInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
   customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
   coupon?: Prisma.CouponCreateNestedOneWithoutBookingsInput
   eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
@@ -3017,13 +3207,16 @@ export type BookingUncheckedCreateWithoutBookingOtpInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
@@ -3062,19 +3255,22 @@ export type BookingUpdateWithoutBookingOtpInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
   customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
   coupon?: Prisma.CouponUpdateOneWithoutBookingsNestedInput
   eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
@@ -3103,13 +3299,16 @@ export type BookingUncheckedUpdateWithoutBookingOtpInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
@@ -3132,13 +3331,13 @@ export type BookingCreateWithoutRatingsInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
   customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
@@ -3146,6 +3345,9 @@ export type BookingCreateWithoutRatingsInput = {
   eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
   city?: Prisma.CityCreateNestedOneWithoutBookingsInput
   bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
@@ -3173,14 +3375,17 @@ export type BookingUncheckedCreateWithoutRatingsInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
   chooseStaff?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
   bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
   bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
   bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
@@ -3218,13 +3423,13 @@ export type BookingUpdateWithoutRatingsInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
   customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
@@ -3232,6 +3437,9 @@ export type BookingUpdateWithoutRatingsInput = {
   eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
@@ -3259,7 +3467,678 @@ export type BookingUncheckedUpdateWithoutRatingsInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
+  bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
+  bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
+  bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
+  payment?: Prisma.PaymentUncheckedUpdateManyWithoutBookingNestedInput
+  statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
+  couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingCreateWithoutPartnerSettlementInput = {
+  id?: string
+  serviceCategory: $Enums.ServiceCategory
+  bookingDate: Date | string
+  startTime: Date | string
+  endTime: Date | string
+  guestCount: number
+  addressLine1: string
+  addressLine2?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  totalAmount: number
+  status?: $Enums.BookingStatus
+  bookingNotes?: string | null
+  specialInstructions?: string | null
+  chooseStaff?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
+  customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
+  assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
+  offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
+  coupon?: Prisma.CouponCreateNestedOneWithoutBookingsInput
+  eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
+  city?: Prisma.CityCreateNestedOneWithoutBookingsInput
+  bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
+  bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
+  bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
+  payment?: Prisma.PaymentCreateNestedManyWithoutBookingInput
+  ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
+  statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
+  couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
+}
+
+export type BookingUncheckedCreateWithoutPartnerSettlementInput = {
+  id?: string
+  customerId: string
+  assignedById?: string | null
+  offerId?: string | null
+  couponId?: string | null
+  eventTypeId?: string | null
+  cityId?: string | null
+  serviceCategory: $Enums.ServiceCategory
+  bookingDate: Date | string
+  startTime: Date | string
+  endTime: Date | string
+  guestCount: number
+  addressLine1: string
+  addressLine2?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  totalAmount: number
+  status?: $Enums.BookingStatus
+  bookingNotes?: string | null
+  specialInstructions?: string | null
+  chooseStaff?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
+  bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
+  bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
+  bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
+  payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingInput
+  ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
+  statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
+  couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
+}
+
+export type BookingCreateOrConnectWithoutPartnerSettlementInput = {
+  where: Prisma.BookingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookingCreateWithoutPartnerSettlementInput, Prisma.BookingUncheckedCreateWithoutPartnerSettlementInput>
+}
+
+export type BookingUpsertWithoutPartnerSettlementInput = {
+  update: Prisma.XOR<Prisma.BookingUpdateWithoutPartnerSettlementInput, Prisma.BookingUncheckedUpdateWithoutPartnerSettlementInput>
+  create: Prisma.XOR<Prisma.BookingCreateWithoutPartnerSettlementInput, Prisma.BookingUncheckedCreateWithoutPartnerSettlementInput>
+  where?: Prisma.BookingWhereInput
+}
+
+export type BookingUpdateToOneWithWhereWithoutPartnerSettlementInput = {
+  where?: Prisma.BookingWhereInput
+  data: Prisma.XOR<Prisma.BookingUpdateWithoutPartnerSettlementInput, Prisma.BookingUncheckedUpdateWithoutPartnerSettlementInput>
+}
+
+export type BookingUpdateWithoutPartnerSettlementInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  serviceCategory?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
+  addressLine1?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
+  customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
+  assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
+  offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
+  coupon?: Prisma.CouponUpdateOneWithoutBookingsNestedInput
+  eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
+  city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
+  bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
+  bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
+  bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
+  payment?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
+  ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
+  statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
+  couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingUncheckedUpdateWithoutPartnerSettlementInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  couponId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategory?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
+  addressLine1?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
+  bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
+  bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
+  bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
+  payment?: Prisma.PaymentUncheckedUpdateManyWithoutBookingNestedInput
+  ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
+  statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
+  couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingCreateWithoutRefundInput = {
+  id?: string
+  serviceCategory: $Enums.ServiceCategory
+  bookingDate: Date | string
+  startTime: Date | string
+  endTime: Date | string
+  guestCount: number
+  addressLine1: string
+  addressLine2?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  totalAmount: number
+  status?: $Enums.BookingStatus
+  bookingNotes?: string | null
+  specialInstructions?: string | null
+  chooseStaff?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
+  customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
+  assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
+  offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
+  coupon?: Prisma.CouponCreateNestedOneWithoutBookingsInput
+  eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
+  city?: Prisma.CityCreateNestedOneWithoutBookingsInput
+  bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
+  bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
+  bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
+  payment?: Prisma.PaymentCreateNestedManyWithoutBookingInput
+  ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
+  statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
+  couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
+}
+
+export type BookingUncheckedCreateWithoutRefundInput = {
+  id?: string
+  customerId: string
+  assignedById?: string | null
+  offerId?: string | null
+  couponId?: string | null
+  eventTypeId?: string | null
+  cityId?: string | null
+  serviceCategory: $Enums.ServiceCategory
+  bookingDate: Date | string
+  startTime: Date | string
+  endTime: Date | string
+  guestCount: number
+  addressLine1: string
+  addressLine2?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  totalAmount: number
+  status?: $Enums.BookingStatus
+  bookingNotes?: string | null
+  specialInstructions?: string | null
+  chooseStaff?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
+  bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
+  bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
+  bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
+  payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingInput
+  ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
+  statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
+  couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
+}
+
+export type BookingCreateOrConnectWithoutRefundInput = {
+  where: Prisma.BookingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookingCreateWithoutRefundInput, Prisma.BookingUncheckedCreateWithoutRefundInput>
+}
+
+export type BookingUpsertWithoutRefundInput = {
+  update: Prisma.XOR<Prisma.BookingUpdateWithoutRefundInput, Prisma.BookingUncheckedUpdateWithoutRefundInput>
+  create: Prisma.XOR<Prisma.BookingCreateWithoutRefundInput, Prisma.BookingUncheckedCreateWithoutRefundInput>
+  where?: Prisma.BookingWhereInput
+}
+
+export type BookingUpdateToOneWithWhereWithoutRefundInput = {
+  where?: Prisma.BookingWhereInput
+  data: Prisma.XOR<Prisma.BookingUpdateWithoutRefundInput, Prisma.BookingUncheckedUpdateWithoutRefundInput>
+}
+
+export type BookingUpdateWithoutRefundInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  serviceCategory?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
+  addressLine1?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
+  customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
+  assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
+  offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
+  coupon?: Prisma.CouponUpdateOneWithoutBookingsNestedInput
+  eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
+  city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
+  bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
+  bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
+  bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
+  payment?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
+  ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
+  statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
+  couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingUncheckedUpdateWithoutRefundInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  couponId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategory?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
+  addressLine1?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
+  bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
+  bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
+  bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
+  payment?: Prisma.PaymentUncheckedUpdateManyWithoutBookingNestedInput
+  ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
+  statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
+  couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingCreateWithoutIngredientDeliveryInput = {
+  id?: string
+  serviceCategory: $Enums.ServiceCategory
+  bookingDate: Date | string
+  startTime: Date | string
+  endTime: Date | string
+  guestCount: number
+  addressLine1: string
+  addressLine2?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  totalAmount: number
+  status?: $Enums.BookingStatus
+  bookingNotes?: string | null
+  specialInstructions?: string | null
+  chooseStaff?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownCreateNestedOneWithoutBookingInput
+  customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
+  assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
+  offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
+  coupon?: Prisma.CouponCreateNestedOneWithoutBookingsInput
+  eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
+  city?: Prisma.CityCreateNestedOneWithoutBookingsInput
+  bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
+  bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
+  payment?: Prisma.PaymentCreateNestedManyWithoutBookingInput
+  ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
+  statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
+  couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
+}
+
+export type BookingUncheckedCreateWithoutIngredientDeliveryInput = {
+  id?: string
+  customerId: string
+  assignedById?: string | null
+  offerId?: string | null
+  couponId?: string | null
+  eventTypeId?: string | null
+  cityId?: string | null
+  serviceCategory: $Enums.ServiceCategory
+  bookingDate: Date | string
+  startTime: Date | string
+  endTime: Date | string
+  guestCount: number
+  addressLine1: string
+  addressLine2?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  totalAmount: number
+  status?: $Enums.BookingStatus
+  bookingNotes?: string | null
+  specialInstructions?: string | null
+  chooseStaff?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedCreateNestedOneWithoutBookingInput
+  bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
+  bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
+  payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingInput
+  ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
+  statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
+  couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
+}
+
+export type BookingCreateOrConnectWithoutIngredientDeliveryInput = {
+  where: Prisma.BookingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookingCreateWithoutIngredientDeliveryInput, Prisma.BookingUncheckedCreateWithoutIngredientDeliveryInput>
+}
+
+export type BookingUpsertWithoutIngredientDeliveryInput = {
+  update: Prisma.XOR<Prisma.BookingUpdateWithoutIngredientDeliveryInput, Prisma.BookingUncheckedUpdateWithoutIngredientDeliveryInput>
+  create: Prisma.XOR<Prisma.BookingCreateWithoutIngredientDeliveryInput, Prisma.BookingUncheckedCreateWithoutIngredientDeliveryInput>
+  where?: Prisma.BookingWhereInput
+}
+
+export type BookingUpdateToOneWithWhereWithoutIngredientDeliveryInput = {
+  where?: Prisma.BookingWhereInput
+  data: Prisma.XOR<Prisma.BookingUpdateWithoutIngredientDeliveryInput, Prisma.BookingUncheckedUpdateWithoutIngredientDeliveryInput>
+}
+
+export type BookingUpdateWithoutIngredientDeliveryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  serviceCategory?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
+  addressLine1?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
+  customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
+  assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
+  offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
+  coupon?: Prisma.CouponUpdateOneWithoutBookingsNestedInput
+  eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
+  city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
+  bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
+  bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
+  payment?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
+  ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
+  statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
+  couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingUncheckedUpdateWithoutIngredientDeliveryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  couponId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategory?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
+  addressLine1?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
+  bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
+  bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
+  payment?: Prisma.PaymentUncheckedUpdateManyWithoutBookingNestedInput
+  ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
+  statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
+  couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingCreateWithoutBillBreakdownInput = {
+  id?: string
+  serviceCategory: $Enums.ServiceCategory
+  bookingDate: Date | string
+  startTime: Date | string
+  endTime: Date | string
+  guestCount: number
+  addressLine1: string
+  addressLine2?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  totalAmount: number
+  status?: $Enums.BookingStatus
+  bookingNotes?: string | null
+  specialInstructions?: string | null
+  chooseStaff?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  customer: Prisma.CustomerProfileCreateNestedOneWithoutBookingsInput
+  assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
+  offer?: Prisma.OfferCreateNestedOneWithoutBookingsInput
+  coupon?: Prisma.CouponCreateNestedOneWithoutBookingsInput
+  eventType?: Prisma.EventTypeCreateNestedOneWithoutBookingsInput
+  city?: Prisma.CityCreateNestedOneWithoutBookingsInput
+  bookingOtp?: Prisma.BookingOTPCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryCreateNestedOneWithoutBookingInput
+  bookingPartners?: Prisma.BookingPartnerCreateNestedManyWithoutBookingInput
+  bookingItems?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutBookingInput
+  payment?: Prisma.PaymentCreateNestedManyWithoutBookingInput
+  ratings?: Prisma.RatingCreateNestedManyWithoutBookingInput
+  statusHistory?: Prisma.BookingStatusHistoryCreateNestedManyWithoutBookingInput
+  couponUsages?: Prisma.CouponUsageCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientCreateNestedManyWithoutBookingInput
+}
+
+export type BookingUncheckedCreateWithoutBillBreakdownInput = {
+  id?: string
+  customerId: string
+  assignedById?: string | null
+  offerId?: string | null
+  couponId?: string | null
+  eventTypeId?: string | null
+  cityId?: string | null
+  serviceCategory: $Enums.ServiceCategory
+  bookingDate: Date | string
+  startTime: Date | string
+  endTime: Date | string
+  guestCount: number
+  addressLine1: string
+  addressLine2?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  totalAmount: number
+  status?: $Enums.BookingStatus
+  bookingNotes?: string | null
+  specialInstructions?: string | null
+  chooseStaff?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bookingOtp?: Prisma.BookingOTPUncheckedCreateNestedOneWithoutBookingInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedCreateNestedOneWithoutBookingInput
+  refund?: Prisma.RefundUncheckedCreateNestedOneWithoutBookingInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedCreateNestedOneWithoutBookingInput
+  bookingPartners?: Prisma.BookingPartnerUncheckedCreateNestedManyWithoutBookingInput
+  bookingItems?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutBookingInput
+  payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingInput
+  ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutBookingInput
+  statusHistory?: Prisma.BookingStatusHistoryUncheckedCreateNestedManyWithoutBookingInput
+  couponUsages?: Prisma.CouponUsageUncheckedCreateNestedManyWithoutBookingInput
+  bookingIngredients?: Prisma.BookingIngredientUncheckedCreateNestedManyWithoutBookingInput
+}
+
+export type BookingCreateOrConnectWithoutBillBreakdownInput = {
+  where: Prisma.BookingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookingCreateWithoutBillBreakdownInput, Prisma.BookingUncheckedCreateWithoutBillBreakdownInput>
+}
+
+export type BookingUpsertWithoutBillBreakdownInput = {
+  update: Prisma.XOR<Prisma.BookingUpdateWithoutBillBreakdownInput, Prisma.BookingUncheckedUpdateWithoutBillBreakdownInput>
+  create: Prisma.XOR<Prisma.BookingCreateWithoutBillBreakdownInput, Prisma.BookingUncheckedCreateWithoutBillBreakdownInput>
+  where?: Prisma.BookingWhereInput
+}
+
+export type BookingUpdateToOneWithWhereWithoutBillBreakdownInput = {
+  where?: Prisma.BookingWhereInput
+  data: Prisma.XOR<Prisma.BookingUpdateWithoutBillBreakdownInput, Prisma.BookingUncheckedUpdateWithoutBillBreakdownInput>
+}
+
+export type BookingUpdateWithoutBillBreakdownInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  serviceCategory?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
+  addressLine1?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
+  assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
+  offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
+  coupon?: Prisma.CouponUpdateOneWithoutBookingsNestedInput
+  eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
+  city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
+  bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
+  bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
+  bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
+  payment?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
+  ratings?: Prisma.RatingUpdateManyWithoutBookingNestedInput
+  statusHistory?: Prisma.BookingStatusHistoryUpdateManyWithoutBookingNestedInput
+  couponUsages?: Prisma.CouponUsageUpdateManyWithoutBookingNestedInput
+  bookingIngredients?: Prisma.BookingIngredientUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingUncheckedUpdateWithoutBillBreakdownInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  couponId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategory?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
+  addressLine1?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3267,10 +4146,14 @@ export type BookingUncheckedUpdateWithoutRatingsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
   payment?: Prisma.PaymentUncheckedUpdateManyWithoutBookingNestedInput
+  ratings?: Prisma.RatingUncheckedUpdateManyWithoutBookingNestedInput
   statusHistory?: Prisma.BookingStatusHistoryUncheckedUpdateManyWithoutBookingNestedInput
   couponUsages?: Prisma.CouponUsageUncheckedUpdateManyWithoutBookingNestedInput
   bookingIngredients?: Prisma.BookingIngredientUncheckedUpdateManyWithoutBookingNestedInput
@@ -3293,7 +4176,6 @@ export type BookingCreateManyAssignedByInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
@@ -3314,19 +4196,22 @@ export type BookingUpdateWithoutAssignedByInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
   customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
   offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
   coupon?: Prisma.CouponUpdateOneWithoutBookingsNestedInput
   eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
@@ -3354,14 +4239,17 @@ export type BookingUncheckedUpdateWithoutAssignedByInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
@@ -3389,7 +4277,6 @@ export type BookingUncheckedUpdateManyWithoutAssignedByInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3415,7 +4302,6 @@ export type BookingCreateManyCustomerInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
@@ -3436,19 +4322,22 @@ export type BookingUpdateWithoutCustomerInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
   coupon?: Prisma.CouponUpdateOneWithoutBookingsNestedInput
   eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
@@ -3476,14 +4365,17 @@ export type BookingUncheckedUpdateWithoutCustomerInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
@@ -3511,7 +4403,6 @@ export type BookingUncheckedUpdateManyWithoutCustomerInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3537,7 +4428,6 @@ export type BookingCreateManyCityInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
@@ -3558,19 +4448,22 @@ export type BookingUpdateWithoutCityInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
   customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
   coupon?: Prisma.CouponUpdateOneWithoutBookingsNestedInput
   eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
@@ -3598,14 +4491,17 @@ export type BookingUncheckedUpdateWithoutCityInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
@@ -3633,7 +4529,6 @@ export type BookingUncheckedUpdateManyWithoutCityInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3659,7 +4554,6 @@ export type BookingCreateManyOfferInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
@@ -3680,19 +4574,22 @@ export type BookingUpdateWithoutOfferInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
   customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   coupon?: Prisma.CouponUpdateOneWithoutBookingsNestedInput
   eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
@@ -3720,14 +4617,17 @@ export type BookingUncheckedUpdateWithoutOfferInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
@@ -3755,7 +4655,6 @@ export type BookingUncheckedUpdateManyWithoutOfferInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3781,7 +4680,6 @@ export type BookingCreateManyCouponInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
@@ -3802,19 +4700,22 @@ export type BookingUpdateWithoutCouponInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
   customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
   eventType?: Prisma.EventTypeUpdateOneWithoutBookingsNestedInput
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
@@ -3842,14 +4743,17 @@ export type BookingUncheckedUpdateWithoutCouponInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
@@ -3877,7 +4781,6 @@ export type BookingUncheckedUpdateManyWithoutCouponInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3903,7 +4806,6 @@ export type BookingCreateManyEventTypeInput = {
   latitude?: number | null
   longitude?: number | null
   totalAmount: number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.BookingStatus
   bookingNotes?: string | null
   specialInstructions?: string | null
@@ -3924,19 +4826,22 @@ export type BookingUpdateWithoutEventTypeInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUpdateOneWithoutBookingNestedInput
   customer?: Prisma.CustomerProfileUpdateOneRequiredWithoutBookingsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   offer?: Prisma.OfferUpdateOneWithoutBookingsNestedInput
   coupon?: Prisma.CouponUpdateOneWithoutBookingsNestedInput
   city?: Prisma.CityUpdateOneWithoutBookingsNestedInput
   bookingOtp?: Prisma.BookingOTPUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutBookingNestedInput
@@ -3964,14 +4869,17 @@ export type BookingUncheckedUpdateWithoutEventTypeInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chooseStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  billBreakdown?: Prisma.BookingBillBreakdownUncheckedUpdateOneWithoutBookingNestedInput
   bookingOtp?: Prisma.BookingOTPUncheckedUpdateOneWithoutBookingNestedInput
+  partnerSettlement?: Prisma.PartnerSettlementUncheckedUpdateOneWithoutBookingNestedInput
+  refund?: Prisma.RefundUncheckedUpdateOneWithoutBookingNestedInput
+  ingredientDelivery?: Prisma.IngredientDeliveryUncheckedUpdateOneWithoutBookingNestedInput
   bookingPartners?: Prisma.BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput
   bookingItems?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutBookingNestedInput
@@ -3999,7 +4907,6 @@ export type BookingUncheckedUpdateManyWithoutEventTypeInput = {
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  billBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   bookingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4120,13 +5027,13 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   latitude?: boolean
   longitude?: boolean
   totalAmount?: boolean
-  billBreakdown?: boolean
   status?: boolean
   bookingNotes?: boolean
   specialInstructions?: boolean
   chooseStaff?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  billBreakdown?: boolean | Prisma.Booking$billBreakdownArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerProfileDefaultArgs<ExtArgs>
   assignedBy?: boolean | Prisma.Booking$assignedByArgs<ExtArgs>
   offer?: boolean | Prisma.Booking$offerArgs<ExtArgs>
@@ -4134,6 +5041,9 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   eventType?: boolean | Prisma.Booking$eventTypeArgs<ExtArgs>
   city?: boolean | Prisma.Booking$cityArgs<ExtArgs>
   bookingOtp?: boolean | Prisma.Booking$bookingOtpArgs<ExtArgs>
+  partnerSettlement?: boolean | Prisma.Booking$partnerSettlementArgs<ExtArgs>
+  refund?: boolean | Prisma.Booking$refundArgs<ExtArgs>
+  ingredientDelivery?: boolean | Prisma.Booking$ingredientDeliveryArgs<ExtArgs>
   bookingPartners?: boolean | Prisma.Booking$bookingPartnersArgs<ExtArgs>
   bookingItems?: boolean | Prisma.Booking$bookingItemsArgs<ExtArgs>
   staffAssignments?: boolean | Prisma.Booking$staffAssignmentsArgs<ExtArgs>
@@ -4163,7 +5073,6 @@ export type BookingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   latitude?: boolean
   longitude?: boolean
   totalAmount?: boolean
-  billBreakdown?: boolean
   status?: boolean
   bookingNotes?: boolean
   specialInstructions?: boolean
@@ -4196,7 +5105,6 @@ export type BookingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   latitude?: boolean
   longitude?: boolean
   totalAmount?: boolean
-  billBreakdown?: boolean
   status?: boolean
   bookingNotes?: boolean
   specialInstructions?: boolean
@@ -4229,7 +5137,6 @@ export type BookingSelectScalar = {
   latitude?: boolean
   longitude?: boolean
   totalAmount?: boolean
-  billBreakdown?: boolean
   status?: boolean
   bookingNotes?: boolean
   specialInstructions?: boolean
@@ -4238,8 +5145,9 @@ export type BookingSelectScalar = {
   updatedAt?: boolean
 }
 
-export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "customerId" | "assignedById" | "offerId" | "couponId" | "eventTypeId" | "cityId" | "serviceCategory" | "bookingDate" | "startTime" | "endTime" | "guestCount" | "addressLine1" | "addressLine2" | "latitude" | "longitude" | "totalAmount" | "billBreakdown" | "status" | "bookingNotes" | "specialInstructions" | "chooseStaff" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
+export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "customerId" | "assignedById" | "offerId" | "couponId" | "eventTypeId" | "cityId" | "serviceCategory" | "bookingDate" | "startTime" | "endTime" | "guestCount" | "addressLine1" | "addressLine2" | "latitude" | "longitude" | "totalAmount" | "status" | "bookingNotes" | "specialInstructions" | "chooseStaff" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
 export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  billBreakdown?: boolean | Prisma.Booking$billBreakdownArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerProfileDefaultArgs<ExtArgs>
   assignedBy?: boolean | Prisma.Booking$assignedByArgs<ExtArgs>
   offer?: boolean | Prisma.Booking$offerArgs<ExtArgs>
@@ -4247,6 +5155,9 @@ export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   eventType?: boolean | Prisma.Booking$eventTypeArgs<ExtArgs>
   city?: boolean | Prisma.Booking$cityArgs<ExtArgs>
   bookingOtp?: boolean | Prisma.Booking$bookingOtpArgs<ExtArgs>
+  partnerSettlement?: boolean | Prisma.Booking$partnerSettlementArgs<ExtArgs>
+  refund?: boolean | Prisma.Booking$refundArgs<ExtArgs>
+  ingredientDelivery?: boolean | Prisma.Booking$ingredientDeliveryArgs<ExtArgs>
   bookingPartners?: boolean | Prisma.Booking$bookingPartnersArgs<ExtArgs>
   bookingItems?: boolean | Prisma.Booking$bookingItemsArgs<ExtArgs>
   staffAssignments?: boolean | Prisma.Booking$staffAssignmentsArgs<ExtArgs>
@@ -4277,6 +5188,7 @@ export type BookingIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Booking"
   objects: {
+    billBreakdown: Prisma.$BookingBillBreakdownPayload<ExtArgs> | null
     customer: Prisma.$CustomerProfilePayload<ExtArgs>
     assignedBy: Prisma.$UserPayload<ExtArgs> | null
     offer: Prisma.$OfferPayload<ExtArgs> | null
@@ -4284,6 +5196,9 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     eventType: Prisma.$EventTypePayload<ExtArgs> | null
     city: Prisma.$CityPayload<ExtArgs> | null
     bookingOtp: Prisma.$BookingOTPPayload<ExtArgs> | null
+    partnerSettlement: Prisma.$PartnerSettlementPayload<ExtArgs> | null
+    refund: Prisma.$RefundPayload<ExtArgs> | null
+    ingredientDelivery: Prisma.$IngredientDeliveryPayload<ExtArgs> | null
     bookingPartners: Prisma.$BookingPartnerPayload<ExtArgs>[]
     bookingItems: Prisma.$BookingItemPayload<ExtArgs>[]
     staffAssignments: Prisma.$StaffAssignmentPayload<ExtArgs>[]
@@ -4311,7 +5226,6 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     latitude: number | null
     longitude: number | null
     totalAmount: number
-    billBreakdown: runtime.JsonValue | null
     status: $Enums.BookingStatus
     bookingNotes: string | null
     specialInstructions: string | null
@@ -4712,6 +5626,7 @@ readonly fields: BookingFieldRefs;
  */
 export interface Prisma__BookingClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  billBreakdown<T extends Prisma.Booking$billBreakdownArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$billBreakdownArgs<ExtArgs>>): Prisma.Prisma__BookingBillBreakdownClient<runtime.Types.Result.GetResult<Prisma.$BookingBillBreakdownPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   customer<T extends Prisma.CustomerProfileDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CustomerProfileDefaultArgs<ExtArgs>>): Prisma.Prisma__CustomerProfileClient<runtime.Types.Result.GetResult<Prisma.$CustomerProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   assignedBy<T extends Prisma.Booking$assignedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$assignedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   offer<T extends Prisma.Booking$offerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$offerArgs<ExtArgs>>): Prisma.Prisma__OfferClient<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -4719,6 +5634,9 @@ export interface Prisma__BookingClient<T, Null = never, ExtArgs extends runtime.
   eventType<T extends Prisma.Booking$eventTypeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$eventTypeArgs<ExtArgs>>): Prisma.Prisma__EventTypeClient<runtime.Types.Result.GetResult<Prisma.$EventTypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   city<T extends Prisma.Booking$cityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$cityArgs<ExtArgs>>): Prisma.Prisma__CityClient<runtime.Types.Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   bookingOtp<T extends Prisma.Booking$bookingOtpArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$bookingOtpArgs<ExtArgs>>): Prisma.Prisma__BookingOTPClient<runtime.Types.Result.GetResult<Prisma.$BookingOTPPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  partnerSettlement<T extends Prisma.Booking$partnerSettlementArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$partnerSettlementArgs<ExtArgs>>): Prisma.Prisma__PartnerSettlementClient<runtime.Types.Result.GetResult<Prisma.$PartnerSettlementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  refund<T extends Prisma.Booking$refundArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$refundArgs<ExtArgs>>): Prisma.Prisma__RefundClient<runtime.Types.Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  ingredientDelivery<T extends Prisma.Booking$ingredientDeliveryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$ingredientDeliveryArgs<ExtArgs>>): Prisma.Prisma__IngredientDeliveryClient<runtime.Types.Result.GetResult<Prisma.$IngredientDeliveryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   bookingPartners<T extends Prisma.Booking$bookingPartnersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$bookingPartnersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPartnerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bookingItems<T extends Prisma.Booking$bookingItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$bookingItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   staffAssignments<T extends Prisma.Booking$staffAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$staffAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4773,7 +5691,6 @@ export interface BookingFieldRefs {
   readonly latitude: Prisma.FieldRef<"Booking", 'Float'>
   readonly longitude: Prisma.FieldRef<"Booking", 'Float'>
   readonly totalAmount: Prisma.FieldRef<"Booking", 'Int'>
-  readonly billBreakdown: Prisma.FieldRef<"Booking", 'Json'>
   readonly status: Prisma.FieldRef<"Booking", 'BookingStatus'>
   readonly bookingNotes: Prisma.FieldRef<"Booking", 'String'>
   readonly specialInstructions: Prisma.FieldRef<"Booking", 'String'>
@@ -5176,6 +6093,25 @@ export type BookingDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+ * Booking.billBreakdown
+ */
+export type Booking$billBreakdownArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BookingBillBreakdown
+   */
+  select?: Prisma.BookingBillBreakdownSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BookingBillBreakdown
+   */
+  omit?: Prisma.BookingBillBreakdownOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookingBillBreakdownInclude<ExtArgs> | null
+  where?: Prisma.BookingBillBreakdownWhereInput
+}
+
+/**
  * Booking.assignedBy
  */
 export type Booking$assignedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5287,6 +6223,63 @@ export type Booking$bookingOtpArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   include?: Prisma.BookingOTPInclude<ExtArgs> | null
   where?: Prisma.BookingOTPWhereInput
+}
+
+/**
+ * Booking.partnerSettlement
+ */
+export type Booking$partnerSettlementArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PartnerSettlement
+   */
+  select?: Prisma.PartnerSettlementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PartnerSettlement
+   */
+  omit?: Prisma.PartnerSettlementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PartnerSettlementInclude<ExtArgs> | null
+  where?: Prisma.PartnerSettlementWhereInput
+}
+
+/**
+ * Booking.refund
+ */
+export type Booking$refundArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Refund
+   */
+  select?: Prisma.RefundSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Refund
+   */
+  omit?: Prisma.RefundOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RefundInclude<ExtArgs> | null
+  where?: Prisma.RefundWhereInput
+}
+
+/**
+ * Booking.ingredientDelivery
+ */
+export type Booking$ingredientDeliveryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the IngredientDelivery
+   */
+  select?: Prisma.IngredientDeliverySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the IngredientDelivery
+   */
+  omit?: Prisma.IngredientDeliveryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IngredientDeliveryInclude<ExtArgs> | null
+  where?: Prisma.IngredientDeliveryWhereInput
 }
 
 /**

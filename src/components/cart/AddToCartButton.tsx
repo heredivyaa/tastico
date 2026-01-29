@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
+import React from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import api from "@/lib/api";
 
@@ -11,37 +11,53 @@ interface AddToCartButtonProps {
   type: CartType;
   menuItemId: string;
   alreadyInCart: boolean;
-  cartQuantity: number;
 }
 
 const AddToCartButton: React.FC<AddToCartButtonProps> = ({
   type,
   menuItemId,
   alreadyInCart,
-  cartQuantity,
 }) => {
-  const [qty, setQty] = useState(cartQuantity);
+  const queryClient = useQueryClient();
 
-  // ---------------- ADD / UPDATE ----------------
+  // -------- ADD --------
   const addMutation = useMutation({
-    mutationFn: async (quantity: number) => {
+    mutationFn: async () => {
       return api.post("/users/cart/add", {
         type,
         menuItemId,
-        quantity,
+        quantity: 1,
       });
     },
+    onSuccess: () => {
+      toast.success("Added to cart");
+
+      // 🔥 REFRESH DATA
+      queryClient.invalidateQueries({ queryKey: ["cart"] });
+      queryClient.invalidateQueries({ queryKey: ["menus"] });
+      queryClient.invalidateQueries({ queryKey: ["services-overview"] });
+      queryClient.invalidateQueries({ queryKey: ["menu-detail"] });
+    },
     onError: (err: any) => {
-      toast.error(err?.message || "Failed to update cart");
+      toast.error(err?.message || "Failed to add item");
     },
   });
 
-  // ---------------- REMOVE ----------------
+  // -------- REMOVE --------
   const removeMutation = useMutation({
     mutationFn: async () => {
       return api.delete("/users/cart/remove", {
         data: { menuItemId },
       });
+    },
+    onSuccess: () => {
+      toast.info("Removed from cart");
+
+      // 🔥 REFRESH DATA
+      queryClient.invalidateQueries({ queryKey: ["cart"] });
+      queryClient.invalidateQueries({ queryKey: ["menus"] });
+      queryClient.invalidateQueries({ queryKey: ["services-overview"] });
+      queryClient.invalidateQueries({ queryKey: ["menu-detail"] });
     },
     onError: (err: any) => {
       toast.error(err?.message || "Failed to remove item");
@@ -50,96 +66,26 @@ const AddToCartButton: React.FC<AddToCartButtonProps> = ({
 
   const loading = addMutation.isPending || removeMutation.isPending;
 
-  // ---------------- HANDLERS ----------------
-  const handleAdd = () => {
-    addMutation.mutate(1, {
-      onSuccess: () => {
-        setQty(1);
-        toast.success("Added to cart");
-      },
-    });
-  };
-
-  const handleIncrease = () => {
-    addMutation.mutate(1, {
-      onSuccess: () => setQty((p) => p + 1),
-    });
-  };
-
-  const handleDecrease = () => {
-    if (qty === 1) {
-      removeMutation.mutate(undefined, {
-        onSuccess: () => {
-          setQty(0);
-          toast.info("Removed from cart");
-        },
-      });
-      return;
-    }
-
-    addMutation.mutate(-1, {
-      onSuccess: () => setQty((p) => p - 1),
-    });
-  };
-
-  // ---------------- UI ----------------
-  if (!alreadyInCart || qty === 0) {
+  if (!alreadyInCart) {
     return (
       <button
-        onClick={handleAdd}
+        onClick={() => addMutation.mutate()}
         disabled={loading}
-        className="
-          px-4 py-1.5 text-xs font-semibold
-          rounded-full border border-green-600
-          text-green-600 bg-white
-          hover:bg-green-50
-          active:scale-95
-          transition
-          disabled:opacity-50 disabled:cursor-not-allowed
-        "
+        className="px-4 py-1.5 text-xs font-semibold rounded-full border border-green-600 text-green-600 hover:bg-green-50 transition"
       >
-        {loading ? "ADDING..." : "ADD To Cart"}
+        {loading ? "ADDING..." : "ADD TO CART"}
       </button>
     );
   }
 
   return (
-    <div
-      className="
-        flex items-center justify-between
-        w-[96px] h-8
-        rounded-full border border-green-600
-        bg-white
-      "
+    <button
+      onClick={() => removeMutation.mutate()}
+      disabled={loading}
+      className="px-4 py-1.5 text-xs font-semibold rounded-full border border-red-500 text-red-500 hover:bg-red-50 transition"
     >
-      <button
-        onClick={handleDecrease}
-        disabled={loading}
-        className="
-          w-8 h-full text-green-600 font-bold text-lg
-          hover:bg-green-50 rounded-l-full
-          disabled:opacity-50
-        "
-      >
-        −
-      </button>
-
-      <span className="text-sm font-semibold text-gray-800">
-        {qty}
-      </span>
-
-      <button
-        onClick={handleIncrease}
-        disabled={loading}
-        className="
-          w-8 h-full text-green-600 font-bold text-lg
-          hover:bg-green-50 rounded-r-full
-          disabled:opacity-50
-        "
-      >
-        +
-      </button>
-    </div>
+      {loading ? "REMOVING..." : "REMOVE"}
+    </button>
   );
 };
 

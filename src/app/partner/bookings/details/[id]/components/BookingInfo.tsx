@@ -21,14 +21,30 @@ export default function BookingInfo({ booking }: any) {
           <Item label="Service Category" value={booking.serviceCategory} />
           <Item label="Total Amount" value={`₹${booking.totalAmount}`} />
           <Item label="Guest Count" value={booking.guestCount} />
-          <Item
-            label="Choose Staff"
-            value={booking.chooseStaff ? "Yes" : "No"}
-          />
         </Grid>
       </Section>
 
-      <BillBreakdown bill={booking?.billBreakdown} />
+      {/* ================= PARTNER SETTLEMENT ================= */}
+      {booking.partnerServiceCharge && (
+        <Section>
+          <h3 className="text-lg font-semibold text-foreground mb-2">
+            Partner Settlement
+          </h3>
+
+          <Grid>
+            <Item
+              label="Service Amount (Excl. Ingredients)"
+              value={`₹${booking.commissionBaseAmount ?? "-"}`}
+            />
+
+            <Item
+              label={`Your Service Charge`}
+              value={`₹${booking.partnerServiceCharge.amount}`}
+            />
+          </Grid>
+        </Section>
+      )}
+
 
       {/* ================= DATE & TIME ================= */}
       <Section>
@@ -71,7 +87,7 @@ export default function BookingInfo({ booking }: any) {
               href={`https://www.google.com/maps?q=${booking.latitude},${booking.longitude}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-primary hover:underline"
+              className="inline-flex items-center gap-2 text-sm text-primary underline hover:underline"
             >
               Open in Google Maps
             </a>
@@ -94,8 +110,20 @@ export default function BookingInfo({ booking }: any) {
               <span className="font-semibold">Email:</span> {customer.email}
             </p>
             <p>
-              <span className="font-semibold">Phone:</span> {customer.phone}
+              <span className="font-semibold">Phone:</span>{" "}
+              {(() => {
+                if (!booking?.startTime) return "Hidden until 3 hours before booking";
+
+                const startTime = new Date(booking.startTime).getTime();
+                const threeHoursBefore = startTime - 3 * 60 * 60 * 1000;
+                const now = Date.now();
+
+                return now >= threeHoursBefore
+                  ? customer.phone
+                  : "Booking se 3 ghante pehle dikhaya jayega";
+              })()}
             </p>
+
           </div>
         </Section>
       )}

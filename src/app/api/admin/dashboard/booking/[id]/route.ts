@@ -1,9 +1,8 @@
-import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendResponse } from "@/app/utils/sendResponse";
-import { send } from "process";
+import { calculatePartnerServiceCommission } from "@/app/utils/helpers/calculatePartnerServiceCommission";
 
 export async function GET(_req: Request, context: any) {
   try {
@@ -14,14 +13,12 @@ export async function GET(_req: Request, context: any) {
     // ----------------------------
     const user = await getUserFromToken();
     if (!user || user.role !== "ADMIN") {
-      return sendResponse(
-        {
-          message: "Unauthorized",
-          success: false,
-          data: {},
-          status: 401,
-        },
-      );
+      return sendResponse({
+        success: false,
+        message: "Unauthorized",
+        data: {},
+        status: 401,
+      });
     }
 
     // ----------------------------
@@ -34,6 +31,7 @@ export async function GET(_req: Request, context: any) {
         eventType: true,
         payment: true,
         bookingOtp: true,
+        billBreakdown: true,
 
         bookingItems: {
           include: {
@@ -68,7 +66,6 @@ export async function GET(_req: Request, context: any) {
           },
         },
 
-        // ✅ ADD REVIEWS & RATINGS
         ratings: {
           include: {
             review: true,
@@ -102,20 +99,44 @@ export async function GET(_req: Request, context: any) {
     // NOT FOUND
     // ----------------------------
     if (!booking) {
-      return sendResponse(
-        {
-          message: "Booking not found",
-          success: false,
-          data: {},
-        }
-      );
+      return sendResponse({
+        success: false,
+        message: "Booking not found",
+        data: {},
+      });
     }
 
     // ----------------------------
-    // RESPONSE SHAPING (CLEAN)
+    // COMMISSION CALCULATION
+    // (BOOKING payments only)
+    // ----------------------------
+    const commissionBaseAmount = booking.payment
+      .filter(
+        (p) => p.purpose === "BOOKING" && p.status === "COMPLETED"
+      )
+      .reduce((sum, p) => sum + p.amount, 0);
+
+    const commission = calculatePartnerServiceCommission(
+      commissionBaseAmount
+    );
+
+    // ----------------------------
+    // RESPONSE SHAPING
     // ----------------------------
     const responseData = {
       ...booking,
+
+      commission: {
+        baseAmount: commissionBaseAmount, 
+        partner: {
+          percentage: commission.partnerPercent,
+          amount: commission.partnerAmount,
+        },
+        platform: {
+          percentage: commission.platformPercent,
+          amount: commission.platformAmount,
+        },
+      },
 
       reviews: booking.ratings.map((r) => ({
         ratingId: r.id,
@@ -123,20 +144,18 @@ export async function GET(_req: Request, context: any) {
         reviewText: r.review?.reviewText || null,
         createdAt: r.createdAt,
 
-        // who gave review
         customer: r.customer
           ? {
-            id: r.customer.user.id,
-            name: r.customer.user.name,
-          }
+              id: r.customer.user.id,
+              name: r.customer.user.name,
+            }
           : null,
 
-        // target
         partner: r.partner
           ? {
-            id: r.partner.id,
-            name: r.partner.user.name,
-          }
+              id: r.partner.id,
+              name: r.partner.user.name,
+            }
           : null,
 
         staffId: r.staffId,
@@ -146,10 +165,10 @@ export async function GET(_req: Request, context: any) {
 
     return sendResponse({
       success: true,
-      message: 'Featched booking details successfully',
+      message: "Fetched booking details successfully",
       data: responseData,
     });
   } catch (err) {
-    return handlePrismaError(err);
+    return handlePrismaError(err,'Booking Details Fetch Route Error');
   }
 }

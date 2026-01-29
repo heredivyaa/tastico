@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Button } from "../ui/button";
 
 interface CartItemCardProps {
   item: any;
@@ -9,7 +10,7 @@ interface CartItemCardProps {
 
 const CartItemCard: React.FC<CartItemCardProps> = ({ item, onRemove }) => {
   return (
-    <div className="flex justify-between bg-white items-center border p-4 rounded mb-3">
+    <div className="flex justify-between  card">
       <div>
         {item.menuItem && (
           <>
@@ -33,12 +34,11 @@ const CartItemCard: React.FC<CartItemCardProps> = ({ item, onRemove }) => {
         )}
       </div>
 
-      <button
+      <Button
         onClick={() => onRemove(item.id)}
-        className="text-red-600 hover:underline rounded-xl border-red-700 border-2 p-2"
       >
         Remove
-      </button>
+      </Button>
     </div>
   );
 };

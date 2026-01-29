@@ -82,7 +82,7 @@ export default function BookingDetailsPage() {
     if (start.getTime() - now.getTime() < ONE_DAY_IN_MS) {
       return {
         disabled: true,
-        reason: "Booking must be done at least 24 hours before service time",
+        reason: "Booking must be done at least 12 hours before service time",
       };
     }
 

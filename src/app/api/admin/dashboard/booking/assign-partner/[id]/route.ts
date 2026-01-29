@@ -1,104 +1,159 @@
-import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
-import { BookingStatus } from "@/generated/prisma/enums";
+import { BookingStatus, ServiceCategory } from "@/generated/prisma/enums";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
+import { sendResponse } from "@/app/utils/sendResponse";
 import { sendNotification } from "@/app/utils/helpers/notificationHelper";
-
 
 export async function POST(req: Request, context: any) {
   try {
-    const { id: bookingId } = await context.params;
+    const { id: bookingId } =await context.params;
 
-    // ---------------- AUTH ----------------
+    /* ---------------- AUTH ---------------- */
     const admin = await getUserFromToken();
     if (!admin || admin.role !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return sendResponse({
+        success: false,
+        message: "Unauthorized",
+        status: 401,
+      });
     }
 
-    // ---------------- BODY ----------------
-    const { partnerId } = await req.json();
-    if (!partnerId) {
-      return NextResponse.json(
-        { error: "partnerId is required" },
-        { status: 400 }
-      );
+    /* ---------------- BODY ---------------- */
+    const { partnerId, serviceCategory } = await req.json();
+
+    if (!partnerId || !serviceCategory) {
+      return sendResponse({
+        success: false,
+        message: "partnerId and serviceCategory are required",
+        status: 400,
+      });
     }
 
+    /* ---------------- PARTNER ---------------- */
     const partner = await prisma.partnerProfile.findUnique({
       where: { id: partnerId },
       include: { user: true },
     });
 
     if (!partner) {
-      return NextResponse.json({ error: "Partner not found" }, { status: 404 });
+      return sendResponse({
+        success: false,
+        message: "Partner not found",
+        status: 404,
+      });
     }
 
-    // ---------------- BOOKING ----------------
+    if (!partner.serviceCategories.includes(serviceCategory)) {
+      return sendResponse({
+        success: false,
+        message: `Partner does not support ${serviceCategory}`,
+        status: 400,
+      });
+    }
+
+    /* ---------------- BOOKING ---------------- */
     const booking = await prisma.booking.findUnique({
       where: { id: bookingId },
-      include: { bookingPartners: true },
+      include: {
+        bookingPartners: true,
+      },
     });
 
     if (!booking) {
-      return NextResponse.json({ error: "Booking not found" }, { status: 404 });
+      return sendResponse({
+        success: false,
+        message: "Booking not found",
+        status: 404,
+      });
     }
 
-    if (booking.bookingPartners.length > 0) {
-      return NextResponse.json(
-        { error: "Booking already assigned" },
-        { status: 400 }
-      );
+    if (
+      booking.status === BookingStatus.CANCELLED ||
+      booking.status === BookingStatus.COMPLETED
+    ) {
+      return sendResponse({
+        success: false,
+        message: "Cannot assign partner to this booking",
+        status: 400,
+      });
     }
 
-    if (booking.status !== BookingStatus.PENDING_ASSIGNMENT) {
-      return NextResponse.json(
-        { error: "Booking is not ready for assignment" },
-        { status: 400 }
-      );
+    /* ---------------- CHECK EXISTING ASSIGNMENT ---------------- */
+    const existingAssignment = booking.bookingPartners.find(
+      (bp) => bp.category === serviceCategory
+    );
+
+    // ❌ If already accepted → block
+    if (existingAssignment?.accepted) {
+      return sendResponse({
+        success: false,
+        message: `${serviceCategory} partner has already accepted this booking`,
+        status: 400,
+      });
     }
 
-    // ---------------- TRANSACTION ----------------
+    /* ---------------- TRANSACTION ---------------- */
     await prisma.$transaction([
+      // 🔁 Remove old assignment (if exists & not accepted)
+      ...(existingAssignment
+        ? [
+            prisma.bookingPartner.delete({
+              where: { id: existingAssignment.id },
+            }),
+          ]
+        : []),
+
+      // ✅ Assign new partner
       prisma.bookingPartner.create({
-        data: { bookingId, partnerId },
-      }),
-
-      prisma.booking.update({
-        where: { id: bookingId },
-        data: {
-          status: BookingStatus.ASSIGNED,
-          assignedById: admin.id,
-        },
-      }),
-
-      prisma.bookingStatusHistory.create({
         data: {
           bookingId,
-          status: BookingStatus.ASSIGNED,
+          partnerId,
+          category: serviceCategory as ServiceCategory,
         },
       }),
+
+      // ✅ Update booking status only once
+      ...(booking.bookingPartners.length === 0
+        ? [
+            prisma.booking.update({
+              where: { id: bookingId },
+              data: {
+                status: BookingStatus.ASSIGNED,
+                assignedById: admin.id,
+              },
+            }),
+
+            prisma.bookingStatusHistory.create({
+              data: {
+                bookingId,
+                status: BookingStatus.ASSIGNED,
+              },
+            }),
+          ]
+        : []),
     ]);
 
-    // ---------------- NOTIFICATION ----------------
+    /* ---------------- NOTIFICATION ---------------- */
     try {
       await sendNotification({
-        userId: partner.user.id,
-        title: `New Booking Assigned ID:${bookingId.slice(0, 8)}`,
-        message: `Please review the booking scheduled on ${new Date(booking.bookingDate).toLocaleString()}.
-                  Address: ${booking.addressLine1}, ${booking.addressLine2} ,check details for more info. 
-                  and Accept or Reject the booking.`,
-        email: partner.user.email,
+                    userId: partner.user.id,
+                    title: `New Booking Assigned Booking ID:(${bookingId.slice(0, 8)})`,
+                    message: `You have been assigned as ${serviceCategory}.
+                              Date: ${new Date(booking.bookingDate).toLocaleString()}
+                              Please review and accept/reject the booking.`,
+                    email: partner.user.email,
       });
     } catch (err) {
       console.error("Notification failed:", err);
     }
 
-    return NextResponse.json({
+    return sendResponse({
       success: true,
       message: "Partner assigned successfully",
+      status: 200,
     });
-  } catch (err) {
-    return handlePrismaError(err, "Assign Partner to Booking");
+  } catch (error) {
+    return handlePrismaError(error, "Assign Partner");
   }
 }

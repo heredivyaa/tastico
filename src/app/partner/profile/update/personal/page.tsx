@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 import { usePartnerProfile } from "@/hooks/partner/profile/usePartnerProfile";
 import { useUpdatePartnerPersonal } from "@/hooks/partner/profile/update/useUpdatePartnerPersonal";
@@ -9,13 +10,6 @@ import { useCities } from "@/hooks/city";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -24,7 +18,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import Image from "next/image";
 
 export default function UpdatePersonalProfilePage() {
   const router = useRouter();
@@ -85,15 +78,19 @@ export default function UpdatePersonalProfilePage() {
 
   return (
     <div className="max-w-4xl mx-auto py-10 px-4">
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-2xl">Personal Information</CardTitle>
-          <CardDescription>
+      <div className="rounded-xl border card shadow-sm">
+        {/* HEADER */}
+        <div className="border-b px-6 py-5">
+          <h1 className="text-2xl font-semibold">
+            Personal Information
+          </h1>
+          <p className="text-sm text-muted-foreground">
             Update your personal details and profile picture
-          </CardDescription>
-        </CardHeader>
+          </p>
+        </div>
 
-        <CardContent className="space-y-8">
+        {/* CONTENT */}
+        <div className="px-6 py-8 space-y-8">
           {/* PROFILE IMAGE */}
           <div className="flex items-center gap-6">
             <div className="relative h-24 w-24 rounded-full overflow-hidden border">
@@ -125,9 +122,9 @@ export default function UpdatePersonalProfilePage() {
             </div>
           </div>
 
-          {/* FORM GRID */}
+          {/* FORM */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
+            <div className="space-y-2">
               <Label>Name</Label>
               <Input
                 value={form.name}
@@ -137,7 +134,7 @@ export default function UpdatePersonalProfilePage() {
               />
             </div>
 
-            <div>
+            <div className="space-y-2">
               <Label>Phone</Label>
               <Input
                 value={form.phone}
@@ -147,7 +144,7 @@ export default function UpdatePersonalProfilePage() {
               />
             </div>
 
-            <div>
+            <div className="space-y-2">
               <Label>Address Line 1</Label>
               <Input
                 value={form.line1}
@@ -157,7 +154,7 @@ export default function UpdatePersonalProfilePage() {
               />
             </div>
 
-            <div>
+            <div className="space-y-2">
               <Label>Address Line 2</Label>
               <Input
                 value={form.line2}
@@ -167,7 +164,7 @@ export default function UpdatePersonalProfilePage() {
               />
             </div>
 
-            <div>
+            <div className="space-y-2">
               <Label>Pin Code</Label>
               <Input
                 value={form.pinCode}
@@ -177,7 +174,7 @@ export default function UpdatePersonalProfilePage() {
               />
             </div>
 
-            <div>
+            <div className="space-y-2">
               <Label>City</Label>
               <Select
                 value={form.cityId}
@@ -190,7 +187,7 @@ export default function UpdatePersonalProfilePage() {
                   <SelectValue placeholder="Select city" />
                 </SelectTrigger>
 
-                <SelectContent>
+                <SelectContent className="bg-primary-foreground">
                   {cities.map((city: any) => (
                     <SelectItem key={city.id} value={city.id}>
                       {city.name}, {city.state}
@@ -202,7 +199,7 @@ export default function UpdatePersonalProfilePage() {
           </div>
 
           {/* ACTIONS */}
-          <div className="flex justify-end gap-3">
+          <div className="flex justify-end gap-3 pt-4">
             <Button
               variant="outline"
               onClick={() => router.back()}
@@ -217,8 +214,8 @@ export default function UpdatePersonalProfilePage() {
               {isPending ? "Saving..." : "Save Changes"}
             </Button>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }

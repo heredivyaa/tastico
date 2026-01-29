@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { toast } from "react-toastify";
+import { Eye, EyeOff } from "lucide-react";
 
 import { useLogin } from "@/hooks/auth/useLogin";
 import { Button } from "@/components/ui/button";
@@ -13,8 +14,9 @@ export default function LoginPage() {
   const router = useRouter();
   const loginMutation = useLogin();
 
-  const [email, setEmail] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false); // ✅ added
   const [error, setError] = useState<string | null>(null);
 
   /* ---------------- LOGIN HANDLER ---------------- */
@@ -22,14 +24,14 @@ export default function LoginPage() {
     e.preventDefault();
     setError(null);
 
-    if (!email || !password) {
+    if (!identifier || !password) {
       setError("Please fill all fields");
       return;
     }
 
     try {
       const res = await loginMutation.mutateAsync({
-        email,
+        identifier,
         password,
       });
 
@@ -44,15 +46,10 @@ export default function LoginPage() {
 
       const role = data.user.role;
 
-      if (role === "CUSTOMER") {
-        router.push("/user/dashboard/profile");
-      } else if (role === "PARTNER") {
-        router.push("/partner/dashboard");
-      } else if (role === "ADMIN") {
-        router.push("/admin/dashboard");
-      } else {
-        router.push("/");
-      }
+      if (role === "CUSTOMER") router.push("/services");
+      else if (role === "PARTNER") router.push("/partner/dashboard");
+      else if (role === "ADMIN") router.push("/admin/dashboard");
+      else router.push("/");
 
       router.refresh();
     } catch (err: any) {
@@ -89,11 +86,12 @@ export default function LoginPage() {
               Email
             </label>
             <Input
-              type="email"
-              placeholder="your@email.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              type="text"
+              placeholder="Email or phone number"
+              value={identifier}
+              onChange={(e) => setIdentifier(e.target.value)}
             />
+
           </div>
 
           {/* PASSWORD */}
@@ -101,17 +99,30 @@ export default function LoginPage() {
             <label className="text-sm font-medium text-foreground">
               Password
             </label>
-            <Input
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+
+            <div className="relative">
+              <Input
+                type={showPassword ? "text" : "password"}
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="pr-10"
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
           </div>
 
           {/* ERROR */}
           {error && (
-            <p className="text-sm text-error-500 text-center">
+            <p className="text-sm text-red-500 text-center">
               {error}
             </p>
           )}

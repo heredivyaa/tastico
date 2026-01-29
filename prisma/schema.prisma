@@ -161,6 +161,9 @@ model User {
   auditLogs         AuditLog[]
   authoredMenuItems MenuItem[]
   cartItems         UserCartItem[]
+  processedSettlements PartnerSettlement[] @relation("SettlementProcessedByAdmin")
+
+  initiatedRefunds Refund[] @relation("RefundInitiatedByAdmin")
 }
 
 model CustomerProfile {
@@ -202,6 +205,8 @@ model PartnerProfile {
   // explicit inverse of ProfileUpdateRequest (named relation "ProfileUpdateForPartner")
   updateRequests ProfileUpdateRequest[] @relation("ProfileUpdateForPartner")
   cartItems      UserCartItem[]
+  settlements PartnerSettlement[]
+  ingredientDeliveries IngredientDelivery[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -463,7 +468,7 @@ model Booking {
   // PRICING & STATUS
   // ----------------------------
   totalAmount Int
-  billBreakdown Json?     
+  billBreakdown BookingBillBreakdown?     
   status      BookingStatus @default(PAYMENT_PENDING)
 
   bookingNotes        String?
@@ -487,6 +492,9 @@ model Booking {
   city      City?      @relation(fields: [cityId], references: [id])
 
   bookingOtp BookingOTP?
+  partnerSettlement PartnerSettlement?
+  refund Refund? 
+  ingredientDelivery IngredientDelivery?  
 
   bookingPartners   BookingPartner[]
   bookingItems      BookingItem[]
@@ -511,10 +519,10 @@ model BookingPartner {
   id        String @id @default(uuid())
   bookingId String
   partnerId String
-
+  category  ServiceCategory?
   booking Booking        @relation(fields: [bookingId], references: [id])
   partner PartnerProfile @relation(fields: [partnerId], references: [id])
-
+  accepted  Boolean @default(false)
   assignedAt DateTime @default(now())
 
   @@unique([bookingId, partnerId])
@@ -644,6 +652,7 @@ model Payment {
   amount            Int
   status            PaymentStatus @default(PENDING)
   createdAt         DateTime      @default(now())
+  refund Refund? @relation("PaymentRefund")
   @@index([bookingId, purpose])
 }
 
@@ -796,55 +805,149 @@ model UserCartItem {
 
 
 
+enum SettlementStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model PartnerSettlement {
+  id String @id @default(uuid())
+
+  bookingId String @unique
+  partnerId String
+
+  bookingAmount Int
+  partnerPercentage Int
+  partnerAmount Int
+  platformAmount Int
+
+  partnerUpiId String
+  payoutReferenceId String? // Razorpay payout id
+
+  status SettlementStatus @default(PENDING)
+  processedByAdminId String?
+  processedAt DateTime?
+
+  booking Booking @relation(fields: [bookingId], references: [id])
+  partner PartnerProfile @relation(fields: [partnerId], references: [id])
+  processedBy User? @relation("SettlementProcessedByAdmin", fields: [processedByAdminId], references: [id])
+
+
+  createdAt DateTime @default(now())
+}
+
+
+enum RefundStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model Refund {
+  id String @id @default(uuid())
+
+  bookingId String @unique
+  paymentId String @unique   // ✅ REQUIRED
+
+  amount Int
+  razorpayRefundId String?
+
+  status RefundStatus @default(PENDING)
+  initiatedByAdminId String?
+  processedAt DateTime?
+
+  booking Booking @relation(fields: [bookingId], references: [id])
+
+  payment Payment @relation("PaymentRefund", fields: [paymentId], references: [id])
+
+  admin User? @relation("RefundInitiatedByAdmin", fields: [initiatedByAdminId], references: [id])
+
+  createdAt DateTime @default(now())
+}
 
 
 
-// ----------------------------------
-///////////////////////////////////////////////////////////////////////////////////////////////
+
+model IngredientDeliveryOTP {
+  id String @id @default(uuid())
+
+  ingredientDeliveryId String @unique
+
+  otp String
+  isUsed Boolean @default(false)
+
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  ingredientDelivery IngredientDelivery @relation(fields: [ingredientDeliveryId], references: [id])
+}
+
+
+model IngredientDelivery {
+  id String @id @default(uuid())
+
+  bookingId String @unique
+  partnerId String
+
+  status DeliveryStatus @default(ASSIGNED)
+
+  assignedAt DateTime @default(now())
+  pickedUpAt DateTime?
+  deliveredAt DateTime?
+
+  booking Booking @relation(fields: [bookingId], references: [id])
+  partner PartnerProfile @relation(fields: [partnerId], references: [id])
+
+  otp IngredientDeliveryOTP?
+}
 
 
 
-// model IngredientRequirement {
-//   id             String @id @default(uuid())
-//   menuItemId     String
-//   ingredientName String
-//   quantity       Int
-//   unit           String
+model BookingBillBreakdown {
+  id String @id @default(uuid())
 
-//   menuItem MenuItem @relation(fields: [menuItemId], references: [id])
-// }
+  bookingId String @unique
+  booking   Booking @relation(fields: [bookingId], references: [id])
 
-// model IngredientRequest {
-//   id          String                  @id @default(uuid())
-//   bookingId   String                  @unique
-//   partnerId   String
-//   totalAmount Int
-//   status      IngredientRequestStatus @default(PENDING)
-//   createdAt   DateTime                @default(now())
+  // ----------------------------
+  // SERVICE CHARGES
+  // ----------------------------
+  cookCharge    Int @default(0)
+  chefCharge    Int @default(0)
+  waiterCharge  Int @default(0)
+  bartenderCharge Int @default(0)
+  cleanerCharge Int @default(0)
 
-//   booking Booking        @relation(fields: [bookingId], references: [id])
-//   partner PartnerProfile @relation(fields: [partnerId], references: [id])
+  // ----------------------------
+  // MENU & GUEST
+  // ----------------------------
+  menuTotal   Int @default(0)
 
-//   items    IngredientRequestItem[]
-//   delivery DeliveryAssignment?
-// }
+  guestRate   Int @default(0)
+  guestCount  Int @default(0)
+  guestAmount Int @default(0)
 
-// model IngredientRequestItem {
-//   id                  String @id @default(uuid())
-//   ingredientRequestId String
-//   name                String
-//   quantity            Int
-//   unit                String
-//   price               Int
+  // ----------------------------
+  // EVENT / PLATFORM
+  // ----------------------------
+  eventCharges Int @default(0)
+  platformFee  Int @default(0)
 
-//   request IngredientRequest @relation(fields: [ingredientRequestId], references: [id])
-// }
+  // ----------------------------
+  // INGREDIENTS
+  // ----------------------------
+  ingredientTotal   Int @default(0)
+  ingredientsPaid   Boolean @default(false)
+  ingredientsOrdered Boolean @default(false)
 
-// model DeliveryAssignment {
-//   id                  String         @id @default(uuid())
-//   ingredientRequestId String         @unique
-//   status              DeliveryStatus @default(ASSIGNED)
-//   assignedAt          DateTime       @default(now())
+  // ----------------------------
+  // FINAL
+  // ----------------------------
+  totalAmount Int
 
-//   ingredientRequest IngredientRequest @relation(fields: [ingredientRequestId], references: [id])
-// }
+  createdAt DateTime @default(now())
+}
+

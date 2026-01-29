@@ -4,8 +4,10 @@ import { useVerifyArrivalOtp } from "@/hooks/partner/usePartnerBookings";
 export default function ReachLocationOtp({ booking }: any) {
   const [otp, setOtp] = useState("");
   const { mutate, isPending } = useVerifyArrivalOtp();
+  const isAccepted = booking.bookingPartners[0]?.accepted;
 
-  if (booking.status !== "CONFIRMED") return null;
+  if (isAccepted === false) return null;
+  if (booking.status === "REACHED" || booking.status === "COMPLETED") return null;
 
   return (
     <div className="space-y-2">

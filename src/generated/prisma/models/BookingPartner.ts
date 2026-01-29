@@ -28,6 +28,8 @@ export type BookingPartnerMinAggregateOutputType = {
   id: string | null
   bookingId: string | null
   partnerId: string | null
+  category: $Enums.ServiceCategory | null
+  accepted: boolean | null
   assignedAt: Date | null
 }
 
@@ -35,6 +37,8 @@ export type BookingPartnerMaxAggregateOutputType = {
   id: string | null
   bookingId: string | null
   partnerId: string | null
+  category: $Enums.ServiceCategory | null
+  accepted: boolean | null
   assignedAt: Date | null
 }
 
@@ -42,6 +46,8 @@ export type BookingPartnerCountAggregateOutputType = {
   id: number
   bookingId: number
   partnerId: number
+  category: number
+  accepted: number
   assignedAt: number
   _all: number
 }
@@ -51,6 +57,8 @@ export type BookingPartnerMinAggregateInputType = {
   id?: true
   bookingId?: true
   partnerId?: true
+  category?: true
+  accepted?: true
   assignedAt?: true
 }
 
@@ -58,6 +66,8 @@ export type BookingPartnerMaxAggregateInputType = {
   id?: true
   bookingId?: true
   partnerId?: true
+  category?: true
+  accepted?: true
   assignedAt?: true
 }
 
@@ -65,6 +75,8 @@ export type BookingPartnerCountAggregateInputType = {
   id?: true
   bookingId?: true
   partnerId?: true
+  category?: true
+  accepted?: true
   assignedAt?: true
   _all?: true
 }
@@ -145,6 +157,8 @@ export type BookingPartnerGroupByOutputType = {
   id: string
   bookingId: string
   partnerId: string
+  category: $Enums.ServiceCategory | null
+  accepted: boolean
   assignedAt: Date
   _count: BookingPartnerCountAggregateOutputType | null
   _min: BookingPartnerMinAggregateOutputType | null
@@ -173,6 +187,8 @@ export type BookingPartnerWhereInput = {
   id?: Prisma.StringFilter<"BookingPartner"> | string
   bookingId?: Prisma.StringFilter<"BookingPartner"> | string
   partnerId?: Prisma.StringFilter<"BookingPartner"> | string
+  category?: Prisma.EnumServiceCategoryNullableFilter<"BookingPartner"> | $Enums.ServiceCategory | null
+  accepted?: Prisma.BoolFilter<"BookingPartner"> | boolean
   assignedAt?: Prisma.DateTimeFilter<"BookingPartner"> | Date | string
   booking?: Prisma.XOR<Prisma.BookingScalarRelationFilter, Prisma.BookingWhereInput>
   partner?: Prisma.XOR<Prisma.PartnerProfileScalarRelationFilter, Prisma.PartnerProfileWhereInput>
@@ -182,6 +198,8 @@ export type BookingPartnerOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
   partnerId?: Prisma.SortOrder
+  category?: Prisma.SortOrderInput | Prisma.SortOrder
+  accepted?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
   booking?: Prisma.BookingOrderByWithRelationInput
   partner?: Prisma.PartnerProfileOrderByWithRelationInput
@@ -195,6 +213,8 @@ export type BookingPartnerWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.BookingPartnerWhereInput | Prisma.BookingPartnerWhereInput[]
   bookingId?: Prisma.StringFilter<"BookingPartner"> | string
   partnerId?: Prisma.StringFilter<"BookingPartner"> | string
+  category?: Prisma.EnumServiceCategoryNullableFilter<"BookingPartner"> | $Enums.ServiceCategory | null
+  accepted?: Prisma.BoolFilter<"BookingPartner"> | boolean
   assignedAt?: Prisma.DateTimeFilter<"BookingPartner"> | Date | string
   booking?: Prisma.XOR<Prisma.BookingScalarRelationFilter, Prisma.BookingWhereInput>
   partner?: Prisma.XOR<Prisma.PartnerProfileScalarRelationFilter, Prisma.PartnerProfileWhereInput>
@@ -204,6 +224,8 @@ export type BookingPartnerOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
   partnerId?: Prisma.SortOrder
+  category?: Prisma.SortOrderInput | Prisma.SortOrder
+  accepted?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
   _count?: Prisma.BookingPartnerCountOrderByAggregateInput
   _max?: Prisma.BookingPartnerMaxOrderByAggregateInput
@@ -217,11 +239,15 @@ export type BookingPartnerScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"BookingPartner"> | string
   bookingId?: Prisma.StringWithAggregatesFilter<"BookingPartner"> | string
   partnerId?: Prisma.StringWithAggregatesFilter<"BookingPartner"> | string
+  category?: Prisma.EnumServiceCategoryNullableWithAggregatesFilter<"BookingPartner"> | $Enums.ServiceCategory | null
+  accepted?: Prisma.BoolWithAggregatesFilter<"BookingPartner"> | boolean
   assignedAt?: Prisma.DateTimeWithAggregatesFilter<"BookingPartner"> | Date | string
 }
 
 export type BookingPartnerCreateInput = {
   id?: string
+  category?: $Enums.ServiceCategory | null
+  accepted?: boolean
   assignedAt?: Date | string
   booking: Prisma.BookingCreateNestedOneWithoutBookingPartnersInput
   partner: Prisma.PartnerProfileCreateNestedOneWithoutAssignedPartnersInput
@@ -231,11 +257,15 @@ export type BookingPartnerUncheckedCreateInput = {
   id?: string
   bookingId: string
   partnerId: string
+  category?: $Enums.ServiceCategory | null
+  accepted?: boolean
   assignedAt?: Date | string
 }
 
 export type BookingPartnerUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableEnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory | null
+  accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   booking?: Prisma.BookingUpdateOneRequiredWithoutBookingPartnersNestedInput
   partner?: Prisma.PartnerProfileUpdateOneRequiredWithoutAssignedPartnersNestedInput
@@ -245,6 +275,8 @@ export type BookingPartnerUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingId?: Prisma.StringFieldUpdateOperationsInput | string
   partnerId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableEnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory | null
+  accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -252,11 +284,15 @@ export type BookingPartnerCreateManyInput = {
   id?: string
   bookingId: string
   partnerId: string
+  category?: $Enums.ServiceCategory | null
+  accepted?: boolean
   assignedAt?: Date | string
 }
 
 export type BookingPartnerUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableEnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory | null
+  accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -264,6 +300,8 @@ export type BookingPartnerUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingId?: Prisma.StringFieldUpdateOperationsInput | string
   partnerId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableEnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory | null
+  accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -286,6 +324,8 @@ export type BookingPartnerCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
   partnerId?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  accepted?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
 }
 
@@ -293,6 +333,8 @@ export type BookingPartnerMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
   partnerId?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  accepted?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
 }
 
@@ -300,6 +342,8 @@ export type BookingPartnerMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bookingId?: Prisma.SortOrder
   partnerId?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  accepted?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
 }
 
@@ -389,6 +433,8 @@ export type BookingPartnerUncheckedUpdateManyWithoutBookingNestedInput = {
 
 export type BookingPartnerCreateWithoutPartnerInput = {
   id?: string
+  category?: $Enums.ServiceCategory | null
+  accepted?: boolean
   assignedAt?: Date | string
   booking: Prisma.BookingCreateNestedOneWithoutBookingPartnersInput
 }
@@ -396,6 +442,8 @@ export type BookingPartnerCreateWithoutPartnerInput = {
 export type BookingPartnerUncheckedCreateWithoutPartnerInput = {
   id?: string
   bookingId: string
+  category?: $Enums.ServiceCategory | null
+  accepted?: boolean
   assignedAt?: Date | string
 }
 
@@ -432,11 +480,15 @@ export type BookingPartnerScalarWhereInput = {
   id?: Prisma.StringFilter<"BookingPartner"> | string
   bookingId?: Prisma.StringFilter<"BookingPartner"> | string
   partnerId?: Prisma.StringFilter<"BookingPartner"> | string
+  category?: Prisma.EnumServiceCategoryNullableFilter<"BookingPartner"> | $Enums.ServiceCategory | null
+  accepted?: Prisma.BoolFilter<"BookingPartner"> | boolean
   assignedAt?: Prisma.DateTimeFilter<"BookingPartner"> | Date | string
 }
 
 export type BookingPartnerCreateWithoutBookingInput = {
   id?: string
+  category?: $Enums.ServiceCategory | null
+  accepted?: boolean
   assignedAt?: Date | string
   partner: Prisma.PartnerProfileCreateNestedOneWithoutAssignedPartnersInput
 }
@@ -444,6 +496,8 @@ export type BookingPartnerCreateWithoutBookingInput = {
 export type BookingPartnerUncheckedCreateWithoutBookingInput = {
   id?: string
   partnerId: string
+  category?: $Enums.ServiceCategory | null
+  accepted?: boolean
   assignedAt?: Date | string
 }
 
@@ -476,11 +530,15 @@ export type BookingPartnerUpdateManyWithWhereWithoutBookingInput = {
 export type BookingPartnerCreateManyPartnerInput = {
   id?: string
   bookingId: string
+  category?: $Enums.ServiceCategory | null
+  accepted?: boolean
   assignedAt?: Date | string
 }
 
 export type BookingPartnerUpdateWithoutPartnerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableEnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory | null
+  accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   booking?: Prisma.BookingUpdateOneRequiredWithoutBookingPartnersNestedInput
 }
@@ -488,23 +546,31 @@ export type BookingPartnerUpdateWithoutPartnerInput = {
 export type BookingPartnerUncheckedUpdateWithoutPartnerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableEnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory | null
+  accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingPartnerUncheckedUpdateManyWithoutPartnerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableEnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory | null
+  accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingPartnerCreateManyBookingInput = {
   id?: string
   partnerId: string
+  category?: $Enums.ServiceCategory | null
+  accepted?: boolean
   assignedAt?: Date | string
 }
 
 export type BookingPartnerUpdateWithoutBookingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableEnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory | null
+  accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   partner?: Prisma.PartnerProfileUpdateOneRequiredWithoutAssignedPartnersNestedInput
 }
@@ -512,12 +578,16 @@ export type BookingPartnerUpdateWithoutBookingInput = {
 export type BookingPartnerUncheckedUpdateWithoutBookingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   partnerId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableEnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory | null
+  accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingPartnerUncheckedUpdateManyWithoutBookingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   partnerId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableEnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory | null
+  accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -527,6 +597,8 @@ export type BookingPartnerSelect<ExtArgs extends runtime.Types.Extensions.Intern
   id?: boolean
   bookingId?: boolean
   partnerId?: boolean
+  category?: boolean
+  accepted?: boolean
   assignedAt?: boolean
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
   partner?: boolean | Prisma.PartnerProfileDefaultArgs<ExtArgs>
@@ -536,6 +608,8 @@ export type BookingPartnerSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   id?: boolean
   bookingId?: boolean
   partnerId?: boolean
+  category?: boolean
+  accepted?: boolean
   assignedAt?: boolean
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
   partner?: boolean | Prisma.PartnerProfileDefaultArgs<ExtArgs>
@@ -545,6 +619,8 @@ export type BookingPartnerSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   id?: boolean
   bookingId?: boolean
   partnerId?: boolean
+  category?: boolean
+  accepted?: boolean
   assignedAt?: boolean
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
   partner?: boolean | Prisma.PartnerProfileDefaultArgs<ExtArgs>
@@ -554,10 +630,12 @@ export type BookingPartnerSelectScalar = {
   id?: boolean
   bookingId?: boolean
   partnerId?: boolean
+  category?: boolean
+  accepted?: boolean
   assignedAt?: boolean
 }
 
-export type BookingPartnerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bookingId" | "partnerId" | "assignedAt", ExtArgs["result"]["bookingPartner"]>
+export type BookingPartnerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bookingId" | "partnerId" | "category" | "accepted" | "assignedAt", ExtArgs["result"]["bookingPartner"]>
 export type BookingPartnerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
   partner?: boolean | Prisma.PartnerProfileDefaultArgs<ExtArgs>
@@ -581,6 +659,8 @@ export type $BookingPartnerPayload<ExtArgs extends runtime.Types.Extensions.Inte
     id: string
     bookingId: string
     partnerId: string
+    category: $Enums.ServiceCategory | null
+    accepted: boolean
     assignedAt: Date
   }, ExtArgs["result"]["bookingPartner"]>
   composites: {}
@@ -1010,6 +1090,8 @@ export interface BookingPartnerFieldRefs {
   readonly id: Prisma.FieldRef<"BookingPartner", 'String'>
   readonly bookingId: Prisma.FieldRef<"BookingPartner", 'String'>
   readonly partnerId: Prisma.FieldRef<"BookingPartner", 'String'>
+  readonly category: Prisma.FieldRef<"BookingPartner", 'ServiceCategory'>
+  readonly accepted: Prisma.FieldRef<"BookingPartner", 'Boolean'>
   readonly assignedAt: Prisma.FieldRef<"BookingPartner", 'DateTime'>
 }
     

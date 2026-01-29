@@ -1,5 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/lib/api";
+import { ServiceCategory } from "@/generated/prisma/enums";
+
+type AssignPartnerPayload = {
+  bookingId: string;
+  partnerId: string;
+  serviceCategory: ServiceCategory;
+};
 
 export const useAssignPartner = () => {
   const queryClient = useQueryClient();
@@ -8,13 +15,14 @@ export const useAssignPartner = () => {
     mutationFn: async ({
       bookingId,
       partnerId,
-    }: {
-      bookingId: string;
-      partnerId: string;
-    }) => {
+      serviceCategory,
+    }: AssignPartnerPayload) => {
       const res = await api.post(
         `/admin/dashboard/booking/assign-partner/${bookingId}`,
-        { partnerId }
+        {
+          partnerId,
+          serviceCategory, // ✅ IMPORTANT
+        }
       );
       return res.data;
     },

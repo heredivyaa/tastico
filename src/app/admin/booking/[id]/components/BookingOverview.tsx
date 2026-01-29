@@ -24,13 +24,22 @@ export default function BookingOverview({ booking }: any) {
           </p>
         </div>
 
-        <span
+        <div>
+          <span
           className={`px-3 py-1 rounded-full text-sm font-semibold ${BookingStatusColor(
             booking.status
           )}`}
         >
           {booking.status}
         </span>
+        <div>
+          <Button size="sm" className="btn-primary mt-2" asChild>
+            <Link href={`/admin/booking/${booking.id}/payout`}>
+              Payout the Partner
+            </Link>
+          </Button>
+        </div>
+        </div>
       </div>
 
       {/* ================= REVIEW ================= */}

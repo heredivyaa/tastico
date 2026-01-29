@@ -8,8 +8,9 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function POST(req: Request, context: any) {
   try {
-    const { bookingId } = await context.params;
+    const { bookingId } =await context.params;
 
+    /* ---------------- AUTH ---------------- */
     const user = await getUserFromToken();
     if (!user) {
       return sendResponse({
@@ -22,17 +23,18 @@ export async function POST(req: Request, context: any) {
     const { action, razorpayOrderId, razorpayPaymentId, razorpaySignature } =
       await req.json();
 
-    // ----------------------------------
-    // FETCH BOOKING
-    // ----------------------------------
+    /* ---------------- FETCH BOOKING ---------------- */
     const booking = await prisma.booking.findFirst({
       where: {
         id: bookingId,
         customer: { userId: user.id },
       },
+      include: {
+        billBreakdown: true,
+      },
     });
 
-    if (!booking) {
+    if (!booking || !booking.billBreakdown) {
       return sendResponse({
         success: false,
         message: "Booking not found",
@@ -40,13 +42,10 @@ export async function POST(req: Request, context: any) {
       });
     }
 
-    const bill = (booking.billBreakdown as any) ?? {};
-    const amount = bill.ingredientTotal;
+    const ingredientAmount = booking.billBreakdown.ingredientTotal;
 
-    // ----------------------------------
-    // VALIDATE AMOUNT
-    // ----------------------------------
-    if (!amount || amount <= 0) {
+    /* ---------------- VALIDATE AMOUNT ---------------- */
+    if (!ingredientAmount || ingredientAmount <= 0) {
       return sendResponse({
         success: false,
         message: "No ingredient amount to pay",
@@ -80,7 +79,7 @@ export async function POST(req: Request, context: any) {
       }
 
       const order = await razorpay.orders.create({
-        amount: amount * 100,
+        amount: ingredientAmount * 100,
         currency: "INR",
         receipt: `ing_${booking.id.slice(0, 20)}`,
       });
@@ -90,7 +89,7 @@ export async function POST(req: Request, context: any) {
           bookingId,
           purpose: PaymentPurpose.INGREDIENT,
           razorpayOrderId: order.id,
-          amount,
+          amount: ingredientAmount,
           status: PaymentStatus.PENDING,
         },
       });
@@ -100,13 +99,12 @@ export async function POST(req: Request, context: any) {
         message: "Ingredient payment order created",
         data: {
           orderId: order.id,
-          amount,
+          amount: ingredientAmount,
           key: process.env.RAZORPAY_KEY_ID,
         },
         status: 201,
       });
     }
-
 
     // ==================================================
     // 🔵 VERIFY PAYMENT
@@ -125,7 +123,7 @@ export async function POST(req: Request, context: any) {
         });
       }
 
-      // Update only INGREDIENT payment
+      /* ---- Update INGREDIENT payment ---- */
       await prisma.payment.updateMany({
         where: {
           razorpayOrderId,
@@ -137,13 +135,11 @@ export async function POST(req: Request, context: any) {
         },
       });
 
-      await prisma.booking.update({
-        where: { id: bookingId },
+      /* ---- Mark ingredients paid ---- */
+      await prisma.bookingBillBreakdown.update({
+        where: { bookingId },
         data: {
-          billBreakdown: {
-            ...bill,
-            ingredientsPaid: true,
-          },
+          ingredientsPaid: true,
         },
       });
 

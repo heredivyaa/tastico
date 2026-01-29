@@ -3,7 +3,9 @@ import { useAcceptBooking } from "@/hooks/partner/usePartnerBookings";
 export default function PartnerAccept({ booking }: any) {
   const { mutate, isPending } = useAcceptBooking();
 
-  if (booking.status !== "ASSIGNED") return null;
+  const isAccepted = booking.bookingPartners[0]?.accepted;
+  console.log(isAccepted)
+  if (isAccepted !== false) return null;
 
   return (
     <button

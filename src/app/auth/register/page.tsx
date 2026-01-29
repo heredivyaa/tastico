@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { toast } from "react-toastify";
+import { Eye, EyeOff } from "lucide-react";
 
 import { useRegister } from "@/hooks/auth/useRegister";
 
@@ -29,23 +30,23 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [confirmPass, setConfirmPass] = useState("");
 
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
   /* ================= SUBMIT ================= */
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // 🔴 Required fields
     if (!name || !email || !phone || !password || !confirmPass) {
       toast.error("All fields are required.");
       return;
     }
 
-    // 🔴 Password length validation
     if (password.length < 6 || password.length > 8) {
       toast.error("Password must be between 6 and 8 characters.");
       return;
     }
 
-    // 🔴 Confirm password
     if (password !== confirmPass) {
       toast.error("Passwords do not match.");
       return;
@@ -61,7 +62,6 @@ export default function RegisterPage() {
 
       toast.success("Registration successful!");
 
-      // ✅ Backend-driven redirect
       if (data?.redirect) {
         const redirectUrl =
           data.redirect === "/auth/verify-email"
@@ -71,8 +71,7 @@ export default function RegisterPage() {
         router.push(redirectUrl);
       }
     } catch (err: any) {
-      const msg = err?.message || "Registration failed";
-      toast.error(msg);
+      toast.error(err?.message || "Registration failed");
     }
   };
 
@@ -91,13 +90,14 @@ export default function RegisterPage() {
 
         <CardContent className="space-y-4">
           <form onSubmit={handleRegister} className="space-y-3">
+
             {/* NAME */}
             <div className="space-y-1">
               <Label>Full Name</Label>
               <Input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="John Doe"
+                placeholder="Rahul Sharma"
               />
             </div>
 
@@ -129,14 +129,27 @@ export default function RegisterPage() {
             {/* PASSWORD */}
             <div className="space-y-1">
               <Label>Password</Label>
-              <Input
-                type="password"
-                value={password}
-                minLength={6}
-                maxLength={8}
-                placeholder="******"
-                onChange={(e) => setPassword(e.target.value)}
-              />
+
+              <div className="relative">
+                <Input
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  minLength={6}
+                  maxLength={8}
+                  placeholder="******"
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="pr-10"
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((p) => !p)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+
               <p className="text-xs text-muted-foreground">
                 Password must be 6–8 characters long
               </p>
@@ -145,14 +158,26 @@ export default function RegisterPage() {
             {/* CONFIRM PASSWORD */}
             <div className="space-y-1">
               <Label>Confirm Password</Label>
-              <Input
-                type="password"
-                value={confirmPass}
-                minLength={6}
-                maxLength={8}
-                placeholder="******"
-                onChange={(e) => setConfirmPass(e.target.value)}
-              />
+
+              <div className="relative">
+                <Input
+                  type={showConfirmPassword ? "text" : "password"}
+                  value={confirmPass}
+                  minLength={6}
+                  maxLength={8}
+                  placeholder="******"
+                  onChange={(e) => setConfirmPass(e.target.value)}
+                  className="pr-10"
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword((p) => !p)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                >
+                  {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
             </div>
 
             {/* SUBMIT */}

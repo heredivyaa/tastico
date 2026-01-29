@@ -23,9 +23,10 @@ export default function PartnerDashboardPage() {
 
   const today = new Date();
 
+  /* ---------- STATS ---------- */
   const todayCount = useMemo(() => {
     return bookings.filter((b: any) => {
-      const d = new Date(b.date);
+      const d = new Date(b.bookingDate);
       return (
         d.getDate() === today.getDate() &&
         d.getMonth() === today.getMonth() &&
@@ -34,7 +35,10 @@ export default function PartnerDashboardPage() {
     }).length;
   }, [bookings]);
 
-  const completed = bookings.filter((b: any) => b.status === "COMPLETED").length;
+  const completed = bookings.filter(
+    (b: any) => b.status === "COMPLETED"
+  ).length;
+
   const pending = bookings.length - completed;
 
   if (isLoading) {
@@ -48,15 +52,11 @@ export default function PartnerDashboardPage() {
   return (
     <div className="min-h-screen bg-background p-6 space-y-6">
       {/* HEADER */}
-      <header className="flex justify-between items-center">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground">
-            Partner Dashboard
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Bookings, earnings & notifications
-          </p>
-        </div>
+      <header>
+        <h1 className="text-3xl font-bold">Partner Dashboard</h1>
+        <p className="text-sm text-muted-foreground">
+          Bookings, earnings & notifications
+        </p>
       </header>
 
       {/* STATS */}
@@ -67,11 +67,11 @@ export default function PartnerDashboardPage() {
       </div>
 
       {/* CHARTS */}
-      <div className="grid lg:grid-cols-3 gap-6 ">
-        <div className="bg-card rounded-xl text-center p-6 shadow lg:col-span-2 border border-border">
+      <div className="grid lg:grid-cols-3 gap-6">
+        <div className="bg-card p-6 lg:col-span-2 border rounded-xl">
           <EarningsChart />
         </div>
-        <div className="bg-card rounded-xl text-center p-6 shadow border border-border">
+        <div className="bg-card p-6 border rounded-xl">
           <JobsBarChart />
         </div>
       </div>
@@ -79,41 +79,44 @@ export default function PartnerDashboardPage() {
       {/* BOOKINGS */}
       <div className="grid lg:grid-cols-3 gap-6">
         <div className="card lg:col-span-2">
-          <h4 className="mb-4 flex items-center gap-2 font-semibold text-foreground">
+          <h4 className="mb-4 flex items-center gap-1 font-semibold">
             <CalendarClock className="h-5 w-5 text-primary" />
             Assigned Bookings
           </h4>
 
-          <div className="space-y-3">
+          <div className="space-y-2">
             {bookings.map((b: any) => (
               <div
                 key={b.id}
-                onClick={() => setSelectedBooking(b)}
-                className="flex justify-between items-center rounded-lg border border-border p-4
-                           bg-card hover:bg-muted/40 transition cursor-pointer"
+                onClick={() => setSelectedBooking(b.booking)}
+                className="flex justify-between items-center p-2 border rounded-lg
+                           hover:bg-muted/40 cursor-pointer"
               >
                 <div>
-                  <p className="font-semibold text-foreground">
-                    {b.customer?.user?.name}
+                  <p className="font-semibold">
+                    {b.customer?.name}
                   </p>
 
-                  <div className="mt-1 flex gap-1 text-xs text-muted-foreground">
-                    <span>{new Date(b.startTime).toLocaleString()}</span>
-                    <span>-</span>
-                    <span>{new Date(b.endTime).toLocaleString()}</span>
-                  </div>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {new Date(b.booking.startTime).toLocaleString()} –{" "}
+                    {new Date(b.booking.endTime).toLocaleString()}
+                  </p>
+
+                  <p className="text-xs text-muted-foreground">
+                    Service: {b.serviceCategory}
+                  </p>
                 </div>
 
                 <div className="flex flex-col items-end gap-2">
                   <span
-                    className={`${BookingStatusColor(
+                    className={`px-2 py-1 rounded-full text-xs font-semibold ${BookingStatusColor(
                       b.status
-                    )} text-xs font-semibold`}
+                    )}`}
                   >
                     {b.status}
                   </span>
 
-                  <Link href={`bookings/details/${b.id}`}>
+                  <Link href={`/partner/bookings/details/${b.booking.id}`}>
                     <button className="btn btn-ghost text-primary">
                       Details
                     </button>
@@ -150,13 +153,12 @@ export default function PartnerDashboardPage() {
   );
 }
 
-/* ---------------- STATS CARD ---------------- */
-
+/* ---------- STAT CARD ---------- */
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="bg-card rounded-xl text-center p-6 shadow border border-border">
+    <div className="bg-card rounded-xl text-center p-6 border">
       <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="mt-1 text-2xl font-bold text-foreground">{value}</p>
+      <p className="mt-1 text-2xl font-bold">{value}</p>
     </div>
   );
 }

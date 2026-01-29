@@ -25,7 +25,7 @@ export default function CartPage() {
 
   return (
     <div className="max-w-6xl mx-auto p-6">
-      <h1 className="mb-6 text-2xl font-bold text-foreground">
+      <h1 className="mb-6 text-2xl font-bold ">
         My Cart
       </h1>
 

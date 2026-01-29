@@ -104,7 +104,7 @@ export default function PaymentPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center ">
-      <div className="bg-white rounded-lg shadow-lg p-8 max-w-md w-full space-y-6">
+      <div className="card rounded-lg shadow-lg p-8 max-w-md w-full space-y-6">
         <h1 className="text-3xl font-bold text-center">
           Complete Payment
         </h1>

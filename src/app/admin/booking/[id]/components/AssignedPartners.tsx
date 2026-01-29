@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { ServiceCategory } from "@/generated/prisma/enums";
 
 export default function AssignedPartners({ booking }: any) {
   const partners = booking.bookingPartners ?? [];
 
   return (
-    <div className="bg-card text-card-foreground p-6 rounded-xl border border-border shadow-sm space-y-4">
+    <div className="bg-card text-card-foreground p-2 rounded-xl border border-border shadow-sm space-y-4">
       <h2 className="text-xl font-bold">
         Assigned Partner(s)
       </h2>
@@ -16,30 +17,62 @@ export default function AssignedPartners({ booking }: any) {
         </p>
       ) : (
         <div className="space-y-3">
-          {partners.map((bp: any) => (
-            <div
-              key={bp.id}
-              className="flex justify-between items-center gap-4 border border-border rounded-lg p-3"
-            >
-              <div className="space-y-0.5">
-                <p className="font-medium">
-                  {bp.partner.user.name}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Status:{" "}
-                  <span className="font-medium text-foreground">
-                    {bp.status}
-                  </span>
-                </p>
-              </div>
+          {partners.map((bp: any) => {
+            const isAccepted = bp.accepted;
 
-              <Button size="sm" className="btn-outline" asChild>
-                <Link href={`/admin/booking/${booking.id}/assign-partner`}>
-                  Reassign
-                </Link>
-              </Button>
-            </div>
-          ))}
+            return (
+              <div
+                key={bp.id}
+                className="flex justify-between items-center gap-4 border border-border rounded-lg p-3"
+              >
+                {/* LEFT */}
+                <div className="space-y-1">
+                  <p className="font-medium">
+                    {bp.partner.user.name}
+                  </p>
+
+                  <p className="text-xs text-muted-foreground">
+                    Service:{" "}
+                    <span className="font-medium text-foreground">
+                      {bp.category}
+                    </span>
+                  </p>
+
+                  <p className="text-xs">
+                    Status:{" "}
+                    {isAccepted ? (
+                      <span className="text-success-500 font-medium">
+                        Accepted
+                      </span>
+                    ) : (
+                      <span className="text-warning-500 font-medium">
+                        Pending Acceptance
+                      </span>
+                    )}
+                  </p>
+                </div>
+
+                {/* RIGHT */}
+                <Button
+                  size="sm"
+                  variant="outline"
+                  asChild
+                  disabled={isAccepted}
+                  title={
+                    isAccepted
+                      ? "Partner has already accepted"
+                      : "Reassign partner"
+                  }
+                >
+                  <Link
+                    href={`/admin/booking/${booking.id}/assign-partner`}
+                  >
+                    Reassign
+                  </Link>
+                </Button>
+              </div>
+            );
+          })}
         </div>
       )}
     </div>

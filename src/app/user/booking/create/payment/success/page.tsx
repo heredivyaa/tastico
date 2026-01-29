@@ -7,6 +7,29 @@ import IngredientOrder from "@/components/booking/IngredientOrder";
 import { Spinner } from "@/components/ui/spinner";
 import { BookingStatusColor } from "@/components/shared/BookingStatusColor";
 
+/* ---------------------------------------
+   TYPES (optional but helpful)
+--------------------------------------- */
+interface BillBreakdown {
+  cookCharge: number;
+  chefCharge: number;
+  waiterCharge: number;
+  bartenderCharge: number;
+  cleanerCharge: number;
+
+  menuTotal: number;
+  guestAmount: number;
+
+  eventCharges: number;
+  platformFee: number;
+
+  ingredientTotal: number;
+  ingredientsPaid: boolean;
+  ingredientsOrdered: boolean;
+
+  totalAmount: number;
+}
+
 export default function PaymentSuccessPage() {
   const params = useSearchParams();
   const router = useRouter();
@@ -30,7 +53,7 @@ export default function PaymentSuccessPage() {
       setPayment(res.data.payment);
       setMenuItems(res.data.menuItems);
     } catch (err) {
-      console.error(err);
+      console.error("Failed to fetch booking:", err);
     } finally {
       setLoading(false);
     }
@@ -54,30 +77,32 @@ export default function PaymentSuccessPage() {
   if (!booking) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <p className="text-error font-medium">
-          Booking not found
-        </p>
+        <p className="text-error font-medium">Booking not found</p>
       </div>
     );
   }
 
-  const bill = booking.billBreakdown;
+  const bill: BillBreakdown | null = booking.billBreakdown;
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-2xl space-y-4 border border-border rounded-xl p-6 bg-popover shadow">
-        {/* HEADER */}
-        <div className="bg-card text-center space-y-2 rounded-xl border border-border p-6 ">
+        {/* ================= HEADER ================= */}
+        <div className="bg-card text-center space-y-2 rounded-xl border border-border p-6">
           <h1 className="text-2xl sm:text-3xl font-bold text-success">
             Booking Payment Successful 🎉
           </h1>
+
+          <p className="text-xl font-semibold text-foreground">
+            Total Paid: ₹{booking.totalAmount}
+          </p>
 
           <p className="text-muted-foreground">
             Your booking has been confirmed successfully.
           </p>
         </div>
 
-        {/* BOOKING INFO */}
+        {/* ================= BOOKING INFO ================= */}
         <div className="bg-card space-y-2 text-sm rounded-xl border border-border p-4">
           <p>
             <span className="font-semibold">Booking ID:</span>{" "}
@@ -101,71 +126,62 @@ export default function PaymentSuccessPage() {
           </p>
         </div>
 
-        {/* BILL BREAKDOWN */}
+        {/* ================= BILL BREAKDOWN ================= */}
         {bill && (
           <div className="bg-card space-y-2 text-sm rounded-xl border border-border p-4">
             <p className="font-semibold text-foreground">
               Bill Breakdown
             </p>
 
-            {bill.services &&
-              Object.entries(bill.services).map(
-                ([service, price]: any) =>
-                  price > 0 && (
-                    <div
-                      key={service}
-                      className="flex justify-between text-muted-foreground"
-                    >
-                      <span>{service}</span>
-                      <span>₹{price}</span>
-                    </div>
-                  )
-              )}
-
-            <div className="flex justify-between text-muted-foreground">
-              <span>
-                Guests ({bill.guestCharges.guestCount} × ₹
-                {bill.guestCharges.rate})
-              </span>
-              <span>₹{bill.guestCharges.amount}</span>
-            </div>
+            {bill.cookCharge > 0 && (
+              <Row label="Cook Service" value={bill.cookCharge} />
+            )}
+            {bill.chefCharge > 0 && (
+              <Row label="Chef Service" value={bill.chefCharge} />
+            )}
+            {bill.waiterCharge > 0 && (
+              <Row label="Waiter Service" value={bill.waiterCharge} />
+            )}
+            {bill.bartenderCharge > 0 && (
+              <Row label="Bartender Service" value={bill.bartenderCharge} />
+            )}
+            {bill.cleanerCharge > 0 && (
+              <Row label="Cleaner Service" value={bill.cleanerCharge} />
+            )}
 
             {bill.menuTotal > 0 && (
-              <div className="flex justify-between text-muted-foreground">
-                <span>Menu Total</span>
-                <span>₹{bill.menuTotal}</span>
-              </div>
+              <Row label="Menu Total" value={bill.menuTotal} />
+            )}
+
+            {bill.guestAmount > 0 && (
+              <Row label="Guest Charges" value={bill.guestAmount} />
             )}
 
             {bill.eventCharges > 0 && (
-              <div className="flex justify-between text-muted-foreground">
-                <span>Event Charges</span>
-                <span>₹{bill.eventCharges}</span>
-              </div>
+              <Row label="Event Charges" value={bill.eventCharges} />
             )}
 
-            {bill.ingredientsOrdered && (
-              <div className="flex justify-between text-muted-foreground">
-                <span>Ingredients</span>
-                <span>₹{bill.ingredientTotal}</span>
-              </div>
-            )}
+            <Row label="Platform Fee" value={bill.platformFee} />
 
-            <div className="flex justify-between text-muted-foreground">
-              <span>Platform Fee</span>
-              <span>₹{bill.platformFee}</span>
-            </div>
+            {bill.ingredientTotal > 0 && (
+              <Row
+                label={`Ingredients ${
+                  bill.ingredientsPaid ? "(Paid)" : "(Pending)"
+                }`}
+                value={bill.ingredientTotal}
+              />
+            )}
 
             <div className="flex justify-between font-bold border-t border-border pt-2 text-foreground">
               <span>Total Paid</span>
-              <span>₹{bill.totalAmount}</span>
+              <span>₹{booking.totalAmount}</span>
             </div>
           </div>
         )}
 
-        {/* MENU ITEMS */}
+        {/* ================= MENU ITEMS ================= */}
         {menuItems.length > 0 && (
-          <div className="bg-card space-y-2 text-sm p-2 rounded-xl border border-border p-4">
+          <div className="bg-card space-y-2 text-sm rounded-xl border border-border p-4">
             <p className="font-semibold text-foreground">
               Selected Menu
             </p>
@@ -184,17 +200,17 @@ export default function PaymentSuccessPage() {
           </div>
         )}
 
-        {/* INGREDIENT ORDER */}
+        {/* ================= INGREDIENT ORDER ================= */}
         {bookingId &&
           bill &&
-          bill.ingredientsPaid !== true && (
+          bill.ingredientsPaid === false && (
             <IngredientOrder
               booking={booking}
               onSuccess={fetchBooking}
             />
           )}
 
-        {/* ACTIONS */}
+        {/* ================= ACTIONS ================= */}
         <div className="flex gap-3">
           <button
             onClick={() =>
@@ -213,6 +229,23 @@ export default function PaymentSuccessPage() {
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+/* ================= HELPER ================= */
+
+function Row({
+  label,
+  value,
+}: {
+  label: string;
+  value: number;
+}) {
+  return (
+    <div className="flex justify-between text-muted-foreground">
+      <span>{label}</span>
+      <span>₹{value}</span>
     </div>
   );
 }

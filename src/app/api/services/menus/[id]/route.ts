@@ -2,15 +2,19 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendResponse } from "@/app/utils/sendResponse";
+import { getUserFromToken } from "@/lib/getUserFromToken";
 
 export async function GET(
   _req: Request,
   context: any
 ) {
   try {
-    const { id } =await context.params;
+    const { id } = await context.params;
 
-    // ---------------- FETCH MENU ITEM WITH INGREDIENTS ----------------
+    // ---------------- AUTH (OPTIONAL) ----------------
+    const user = await getUserFromToken(); // can be null
+
+    // ---------------- FETCH MENU ITEM ----------------
     const menu = await prisma.menuItem.findUnique({
       where: { id },
       select: {
@@ -20,21 +24,17 @@ export async function GET(
         isVeg: true,
         description: true,
         price: true,
-        image: {
-          select: { url: true },
-        },
+
+        image: { select: { url: true } },
+
         category: {
-          select: {
-            id: true,
-            name: true,
-          },
+          select: { id: true, name: true },
         },
+
         cuisine: {
-          select: {
-            id: true,
-            name: true,
-          },
+          select: { id: true, name: true },
         },
+
         categoryId: true,
         cuisineId: true,
 
@@ -56,6 +56,19 @@ export async function GET(
             },
           },
         },
+
+        // 🛒 CART INFO (conditional)
+        cartItems: user
+          ? {
+              where: {
+                userId: user.id,
+                type: "MENU_ITEM",
+              },
+              select: {
+                quantity: true,
+              },
+            }
+          : false,
       },
     });
 
@@ -69,13 +82,22 @@ export async function GET(
       });
     }
 
+    // ---------------- FORMAT CART DATA ----------------
+    const cartItem = menu.cartItems?.[0];
+
+    const formattedMenu = {
+      ...menu,
+      alreadyInCart: !!cartItem,
+      cartQuantity: cartItem?.quantity ?? 0,
+    };
+
     // ---------------- SUCCESS ----------------
     return sendResponse({
       success: true,
       status: 200,
       message: "Menu item fetched successfully",
       data: {
-        item: menu,
+        item: formattedMenu,
       },
     });
   } catch (error) {
