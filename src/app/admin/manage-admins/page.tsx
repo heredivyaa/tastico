@@ -8,6 +8,7 @@ type Admin = {
   name: string;
   email: string;
   phone: string;
+  role:string;
   createdAt: string;
 };
 
@@ -149,6 +150,7 @@ export default function ManageAdminsPage() {
                   <th className="px-4 py-2">Name</th>
                   <th className="px-4 py-2">Email</th>
                   <th className="px-4 py-2">Phone</th>
+                  <th className="px-4 py-2">Role</th>
                   <th className="px-4 py-2">Created</th>
                 </tr>
               </thead>
@@ -161,6 +163,7 @@ export default function ManageAdminsPage() {
                     <td className="px-4 py-2">{admin.name}</td>
                     <td className="px-4 py-2">{admin.email}</td>
                     <td className="px-4 py-2">{admin.phone}</td>
+                    <td className="px-4 py-2">{admin.role}</td>
                     <td className="px-4 py-2 text-muted-foreground">
                       {new Date(admin.createdAt).toLocaleDateString()}
                     </td>

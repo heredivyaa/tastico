@@ -10,18 +10,26 @@ export async function GET() {
     ---------------------------------------- */
     const authUser = await getUserFromToken();
 
-    if (!authUser || authUser.role !== "ADMIN") {
+    if (
+      !authUser ||
+      (authUser.role !== "ADMIN" && authUser.role !== "SUPER_ADMIN")
+    ) {
       return NextResponse.json(
         { message: "Unauthorized" },
         { status: 403 }
       );
     }
 
+
     /* ----------------------------------------
-       GET ALL ADMINS
+       GET ALL ADMINS + SUPER ADMINS
     ---------------------------------------- */
     const admins = await prisma.user.findMany({
-      where: { role: "ADMIN" },
+      where: {
+        role: {
+          in: ["ADMIN", "SUPER_ADMIN"],
+        },
+      },
       select: {
         id: true,
         name: true,
@@ -30,6 +38,7 @@ export async function GET() {
         isEmailVerified: true,
         isPhoneVerified: true,
         createdAt: true,
+        role:true,
       },
       orderBy: {
         createdAt: "desc",
