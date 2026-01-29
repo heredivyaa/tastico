@@ -54,7 +54,7 @@ export async function POST(req: Request) {
       return NextResponse.json(
         {
           success: false,
-          message: "Invalid email or password",
+          message: "Invalid email or phone",
           data: {},
         },
         { status: 401 }
@@ -80,7 +80,7 @@ export async function POST(req: Request) {
       return NextResponse.json(
         {
           success: false,
-          message: "Invalid email or password",
+          message: "Invalid password please try again",
           data: {},
         },
         { status: 401 }
