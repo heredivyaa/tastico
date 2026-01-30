@@ -61,7 +61,7 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
 
       {/* Notifications */}
       <Link
-        href={`/${user.role.toLowerCase() === "customer" ? "user/dashboard" : user.role.toLowerCase()}/notifications`}
+        href={`/${user.role.toLowerCase() === "customer" ? "user/dashboard" : user.role.toLowerCase() === "super_admin" ? "admin":user.role.toLowerCase()}/notifications`}
         className="relative"
       >
         <Bell className="h-6 w-6 text-[#800020] hover:opacity-80" />
