@@ -13,7 +13,7 @@ export default function MobileBottomBar() {
   return (
     <>
       {/* BOTTOM BAR */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[#0f172a] border-t border-white/10 md:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 bg-card md:hidden">
         <div className="flex items-center justify-between h-16 px-2">
           {bottomMenu.map((item) => {
             const Icon = item.icon;
@@ -68,7 +68,7 @@ export default function MobileBottomBar() {
 
       {/* BOTTOM SHEET */}
       {open && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 bg-white rounded-t-2xl p-4 md:hidden">
+        <div className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-2xl p-4 md:hidden">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold text-lg">More</h3>
             <button onClick={() => setOpen(false)}>
