@@ -42,7 +42,7 @@ export default function BookingTable({ data }: { data: any[] }) {
               <tr
                 key={b.id}
                 onClick={() => router.push(`/admin/booking/${b.id}`)}
-                className="cursor-pointer hover:bg-muted/60 transition"
+                className="cursor-pointer card transition"
               >
                 <td className="p-3">
                   <div className="font-medium">{b.customer.user.name}</div>
@@ -62,16 +62,18 @@ export default function BookingTable({ data }: { data: any[] }) {
 
                 <td className="p-3 text-center">{b.serviceCategory}</td>
 
-                <td className="p-3 text-center">
-                  <span
-                    className={`px-2 py-1 rounded text-xs ${
+                <td className={`p-3 text-center text-xs ${
                       isAssigned
-                        ? "bg-success-500/15 text-success-500"
-                        : "bg-error-500/15 text-error-500"
-                    }`}
+                        ? "bg-success-500/15 text-green-600"
+                        : "bg-error-500/15 text-orange-500"
+                    }`}>
+                  <div>ID:{b.id.slice(0,8).toUpperCase()}</div>
+                  <span
+                    className={`px-2 py-1 rounded font-bold`}
                   >
                     {isAssigned ? "Yes" : "No"}
                   </span>
+                  
                 </td>
 
                 <td className="p-3 text-center">

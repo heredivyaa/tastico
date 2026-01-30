@@ -4,37 +4,151 @@ import { BookingStatus, ServiceCategory } from "@/generated/prisma/enums";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendResponse } from "@/app/utils/sendResponse";
 import { notifyAdmins } from "@/app/utils/helpers/notifyAdmins";
+import { isAdmin } from "@/lib/isAdmin";
 
+/* ======================================================
+   TIME UTILS
+====================================================== */
+function to24Hour(time: string) {
+  if (!time || typeof time !== "string") return null;
+
+  const match = time.trim().toUpperCase().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
+  if (!match) return null;
+
+  let [, hours, minutes, period] = match;
+  let h = Number(hours);
+
+  if (period === "PM" && h !== 12) h += 12;
+  if (period === "AM" && h === 12) h = 0;
+
+  return `${h.toString().padStart(2, "0")}:${minutes}`;
+}
+
+/* ======================================================
+   CUSTOMER PROFILE RESOLVER
+====================================================== */
+async function resolveCustomerProfile(
+  currentUserId: string,
+) {
+  const userId =  currentUserId;
+
+  if (!userId) {
+    throw new Error("customerUserId is required for admin booking");
+  }
+
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (!user) throw new Error("Invalid customer user");
+
+  let profile = await prisma.customerProfile.findUnique({
+    where: { userId },
+  });
+
+  if (!profile) {
+    profile = await prisma.customerProfile.create({
+      data: { userId },
+    });
+  }
+
+  return profile.id;
+}
+
+/* ======================================================
+   BILL CALCULATION
+====================================================== */
+function calculateBill({
+  selectedServices,
+  bill,
+  guestCount,
+  expectedTotal,
+}: {
+  selectedServices: ServiceCategory[];
+  bill: any;
+  guestCount: number;
+  expectedTotal: number;
+}) {
+  const services = bill.services ?? {};
+
+  const menuTotal = bill.menuTotal ?? 0;
+  const guestRate = bill.guestCharges?.rate ?? 0;
+  const guestAmount = guestRate * guestCount;
+
+  let cookCharge = 0,
+    chefCharge = 0,
+    waiterCharge = 0,
+    bartenderCharge = 0,
+    cleanerCharge = 0;
+
+  if (selectedServices.includes("COOK")) cookCharge = menuTotal + guestAmount;
+  if (selectedServices.includes("CHEF")) chefCharge = menuTotal + guestAmount;
+  if (selectedServices.includes("WAITER"))
+    waiterCharge = services.WAITER ?? 0;
+  if (selectedServices.includes("BARTENDER"))
+    bartenderCharge = services.BARTENDER ?? 0;
+  if (selectedServices.includes("CLEANER"))
+    cleanerCharge = services.CLEANER ?? 0;
+
+  const ingredientTotal = bill.ingredientTotal ?? 0;
+  const platformFee = bill.platformFee ?? 0;
+  const eventCharges = bill.eventCharges ?? 0;
+
+  const totalAmount =
+    cookCharge +
+    chefCharge +
+    waiterCharge +
+    bartenderCharge +
+    cleanerCharge +
+    ingredientTotal +
+    platformFee +
+    eventCharges;
+
+  if (totalAmount !== expectedTotal) {
+    throw new Error("Amount calculation mismatch");
+  }
+
+  return {
+    cookCharge,
+    chefCharge,
+    waiterCharge,
+    bartenderCharge,
+    cleanerCharge,
+    menuTotal,
+    guestRate,
+    guestCount,
+    guestAmount,
+    ingredientTotal,
+    ingredientsPaid: false,
+    ingredientsOrdered: false,
+    platformFee,
+    eventCharges,
+    totalAmount,
+  };
+}
+
+/* ======================================================
+   POST HANDLER
+====================================================== */
 export async function POST(req: Request) {
   try {
     /* ---------------- AUTH ---------------- */
-    const user = await getUserFromToken();
-    if (!user) {
-      return sendResponse({
-        success: false,
-        message: "Unauthorized",
-        status: 401,
-      });
-    }
+    const currentUser = await getUserFromToken();
+    if (!currentUser) return sendResponse({ success: false, message: "Unauthorized", status: 401 });
 
-    /* ---------------- CUSTOMER ---------------- */
-    const customer = await prisma.customerProfile.findUnique({
-      where: { userId: user.id },
-    });
-
-    if (!customer) {
-      return sendResponse({
-        success: false,
-        message: "Customer not found",
-        status: 404,
-      });
-    }
-
+    const admin = await isAdmin();
     const body = await req.json();
+
+    /* ---------------- CUSTOMER PROFILE ---------------- */
+    let customerProfileId: string;
+    try {
+      customerProfileId = await resolveCustomerProfile(
+        currentUser.id,
+      );
+    } catch (err: any) {
+      return sendResponse({ success: false, message: err.message, status: 400 });
+    }
 
     /* ---------------- SERVICES ---------------- */
     const selectedServices: ServiceCategory[] = body.serviceCategory;
-    if (!Array.isArray(selectedServices) || selectedServices.length === 0) {
+    if (!Array.isArray(selectedServices) || !selectedServices.length) {
       return sendResponse({
         success: false,
         message: "serviceCategory required",
@@ -44,10 +158,29 @@ export async function POST(req: Request) {
 
     /* ---------------- DATE & TIME ---------------- */
     const bookingDate = new Date(body.bookingDate);
-    const startTime = new Date(`${body.bookingDate}T${body.startTime}`);
-    const endTime = new Date(`${body.bookingDate}T${body.endTime}`);
+    if (isNaN(bookingDate.getTime())) {
+      return sendResponse({
+        success: false,
+        message: "Invalid booking date",
+        status: 400,
+      });
+    }
 
-    if (isNaN(startTime.getTime()) || isNaN(endTime.getTime()) || endTime <= startTime) {
+    const start24 = to24Hour(body.startTime);
+    const end24 = to24Hour(body.endTime);
+
+    if (!start24 || !end24) {
+      return sendResponse({
+        success: false,
+        message: "Invalid time format",
+        status: 400,
+      });
+    }
+
+    const startTime = new Date(`${body.bookingDate}T${start24}:00`);
+    const endTime = new Date(`${body.bookingDate}T${end24}:00`);
+
+    if (endTime <= startTime) {
       return sendResponse({
         success: false,
         message: "Invalid time range",
@@ -55,136 +188,51 @@ export async function POST(req: Request) {
       });
     }
 
-    /* ---------------- BILL INPUTS ---------------- */
-    const guestCount = body.guestCount;
-    const bill = body.billBreakdown;
-    const services = bill.services ?? {};
-
-    const menuTotal = bill.menuTotal ?? 0;
-    const guestRate = bill.guestCharges?.rate ?? 0;
-    const guestAmount = guestRate * guestCount;
-
-    /* ---------------- SERVICE CHARGES ---------------- */
-    let cookCharge = 0;
-    let chefCharge = 0;
-    let waiterCharge = 0;
-    let bartenderCharge = 0;
-    let cleanerCharge = 0;
-
-    // COOK & CHEF → dynamic pricing
-    if (selectedServices.includes("COOK")) {
-      cookCharge = menuTotal + guestAmount;
-    }
-
-    if (selectedServices.includes("CHEF")) {
-      chefCharge = menuTotal + guestAmount; // ✅ FIXED
-    }
-
-    // Fixed price services
-    if (selectedServices.includes("WAITER")) {
-      waiterCharge = services.WAITER ?? 0;
-    }
-
-    if (selectedServices.includes("BARTENDER")) {
-      bartenderCharge = services.BARTENDER ?? 0;
-    }
-
-    if (selectedServices.includes("CLEANER")) {
-      cleanerCharge = services.CLEANER ?? 0;
-    }
-
-    const serviceTotal =
-      cookCharge +
-      chefCharge +
-      waiterCharge +
-      bartenderCharge +
-      cleanerCharge;
-
-    const ingredientTotal = bill.ingredientTotal ?? 0;
-    const platformFee = bill.platformFee ?? 0;
-    const eventCharges = bill.eventCharges ?? 0;
-
-    const totalAmount =
-      serviceTotal +
-      ingredientTotal +
-      platformFee +
-      eventCharges;
-
-    /* ---------------- AMOUNT VALIDATION ---------------- */
-    if (totalAmount !== body.totalAmount) {
-      return sendResponse({
-        success: false,
-        message: "Amount Calculation mismatch",
-        data: {
-          backend: totalAmount,
-          frontend: body.totalAmount,
-        },
-        status: 400,
+    /* ---------------- BILL ---------------- */
+    let billData;
+    try {
+      billData = calculateBill({
+        selectedServices,
+        bill: body.billBreakdown,
+        guestCount: body.guestCount,
+        expectedTotal: body.totalAmount,
       });
+    } catch (err: any) {
+      return sendResponse({ success: false, message: err.message, status: 400 });
     }
 
-    /* ---------------- CREATE BOOKING ---------------- */
-    const booking = await prisma.booking.create({
-      data: {
-        customerId: customer.id,
-        serviceCategory: selectedServices[0], // primary service
-        bookingDate,
-        startTime,
-        endTime,
-        guestCount,
-
-        addressLine1: body.addressLine1,
-        addressLine2: body.addressLine2 ?? null,
-        latitude: body.latitude ?? null,
-        longitude: body.longitude ?? null,
-
-        cityId: body.cityId ?? null,
-        eventTypeId: body.eventTypeId ?? null,
-
-        totalAmount,
-        status: BookingStatus.PAYMENT_PENDING,
-
-        bookingItems: body.menuItems?.length
-          ? {
-              create: body.menuItems.map((i: any) => ({
-                menuItemId: i.menuItemId,
-                quantity: i.quantity ?? 1,
-              })),
-            }
-          : undefined,
-
-        statusHistory: {
-          create: { status: BookingStatus.PAYMENT_PENDING },
+    /* ---------------- TRANSACTION ---------------- */
+    const booking = await prisma.$transaction(async (tx) => {
+      const booking = await tx.booking.create({
+        data: {
+          customerId: customerProfileId,
+          serviceCategory: selectedServices[0],
+          bookingDate,
+          startTime,
+          endTime,
+          guestCount: body.guestCount,
+          addressLine1: body.addressLine1,
+          addressLine2: body.addressLine2 ?? null,
+          latitude: body.latitude ?? null,
+          longitude: body.longitude ?? null,
+          cityId: body.cityId ?? null,
+          eventTypeId: body.eventTypeId ?? null,
+          totalAmount: billData.totalAmount,
+          status: BookingStatus.PAYMENT_PENDING,
+          statusHistory: {
+            create: { status: BookingStatus.PAYMENT_PENDING },
+          },
         },
-      },
+      });
+
+      await tx.bookingBillBreakdown.create({
+        data: { bookingId: booking.id, ...billData },
+      });
+
+      return booking;
     });
 
-    /* ---------------- BILL BREAKDOWN ---------------- */
-    await prisma.bookingBillBreakdown.create({
-      data: {
-        bookingId: booking.id,
-
-        cookCharge,
-        chefCharge,
-        waiterCharge,
-        bartenderCharge,
-        cleanerCharge,
-
-        menuTotal,
-        guestRate,
-        guestCount,
-        guestAmount,
-
-        ingredientTotal,
-        ingredientsPaid: false,
-        ingredientsOrdered: false,
-
-        platformFee,
-        eventCharges,
-        totalAmount,
-      },
-    });
-
+    /* ---------------- NOTIFY ---------------- */
     await notifyAdmins({
       title: "New Booking Created",
       message: `Booking ${booking.id} pending assignment`,
@@ -193,11 +241,8 @@ export async function POST(req: Request) {
     return sendResponse({
       success: true,
       message: "Booking created successfully",
-      data: {
-        bookingId: booking.id,
-        totalAmount,
-      },
       status: 201,
+      data: { bookingId: booking.id, totalAmount: billData.totalAmount },
     });
   } catch (error) {
     return handlePrismaError(error, "Booking create error");

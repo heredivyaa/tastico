@@ -7,6 +7,8 @@ import GoToBackButton from "@/components/shared/GoToBackButton";
 import BookingFilters from "@/components/admin/booking/BookingFilters";
 import BookingTable from "@/components/admin/booking/BookingTable";
 import BookingMobileCards from "@/components/admin/booking/BookingMobileCards";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export default function AdminBookingsPage() {
   const [status, setStatus] = useState("");
@@ -44,6 +46,11 @@ export default function AdminBookingsPage() {
       {/* HEADER */}
       <div className="flex items-center justify-between">
         <h1 className="text-xl md:text-2xl font-bold">All Bookings</h1>
+        <Link href={`/admin/booking/create`}>
+        <Button>
+          Create Booking
+        </Button>
+        </Link>
         <GoToBackButton />
       </div>
 
