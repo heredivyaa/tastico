@@ -4,19 +4,21 @@ import { BookingStatus, ServiceCategory } from "@/generated/prisma/enums";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendResponse } from "@/app/utils/sendResponse";
 import { sendNotification } from "@/app/utils/helpers/notificationHelper";
+import { isAdmin } from "@/lib/isAdmin";
 
 export async function POST(req: Request, context: any) {
   try {
     const { id: bookingId } =await context.params;
 
     /* ---------------- AUTH ---------------- */
-    const admin = await getUserFromToken();
-    if (!admin || admin.role !== "ADMIN") {
-      return sendResponse({
-        success: false,
-        message: "Unauthorized",
-        status: 401,
-      });
+    const admin:any = await getUserFromToken();
+    const isadmin = await isAdmin();
+        if (!isadmin) {
+          return sendResponse({
+            success: false,
+            message: "Access denied. Admins only.",
+            status: 403,
+          });
     }
 
     /* ---------------- BODY ---------------- */

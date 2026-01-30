@@ -12,7 +12,7 @@ export async function PUT(
   try {
     // ---------------- AUTH CHECK ----------------
     const authUser = await getUserFromToken();
-    if (!authUser || authUser.role !== "ADMIN") {
+    if (!authUser ||(authUser.role !== "ADMIN" && authUser.role !== "SUPER_ADMIN")) {
       return NextResponse.json(
         {
           success: false,

@@ -3,16 +3,18 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
+import { isAdmin } from "@/lib/isAdmin";
+import { sendResponse } from "@/app/utils/sendResponse";
 
 export async function GET() {
   try {
-    const admin = await getUserFromToken();
-
-    if (!admin || admin.role !== "ADMIN") {
-      return NextResponse.json(
-        { error: "Unauthorized" },
-        { status: 401 }
-      );
+    const isadmin = await isAdmin();
+    if (!isadmin) {
+      return sendResponse({
+        success: false,
+        message: "Access denied. Admins only.",
+        status: 403,
+      });
     }
 
     const partners = await prisma.partnerProfile.findMany({

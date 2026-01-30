@@ -4,20 +4,23 @@ import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { UserRole } from "@/generated/prisma/enums";
+import { isAdmin } from "@/lib/isAdmin";
+import { sendResponse } from "@/app/utils/sendResponse";
 
 export async function PATCH(
   req: Request,
   context:any
 ) {
   try {
-    // ================= AUTH =================
-    const authUser = await getUserFromToken();
-    if (!authUser || authUser.role !== "ADMIN") {
-      return NextResponse.json(
-        { success: false, message: "Admin access only" },
-        { status: 403 }
-      );
-    }
+    // ---------------- AUTH CHECK ----------------
+        const isadmin = await isAdmin();
+        if (!isadmin) {
+          return sendResponse({
+            success: false,
+            message: "Access denied. Admins only.",
+            status: 403,
+          });
+        }
 
     const { profileId } =await context.params;
 

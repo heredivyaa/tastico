@@ -3,6 +3,8 @@ import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { RequestStatus } from "@/generated/prisma/enums";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
+import { isAdmin } from "@/lib/isAdmin";
+import { sendResponse } from "@/app/utils/sendResponse";
 
 export async function POST(
   _req: Request,
@@ -10,10 +12,16 @@ export async function POST(
 ) {
   try {
     const {id}=await context.params;
-    const admin = await getUserFromToken();
-    if (!admin || admin.role !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    // ---------------- AUTH CHECK ----------------
+    const admin:any=await getUserFromToken();
+        const isadmin = await isAdmin();
+        if (!isadmin) {
+          return sendResponse({
+            success: false,
+            message: "Access denied. Admins only.",
+            status: 403,
+          });
+        }
 
     const request = await prisma.profileUpdateRequest.findUnique({
       where: { id: id },

@@ -4,6 +4,8 @@ import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendNotification } from "@/app/utils/helpers/notificationHelper";
+import { isAdmin } from "@/lib/isAdmin";
+import { sendResponse } from "@/app/utils/sendResponse";
 
 export async function PUT(
   req: NextRequest,
@@ -25,16 +27,15 @@ export async function PUT(
     }
 
     // ---------------- AUTH CHECK ----------------
-    const admin = await getUserFromToken();
-    if (!admin || admin.role !== "ADMIN") {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Unauthorized. Admin access only.",
-          data: {},
-        },
-        { status: 403 }
-      );
+    const admin:any = await getUserFromToken();
+    // ---------------- AUTH CHECK ----------------
+    const isadmin = await isAdmin();
+    if (!isadmin) {
+      return sendResponse({
+        success: false,
+        message: "Access denied. Admins only.",
+        status: 403,
+      });
     }
 
     // ---------------- FETCH PARTNER ----------------

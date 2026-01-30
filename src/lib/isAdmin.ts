@@ -5,5 +5,5 @@ export async function isAdmin() {
 
   if (!user) return false;
 
-  return user.role === "ADMIN";
+  return user.role === "ADMIN" || user.role==='SUPER_ADMIN';
 }

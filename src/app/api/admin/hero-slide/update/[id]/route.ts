@@ -1,12 +1,22 @@
 import { requireAdmin } from "@/app/utils/auth";
+import { sendResponse } from "@/app/utils/sendResponse";
 import { uploadImage } from "@/app/utils/uploader";
+import { isAdmin } from "@/lib/isAdmin";
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
 
 export async function PUT(req: Request, context: any) {
   try {
-    await requireAdmin();
+    // ---------------- AUTH CHECK ----------------
+        const isadmin = await isAdmin();
+        if (!isadmin) {
+          return sendResponse({
+            success: false,
+            message: "Access denied. Admins only.",
+            status: 403,
+          });
+        }
 
      // ✅ await params (Next.js 16)
     const { id } = await context.params;

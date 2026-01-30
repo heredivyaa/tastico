@@ -20,7 +20,7 @@ export async function POST(
 
     // ---------------- AUTH ----------------
     const admin = await getUserFromToken();
-    if (!admin || admin.role !== "ADMIN") {
+    if (!admin || (admin.role !== "ADMIN" && admin.role !== "SUPER_ADMIN")) {
       return NextResponse.json(
         { error: "Unauthorized" },
         { status: 401 }

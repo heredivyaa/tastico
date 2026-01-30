@@ -2,6 +2,7 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { createPartnerPayout } from "@/app/utils/helpers/payoutHelper";
 import { sendResponse } from "@/app/utils/sendResponse";
 import { getUserFromToken } from "@/lib/getUserFromToken";
+import { isAdmin } from "@/lib/isAdmin";
 import prisma from "@/lib/prisma";
 import { NextRequest } from "next/server";
 import documents from "razorpay/dist/types/documents";
@@ -85,12 +86,14 @@ export async function POST(
         /* ================================
            AUTH
         ================================= */
-        const admin = await getUserFromToken();
-        if (!admin || admin.role !== "ADMIN") {
+        const admin:any = await getUserFromToken();
+       
+        const isadmin = await isAdmin();
+        if (!isadmin) {
             return sendResponse({
-                message: "Unauthorized",
                 success: false,
-                status: 401,
+                message: "Access denied. Admins only.",
+                status: 403,
             });
         }
 

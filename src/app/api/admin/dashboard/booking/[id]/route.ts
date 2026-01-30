@@ -3,6 +3,7 @@ import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendResponse } from "@/app/utils/sendResponse";
 import { calculatePartnerServiceCommission } from "@/app/utils/helpers/calculatePartnerServiceCommission";
+import { isAdmin } from "@/lib/isAdmin";
 
 export async function GET(_req: Request, context: any) {
   try {
@@ -11,15 +12,14 @@ export async function GET(_req: Request, context: any) {
     // ----------------------------
     // AUTH (ADMIN ONLY)
     // ----------------------------
-    const user = await getUserFromToken();
-    if (!user || user.role !== "ADMIN") {
-      return sendResponse({
-        success: false,
-        message: "Unauthorized",
-        data: {},
-        status: 401,
-      });
-    }
+    const admin = await isAdmin();
+        if (!admin) {
+          return sendResponse({
+            success: false,
+            message: "Access denied. Admins only.",
+            status: 403,
+          });
+        }
 
     // ----------------------------
     // FETCH BOOKING

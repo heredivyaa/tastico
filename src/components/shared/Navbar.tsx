@@ -40,7 +40,7 @@ export default async function Navbar() {
   let roleLinks = PUBLIC_LINKS;
   if (role === "CUSTOMER") roleLinks = USER_LINKS;
   if (role === "PARTNER") roleLinks = PARTNER_LINKS;
-  if (role === "ADMIN") roleLinks = ADMIN_LINKS;
+  if (role === "ADMIN" || role==="SUPER_ADMIN") roleLinks = ADMIN_LINKS;
 
   return (
     <header className="sticky  top-0 z-50 border-b bg-white backdrop-blur-md">

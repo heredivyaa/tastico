@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function GET(
@@ -10,14 +9,6 @@ export async function GET(
   try {
     const { id } =await context.params;
 
-    // ---------------- AUTH ----------------
-    const user = await getUserFromToken();
-    if (!user || user.role !== "ADMIN") {
-      return NextResponse.json(
-        { error: "Unauthorized" },
-        { status: 401 }
-      );
-    }
 
     // ---------------- FETCH CUISINE ----------------
     const cuisine = await prisma.cuisine.findUnique({

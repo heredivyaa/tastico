@@ -2,6 +2,8 @@ import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import ImageKit from "imagekit";
 import { requireAdmin } from "@/app/utils/auth";
+import { isAdmin } from "@/lib/isAdmin";
+import { sendResponse } from "@/app/utils/sendResponse";
 
 const imagekit = new ImageKit({
   publicKey: process.env.IMAGEKIT_PUBLIC_KEY!,
@@ -17,7 +19,15 @@ type RouteContext = {
 
 export async function DELETE(_: Request, { params }: RouteContext) {
   try {
-    await requireAdmin();
+    // ---------------- AUTH CHECK ----------------
+        const isadmin = await isAdmin();
+        if (!isadmin) {
+          return sendResponse({
+            success: false,
+            message: "Access denied. Admins only.",
+            status: 403,
+          });
+        }
 
     // ✅ await params (Next.js 16)
     const { id } = await params;

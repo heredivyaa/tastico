@@ -12,7 +12,7 @@ export async function DELETE(
   try {
     const {id}=await context.params;
     const authUser = await getUserFromToken();
-    if (!authUser || authUser.role !== "ADMIN") {
+    if (!authUser || (authUser.role !== "ADMIN" && authUser.role !== "SUPER_ADMIN")) {
       return sendResponse({
         success: false,
         status: 403,

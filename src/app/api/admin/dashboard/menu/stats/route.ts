@@ -2,21 +2,20 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
+import { isAdmin } from "@/lib/isAdmin";
+import { sendResponse } from "@/app/utils/sendResponse";
 
 export async function GET(req: Request) {
   try {
     // ---------------- AUTH CHECK ----------------
-    const authUser = await getUserFromToken();
-    if (!authUser || authUser.role !== "ADMIN") {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Access denied. Admins only.",
-          data: {},
-        },
-        { status: 403 }
-      );
-    }
+    const admin = await isAdmin();
+        if (!admin) {
+          return sendResponse({
+            success: false,
+            message: "Access denied. Admins only.",
+            status: 403,
+          });
+        }
 
     // ---------------- QUERY PARAMS ----------------
     const { searchParams } = new URL(req.url);

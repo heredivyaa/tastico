@@ -8,7 +8,7 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 export async function POST(req: Request) {
   try {
     const authUser = await getUserFromToken();
-    if (!authUser || authUser.role !== "ADMIN") {
+    if (!authUser ||(authUser.role !== "ADMIN" && authUser.role !== "SUPER_ADMIN")) {
       return sendResponse({ success:false,status:403,message:"Unauthorized",data:{} });
     }
 

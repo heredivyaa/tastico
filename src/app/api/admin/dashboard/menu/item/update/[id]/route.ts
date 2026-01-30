@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
-import { getUserFromToken } from "@/lib/getUserFromToken";
 import { uploadImage } from "@/app/utils/uploader";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
+import { isAdmin } from "@/lib/isAdmin";
+import { sendResponse } from "@/app/utils/sendResponse";
 
 export async function PUT(
   req: NextRequest,
@@ -11,17 +12,14 @@ export async function PUT(
 ) {
   try {
     // ---------------- AUTH CHECK ----------------
-    const authUser = await getUserFromToken();
-    if (!authUser || authUser.role !== "ADMIN") {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Admin access only",
-          data: {},
-        },
-        { status: 403 }
-      );
-    }
+    const admin = await isAdmin();
+        if (!admin) {
+          return sendResponse({
+            success: false,
+            message: "Access denied. Admins only.",
+            status: 403,
+          });
+        }
 
     // ---------------- PARAMS ----------------
     const { id } = await params; // ✅ must await

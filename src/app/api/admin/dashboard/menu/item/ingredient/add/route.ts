@@ -7,7 +7,7 @@ export async function POST(req: Request) {
   try {
     // 🔐 Auth
     const user = await getUserFromToken();
-    if (!user || user.role !== "ADMIN") {
+    if (!user || (user.role !== "ADMIN" && user.role !== "SUPER_ADMIN")) {
       return NextResponse.json(
         { success: false, message: "Admin access only" },
         { status: 403 }

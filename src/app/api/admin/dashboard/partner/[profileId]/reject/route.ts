@@ -5,14 +5,21 @@ import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendNotification } from "@/app/utils/helpers/notificationHelper";
 import { sendResponse } from "@/app/utils/sendResponse";
+import { isAdmin } from "@/lib/isAdmin";
 
 export async function POST(req: Request, context: any) {
   try {
     // ---------------- AUTH ----------------
-    const admin = await getUserFromToken();
-    if (!admin || admin.role !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    const admin:any = await getUserFromToken();
+    // ---------------- AUTH CHECK ----------------
+        const isadmin = await isAdmin();
+        if (!isadmin) {
+          return sendResponse({
+            success: false,
+            message: "Access denied. Admins only.",
+            status: 403,
+          });
+        }
 
     const { profileId } =await context.params;
     const { reason } = await req.json();

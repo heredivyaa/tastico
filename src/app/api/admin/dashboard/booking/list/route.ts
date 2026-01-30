@@ -3,13 +3,18 @@ import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendResponse } from "@/app/utils/sendResponse";
+import { isAdmin } from "@/lib/isAdmin";
 
 export async function GET(req: Request) {
   try {
-    const user = await getUserFromToken();
-    if (!user || user.role !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    const admin = await isAdmin();
+        if (!admin) {
+          return sendResponse({
+            success: false,
+            message: "Access denied. Admins only.",
+            status: 403,
+          });
+        }
 
     const { searchParams } = new URL(req.url);
 
