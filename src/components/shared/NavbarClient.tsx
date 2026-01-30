@@ -43,7 +43,7 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
         >
           Login / Register
         </Link>
-        <ThemeToggle/>
+        <ThemeToggle />
       </div>
     );
   }
@@ -53,15 +53,15 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
     <div className="hidden md:flex items-center gap-4 text-[#800020]">
       <div className="flex items-center gap-4">
         {roleLinks.map((link: any) => (
-        <Link key={link.name} href={link.href} className="font-medium text-[#800020] hover:opacity-80">
-          {link.name}
-        </Link>
-      ))}
+          <Link key={link.name} href={link.href} className="font-medium text-[#800020] hover:opacity-80">
+            {link.name}
+          </Link>
+        ))}
       </div>
 
       {/* Notifications */}
       <Link
-        href={`/${user.role.toLowerCase() === "customer" ? "user/dashboard" : user.role.toLowerCase() === "super_admin" ? "admin":user.role.toLowerCase()}/notifications`}
+        href={`/${user.role.toLowerCase() === "customer" ? "user/dashboard" : user.role.toLowerCase() === "super_admin" ? "admin" : user.role.toLowerCase()}/notifications`}
         className="relative"
       >
         <Bell className="h-6 w-6 text-[#800020] hover:opacity-80" />
@@ -71,16 +71,16 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
           </span>
         )}
       </Link>
-      
+
       <div>
 
-        {user.role.toLowerCase() === "customer"?<Link
-        href={`/user/dashboard/cart`}
-        className="relative flex items-center justify-center gap-1 hover:opacity-80"
-      >
-        <ShoppingCart className="h-6 w-6 text-[#800020]" />
-        <p className="text-[#800020]">Cart</p>
-      </Link>: null}
+        {user.role.toLowerCase() === "customer" ? <Link
+          href={`/user/dashboard/cart`}
+          className="relative flex items-center justify-center gap-1 hover:opacity-80"
+        >
+          <ShoppingCart className="h-6 w-6 text-[#800020]" />
+          <p className="text-[#800020]">Cart</p>
+        </Link> : null}
       </div>
 
       {/* Profile */}
@@ -101,12 +101,15 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
         </DropdownMenuTrigger>
 
         <DropdownMenuContent className="bg-white border rounded-xl shadow-lg">
-          <DropdownMenuLabel className="flex justify-between items-center gap-4 text-[#800020] font-bold">
+          <DropdownMenuLabel className=" text-[#800020] font-bold">
 
-            <div>
-              {userName}
+            <div className="flex justify-between items-center gap-4">
+              <div>
+                {userName}
+                <p className="text-[10px]">{user.role}</p>
+              </div>
+              <ThemeToggle />
             </div>
-            <ThemeToggle/>
 
           </DropdownMenuLabel>
 

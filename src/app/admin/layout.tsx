@@ -12,6 +12,9 @@ export default async function AdminLayout({
   children: React.ReactNode;
 }) {
   const user = await getUserFromToken();
+
+  console.log('current User:- ',user);
+
   if (!user) redirect("/auth/login");
 
   const allowedRoles: UserRole[] = ["ADMIN", "SUPER_ADMIN"];
