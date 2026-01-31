@@ -18,7 +18,7 @@ export const useAssignPartner = () => {
       serviceCategory,
     }: AssignPartnerPayload) => {
       const res = await api.post(
-        `/admin/dashboard/booking/assign-partner/${bookingId}`,
+        `/admin/dashboard/booking/${bookingId}/assign-partner`,
         {
           partnerId,
           serviceCategory, // ✅ IMPORTANT

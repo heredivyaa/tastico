@@ -109,7 +109,6 @@ export default function AssignPartnerPage() {
           toast.success(
             `${selectedService} partner assigned successfully`
           );
-          router.push(`/admin/booking/${booking.id}`);
         },
       }
     );

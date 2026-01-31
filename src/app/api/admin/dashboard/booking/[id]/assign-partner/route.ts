@@ -8,17 +8,18 @@ import { isAdmin } from "@/lib/isAdmin";
 
 export async function POST(req: Request, context: any) {
   try {
-    const { id: bookingId } =await context.params;
+    const { id: bookingId } = await context.params;
 
     /* ---------------- AUTH ---------------- */
-    const admin:any = await getUserFromToken();
+    const admin: any = await getUserFromToken();
     const isadmin = await isAdmin();
-        if (!isadmin) {
-          return sendResponse({
-            success: false,
-            message: "Access denied. Admins only.",
-            status: 403,
-          });
+
+    if (!admin || !isadmin) {
+      return sendResponse({
+        success: false,
+        message: "Access denied. Admins only.",
+        status: 403,
+      });
     }
 
     /* ---------------- BODY ---------------- */
@@ -81,70 +82,60 @@ export async function POST(req: Request, context: any) {
       });
     }
 
-    /* ---------------- CHECK EXISTING ASSIGNMENT ---------------- */
-    const existingAssignment = booking.bookingPartners.find(
-      (bp) => bp.category === serviceCategory
+    /* ---------------- DUPLICATE CHECK ---------------- */
+    const alreadyAssigned = booking.bookingPartners.find(
+      (bp) =>
+        bp.partnerId === partnerId &&
+        bp.category === serviceCategory
     );
 
-    // ❌ If already accepted → block
-    if (existingAssignment?.accepted) {
+    if (alreadyAssigned) {
       return sendResponse({
         success: false,
-        message: `${serviceCategory} partner has already accepted this booking`,
+        message: "This partner is already assigned for this service category",
         status: 400,
       });
     }
 
     /* ---------------- TRANSACTION ---------------- */
-    await prisma.$transaction([
-      // 🔁 Remove old assignment (if exists & not accepted)
-      ...(existingAssignment
-        ? [
-            prisma.bookingPartner.delete({
-              where: { id: existingAssignment.id },
-            }),
-          ]
-        : []),
-
-      // ✅ Assign new partner
-      prisma.bookingPartner.create({
+    await prisma.$transaction(async (tx) => {
+      // ✅ Create new partner assignment
+      await tx.bookingPartner.create({
         data: {
           bookingId,
           partnerId,
           category: serviceCategory as ServiceCategory,
         },
-      }),
+      });
 
-      // ✅ Update booking status only once
-      ...(booking.bookingPartners.length === 0
-        ? [
-            prisma.booking.update({
-              where: { id: bookingId },
-              data: {
-                status: BookingStatus.ASSIGNED,
-                assignedById: admin.id,
-              },
-            }),
+      // ✅ Update booking status ONLY ONCE
+      if (booking.status !== BookingStatus.ASSIGNED) {
+        await tx.booking.update({
+          where: { id: bookingId },
+          data: {
+            status: BookingStatus.ASSIGNED,
+            assignedById: admin.id,
+          },
+        });
 
-            prisma.bookingStatusHistory.create({
-              data: {
-                bookingId,
-                status: BookingStatus.ASSIGNED,
-              },
-            }),
-          ]
-        : []),
-    ]);
+        await tx.bookingStatusHistory.create({
+          data: {
+            bookingId,
+            status: BookingStatus.ASSIGNED,
+          },
+        });
+      }
+    });
 
     /* ---------------- NOTIFICATION ---------------- */
     try {
       await sendNotification({
-                    userId: partner.user.id,
-                    title: `New Booking Assigned Booking ID:(${bookingId.slice(0, 8)})`,
-                    message: `You have been assigned as ${serviceCategory}.
-                              Date: ${new Date(booking.bookingDate).toLocaleString()}
-                              Please review and accept/reject the booking.`,
-                    email: partner.user.email,
+        userId: partner.user.id,
+        title: `New Booking Assigned (ID: ${bookingId.slice(0, 8)})`,
+        message: `You have been assigned as ${serviceCategory}.
+Date: ${new Date(booking.bookingDate).toLocaleString()}
+Please review and accept/reject the booking.`,
+        email: partner.user.email,
       });
     } catch (err) {
       console.error("Notification failed:", err);

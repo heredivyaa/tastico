@@ -26,19 +26,19 @@ export default function BookingOverview({ booking }: any) {
 
         <div>
           <span
-          className={`px-3 py-1 rounded-full text-sm font-semibold ${BookingStatusColor(
-            booking.status
-          )}`}
-        >
-          {booking.status}
-        </span>
-        <div>
-          <Button size="sm" className="btn-primary mt-2" asChild>
-            <Link href={`/admin/booking/${booking.id}/payout`}>
-              Payout the Partner
-            </Link>
-          </Button>
-        </div>
+            className={`px-3 py-1 rounded-full text-sm font-semibold ${BookingStatusColor(
+              booking.status
+            )}`}
+          >
+            {booking.status}
+          </span>
+          <div>
+            {booking.status === 'COMPLETED' ? <Button size="sm" className="btn-primary mt-2" asChild>
+              <Link href={`/admin/booking/${booking.id}/payout`}>
+                Payout the Partner
+              </Link>
+            </Button> : ''}
+          </div>
         </div>
       </div>
 
@@ -108,8 +108,8 @@ export default function BookingOverview({ booking }: any) {
         <Info label="Amount" value={`₹${booking.totalAmount}`} />
 
         {/* Partner */}
-        <div className="space-y-1">
-          <p className="text-muted-foreground">Partner</p>
+        <div className="space-y-1 flex items-center">
+          <p className="text-muted-foreground font-bold">Partner:-</p>
 
           {isPartnerAssigned ? (
             <span className="inline-block px-2 py-1 rounded text-xs font-medium bg-success-500/15 text-success-500">
@@ -120,14 +120,15 @@ export default function BookingOverview({ booking }: any) {
               <span className="px-2 py-1 rounded text-xs font-medium bg-error-500/15 text-error-500">
                 Pending
               </span>
-
-              <Button size="sm" className="btn-primary" asChild>
-                <Link href={`/admin/booking/${booking.id}/assign-partner`}>
-                  Assign
-                </Link>
-              </Button>
             </div>
           )}
+          <div>
+            <Button size="sm" className="btn-primary" asChild>
+              <Link href={`/admin/booking/${booking.id}/assign-partner`}>
+                Assign
+              </Link>
+            </Button>
+          </div>
         </div>
       </div>
     </div>
