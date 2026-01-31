@@ -56,10 +56,6 @@ export default function AdminBookingDetailsPage() {
         <CommissionBreakdown commission={booking.commission} />
       )}
 
-      {/* PAYMENT DETAILS */}
-      {booking.payment?.length > 0 && (
-        <PaymentDetails payments={booking.payment}/>
-      )}
 
       {/* ASSIGNED PARTNERS */}
       <AssignedPartners booking={booking} />
@@ -96,6 +92,11 @@ export default function AdminBookingDetailsPage() {
 
       {/* STATUS HISTORY */}
       <StatusHistory history={booking.statusHistory} />
+
+            {/* PAYMENT DETAILS */}
+      {booking.payment?.length > 0 && (
+        <PaymentDetails payments={booking.payment}/>
+      )}
     </div>
   );
 }

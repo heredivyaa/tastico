@@ -46,7 +46,7 @@ export default function AssignedPartners({ booking }: any) {
 
                   <p className="text-xs text-muted-foreground">
                     Service:{" "}
-                    <span className="font-medium text-foreground">
+                    <span className="font-medium text-green-500 text-foreground">
                       {bp.category}
                     </span>
                   </p>

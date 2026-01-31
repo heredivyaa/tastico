@@ -109,6 +109,9 @@ export default function AssignPartnerPage() {
           toast.success(
             `${selectedService} partner assigned successfully`
           );
+          // ✅ RESET STATE AFTER SUCCESS
+          setSelectedPartner(null);
+          setSelectedService(null);
         },
       }
     );
