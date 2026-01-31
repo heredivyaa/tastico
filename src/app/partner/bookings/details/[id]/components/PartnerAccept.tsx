@@ -1,19 +1,38 @@
-import { useAcceptBooking } from "@/hooks/partner/usePartnerBookings";
+"use client";
 
-export default function PartnerAccept({ booking }: any) {
+import { useAcceptBooking } from "@/hooks/partner/usePartnerBookings";
+import { toast } from "react-toastify";
+
+export default function PartnerAccept({
+  booking,
+}: {
+  booking: any;
+}) {
   const { mutate, isPending } = useAcceptBooking();
 
+
+
+  const handleAccept = () => {
+    mutate(booking.id, {
+      onSuccess: () => {
+        toast.success("Booking accepted successfully");
+      },
+      onError: () => {
+        toast.error("Failed to accept booking");
+      },
+    });
+  };
+
   const isAccepted = booking.bookingPartners[0]?.accepted;
-  console.log(isAccepted)
   if (isAccepted !== false) return null;
 
   return (
     <button
-      onClick={() => mutate(booking.id)}
+      onClick={handleAccept}
       disabled={isPending}
-      className="bg-green-600 text-white px-4 py-2 rounded"
+      className="bg-green-600 text-white px-4 py-2 rounded disabled:opacity-60"
     >
-      Accept Booking
+      {isPending ? "Accepting..." : "Accept Booking"}
     </button>
   );
 }
