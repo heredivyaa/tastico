@@ -9,17 +9,12 @@ import RevenueChart from "@/components/admin/dashboard/RevenueChart";
 import RecentActivity from "@/components/admin/dashboard/RecentActivity";
 import PendingPanel from "@/components/admin/dashboard/PendingPanel";
 import PendingPartnerAssignmentPanel from "@/components/admin/dashboard/PendingPartnerAssignmentPanel";
+import { useAdminStats } from "@/hooks/admin/useAdminStats";
 
 export default function AdminDashboard() {
-  const [stats, setStats] = useState<any>(null);
+  const { data: stats, isLoading, isError } = useAdminStats();
 
-  useEffect(() => {
-    adminService.getStats().then((res: any) => {
-      setStats(res?.data.stats);
-    });
-  }, []);
-
-  if (!stats) {
+  if (isLoading) {
     return (
       <div className="h-[60vh] flex items-center justify-center">
         <Spinner size={48} />
@@ -27,9 +22,18 @@ export default function AdminDashboard() {
     );
   }
 
+  if (isError || !stats) {
+    return (
+      <div className="h-[60vh] flex items-center justify-center text-red-500">
+        Failed to load dashboard data
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6 sm:space-y-4">
       <StatsGrid
+        totalRevenue={stats.totalRevenue}
         totalUsers={stats.totalUsers}
         totalPartners={stats.totalPartners}
         totalBookings={stats.totalBookings}
