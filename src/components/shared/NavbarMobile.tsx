@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, User, Bell } from "lucide-react";
+import { Menu, User, Bell, ShoppingCart } from "lucide-react";
 import {
   Avatar,
   AvatarFallback,
@@ -64,6 +64,13 @@ export default function MobileNavbar({
   const avatarUrl = user?.userImage?.url ?? null;
   const { data: count = 0 } = useUnreadNotificationCount();
 
+  const role = user?.role?.toLowerCase();
+
+  const cartHref =
+    role === "customer"
+      ? "/user/dashboard/cart"
+      : "/admin/cart";
+
   return (
     <div className="md:hidden">
       <DropdownMenu>
@@ -88,7 +95,7 @@ export default function MobileNavbar({
 
             {/* 🔔 NOTIFICATION BADGE */}
             {user && count > 0 && (
-              <span className="absolute top-1 right-2 min-w-[18px] h-[18px] bg-[#800020]  text-xs font-bold rounded-full flex items-center justify-center">
+              <span className="absolute top-1 right-2 min-w-[18px] h-[18px] bg-[#800020] text-white text-xs font-bold rounded-full flex items-center justify-center">
                 {count > 9 ? "9+" : count}
               </span>
             )}
@@ -98,24 +105,12 @@ export default function MobileNavbar({
         {/* CONTENT */}
         <DropdownMenuContent
           align="end"
-          className="
-            w-56 mr-3
-            rounded-xl
-            border border-border
-            bg-card
-            text-card-foreground
-            shadow-lg
-            backdrop-blur-md
-          "
+          className="w-56 mr-3 rounded-xl border bg-card shadow-lg"
         >
           {/* HEADER */}
-          <DropdownMenuLabel className="flex justify-between items-center font-bold text-foreground">
-            <div>
-              {user ? `Hi, ${user.name}` : "Welcome to TASTICO"}
-            </div>
-            <div>
-              <ThemeToggle />
-            </div>
+          <DropdownMenuLabel className="flex justify-between items-center font-bold">
+            <div>{user ? `Hi, ${user.name}` : "Welcome to TASTICO"}</div>
+            <ThemeToggle />
           </DropdownMenuLabel>
 
           {user && (
@@ -126,15 +121,16 @@ export default function MobileNavbar({
 
           <DropdownMenuSeparator />
 
-          {/* NOTIFICATIONS */}
+          {/* 🔔 NOTIFICATIONS */}
           {user && (
             <>
               <DropdownMenuItem asChild>
                 <Link
-                  href={`/${user.role.toLowerCase() === "customer"
+                  href={`/${
+                    role === "customer"
                       ? "user/dashboard"
-                      : user.role.toLowerCase()
-                    }/notifications`}
+                      : role
+                  }/notifications`}
                   className="flex items-center justify-between w-full"
                 >
                   <div className="flex items-center">
@@ -143,10 +139,24 @@ export default function MobileNavbar({
                   </div>
 
                   {count > 0 && (
-                    <span className="min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[11px] font-bold rounded-full bg-error text-error-foreground">
+                    <span className="min-w-[18px] h-[18px] px-1 text-[11px] font-bold rounded-full bg-[#800020] text-white flex items-center justify-center">
                       {count > 9 ? "9+" : count}
                     </span>
                   )}
+                </Link>
+              </DropdownMenuItem>
+
+              <DropdownMenuSeparator />
+            </>
+          )}
+
+          {/* 🛒 CART (NEW) */}
+          {user && role !== "partner" && (
+            <>
+              <DropdownMenuItem asChild>
+                <Link href={cartHref} className="flex items-center">
+                  <ShoppingCart className="mr-2 h-4 w-4 opacity-70" />
+                  Cart
                 </Link>
               </DropdownMenuItem>
 
@@ -205,7 +215,7 @@ export default function MobileNavbar({
             <DropdownMenuItem asChild>
               <Link
                 href="/auth/login"
-                className="flex items-center font-semibold border border-border"
+                className="flex items-center font-semibold border"
               >
                 <User className="mr-2 h-4 w-4" />
                 Login / Register

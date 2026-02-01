@@ -48,6 +48,7 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
     );
   }
 
+  const role=user.role.toLowerCase();
   /* ---------- AUTH ---------- */
   return (
     <div className="hidden md:flex items-center gap-4 text-[#800020]">
@@ -61,7 +62,7 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
 
       {/* Notifications */}
       <Link
-        href={`/${user.role.toLowerCase() === "customer" ? "user/dashboard" : user.role.toLowerCase() === "super_admin" ? "admin" : user.role.toLowerCase()}/notifications`}
+        href={`/${role === "customer" ? "user/dashboard" : role === "super_admin" ? "admin" : role}/notifications`}
         className="relative"
       >
         <Bell className="h-6 w-6 text-[#800020] hover:opacity-80" />
@@ -74,8 +75,9 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
 
       <div>
 
-        {user.role.toLowerCase() === "customer" ? <Link
-          href={`/user/dashboard/cart`}
+        {role !== "partner" ? 
+        <Link
+          href={`${role==="customer"?'/user/dashboard/cart':'/admin/cart'}`}
           className="relative flex items-center justify-center gap-1 hover:opacity-80"
         >
           <ShoppingCart className="h-6 w-6 text-[#800020]" />
