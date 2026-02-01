@@ -105,7 +105,7 @@ export default function EventsSection() {
                           <p className="text-lg font-black text-white group-hover:text-brand-forest">₹{event.price}</p>
                         </div>
                         <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-brand-forest group-hover:translate-x-1 transition-transform">
-                          <ArrowRight className="w-4 h-4" />
+                          <ArrowRight className="w-4 h-4 text-primary-foreground" />
                         </div>
                       </div>
                     </div>

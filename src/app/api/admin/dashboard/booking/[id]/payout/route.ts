@@ -1,106 +1,32 @@
-import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
-import { createPartnerPayout } from "@/app/utils/helpers/payoutHelper";
-import { sendResponse } from "@/app/utils/sendResponse";
-import { ServiceCategory } from "@/generated/prisma/enums";
 import { getUserFromToken } from "@/lib/getUserFromToken";
-import { isAdmin } from "@/lib/isAdmin";
-import prisma from "@/lib/prisma";
+import { createPartnerPayout } from "@/app/utils/helpers/payoutHelper";
 import { NextRequest } from "next/server";
+import prisma from "@/lib/prisma";
+import { isAdmin } from "@/lib/isAdmin";
+import { sendResponse } from "@/app/utils/sendResponse";
+import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
+import { getServiceChargeByCategory } from "@/app/utils/payout/serviceCharge";
+import { calculatePartnerPayout } from "@/app/utils/payout/payoutCalculator";
 
 
-
-
-function getServiceCharge(
-  bill: any,
-  category: ServiceCategory | null
-) {
-  if (!category) return 0;
-
-  switch (category) {
-    case "CHEF":
-      return bill.chefCharge;
-    case "BARTENDER":
-      return bill.bartenderCharge;
-    case "COOK":
-      return bill.cookCharge;
-    case "WAITER":
-      return bill.waiterCharge;
-    case "CLEANER":
-      return bill.cleanerCharge;
-    default:
-      return 0;
-  }
-}
-
-
-function calculatePayout(
-  serviceCharge: number,
-  payoutPercentage?: number,
-  payoutAmount?: number
-) {
-  let partnerAmount = 0;
-  let partnerPercentage = 80;
-
-  if (payoutPercentage) {
-    partnerPercentage = payoutPercentage;
-    partnerAmount = Math.floor(
-      (serviceCharge * payoutPercentage) / 100
-    );
-  } else if (payoutAmount) {
-    partnerAmount = payoutAmount;
-    partnerPercentage = Math.floor(
-      (partnerAmount / serviceCharge) * 100
-    );
-  } else {
-    partnerAmount = Math.floor((serviceCharge * 80) / 100);
-  }
-
-  return {
-    partnerAmount,
-    partnerPercentage,
-    platformAmount: serviceCharge - partnerAmount,
-  };
-}
-
-
+/* ================= UPI VALIDATION ================= */
 function isValidUpi(vpa: string) {
   const upiRegex = /^[a-zA-Z0-9.\-_]{2,}@[a-zA-Z]{2,}$/;
   return upiRegex.test(vpa);
 }
 
-
-
-
-
-
-
-
-/* =====================================
-   GET: Fetch payout details
-===================================== */
-/* =====================================
-   GET: Fetch payout details
-===================================== */
 export async function GET(req: NextRequest, context: any) {
   try {
     const isadmin = await isAdmin();
     if (!isadmin) {
       return sendResponse({
-        message: "Unauthorized, Only Admin Can do this",
         success: false,
+        message: "Unauthorized",
         status: 401,
       });
     }
 
-    const { id: bookingId } =await context.params;
-
-    if (!bookingId) {
-      return sendResponse({
-        success: false,
-        message: "Booking ID missing",
-        status: 400,
-      });
-    }
+    const { id: bookingId } = context.params;
 
     const booking = await prisma.booking.findUnique({
       where: { id: bookingId },
@@ -119,8 +45,8 @@ export async function GET(req: NextRequest, context: any) {
 
     if (!booking) {
       return sendResponse({
-        message: "Booking not found",
         success: false,
+        message: "Booking not found",
         status: 404,
       });
     }
@@ -135,8 +61,7 @@ export async function GET(req: NextRequest, context: any) {
         serviceCategory: bp.category,
         documents: bp.partner.documents,
         settlement:
-          booking.partnerSettlement &&
-          booking.partnerSettlement.partnerId === bp.partnerId
+          booking.partnerSettlement?.partnerId === bp.partnerId
             ? booking.partnerSettlement
             : null,
       })),
@@ -146,72 +71,39 @@ export async function GET(req: NextRequest, context: any) {
       success: true,
       status: 200,
       data,
-      message: "Payout details fetched successfully",
+      message: "Payout details fetched",
     });
   } catch (error) {
-    return handlePrismaError(error, "Payout Details Route");
+    return handlePrismaError(error, "GET Payout");
   }
 }
 
+// Payout
 
-
-
-
-
-
-
-/* =====================================
-   POST: Initiate payout
-===================================== */
 export async function POST(req: NextRequest, context: any) {
   try {
-    /* ================= AUTH ================= */
     const admin: any = await getUserFromToken();
     const isadmin = await isAdmin();
 
     if (!isadmin) {
       return sendResponse({
         success: false,
-        message: "Access denied. Admins only.",
+        message: "Admins only",
         status: 403,
       });
     }
 
     const { id: bookingId } =await context.params;
-
-    if (!bookingId) {
-      return sendResponse({
-        success: false,
-        message: "Booking ID missing in route",
-        status: 400,
-      });
-    }
-
-    const {
-      partnerId,
-      payoutPercentage,
-      payoutAmount,
-      upiId,
-    } = await req.json();
+    const { partnerId, payoutAmount, upiId } = await req.json();
 
     if (!partnerId) {
       return sendResponse({
         success: false,
-        message: "Partner ID is required",
+        message: "Partner ID required",
         status: 400,
       });
     }
 
-    if (payoutPercentage && payoutAmount) {
-      return sendResponse({
-        success: false,
-        message:
-          "Provide either payoutPercentage or payoutAmount, not both",
-        status: 400,
-      });
-    }
-
-    /* ================= FETCH BOOKING ================= */
     const booking = await prisma.booking.findUnique({
       where: { id: bookingId },
       include: {
@@ -239,37 +131,24 @@ export async function POST(req: NextRequest, context: any) {
     if (!bookingPartner) {
       return sendResponse({
         success: false,
-        message: "Partner not assigned to booking",
+        message: "Partner not assigned",
         status: 400,
       });
     }
 
-    /* ================= FINAL UPI ================= */
-    const documents = bookingPartner.partner.documents;
     const finalUpiId =
       upiId?.trim().toLowerCase() ||
-      documents?.upiId?.trim().toLowerCase();
+      bookingPartner.partner.documents?.upiId?.trim().toLowerCase();
 
     if (!finalUpiId || !isValidUpi(finalUpiId)) {
       return sendResponse({
         success: false,
-        message: "Invalid or missing UPI ID",
+        message: "Invalid UPI ID",
         status: 400,
       });
     }
 
-    /* ================= SERVICE CHARGE ================= */
-
-    if (!bookingPartner.category) {
-      return sendResponse({
-        success: false,
-        message: "Partner category missing",
-        status: 400,
-      });
-    }
-
-
-    const serviceCharge = getServiceCharge(
+    const serviceCharge = getServiceChargeByCategory(
       booking.billBreakdown,
       bookingPartner.category
     );
@@ -277,23 +156,20 @@ export async function POST(req: NextRequest, context: any) {
     if (serviceCharge <= 0) {
       return sendResponse({
         success: false,
-        message: "No payable amount for this partner",
+        message: "No payable amount",
         status: 400,
       });
     }
 
     /* ================= PAYOUT CALC ================= */
-    const {
-      partnerAmount,
-      partnerPercentage,
-      platformAmount,
-    } = calculatePayout(
-      serviceCharge,
-      payoutPercentage,
-      payoutAmount
-    );
 
-    /* ================= SETTLEMENT ================= */
+    const {partnerAmount,partnerPercentage,platformAmount,} = calculatePartnerPayout({
+      serviceCharge,
+      totalBookingAmount: booking.totalAmount,
+      manualPayoutAmount: payoutAmount,
+    });
+
+
     let settlement = await prisma.partnerSettlement.findFirst({
       where: { bookingId, partnerId },
     });
@@ -301,7 +177,7 @@ export async function POST(req: NextRequest, context: any) {
     if (settlement?.status === "COMPLETED") {
       return sendResponse({
         success: false,
-        message: "Payout already completed for this partner",
+        message: "Payout already completed",
         status: 400,
       });
     }
@@ -336,6 +212,7 @@ export async function POST(req: NextRequest, context: any) {
       });
 
     /* ================= RAZORPAY ================= */
+
     const payoutResult = await createPartnerPayout(
       bookingPartner.partner.user.name,
       finalUpiId,
@@ -345,7 +222,6 @@ export async function POST(req: NextRequest, context: any) {
         bookingId,
         settlementId: settlement.id,
         partnerId,
-        overriddenUpi: !!upiId,
       }
     );
 
@@ -357,30 +233,25 @@ export async function POST(req: NextRequest, context: any) {
 
       return sendResponse({
         success: false,
-        message:
-          payoutResult.message || "Payout failed via Razorpay",
-        meta: payoutResult.raw,
+        message: payoutResult.message || "Payout failed",
         status: 500,
       });
     }
 
-    /* ================= COMPLETE ================= */
-    const updatedSettlement =
-      await prisma.partnerSettlement.update({
-        where: { id: settlement.id },
-        data: {
-          status: "COMPLETED",
-          payoutReferenceId: payoutResult.payoutId,
-        },
-      });
+    await prisma.partnerSettlement.update({
+      where: { id: settlement.id },
+      data: {
+        status: "COMPLETED",
+        payoutReferenceId: payoutResult.payoutId,
+      },
+    });
 
     return sendResponse({
       success: true,
       message: "Payout successful",
       status: 200,
-      data: updatedSettlement,
     });
   } catch (error) {
-    return handlePrismaError(error, "Payout Processing Route");
+    return handlePrismaError(error, "POST Payout");
   }
 }
