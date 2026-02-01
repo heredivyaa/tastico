@@ -1,40 +1,31 @@
 "use client";
 
 import React from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useDispatch } from "react-redux";
 
 import {
   addMenuItem,
-  removeMenuItem,
   setBookingField,
 } from "@/store/booking/booking.slice";
 
-interface CartSummaryProps {
-  cart: any[];
-}
-
-const CartSummary: React.FC<CartSummaryProps> = ({ cart }) => {
+const CartSummary = ({ cart }: { cart: any[] }) => {
   const router = useRouter();
+  const pathname = usePathname();
   const dispatch = useDispatch();
 
+  const isUser = pathname.startsWith("/user");
+
   const handleProceedToBooking = () => {
-    // Clear existing menu items (optional, but recommended)
     dispatch(setBookingField({ key: "menuItems", value: [] }));
 
     cart.forEach((item) => {
-      // MENU ITEMS
       if (item.menuItem) {
         for (let i = 0; i < item.quantity; i++) {
-          dispatch(
-            addMenuItem({
-              menuItemId: item.menuItem.id,
-            })
-          );
+          dispatch(addMenuItem({ menuItemId: item.menuItem.id }));
         }
       }
 
-      // EVENT TYPE
       if (item.eventType) {
         dispatch(
           setBookingField({
@@ -45,8 +36,13 @@ const CartSummary: React.FC<CartSummaryProps> = ({ cart }) => {
       }
     });
 
-    router.push("/user/booking/create");
+    router.push(
+      isUser
+        ? "/user/booking/create"
+        : "/admin/booking/create"
+    );
   };
+
 
   const total = cart.reduce((sum, item) => {
     if (item.menuItem) {

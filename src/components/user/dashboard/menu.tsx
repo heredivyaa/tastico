@@ -13,11 +13,6 @@ export const dashboardMenu = [
     icon: LayoutDashboard,
   },
   {
-    label: "Services",
-    href: "/services",
-    icon: ChefHat,
-  },
-  {
     label: "My Bookings",
     href: "/user/dashboard/booking/my",
     icon: BookOpen,

@@ -50,7 +50,7 @@ export default function ReviewRating({
   };
 
   return (
-    <Card className="bg-card border border-border rounded-xl shadow-sm">
+    <Card className="card">
       <CardHeader className="font-semibold text-lg text-foreground">
         Rate Your Experience
       </CardHeader>
@@ -66,11 +66,11 @@ export default function ReviewRating({
                 key={star}
                 size={28}
                 className={`
-                  cursor-pointer transition
+                  cursor-pointer text-orange-500 transition
                   ${
                     active
-                      ? "fill-accent text-accent"
-                      : "text-muted-foreground"
+                      ? "fill-accent text-orange-500"
+                      : "text-white"
                   }
                 `}
                 onMouseEnter={() => setHover(star)}
@@ -85,6 +85,7 @@ export default function ReviewRating({
         <Textarea
           placeholder="Write your review here..."
           value={reviewText}
+          minLength={20}
           onChange={(e) => setReviewText(e.target.value)}
           rows={4}
           className="resize-none"

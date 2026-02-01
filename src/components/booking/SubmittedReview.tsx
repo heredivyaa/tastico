@@ -29,7 +29,7 @@ export default function SubmittedReview({
                 className={`
                   ${
                     active
-                      ? "fill-accent text-accent"
+                      ? "fill-accent text-orange-500"
                       : "text-muted-foreground"
                   }
                 `}
