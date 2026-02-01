@@ -53,8 +53,8 @@ export default function ProfilePage() {
 
                 <span
                   className={`inline-flex items-center mt-2 px-3 py-1 text-sm rounded-full font-medium ${profile.isPartnerApproved
-                      ? "bg-primary/10 text-primary"
-                      : "bg-accent text-accent-foreground"
+                    ? "bg-primary/10 text-primary"
+                    : "bg-accent text-accent-foreground"
                     }`}
                 >
                   {profile.isPartnerApproved
@@ -136,21 +136,13 @@ export default function ProfilePage() {
                 <p>{addr.line1}</p>
                 {addr.line2 && <p>{addr.line2}</p>}
 
-                <p className="text-sm text-muted-foreground">
-                  {addr.city.name}, {addr.city.district},{" "}
-                  {addr.city.state} - {addr.pinCode}
-                </p>
-
-                {addr.city.image?.url && (
-                  <div className="relative h-40 w-full rounded-lg overflow-hidden border border-border mt-3">
-                    <Image
-                      src={addr.city.image.url}
-                      alt={addr.city.name}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                )}
+                <div>
+                  <h3>Service Profived Address:- </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {addr.city.name}, {addr.city.district},{" "}
+                    {addr.city.state} - {addr.pinCode}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
@@ -158,6 +150,11 @@ export default function ProfilePage() {
 
         {/* ================= DOCUMENTS ================= */}
         <Section title="Documents">
+          <Link href={`/partner/profile/update/bank-details`}>
+          <Button >
+            Update Bank Details
+          </Button>
+          </Link>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
             <Info label="Aadhaar" value={profile.documents.aadhaarNumber} />
             <Info label="PAN" value={profile.documents.panNumber} />
