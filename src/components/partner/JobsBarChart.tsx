@@ -1,22 +1,47 @@
 "use client";
 
-import { useMonthlyJobs } from "@/hooks/partner/useMonthlyJobs";
+type ChartItem = {
+  month: string;
+  earnings: number;
+  jobs: number;
+};
 
-
-export default function JobsBarChart() {
-  const year = new Date().getFullYear();
-  const { data = [], isLoading } = useMonthlyJobs(year);
-
-  if (isLoading) {
-    return <p className="text-gray-500">Loading jobs...</p>;
+export default function JobsBarChart({
+  data = [],
+}: {
+  data: ChartItem[];
+}) {
+  if (!data.length) {
+    return <p className="text-muted-foreground">No jobs data</p>;
   }
 
+  const totalJobs = data.reduce(
+    (sum, item) => sum + (item.jobs || 0),
+    0
+  );
+
   return (
-    <div className="bg-card rounded-xl text-center p-6 shadow">
-      <p className="text-gray-500">Total Jobs in {year}</p>
-      <p className="text-3xl font-bold text-blue-600">
-        {data.length}
+    <div className="bg-card rounded-xl text-center p-6 border">
+      <p className="text-muted-foreground">
+        Total Jobs
       </p>
+
+      <p className="text-3xl font-bold text-blue-600">
+        {totalJobs}
+      </p>
+
+      {/* OPTIONAL: monthly breakdown */}
+      <div className="mt-4 space-y-1 text-sm text-muted-foreground">
+        {data.map((d) => (
+          <div
+            key={d.month}
+            className="flex justify-between"
+          >
+            <span>{d.month}</span>
+            <span>{d.jobs}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
