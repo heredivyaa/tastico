@@ -56,6 +56,7 @@ export default function HeroSection() {
               <div className="absolute inset-0 bg-[#800020]/20" />
 
               {/* Content */}
+              {/* Content */}
               <div className="relative z-10 h-full flex items-center justify-center text-center px-6">
                 <div>
                   <h1 className="text-5xl md:text-7xl font-extrabold text-white drop-shadow-lg">
@@ -68,14 +69,27 @@ export default function HeroSection() {
                     </p>
                   )}
 
-                  <Link
-                    href="/services"
-                    className="mt-10 inline-block px-10 py-4 bg-white text-[#800020] rounded-full text-lg font-bold shadow-2xl hover:bg-gray-100 transition uppercase tracking-wide"
-                  >
-                    Explore Services
-                  </Link>
+                  {/* CTA Buttons */}
+                  <div className="mt-10 flex flex-col sm:flex-row gap-5 justify-center">
+                    {/* Primary CTA */}
+                    <Link
+                      href="/user/booking/create"
+                      className="px-10 py-4 bg-white text-[#800020] rounded-full text-lg font-bold shadow-2xl hover:bg-gray-100 transition uppercase tracking-wide"
+                    >
+                      Create Booking
+                    </Link>
+
+                    {/* Secondary CTA */}
+                    <Link
+                      href="/services"
+                      className="px-10 py-4 border-2 border-white text-white rounded-full text-lg font-bold hover:bg-white hover:text-[#800020] transition uppercase tracking-wide"
+                    >
+                      Explore Services
+                    </Link>
+                  </div>
                 </div>
               </div>
+
             </div>
           </SwiperSlide>
         ))}

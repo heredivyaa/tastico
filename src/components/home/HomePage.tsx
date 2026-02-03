@@ -11,20 +11,21 @@ const HomePage = () => {
   return (
     <div>
                 <HeroSection />
+                {/* Booking Section */}
+                <BookingServicesSection />
                 {/* Sliders for all service staff */}
                 <StaffSlidersSection />
                 
-                {/* Booking Section */}
-                <BookingServicesSection />
+                {/* Events Section (Updated) */}
+                <EventsSection />
+                
+                {/* Menu Section */}
+                <MenuSection />
                 
                 {/* Cities Section */}
                 <CitiesSection />
         
-                {/* Events Section (Updated) */}
-                <EventsSection />
         
-                {/* Menu Section */}
-                <MenuSection />
         
                 {/* Customer Feedback */}
                 <TestimonialsSection />

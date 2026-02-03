@@ -137,8 +137,8 @@ export default function TestimonialsSection() {
         {/* HEADER (same visual rhythm as Cities) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-4">
-            <h2 className="text-foreground text-5xl md:text-5xl font-black leading-none tracking-tighter">
-              TRUSTED
+            <h2 className="text-foreground text-3xl md:text-4xl font-black leading-none tracking-tighter">
+              TOP RATED PROFESSIONALS (Trust Builder)
               <br />
               BY HOSTS.
             </h2>

@@ -41,7 +41,7 @@ export default function MenuSection() {
       {/* ================= HEADING ================= */}
       <div className="text-center space-y-4 mb-12 px-6">
         <h2 className="text-4xl md:text-5xl font-extrabold text-foreground uppercase tracking-wide">
-          Diverse Culinary Menus
+          WORLD CUISINES
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto">
           Explore curated menus crafted by our professional chefs —

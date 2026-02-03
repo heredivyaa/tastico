@@ -44,7 +44,7 @@ export default function EventsSection() {
               </span>
             </div>
             <h2 className="text-4xl md:text-6xl font-black text-white leading-tight tracking-tighter">
-              BEYOND <span className="text-brand-green">EXPECTATION.</span>
+              UPCOMING <span className="text-brand-green"> EVENTS.</span>
             </h2>
           </div>
           <p className="text-white/40 max-w-xs text-sm font-medium leading-relaxed">

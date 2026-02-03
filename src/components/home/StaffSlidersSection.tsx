@@ -93,21 +93,21 @@ export default function StaffSlidersSection() {
       <div className="max-w-[1400px] mx-auto px-6 space-y-8">
 
         {/* HERO */}
-        <div className="max-w-3xl space-y-2">
-          <h2 className="text-5xl md:text-7xl font-black text-foreground leading-none">
-            OUR PRO <span className="text-primary">NETWORK.</span>
+        <div className="space-y-2">
+          <h2 className="text-4xl md:text-6xl font-black text-foreground leading-none">
+            Your <span className="text-primary">Expert Services</span>– Refined
           </h2>
-          <p className="text-muted-foreground text-xl font-medium leading-relaxed">
+          <p className="text-muted-foreground text-md font-medium leading-relaxed">
             Hand-picked professionals verified for elite hospitality.
-            Select your staff and we'll calculate the menu.
+            Select your staff ,Cook ,Bartender ,Waiter  ,Cleaner and we'll calculate the menu.
           </p>
         </div>
 
         {/* SLIDERS */}
         <div className="space-y-4">
-          <StaffRowSlider title="Culinary Masters" data={chefStaff} speed={8000} />
-          <StaffRowSlider title="Mixology Experts" data={bartenderStaff} speed={7000} />
-          <StaffRowSlider title="Service & Hygiene" data={waiterStaff} speed={6000} />
+          <StaffRowSlider title="👩🏻‍🍳 Chef & Cook " data={chefStaff} speed={8000} />
+          <StaffRowSlider title="🍸 Bartender" data={bartenderStaff} speed={7000} />
+          <StaffRowSlider title="🍽️ Waiter & 🧹 Cleaner Service" data={waiterStaff} speed={6000} />
         </div>
 
       </div>
