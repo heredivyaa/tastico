@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
 
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
@@ -9,16 +7,6 @@ import Script from "next/script";
 import ReduxProvider from "@/store/ReduxProvider";
 import QueryProvider from "@/lib/QueryProvider";
 import ToastProvider from "@/components/providers/ToastProvider";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: {
@@ -67,8 +55,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Tastico | Taste At Service",
-    description:
-      "Book chefs and event staff at home with Tastico.",
+    description: "Book chefs and event staff at home with Tastico.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -85,16 +72,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body
-        suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body suppressHydrationWarning className="antialiased">
         <ReduxProvider>
           <QueryProvider>
             <Navbar />
-
             <main>{children}</main>
-
             <ToastProvider />
             <Footer />
           </QueryProvider>
@@ -108,4 +90,3 @@ export default function RootLayout({
     </html>
   );
 }
-
