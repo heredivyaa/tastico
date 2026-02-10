@@ -72,7 +72,7 @@ export default function EventsSection() {
             <SwiperSlide key={event.id}>
               <Link href={`/services/events/${event.id}`} className="block group">
                 {/* Fixed Card Size: Changed aspect to 4/5 for a more compact height */}
-                <div className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden border border-white/10 transition-all duration-500 group-hover:border-brand-orange/40 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-black/50">
+                <div className="relative aspect-[4/5] rounded-lg overflow-hidden border border-white/10 transition-all duration-500 group-hover:border-brand-orange/40 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-black/50">
                   
                   {/* IMAGE */}
                   <div

@@ -42,9 +42,9 @@ export default function BookingServicesSection() {
   );
 
   return (
-    <section className="bg-background py-16 md:py-24 relative overflow-hidden">
+    <section className="py-16 md:py-24 relative overflow-hidden">
       {/* IMPROVED ACCENT BLOBS - More diffused for depth */}
-      <div className="absolute top-0 -left-20 w-96 h-96 bg-primary/20 rounded-full blur-[140px] opacity-50" />
+      <div className="absolute top-0 -left-20 w-96 h-96  rounded-full blur-[140px] opacity-50" />
       <div className="absolute bottom-0 -right-20 w-96 h-96 bg-primary/15 rounded-full blur-[140px] opacity-50" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
@@ -87,7 +87,7 @@ export default function BookingServicesSection() {
                     }}
                     className={`
                       relative cursor-pointer w-full
-                      rounded-xl p-6
+                      rounded-lg p-6
                       bg-card/40 backdrop-blur-md
                       border-2 transition-all duration-500
                       flex flex-col items-center
@@ -122,7 +122,7 @@ export default function BookingServicesSection() {
                 }}
                 className={`
                   relative group cursor-pointer
-                  rounded-[2.5rem] p-5
+                  rounded-lg p-5
                   bg-card/50 backdrop-blur-xl
                   border-2 transition-all duration-500 ease-out
                   flex flex-col items-center text-center
@@ -163,7 +163,7 @@ export default function BookingServicesSection() {
 
                 {/* HOVER ARROW */}
                 <div className="mt-8 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                  <div className="flex items-center gap-2 text-primary font-bold text-sm">
+                  <div className="flex items-center gap-2 bg-primary text-primary-foreground p-2 rounded-xl font-bold text-sm">
                     BOOK NOW <ArrowRight className="w-4 h-4" />
                   </div>
                 </div>

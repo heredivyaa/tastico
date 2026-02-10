@@ -27,7 +27,7 @@ export default async function UserDashBoardLayout({
       </main>
 
       {/* Mobile Bottom Bar */}
-      <MobileBottomBar />
+      <MobileBottomBar/>
     </div>
   );
 }
