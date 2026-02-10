@@ -26,7 +26,7 @@ export async function GET(req: NextRequest, context: any) {
       });
     }
 
-    const { id: bookingId } = context.params;
+    const { id: bookingId } =await context.params;
 
     const booking = await prisma.booking.findUnique({
       where: { id: bookingId },
