@@ -72,7 +72,16 @@ export default function MobileNavbar({
       : "/admin/cart";
 
   return (
-    <div className="md:hidden">
+    <div className="md:hidden flex">
+      {/* 🛒 CART (NEW) */} 
+          {user && role !== "partner" && (
+            <>
+                <Link href={cartHref} className="flex text-primary-foreground items-center">
+                  <ShoppingCart className="mr-1 h-5 w-5 opacity-70" />
+                  Cart
+                </Link>
+            </>
+          )}
       <DropdownMenu>
         {/* TRIGGER */}
         <DropdownMenuTrigger asChild>
