@@ -73,35 +73,38 @@ export default function MobileNavbar({
 
   return (
     <div className="md:hidden flex gap-2">
-      {/* 🛒 CART (NEW) */} 
-          {user && role !== "partner" && (
-            <>
-                <Link href={cartHref} className="flex text-primary-foreground items-center">
-                  <ShoppingCart className="mr-1 h-5 w-5 opacity-70" />
-                  Cart
-                </Link>
-            </>
-          )}
 
-        {/* Notifications */}
+      {/* Notifications */}
       <div className="flex items-center">
         <Link
-        href={`/${role === "customer" ? "user/dashboard" : role === "super_admin" ? "admin" : role}/notifications`}
-        className="relative"
-      >
-        <Bell className="h-6 w-6 text-[#800020] hover:opacity-80" />
-        {count > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-[#800020] text-white  hover:opacity-80 text-xs font-bold rounded-full flex items-center justify-center">
-            {count > 9 ? "9+" : count}
-          </span>
-        )}
-      </Link>
+          href={`/${role === "customer" ? "user/dashboard" : role === "super_admin" ? "admin" : role}/notifications`}
+          className="relative"
+        >
+          <Bell className="h-6 w-6 text-[#800020] hover:opacity-80" />
+          {count > 0 && (
+            <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-[#800020] text-white  hover:opacity-80 text-xs font-bold rounded-full flex items-center justify-center">
+              {count > 9 ? "9+" : count}
+            </span>
+          )}
+        </Link>
       </div>
+
+      {/* 🛒 CART (NEW) */}
+      {user && role !== "partner" && (
+        <>
+          <Link href={cartHref} className="flex text-primary-foreground items-center">
+            <ShoppingCart className="mr-px h-6 w-6 opacity-70" />
+            Cart
+          </Link>
+        </>
+      )}
+
+
       <DropdownMenu>
         {/* TRIGGER */}
         <DropdownMenuTrigger asChild>
-          <button className="relative">
-            <Avatar className="h-10 w-10 bg-muted text-muted-foreground">
+          <button className="relative m-0">
+            <Avatar className="h-8 w-8 bg-muted text-muted-foreground">
               {user ? (
                 avatarUrl ? (
                   <AvatarImage src={avatarUrl} alt={user.name} />
@@ -117,7 +120,7 @@ export default function MobileNavbar({
               )}
             </Avatar>
 
-            
+
           </button>
         </DropdownMenuTrigger>
 
@@ -145,11 +148,10 @@ export default function MobileNavbar({
             <>
               <DropdownMenuItem asChild>
                 <Link
-                  href={`/${
-                    role === "customer"
+                  href={`/${role === "customer"
                       ? "user/dashboard"
                       : role
-                  }/notifications`}
+                    }/notifications`}
                   className="flex items-center justify-between w-full"
                 >
                   <div className="flex items-center">
