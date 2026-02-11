@@ -31,8 +31,8 @@ export default function HeroSection() {
   if (!slides.length) return <div className="h-[250px] md:h-[500px]  animate-pulse" />;
 
   return (
-    <section className="py-1">
-      <div className="max-w-[1600px]  px-1">
+    <section className="sm:py-1">
+      <div className="max-w-[1600px]  sm:px-1">
         <div className="relative group shadow-lg rounded-md overflow-hidden">
           <Swiper
             modules={[Autoplay, Navigation, Pagination, EffectFade]}
@@ -113,14 +113,14 @@ export default function HeroSection() {
         .swiper-pagination-bullet {
           width: 8px;
           height: 8px;
-          background: white !important;
+          background: gray !important;
           opacity: 0.5;
         }
         .swiper-pagination-bullet-active {
           opacity: 1;
           width: 24px;
           border-radius: 4px;
-          background: white !important;
+          background: gray !important;
         }
         .swiper-pagination {
           bottom: 20px !important;
