@@ -72,7 +72,7 @@ export default function MobileNavbar({
       : "/admin/cart";
 
   return (
-    <div className="md:hidden flex">
+    <div className="md:hidden flex gap-2">
       {/* 🛒 CART (NEW) */} 
           {user && role !== "partner" && (
             <>
@@ -82,6 +82,21 @@ export default function MobileNavbar({
                 </Link>
             </>
           )}
+
+        {/* Notifications */}
+      <div className="flex items-center">
+        <Link
+        href={`/${role === "customer" ? "user/dashboard" : role === "super_admin" ? "admin" : role}/notifications`}
+        className="relative"
+      >
+        <Bell className="h-6 w-6 text-[#800020] hover:opacity-80" />
+        {count > 0 && (
+          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-[#800020] text-white  hover:opacity-80 text-xs font-bold rounded-full flex items-center justify-center">
+            {count > 9 ? "9+" : count}
+          </span>
+        )}
+      </Link>
+      </div>
       <DropdownMenu>
         {/* TRIGGER */}
         <DropdownMenuTrigger asChild>
@@ -102,12 +117,7 @@ export default function MobileNavbar({
               )}
             </Avatar>
 
-            {/* 🔔 NOTIFICATION BADGE */}
-            {user && count > 0 && (
-              <span className="absolute top-1 right-2 min-w-[18px] h-[18px] bg-[#800020] text-white text-xs font-bold rounded-full flex items-center justify-center">
-                {count > 9 ? "9+" : count}
-              </span>
-            )}
+            
           </button>
         </DropdownMenuTrigger>
 
