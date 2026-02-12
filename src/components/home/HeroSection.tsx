@@ -28,12 +28,16 @@ export default function HeroSection() {
     loadSlides();
   }, []);
 
-  if (!slides.length) return <div className="h-[250px] md:h-[500px]  animate-pulse" />;
+  if (!slides.length) return <div className="h-[200px] sm:h-[250px] md:h-[400px] lg:h-[500px] animate-pulse bg-muted/20" />;
 
   return (
-    <section className="py-1">
-      <div className="max-w-[1600px]  px-1">
-        <div className="relative group shadow-lg rounded-md overflow-hidden">
+    <section className="py-1 sm:py-2 relative overflow-hidden">
+      {/* Enhanced multi-layer gradient background overlay */}
+      <div className="absolute inset-0 bg-gradient-to-br from-black/30 via-black/10 to-black/40 pointer-events-none z-10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none z-10" />
+      
+      <div className="container-wide">
+        <div className="relative group shadow-lg sm:shadow-xl md:shadow-2xl rounded-lg sm:rounded-xl md:rounded-2xl overflow-hidden hover-glow card-interactive">
           <Swiper
             modules={[Autoplay, Navigation, Pagination, EffectFade]}
             loop={true}
@@ -44,48 +48,80 @@ export default function HeroSection() {
               prevEl: ".swiper-button-prev-custom",
             }}
             pagination={{ clickable: true }}
-            className="w-full h-[250px] sm:h-[350px] md:h-[560px]"
+            className="w-full h-[250px] xs:h-[300px] sm:h-[350px] md:h-[500px] lg:h-[600px] xl:h-[650px] 2xl:h-[700px]"
           >
-            {slides.map((slide) => (
+            {slides.map((slide, index) => (
               <SwiperSlide key={slide.id}>
                 <div className="relative w-full h-full">
-                  {/* Background Image */}
+                  {/* Background Image with enhanced overlay */}
                   <Image
                     src={slide.image?.url}
                     alt={slide.title}
                     fill
-                    priority
-                    className="object-cover md:object-fill"
+                    priority={index === 0}
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
 
-                  {/* --- ACTION OVERLAY (Kept your colors) --- */}
-                  <div className="absolute inset-0 flex items-center justify-start px-6 md:px-16">
-                    <div className="max-w-xl p-5 md:p-8 rounded-2xl   animate-in fade-in slide-in-from-left-5 duration-700">
-                      <h2 className="text-2xl md:text-5xl font-black  drop-shadow-lg leading-tight">
-                        {slide.title}
-                      </h2>
-                      
-                      {slide.subtitle && (
-                        <p className="mt-2 md:mt-4 text-sm md:text-lg   font-medium drop-shadow-md">
-                          {slide.subtitle}
-                        </p>
-                      )}
+                  {/* Enhanced multi-layer gradient overlay for perfect readability */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20 md:bg-gradient-to-r md:from-black/75 md:via-black/45 md:to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
-                      {/* Your Specific Action Buttons */}
-                      <div className="mt-6 md:mt-8 flex flex-wrap gap-3 md:gap-4">
-                        <Link
-                          href="/user/booking/create"
-                          className="px-5 md:px-8 py-2 md:py-3 bg-white text-[#800020] font-bold rounded-full shadow-lg hover:bg-gray-100 transition-all uppercase text-xs md:text-sm tracking-wider"
-                        >
-                          Create Booking
-                        </Link>
+                  {/* Content Overlay - Enhanced with depth */}
+                  <div className="absolute inset-0 flex items-center justify-start px-4 sm:px-6 md:px-10 lg:px-16 z-20">
+                    <div className="max-w-full sm:max-w-xl md:max-w-2xl lg:max-w-3xl animate-fade-in-up">
+                      <div className="space-y-3 sm:space-y-4 md:space-y-6 lg:space-y-8">
+                        {/* Enhanced Title with gradient shine effect */}
+                        <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black leading-tight sm:leading-tight md:leading-none">
+                          <span className="inline-block gradient-text-shine animate-shimmer text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+                            {slide.title}
+                          </span>
+                        </h1>
                         
-                        <Link
-                          href="/services"
-                          className="px-5 md:px-8 py-2 md:py-3 border-2 border-white text-white font-bold rounded-full backdrop-blur-sm hover:bg-white hover:text-[#800020] transition-all uppercase text-xs md:text-sm tracking-wider"
-                        >
-                          Explore Services
-                        </Link>
+                        {/* Subtitle with enhanced shadow for depth */}
+                        {slide.subtitle && (
+                          <p className="text-sm xs:text-base sm:text-lg md:text-xl lg:text-2xl text-white/95 font-medium max-w-xs sm:max-w-md md:max-w-lg lg:max-w-xl leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
+                            {slide.subtitle}
+                          </p>
+                        )}
+
+                        {/* Enhanced Action Buttons with better visual hierarchy */}
+                        <div className="flex flex-col xs:flex-row gap-3 sm:gap-4 md:gap-5 lg:gap-6 pt-2 sm:pt-3 md:pt-4">
+                          <Link
+                            href="/user/booking/create"
+                            className="group btn-modern btn-gradient hover-scale focus-ring transform-gpu shadow-2xl text-xs sm:text-sm md:text-base px-5 sm:px-6 md:px-8 py-2.5 sm:py-3 md:py-3.5"
+                          >
+                            <span className="relative z-10 flex items-center justify-center gap-2 sm:gap-3">
+                              <span className="whitespace-nowrap font-black">Create Booking</span>
+                              <svg className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-1 group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                              </svg>
+                            </span>
+                          </Link>
+                          
+                          <Link
+                            href="/services"
+                            className="group btn-modern btn-outline-glow backdrop-blur-md bg-white/10 hover:bg-white hover:text-[#800020] focus-ring text-xs sm:text-sm md:text-base px-5 sm:px-6 md:px-8 py-2.5 sm:py-3 md:py-3.5 shadow-xl"
+                          >
+                            <span className="flex items-center justify-center gap-2 sm:gap-3 font-black">
+                              <span className="whitespace-nowrap">Explore Services</span>
+                              <svg className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:rotate-90 group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                              </svg>
+                            </span>
+                          </Link>
+                        </div>
+
+                        {/* Trust indicators with enhanced badges */}
+                        <div className="hidden xs:flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 md:gap-6 pt-1 sm:pt-2">
+                          <div className="flex items-center gap-2 badge badge-success bg-green-500/20 border-green-400/40 backdrop-blur-sm px-3 py-2 shadow-lg">
+                            <div className="status-dot status-dot-pulse bg-green-400"></div>
+                            <span className="whitespace-nowrap font-bold text-white">Trusted by 1000+ families</span>
+                          </div>
+                          <div className="flex items-center gap-2 badge badge-primary bg-yellow-500/20 border-yellow-400/40 backdrop-blur-sm px-3 py-2 shadow-lg">
+                            <div className="status-dot status-dot-pulse bg-yellow-400"></div>
+                            <span className="whitespace-nowrap font-bold text-white">5★ Premium Service</span>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -94,36 +130,92 @@ export default function HeroSection() {
             ))}
           </Swiper>
 
-          {/* Flipkart-style Side Navigation */}
-          <button className="swiper-button-prev-custom absolute left-0 top-1/2 -translate-y-1/2 z-10  p-2 py-8 md:p-3 md:py-12 shadow-xl rounded-r-lg opacity-0 group-hover:opacity-100 transition-all hover:bg-white hidden md:block">
-            <svg className="w-6 h-6 text-[#800020]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M15 19l-7-7 7-7" />
+          {/* Enhanced Navigation Buttons with glassmorphism */}
+          <button className="swiper-button-prev-custom absolute left-1 sm:left-2 md:left-4 top-1/2 -translate-y-1/2 z-30 glass-card-light p-2 sm:p-3 md:p-4 shadow-2xl rounded-lg sm:rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300 hover:glass-card-strong hover:scale-110 hover:shadow-primary focus-ring btn-icon">
+            <svg className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
           
-          <button className="swiper-button-next-custom absolute right-0 top-1/2 -translate-y-1/2 z-10  p-2 py-8 md:p-3 md:py-12 shadow-xl rounded-l-lg opacity-0 group-hover:opacity-100 transition-all hover:bg-white hidden md:block">
-            <svg className="w-6 h-6 text-[#800020]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 5l7 7-7 7" />
+          <button className="swiper-button-next-custom absolute right-1 sm:right-2 md:right-4 top-1/2 -translate-y-1/2 z-30 glass-card-light p-2 sm:p-3 md:p-4 shadow-2xl rounded-lg sm:rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300 hover:glass-card-strong hover:scale-110 hover:shadow-primary focus-ring btn-icon">
+            <svg className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
             </svg>
           </button>
         </div>
       </div>
 
       <style jsx global>{`
+        /* Enhanced pagination bullets - Responsive */
         .swiper-pagination-bullet {
-          width: 8px;
-          height: 8px;
-          background: white !important;
-          opacity: 0.5;
+          width: 8px !important;
+          height: 8px !important;
+          background: rgba(255, 255, 255, 0.6) !important;
+          border: 1.5px solid rgba(255, 255, 255, 0.8) !important;
+          opacity: 0.7 !important;
+          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
         }
+        
+        @media (min-width: 640px) {
+          .swiper-pagination-bullet {
+            width: 10px !important;
+            height: 10px !important;
+            border: 2px solid rgba(255, 255, 255, 0.8) !important;
+          }
+        }
+        
+        @media (min-width: 768px) {
+          .swiper-pagination-bullet {
+            width: 12px !important;
+            height: 12px !important;
+          }
+        }
+        
         .swiper-pagination-bullet-active {
-          opacity: 1;
-          width: 24px;
-          border-radius: 4px;
+          opacity: 1 !important;
+          width: 24px !important;
           background: white !important;
+          border-color: white !important;
+          border-radius: 6px !important;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
         }
+        
+        @media (min-width: 640px) {
+          .swiper-pagination-bullet-active {
+            width: 28px !important;
+            border-radius: 7px !important;
+          }
+        }
+        
+        @media (min-width: 768px) {
+          .swiper-pagination-bullet-active {
+            width: 32px !important;
+            border-radius: 8px !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+          }
+        }
+        
         .swiper-pagination {
-          bottom: 20px !important;
+          bottom: 16px !important;
+          text-align: center !important;
+        }
+        
+        @media (min-width: 640px) {
+          .swiper-pagination {
+            bottom: 20px !important;
+          }
+        }
+        
+        @media (min-width: 768px) {
+          .swiper-pagination {
+            bottom: 24px !important;
+          }
+        }
+        
+        /* Enhanced hover effects */
+        .swiper-pagination-bullet:hover {
+          opacity: 0.9 !important;
+          transform: scale(1.2) !important;
         }
       `}</style>
     </section>
