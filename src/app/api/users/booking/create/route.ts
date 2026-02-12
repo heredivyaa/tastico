@@ -30,7 +30,7 @@ function to24Hour(time: string) {
 async function resolveCustomerProfile(
   currentUserId: string,
 ) {
-  const userId =  currentUserId;
+  const userId = currentUserId;
 
   if (!userId) {
     throw new Error("customerUserId is required for admin booking");
@@ -181,12 +181,18 @@ export async function POST(req: Request) {
     const endTime = new Date(`${body.bookingDate}T${end24}:00`);
 
     if (endTime <= startTime) {
+      endTime.setDate(endTime.getDate() + 1);
+    }
+
+    if (endTime <= startTime) {
       return sendResponse({
         success: false,
-        message: "Invalid time range",
+        message: "Invalid time range ,please check it",
         status: 400,
       });
     }
+
+
 
     /* ---------------- BILL ---------------- */
     let billData;
