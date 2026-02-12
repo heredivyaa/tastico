@@ -97,7 +97,7 @@ export default function RegisterPage() {
               <Input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Rahul Sharma"
+                placeholder="Name"
               />
             </div>
 
@@ -108,7 +108,7 @@ export default function RegisterPage() {
                 type="tel"
                 value={phone}
                 maxLength={10}
-                placeholder="9876543210"
+                placeholder="Ph-no"
                 onChange={(e) =>
                   setPhone(e.target.value.replace(/\D/g, ""))
                 }
@@ -121,7 +121,7 @@ export default function RegisterPage() {
               <Input
                 type="email"
                 value={email}
-                placeholder="rahul@example.com"
+                placeholder="email"
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>

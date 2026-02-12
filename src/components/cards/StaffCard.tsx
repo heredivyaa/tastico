@@ -6,17 +6,18 @@ import { Star, Award, ArrowRight } from "lucide-react";
 
 export function StaffCard({ staff }: { staff: any }) {
   const user = staff.user;
-  const imageUrl = user?.userImage?.url || "/avatar.png";
+  const imageUrl = user?.userImage?.url || "/cook.jpeg";
 
   return (
     <div
       className="
         group relative bg-card
-        rounded-[2.5rem]
+        rounded-lg
         border border-border
         overflow-hidden
         transition-all duration-500
         hover:-translate-y-2
+
         hover:border-primary/40
       "
     >

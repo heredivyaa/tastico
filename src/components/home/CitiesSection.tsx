@@ -41,7 +41,7 @@ const CityCard = ({ city }: { city: any }) => {
       <div
         className="
           relative overflow-hidden
-          rounded-xl
+          rounded-lg
           bg-card text-card-foreground
           border-2 border-border
           transition-all duration-500

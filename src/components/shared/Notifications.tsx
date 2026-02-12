@@ -1,7 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
 import { useNotifications } from "@/hooks/notifications/useNotifications";
-import { Button } from "@/components/ui/button";
 import GoToBackButton from "./GoToBackButton";
 import { Spinner } from "@/components/ui/spinner";
 
@@ -10,13 +10,14 @@ export default function NotificationsPage() {
     data = [],
     isLoading,
     markAllRead,
-    markReadById,
-    isMarkingAllRead,
-    isMarkingOneRead,
   } = useNotifications();
 
-  /* ---------------- UNSEEN COUNT ---------------- */
-  const unseenCount = data.filter((n: any) => !n.seen).length;
+  /* ---------------- AUTO MARK ALL READ ---------------- */
+  useEffect(() => {
+    if (data.length > 0) {
+      markAllRead();
+    }
+  }, [data]);
 
   /* ---------------- LOADING ---------------- */
   if (isLoading) {
@@ -33,20 +34,10 @@ export default function NotificationsPage() {
         <GoToBackButton />
 
         {/* HEADER */}
-        <div className="flex items-center justify-between">
+        <div>
           <h1 className="text-xl font-bold text-foreground">
-            Notifications{" "}
-            <span className="text-sm text-muted-foreground">
-              ({unseenCount} unread)
-            </span>
+            Notifications
           </h1>
-
-          <Button
-            onClick={() => markAllRead()}
-            disabled={isMarkingAllRead || unseenCount === 0}
-          >
-            {isMarkingAllRead ? "Marking..." : "Mark all as read"}
-          </Button>
         </div>
 
         {/* EMPTY */}
@@ -61,26 +52,11 @@ export default function NotificationsPage() {
           {data.map((n: any) => (
             <div
               key={n.id}
-              className={`
-                rounded-lg border p-4 transition
-                ${n.seen ? "bg-green-900/80" : "card"}
-              `}
+              className="rounded-lg border p-4 transition bg-green-900/80"
             >
-              <div className="flex items-center justify-between gap-2">
-                <p className="font-semibold text-foreground">
-                  {n.title}
-                </p>
-
-                {!n.seen && (
-                  <button
-                    onClick={() => markReadById(n.id)}
-                    disabled={isMarkingOneRead}
-                    className="text-xs px-2 py-1 rounded bg-primary text-primary-foreground hover:opacity-90 disabled:opacity-50"
-                  >
-                    Mark Read
-                  </button>
-                )}
-              </div>
+              <p className="font-semibold text-foreground">
+                {n.title}
+              </p>
 
               <p className="text-sm text-muted-foreground">
                 {n.message}
