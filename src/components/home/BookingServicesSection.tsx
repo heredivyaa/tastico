@@ -13,6 +13,11 @@ import {
 } from "@/store/booking/booking.slice";
 import { RootState } from "@/store";
 
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+
+import "swiper/css";
+
 type Service = {
   name: string;
   price: string;
@@ -37,7 +42,6 @@ export default function BookingServicesSection() {
   );
 
   return (
-<<<<<<< HEAD
     <section className="section-spacing bg-background relative overflow-hidden">
       {/* Enhanced background with animated gradient mesh */}
       <div className="absolute inset-0 gradient-mesh opacity-70 animate-pulse" style={{animationDuration: '8s'}} />
@@ -46,17 +50,9 @@ export default function BookingServicesSection() {
       
       {/* Additional subtle overlay for depth */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(128,0,32,0.03),transparent_70%)]" />
-=======
-    <section className="py-16 md:py-24 relative overflow-hidden">
-      
-      {/* Background blobs */}
-      <div className="absolute top-0 -left-20 w-96 h-96 rounded-full blur-[140px] opacity-50" />
-      <div className="absolute bottom-0 -right-20 w-96 h-96 bg-primary/15 rounded-full blur-[140px] opacity-50" />
->>>>>>> 3e2dc44a7f211a9c20c9d26fa9ad74df982b369f
 
       <div className="container-responsive relative z-10">
 
-<<<<<<< HEAD
         {/* Enhanced Heading Section with decorative elements */}
         <div className="text-center mb-10 sm:mb-12 md:mb-16 lg:mb-20 animate-fade-in-up">
           <div className="relative inline-flex items-center gap-2 md:gap-3 mb-4 sm:mb-5 md:mb-6 text-primary">
@@ -78,17 +74,10 @@ export default function BookingServicesSection() {
               SERVICE
               <span className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-primary/0 via-primary/50 to-primary/0 rounded-full"></span>
             </span>
-=======
-        {/* ================= HEADING ================= */}
-        <div className="text-center mb-12 md:mb-20">
-          <h2 className="text-4xl sm:text-5xl md:text-7xl font-black text-foreground mb-6 tracking-tighter italic uppercase">
-            BOOK THE <span className="text-primary not-italic">SERVICE</span>
->>>>>>> 3e2dc44a7f211a9c20c9d26fa9ad74df982b369f
           </h2>
 
           <p className="text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-xl md:max-w-2xl mx-auto font-medium leading-relaxed px-4">
             From gourmet dinners to daily assistance—select the experts you need.
-<<<<<<< HEAD
             <span className="block mt-2 font-bold text-foreground/80 text-primary">We handle the staff and the ingredients.</span>
           </p>
         </div>
@@ -182,17 +171,6 @@ export default function BookingServicesSection() {
         {/* Enhanced Desktop & Large Tablet Grid - Premium styling */}
         <div className="hidden lg:grid grid-cols-2 xl:grid-cols-5 gap-4 md:gap-5 lg:gap-6 xl:gap-8">
           {services.map((service, index) => {
-=======
-            <span className="block mt-2 font-bold text-foreground/80">
-              We handle the staff and the ingredients.
-            </span>
-          </p>
-        </div>
-
-        {/* ================= RESPONSIVE GRID ================= */}
-        <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 md:gap-6">
-          {services.map((service) => {
->>>>>>> 3e2dc44a7f211a9c20c9d26fa9ad74df982b369f
             const Icon = service.icon;
             const active = selectedServices.includes(service.value);
 
@@ -205,7 +183,6 @@ export default function BookingServicesSection() {
                 }}
                 style={{ '--index': index } as React.CSSProperties}
                 className={`
-<<<<<<< HEAD
                   relative group cursor-pointer animate-scale-in stagger-animation card-interactive
                   rounded-2xl lg:rounded-3xl p-5 lg:p-6 xl:p-8
                   border-2 transition-all duration-500 ease-out
@@ -266,63 +243,12 @@ export default function BookingServicesSection() {
                   <div className="flex items-center gap-2 text-primary font-bold text-xs lg:text-sm px-4 py-2 rounded-full glass-card-light group-hover:glass-card-strong">
                     <span>BOOK NOW</span>
                     <ArrowRight className="w-3.5 h-3.5 lg:w-4 lg:h-4 transition-transform group-hover:translate-x-1" />
-=======
-                  relative group cursor-pointer
-                  rounded-xl p-2 md:p-5
-                  bg-card/50 backdrop-blur-xl
-                  border-2 transition-all duration-500 ease-out
-                  flex flex-col items-center text-center
-                  hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/20
-                  ${active
-                    ? "border-primary ring-2 ring-primary/20"
-                    : "border-border hover:border-primary/50"}
-                `}
-              >
-                {/* ICON */}
-                <div
-                  className={`
-                    mb-4 p-3 md:p-4 rounded-xl transition-all duration-300
-                    ${active
-                      ? "bg-primary text-primary-foreground shadow-lg"
-                      : "bg-muted text-primary group-hover:bg-primary group-hover:text-primary-foreground"}
-                  `}
-                >
-                  <Icon size={24} className="md:w-8 md:h-8" />
-                </div>
-
-                {/* TITLE */}
-                <h3 className="font-bold text-sm md:text-lg text-foreground uppercase tracking-tight">
-                  {service.name}
-                </h3>
-
-                {/* PRICE */}
-                <p className="text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest mt-1">
-                  Starting At
-                </p>
-                <p className="text-sm md:text-xl font-black text-primary">
-                  {service.price}
-                </p>
-
-                {/* ACTIVE DOT */}
-                {active && (
-                  <div className="absolute top-3 right-3 flex h-3 w-3">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
-                  </div>
-                )}
-
-                {/* HOVER BUTTON (Desktop Only) */}
-                <div className="hidden md:flex mt-4 transform translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                  <div className="flex items-center gap-2 bg-primary text-primary-foreground px-3 py-1.5 rounded-lg font-bold text-xs">
-                    BOOK <ArrowRight className="w-3 h-3" />
->>>>>>> 3e2dc44a7f211a9c20c9d26fa9ad74df982b369f
                   </div>
                 </div>
               </div>
             );
           })}
         </div>
-
       </div>
     </section>
   );

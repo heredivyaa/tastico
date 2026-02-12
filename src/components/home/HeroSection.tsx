@@ -31,7 +31,6 @@ export default function HeroSection() {
   if (!slides.length) return <div className="h-[200px] sm:h-[250px] md:h-[400px] lg:h-[500px] animate-pulse bg-muted/20" />;
 
   return (
-<<<<<<< HEAD
     <section className="py-1 sm:py-2 relative overflow-hidden">
       {/* Enhanced multi-layer gradient background overlay */}
       <div className="absolute inset-0 bg-gradient-to-br from-black/30 via-black/10 to-black/40 pointer-events-none z-10" />
@@ -39,11 +38,6 @@ export default function HeroSection() {
       
       <div className="container-wide">
         <div className="relative group shadow-lg sm:shadow-xl md:shadow-2xl rounded-lg sm:rounded-xl md:rounded-2xl overflow-hidden hover-glow card-interactive">
-=======
-    <section className="sm:py-1">
-      <div className="max-w-[1600px]  sm:px-1">
-        <div className="relative group shadow-lg rounded-md overflow-hidden">
->>>>>>> 3e2dc44a7f211a9c20c9d26fa9ad74df982b369f
           <Swiper
             modules={[Autoplay, Navigation, Pagination, EffectFade]}
             loop={true}
@@ -154,19 +148,12 @@ export default function HeroSection() {
       <style jsx global>{`
         /* Enhanced pagination bullets - Responsive */
         .swiper-pagination-bullet {
-<<<<<<< HEAD
           width: 8px !important;
           height: 8px !important;
           background: rgba(255, 255, 255, 0.6) !important;
           border: 1.5px solid rgba(255, 255, 255, 0.8) !important;
           opacity: 0.7 !important;
           transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
-=======
-          width: 8px;
-          height: 8px;
-          background: gray !important;
-          opacity: 0.5;
->>>>>>> 3e2dc44a7f211a9c20c9d26fa9ad74df982b369f
         }
         
         @media (min-width: 640px) {
@@ -185,19 +172,12 @@ export default function HeroSection() {
         }
         
         .swiper-pagination-bullet-active {
-<<<<<<< HEAD
           opacity: 1 !important;
           width: 24px !important;
           background: white !important;
           border-color: white !important;
           border-radius: 6px !important;
           box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
-=======
-          opacity: 1;
-          width: 24px;
-          border-radius: 4px;
-          background: gray !important;
->>>>>>> 3e2dc44a7f211a9c20c9d26fa9ad74df982b369f
         }
         
         @media (min-width: 640px) {
