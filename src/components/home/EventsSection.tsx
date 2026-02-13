@@ -58,27 +58,28 @@ export default function EventsSection() {
           </p>
         </div>
 
-        {/* SWIPER: Adjusted Card Size */}
+        {/* SWIPER: Optimized for Mobile */}
         <Swiper
           modules={[Autoplay, Pagination]}
-          spaceBetween={24} // Reduced space for tighter look
-          slidesPerView={1.2}
+          spaceBetween={12} // Reduced space for mobile
+          slidesPerView={1.8} // More cards visible on mobile
           loop={events.length > 4}
           speed={1000}
           autoplay={{ delay: 5000, disableOnInteraction: false }}
           pagination={{ clickable: true }}
           breakpoints={{
-            640: { slidesPerView: 2.2 },
-            1024: { slidesPerView: 3.5 }, // More cards visible = cards look smaller
-            1280: { slidesPerView: 4.2 },
+            480: { slidesPerView: 2.5, spaceBetween: 16 },
+            640: { slidesPerView: 2.8, spaceBetween: 20 },
+            1024: { slidesPerView: 3.5, spaceBetween: 24 },
+            1280: { slidesPerView: 4.2, spaceBetween: 24 },
           }}
           className="event-swiper !pb-12"
         >
           {events.map((event: any) => (
             <SwiperSlide key={event.id}>
               <Link href={`/services/events/${event.id}`} className="block group">
-                {/* Fixed Card Size: Changed aspect to 4/5 for a more compact height */}
-                <div className="relative aspect-[4/5] rounded-lg overflow-hidden border border-white/10 transition-all duration-500 group-hover:border-brand-orange/40 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-black/50">
+                {/* Mobile-Optimized Card Size */}
+                <div className="relative aspect-[3/4] sm:aspect-[4/5] rounded-lg overflow-hidden border border-white/10 transition-all duration-500 group-hover:border-brand-orange/40 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-black/50">
                   
                   {/* Enhanced IMAGE with zoom effect */}
                   <div
@@ -102,21 +103,21 @@ export default function EventsSection() {
                     </div>
                   </div>
 
-                  {/* Enhanced BOTTOM CONTENT with glassmorphism */}
-                  <div className="absolute inset-0 p-6 flex flex-col justify-end">
-                    <div className="space-y-3 relative z-10">
-                      <h3 className="text-xl font-black text-white leading-none tracking-tight group-hover:text-brand-orange transition-colors duration-300">
+                  {/* Enhanced BOTTOM CONTENT with glassmorphism - Mobile Optimized */}
+                  <div className="absolute inset-0 p-3 sm:p-4 md:p-6 flex flex-col justify-end">
+                    <div className="space-y-2 sm:space-y-3 relative z-10">
+                      <h3 className="text-sm sm:text-lg md:text-xl font-black text-white leading-tight sm:leading-none tracking-tight group-hover:text-brand-orange transition-colors duration-300 line-clamp-2">
                         {event.name}
                       </h3>
                       
-                      <div className="glass-card-light backdrop-blur-md p-3 rounded-2xl border border-white/20 group-hover:bg-brand-green group-hover:border-brand-green transition-all duration-300 hover-lift">
+                      <div className="glass-card-light backdrop-blur-md p-2 sm:p-3 rounded-lg sm:rounded-2xl border border-white/20 group-hover:bg-brand-green group-hover:border-brand-green transition-all duration-300 hover-lift">
                         <div className="flex items-center justify-between">
                           <div>
-                            <p className="text-[9px] font-bold text-white/60 group-hover:text-brand-forest/70 uppercase tracking-wider">Starts from</p>
-                            <p className="text-lg font-black text-white group-hover:text-brand-forest">₹{event.price}</p>
+                            <p className="text-[8px] sm:text-[9px] font-bold text-white/60 group-hover:text-brand-forest/70 uppercase tracking-wider">Starts from</p>
+                            <p className="text-sm sm:text-base md:text-lg font-black text-white group-hover:text-brand-forest">₹{event.price}</p>
                           </div>
-                          <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-brand-forest group-hover:translate-x-1 group-hover:scale-110 transition-all duration-300 shadow-lg">
-                            <ArrowRight className="w-4 h-4" />
+                          <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white flex items-center justify-center text-brand-forest group-hover:translate-x-1 group-hover:scale-110 transition-all duration-300 shadow-lg">
+                            <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
                           </div>
                         </div>
                       </div>

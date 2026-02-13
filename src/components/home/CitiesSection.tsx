@@ -36,7 +36,7 @@ const CityCard = ({ city }: { city: any }) => {
   return (
     <button
       onClick={handleSelectCity}
-      className="group block w-56 shrink-0 text-left card-interactive"
+      className="group block w-48 sm:w-52 md:w-56 shrink-0 text-left card-interactive"
     >
       <div
         className="
@@ -52,7 +52,7 @@ const CityCard = ({ city }: { city: any }) => {
         "
       >
         {/* Enhanced IMAGE with overlay effects */}
-        <div className="relative h-48 w-full overflow-hidden">
+        <div className="relative h-40 sm:h-44 md:h-48 w-full overflow-hidden">
           <div
             className="
               absolute inset-0 bg-cover bg-center
@@ -172,8 +172,8 @@ export default function CitiesSection() {
         {/* SLIDER */}
         <Swiper
           modules={[Autoplay]}
-          spaceBetween={24}
-          slidesPerView={1.4}
+          spaceBetween={6} // Much smaller gap for mobile
+          slidesPerView={1.8} // Show more cards on mobile
           loop={cities.length > 4}
           speed={5000}
           autoplay={{
@@ -182,9 +182,11 @@ export default function CitiesSection() {
             pauseOnMouseEnter: true,
           }}
           breakpoints={{
-            640: { slidesPerView: 2.5 },
-            768: { slidesPerView: 3.5 },
-            1024: { slidesPerView: 5.5 },
+            420: { slidesPerView: 2.1, spaceBetween: 8 },
+            480: { slidesPerView: 2.3, spaceBetween: 10 },
+            640: { slidesPerView: 2.5, spaceBetween: 14 },
+            768: { slidesPerView: 3.5, spaceBetween: 18 },
+            1024: { slidesPerView: 5.5, spaceBetween: 24 },
           }}
           className="pb-8"
         >

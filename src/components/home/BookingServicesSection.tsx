@@ -60,7 +60,7 @@ export default function BookingServicesSection() {
         </div>
 
         {/* ================= RESPONSIVE GRID ================= */}
-        <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 md:gap-6">
+        <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-4 lg:grid-cols-5 gap-1.5 sm:gap-2 md:gap-6">
           {services.map((service) => {
             const Icon = service.icon;
             const active = selectedServices.includes(service.value);
@@ -74,7 +74,7 @@ export default function BookingServicesSection() {
                 }}
                 className={`
                   relative group cursor-pointer
-                  rounded-xl p-2 md:p-5
+                  rounded-lg sm:rounded-xl p-1.5 sm:p-2 md:p-5
                   bg-card/50 backdrop-blur-xl
                   border-2 transition-all duration-500 ease-out
                   flex flex-col items-center text-center
@@ -87,25 +87,25 @@ export default function BookingServicesSection() {
                 {/* ICON */}
                 <div
                   className={`
-                    mb-4 p-3 md:p-4 rounded-xl transition-all duration-300
+                    mb-2 sm:mb-3 md:mb-4 p-2 sm:p-3 md:p-4 rounded-lg sm:rounded-xl transition-all duration-300
                     ${active
                       ? "bg-primary text-primary-foreground shadow-lg"
                       : "bg-muted text-primary group-hover:bg-primary group-hover:text-primary-foreground"}
                   `}
                 >
-                  <Icon size={24} className="md:w-8 md:h-8" />
+                  <Icon size={18} className="sm:w-6 sm:h-6 md:w-8 md:h-8" />
                 </div>
 
                 {/* TITLE */}
-                <h3 className="font-bold text-sm md:text-lg text-foreground uppercase tracking-tight">
+                <h3 className="font-bold text-xs sm:text-sm md:text-lg text-foreground uppercase tracking-tight leading-none">
                   {service.name}
                 </h3>
 
                 {/* PRICE */}
-                <p className="text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest mt-1">
+                <p className="text-[9px] sm:text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest mt-0.5 sm:mt-1">
                   Starting At
                 </p>
-                <p className="text-sm md:text-xl font-black text-primary">
+                <p className="text-xs sm:text-sm md:text-xl font-black text-primary">
                   {service.price}
                 </p>
 
