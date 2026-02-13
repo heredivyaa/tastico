@@ -8,18 +8,18 @@ export default function PaymentFailurePage() {
   const bookingId = params.get("bookingId");
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="bg-white rounded-xl shadow-lg p-8 max-w-md w-full space-y-6 text-center">
-        <h1 className="text-3xl font-bold text-red-600">
+    <div className="min-h-screen flex items-center justify-center ">
+      <div className="card  max-w-md w-full space-y-6 text-center">
+        <h1 className="text-3xl font-bold ">
           Payment Failed ❌
         </h1>
 
-        <p className="text-gray-600">
+        <p className="">
           Your payment could not be completed.
         </p>
 
         {bookingId && (
-          <p className="text-sm text-gray-500">
+          <p className="text-sm ">
             Booking ID:
             <span className="block font-mono mt-1">{bookingId}</span>
           </p>

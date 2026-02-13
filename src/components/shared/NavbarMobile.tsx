@@ -193,23 +193,6 @@ export default function MobileNavbar({
             </Link>
           </DropdownMenuItem>
 
-          <DropdownMenuSeparator />
-
-          {/* PUBLIC LINKS */}
-          <DropdownMenuLabel className="text-xs text-muted-foreground">
-            Public Options
-          </DropdownMenuLabel>
-
-          {publicLinks.map((link) => (
-            <DropdownMenuItem key={link.name} asChild>
-              <Link href={link.href} className="flex items-center">
-                <User className="mr-2 h-4 w-4 opacity-70" />
-                {link.name}
-              </Link>
-            </DropdownMenuItem>
-          ))}
-
-          <DropdownMenuSeparator />
 
           {/* ROLE LINKS */}
           {user && (
@@ -231,7 +214,7 @@ export default function MobileNavbar({
             </>
           )}
 
-          {/* LOGIN / LOGOUT */}
+          {/*LOGIN // LOGOUT*/}
           {!user ? (
             <DropdownMenuItem asChild>
               <Link

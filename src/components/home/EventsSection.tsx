@@ -77,8 +77,13 @@ export default function EventsSection() {
           {events.map((event: any) => (
             <SwiperSlide key={event.id}>
               <Link href={`/services/events/${event.id}`} className="block group">
+<<<<<<< HEAD
                 {/* Fixed Card Size: Changed aspect to 4/5 for a more compact height */}
                 <div className="relative aspect-[4/5] rounded-lg overflow-hidden border border-white/10 transition-all duration-500 group-hover:border-brand-orange/40 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-black/50">
+=======
+                {/* Enhanced Card with glassmorphism and premium effects */}
+                <div className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden border-2 border-white/20 transition-all duration-500 group-hover:border-brand-orange/60 group-hover:-translate-y-3 group-hover:shadow-2xl group-hover:shadow-brand-orange/20 card-interactive">
+>>>>>>> a117df3b94836f6412fbb384bc5d755fa02f9f4c
                   
                   {/* Enhanced IMAGE with zoom effect */}
                   <div

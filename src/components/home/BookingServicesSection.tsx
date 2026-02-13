@@ -21,11 +21,11 @@ type Service = {
 };
 
 const services: Service[] = [
-  { name: "Chef", price: "₹3500+", icon: ChefHat, value: "CHEF" },
-  { name: "Cook", price: "₹2000+", icon: GiCook, value: "COOK" },
-  { name: "Bartender", price: "₹1800+", icon: FaGlassMartini, value: "BARTENDER" },
-  { name: "Waiter", price: "₹1200+", icon: FaUserTie, value: "WAITER" },
-  { name: "Cleaner", price: "₹1000+", icon: GiVacuumCleaner, value: "CLEANER" },
+  { name: "Chef", price: "₹499+", icon: ChefHat, value: "CHEF" },
+  { name: "Cook", price: "₹399+", icon: GiCook, value: "COOK" },
+  { name: "Bartender", price: "₹499+", icon: FaGlassMartini, value: "BARTENDER" },
+  { name: "Waiter", price: "₹499+", icon: FaUserTie, value: "WAITER" },
+  { name: "Cleaner", price: "₹499+", icon: GiVacuumCleaner, value: "CLEANER" },
 ];
 
 export default function BookingServicesSection() {
@@ -43,7 +43,7 @@ export default function BookingServicesSection() {
       <div className="absolute top-0 -left-20 w-96 h-96 rounded-full blur-[140px] opacity-50" />
       <div className="absolute bottom-0 -right-20 w-96 h-96 bg-primary/15 rounded-full blur-[140px] opacity-50" />
 
-      <div className="container-responsive relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
 
         {/* ================= HEADING ================= */}
         <div className="text-center mb-12 md:mb-20">
@@ -51,7 +51,7 @@ export default function BookingServicesSection() {
             BOOK THE <span className="text-primary not-italic">SERVICE</span>
           </h2>
 
-          <p className="text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-xl md:max-w-2xl mx-auto font-medium leading-relaxed px-4">
+          <p className="text-sm sm:text-base md:text-xl text-muted-foreground max-w-xl mx-auto font-medium leading-relaxed">
             From gourmet dinners to daily assistance—select the experts you need.
             <span className="block mt-2 font-bold text-foreground/80">
               We handle the staff and the ingredients.
