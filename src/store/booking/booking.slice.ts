@@ -14,6 +14,7 @@ export type ServiceCategory =
 
 export interface BookingItem {
   menuItemId: string;
+  quantity?: number;
 }
 
 export interface BookingState {
@@ -111,7 +112,10 @@ const bookingSlice = createSlice({
       );
 
       if (!exists) {
-        state.menuItems.push(action.payload);
+        state.menuItems.push({
+          ...action.payload,
+          quantity: action.payload.quantity || 1,
+        });
       }
     },
 

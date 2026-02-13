@@ -229,6 +229,17 @@ export async function POST(req: Request) {
         data: { bookingId: booking.id, ...billData },
       });
 
+      /* ---------------- MENU ITEMS ---------------- */
+      if (body.menuItems && Array.isArray(body.menuItems) && body.menuItems.length > 0) {
+        await tx.bookingItem.createMany({
+          data: body.menuItems.map((item: any) => ({
+            bookingId: booking.id,
+            menuItemId: item.menuItemId,
+            quantity: item.quantity || 1,
+          })),
+        });
+      }
+
       return booking;
     });
 
