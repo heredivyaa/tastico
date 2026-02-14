@@ -94,9 +94,9 @@ export const bottomMenu: MenuItem[] = [
         href: "/admin/hero-slide",
       },
       {
-        id: "hero",
+        id: "admins",
         name: "Admins Manager",
-        icon: Image,
+        icon: Users,
         href: "/admin/manage-admins",
       },
     ],

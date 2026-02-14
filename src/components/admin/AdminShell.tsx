@@ -1,6 +1,7 @@
 "use client";
 
 import MobileBottomBar from "@/components/admin/MobileBottomBar";
+import MobileHeader from "@/components/admin/MobileHeader";
 import Topbar from "./Topbar";
 import Sidebar from "./Sidebar";
 import { useSidebar } from "./SidebarContext";
@@ -24,10 +25,13 @@ export default function AdminShell({
           ${collapsed ? "md:ml-16" : "md:ml-64"}
         `}
       >
+        {/* MOBILE HEADER */}
+        <MobileHeader />
+
         {/* <Topbar /> */}
 
         {/* MAIN CONTENT */}
-        <main className="p-4 pb-20 md:pb-4">
+        <main className="p-4 pb-20 pt-20 md:pt-4 md:pb-4">
           {children}
         </main>
 
