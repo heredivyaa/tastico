@@ -5,13 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import axios from "axios";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation, Pagination, EffectFade } from "swiper/modules";
+import { Autoplay, Navigation, Pagination, EffectCreative } from "swiper/modules";
 
 // Swiper Styles
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import "swiper/css/effect-fade";
+import "swiper/css/effect-creative";
 
 export default function HeroSection() {
   const [slides, setSlides] = useState<any[]>([]);
@@ -35,15 +35,38 @@ export default function HeroSection() {
       <div className="max-w-[1600px]  sm:px-1">
         <div className="relative group shadow-lg rounded-md overflow-hidden">
           <Swiper
-            modules={[Autoplay, Navigation, Pagination, EffectFade]}
+            modules={[Autoplay, Navigation, Pagination, EffectCreative]}
             loop={true}
-            effect="fade"
-            autoplay={{ delay: 4000, disableOnInteraction: false }}
+            effect="creative"
+            creativeEffect={{
+              prev: {
+                shadow: false,
+                translate: ["-20%", 0, -1],
+                opacity: 0,
+              },
+              next: {
+                translate: ["100%", 0, 0],
+                opacity: 1,
+              },
+            }}
+            speed={800}
+            autoplay={{ 
+              delay: 3500, 
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true
+            }}
             navigation={{
               nextEl: ".swiper-button-next-custom",
               prevEl: ".swiper-button-prev-custom",
             }}
-            pagination={{ clickable: true }}
+            pagination={{ 
+              clickable: true,
+              dynamicBullets: true,
+              dynamicMainBullets: 3
+            }}
+            grabCursor={true}
+            touchRatio={1.5}
+            threshold={10}
             className="w-full h-[250px] xs:h-[300px] sm:h-[350px] md:h-[500px] lg:h-[600px] xl:h-[650px] 2xl:h-[700px]"
           >
             {slides.map((slide, index) => (
@@ -55,7 +78,7 @@ export default function HeroSection() {
                     alt={slide.title}
                     fill
                     priority={index === 0}
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.02]"
                   />
 
                   {/* Enhanced multi-layer gradient overlay for perfect readability */}
@@ -142,19 +165,21 @@ export default function HeroSection() {
       </div>
 
       <style jsx global>{`
-        /* Enhanced pagination bullets - Responsive */
+        /* Enhanced pagination bullets - Responsive with smooth transitions */
         .swiper-pagination-bullet {
           width: 8px;
           height: 8px;
-          background: gray !important;
-          opacity: 0.5;
+          background: rgba(255, 255, 255, 0.6) !important;
+          opacity: 0.7;
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+          border: 1.5px solid rgba(255, 255, 255, 0.4) !important;
         }
         
         @media (min-width: 640px) {
           .swiper-pagination-bullet {
             width: 10px !important;
             height: 10px !important;
-            border: 2px solid rgba(255, 255, 255, 0.8) !important;
+            border: 2px solid rgba(255, 255, 255, 0.5) !important;
           }
         }
         
@@ -167,23 +192,26 @@ export default function HeroSection() {
         
         .swiper-pagination-bullet-active {
           opacity: 1;
-          width: 24px;
-          border-radius: 4px;
-          background: gray !important;
+          width: 32px;
+          border-radius: 6px;
+          background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.9) 100%) !important;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+          border: 2px solid rgba(255, 255, 255, 0.9) !important;
+          transform: scale(1.1);
         }
         
         @media (min-width: 640px) {
           .swiper-pagination-bullet-active {
-            width: 28px !important;
+            width: 36px !important;
             border-radius: 7px !important;
           }
         }
         
         @media (min-width: 768px) {
           .swiper-pagination-bullet-active {
-            width: 32px !important;
+            width: 40px !important;
             border-radius: 8px !important;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
           }
         }
         
@@ -206,8 +234,20 @@ export default function HeroSection() {
         
         /* Enhanced hover effects */
         .swiper-pagination-bullet:hover {
-          opacity: 0.9 !important;
-          transform: scale(1.2) !important;
+          opacity: 1 !important;
+          transform: scale(1.3) !important;
+          background: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        /* Smooth slide transitions */
+        .swiper-slide {
+          transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+
+        /* Custom navigation button hover effects */
+        .swiper-button-prev-custom,
+        .swiper-button-next-custom {
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
         }
       `}</style>
     </section>

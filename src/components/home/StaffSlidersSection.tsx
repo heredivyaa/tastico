@@ -92,13 +92,19 @@ export default function StaffSlidersSection() {
       <div className="max-w-[1400px] mx-auto px-6 space-y-8">
 
         {/* HERO */}
-        <div className="space-y-2 text-center">
-          <h2 className="text-4xl md:text-6xl font-black text-foreground leading-none">
-            Your <span className="text-primary">Expert Services</span>– Refined
+        <div className="space-y-4 text-center">
+          <div className="inline-flex items-center justify-center gap-3 mb-2">
+            <div className="h-px w-12 bg-gradient-to-r from-transparent to-primary" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/70">Elite Professionals</span>
+            <div className="h-px w-12 bg-gradient-to-l from-transparent to-primary" />
+          </div>
+          <h2 className="relative text-4xl md:text-6xl font-extrabold text-foreground uppercase tracking-wide inline-block">
+            <span className="gradient-text-shine">YOUR EXPERT SERVICES</span>
+            <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent blur-sm" />
           </h2>
-          <p className="text-muted-foreground text-md font-medium leading-relaxed">
+          <p className="text-muted-foreground text-md font-medium leading-relaxed max-w-2xl mx-auto">
             Hand-picked professionals verified for elite hospitality.
-            Select your staff ,Cook ,Bartender ,Waiter  ,Cleaner and we'll calculate the menu.
+            Select your staff, Cook, Bartender, Waiter, Cleaner and we'll calculate the menu.
           </p>
         </div>
 
