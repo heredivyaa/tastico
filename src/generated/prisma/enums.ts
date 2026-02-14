@@ -68,7 +68,8 @@ export const ServiceCategory = {
   COOK: 'COOK',
   BARTENDER: 'BARTENDER',
   WAITER: 'WAITER',
-  CLEANER: 'CLEANER'
+  CLEANER: 'CLEANER',
+  SINGER: 'SINGER'
 } as const
 
 export type ServiceCategory = (typeof ServiceCategory)[keyof typeof ServiceCategory]

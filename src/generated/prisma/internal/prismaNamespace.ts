@@ -4128,6 +4128,7 @@ export const BookingBillBreakdownScalarFieldEnum = {
   waiterCharge: 'waiterCharge',
   bartenderCharge: 'bartenderCharge',
   cleanerCharge: 'cleanerCharge',
+  singerCharge: 'singerCharge',
   menuTotal: 'menuTotal',
   guestRate: 'guestRate',
   guestCount: 'guestCount',

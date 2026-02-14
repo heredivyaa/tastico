@@ -21,6 +21,10 @@ export function calculateServicePrice(
     return 999;
   }
 
+  if (serviceCategory === "SINGER") {
+    return 1500;
+  }
+
   // CHEF / COOK → menu-based pricing
   return 0;
 }

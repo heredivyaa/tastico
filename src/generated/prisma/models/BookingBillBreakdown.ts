@@ -32,6 +32,7 @@ export type BookingBillBreakdownAvgAggregateOutputType = {
   waiterCharge: number | null
   bartenderCharge: number | null
   cleanerCharge: number | null
+  singerCharge: number | null
   menuTotal: number | null
   guestRate: number | null
   guestCount: number | null
@@ -48,6 +49,7 @@ export type BookingBillBreakdownSumAggregateOutputType = {
   waiterCharge: number | null
   bartenderCharge: number | null
   cleanerCharge: number | null
+  singerCharge: number | null
   menuTotal: number | null
   guestRate: number | null
   guestCount: number | null
@@ -66,6 +68,7 @@ export type BookingBillBreakdownMinAggregateOutputType = {
   waiterCharge: number | null
   bartenderCharge: number | null
   cleanerCharge: number | null
+  singerCharge: number | null
   menuTotal: number | null
   guestRate: number | null
   guestCount: number | null
@@ -87,6 +90,7 @@ export type BookingBillBreakdownMaxAggregateOutputType = {
   waiterCharge: number | null
   bartenderCharge: number | null
   cleanerCharge: number | null
+  singerCharge: number | null
   menuTotal: number | null
   guestRate: number | null
   guestCount: number | null
@@ -108,6 +112,7 @@ export type BookingBillBreakdownCountAggregateOutputType = {
   waiterCharge: number
   bartenderCharge: number
   cleanerCharge: number
+  singerCharge: number
   menuTotal: number
   guestRate: number
   guestCount: number
@@ -129,6 +134,7 @@ export type BookingBillBreakdownAvgAggregateInputType = {
   waiterCharge?: true
   bartenderCharge?: true
   cleanerCharge?: true
+  singerCharge?: true
   menuTotal?: true
   guestRate?: true
   guestCount?: true
@@ -145,6 +151,7 @@ export type BookingBillBreakdownSumAggregateInputType = {
   waiterCharge?: true
   bartenderCharge?: true
   cleanerCharge?: true
+  singerCharge?: true
   menuTotal?: true
   guestRate?: true
   guestCount?: true
@@ -163,6 +170,7 @@ export type BookingBillBreakdownMinAggregateInputType = {
   waiterCharge?: true
   bartenderCharge?: true
   cleanerCharge?: true
+  singerCharge?: true
   menuTotal?: true
   guestRate?: true
   guestCount?: true
@@ -184,6 +192,7 @@ export type BookingBillBreakdownMaxAggregateInputType = {
   waiterCharge?: true
   bartenderCharge?: true
   cleanerCharge?: true
+  singerCharge?: true
   menuTotal?: true
   guestRate?: true
   guestCount?: true
@@ -205,6 +214,7 @@ export type BookingBillBreakdownCountAggregateInputType = {
   waiterCharge?: true
   bartenderCharge?: true
   cleanerCharge?: true
+  singerCharge?: true
   menuTotal?: true
   guestRate?: true
   guestCount?: true
@@ -313,6 +323,7 @@ export type BookingBillBreakdownGroupByOutputType = {
   waiterCharge: number
   bartenderCharge: number
   cleanerCharge: number
+  singerCharge: number
   menuTotal: number
   guestRate: number
   guestCount: number
@@ -357,6 +368,7 @@ export type BookingBillBreakdownWhereInput = {
   waiterCharge?: Prisma.IntFilter<"BookingBillBreakdown"> | number
   bartenderCharge?: Prisma.IntFilter<"BookingBillBreakdown"> | number
   cleanerCharge?: Prisma.IntFilter<"BookingBillBreakdown"> | number
+  singerCharge?: Prisma.IntFilter<"BookingBillBreakdown"> | number
   menuTotal?: Prisma.IntFilter<"BookingBillBreakdown"> | number
   guestRate?: Prisma.IntFilter<"BookingBillBreakdown"> | number
   guestCount?: Prisma.IntFilter<"BookingBillBreakdown"> | number
@@ -379,6 +391,7 @@ export type BookingBillBreakdownOrderByWithRelationInput = {
   waiterCharge?: Prisma.SortOrder
   bartenderCharge?: Prisma.SortOrder
   cleanerCharge?: Prisma.SortOrder
+  singerCharge?: Prisma.SortOrder
   menuTotal?: Prisma.SortOrder
   guestRate?: Prisma.SortOrder
   guestCount?: Prisma.SortOrder
@@ -404,6 +417,7 @@ export type BookingBillBreakdownWhereUniqueInput = Prisma.AtLeast<{
   waiterCharge?: Prisma.IntFilter<"BookingBillBreakdown"> | number
   bartenderCharge?: Prisma.IntFilter<"BookingBillBreakdown"> | number
   cleanerCharge?: Prisma.IntFilter<"BookingBillBreakdown"> | number
+  singerCharge?: Prisma.IntFilter<"BookingBillBreakdown"> | number
   menuTotal?: Prisma.IntFilter<"BookingBillBreakdown"> | number
   guestRate?: Prisma.IntFilter<"BookingBillBreakdown"> | number
   guestCount?: Prisma.IntFilter<"BookingBillBreakdown"> | number
@@ -426,6 +440,7 @@ export type BookingBillBreakdownOrderByWithAggregationInput = {
   waiterCharge?: Prisma.SortOrder
   bartenderCharge?: Prisma.SortOrder
   cleanerCharge?: Prisma.SortOrder
+  singerCharge?: Prisma.SortOrder
   menuTotal?: Prisma.SortOrder
   guestRate?: Prisma.SortOrder
   guestCount?: Prisma.SortOrder
@@ -455,6 +470,7 @@ export type BookingBillBreakdownScalarWhereWithAggregatesInput = {
   waiterCharge?: Prisma.IntWithAggregatesFilter<"BookingBillBreakdown"> | number
   bartenderCharge?: Prisma.IntWithAggregatesFilter<"BookingBillBreakdown"> | number
   cleanerCharge?: Prisma.IntWithAggregatesFilter<"BookingBillBreakdown"> | number
+  singerCharge?: Prisma.IntWithAggregatesFilter<"BookingBillBreakdown"> | number
   menuTotal?: Prisma.IntWithAggregatesFilter<"BookingBillBreakdown"> | number
   guestRate?: Prisma.IntWithAggregatesFilter<"BookingBillBreakdown"> | number
   guestCount?: Prisma.IntWithAggregatesFilter<"BookingBillBreakdown"> | number
@@ -475,6 +491,7 @@ export type BookingBillBreakdownCreateInput = {
   waiterCharge?: number
   bartenderCharge?: number
   cleanerCharge?: number
+  singerCharge?: number
   menuTotal?: number
   guestRate?: number
   guestCount?: number
@@ -497,6 +514,7 @@ export type BookingBillBreakdownUncheckedCreateInput = {
   waiterCharge?: number
   bartenderCharge?: number
   cleanerCharge?: number
+  singerCharge?: number
   menuTotal?: number
   guestRate?: number
   guestCount?: number
@@ -517,6 +535,7 @@ export type BookingBillBreakdownUpdateInput = {
   waiterCharge?: Prisma.IntFieldUpdateOperationsInput | number
   bartenderCharge?: Prisma.IntFieldUpdateOperationsInput | number
   cleanerCharge?: Prisma.IntFieldUpdateOperationsInput | number
+  singerCharge?: Prisma.IntFieldUpdateOperationsInput | number
   menuTotal?: Prisma.IntFieldUpdateOperationsInput | number
   guestRate?: Prisma.IntFieldUpdateOperationsInput | number
   guestCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -539,6 +558,7 @@ export type BookingBillBreakdownUncheckedUpdateInput = {
   waiterCharge?: Prisma.IntFieldUpdateOperationsInput | number
   bartenderCharge?: Prisma.IntFieldUpdateOperationsInput | number
   cleanerCharge?: Prisma.IntFieldUpdateOperationsInput | number
+  singerCharge?: Prisma.IntFieldUpdateOperationsInput | number
   menuTotal?: Prisma.IntFieldUpdateOperationsInput | number
   guestRate?: Prisma.IntFieldUpdateOperationsInput | number
   guestCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -560,6 +580,7 @@ export type BookingBillBreakdownCreateManyInput = {
   waiterCharge?: number
   bartenderCharge?: number
   cleanerCharge?: number
+  singerCharge?: number
   menuTotal?: number
   guestRate?: number
   guestCount?: number
@@ -580,6 +601,7 @@ export type BookingBillBreakdownUpdateManyMutationInput = {
   waiterCharge?: Prisma.IntFieldUpdateOperationsInput | number
   bartenderCharge?: Prisma.IntFieldUpdateOperationsInput | number
   cleanerCharge?: Prisma.IntFieldUpdateOperationsInput | number
+  singerCharge?: Prisma.IntFieldUpdateOperationsInput | number
   menuTotal?: Prisma.IntFieldUpdateOperationsInput | number
   guestRate?: Prisma.IntFieldUpdateOperationsInput | number
   guestCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -601,6 +623,7 @@ export type BookingBillBreakdownUncheckedUpdateManyInput = {
   waiterCharge?: Prisma.IntFieldUpdateOperationsInput | number
   bartenderCharge?: Prisma.IntFieldUpdateOperationsInput | number
   cleanerCharge?: Prisma.IntFieldUpdateOperationsInput | number
+  singerCharge?: Prisma.IntFieldUpdateOperationsInput | number
   menuTotal?: Prisma.IntFieldUpdateOperationsInput | number
   guestRate?: Prisma.IntFieldUpdateOperationsInput | number
   guestCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -627,6 +650,7 @@ export type BookingBillBreakdownCountOrderByAggregateInput = {
   waiterCharge?: Prisma.SortOrder
   bartenderCharge?: Prisma.SortOrder
   cleanerCharge?: Prisma.SortOrder
+  singerCharge?: Prisma.SortOrder
   menuTotal?: Prisma.SortOrder
   guestRate?: Prisma.SortOrder
   guestCount?: Prisma.SortOrder
@@ -646,6 +670,7 @@ export type BookingBillBreakdownAvgOrderByAggregateInput = {
   waiterCharge?: Prisma.SortOrder
   bartenderCharge?: Prisma.SortOrder
   cleanerCharge?: Prisma.SortOrder
+  singerCharge?: Prisma.SortOrder
   menuTotal?: Prisma.SortOrder
   guestRate?: Prisma.SortOrder
   guestCount?: Prisma.SortOrder
@@ -664,6 +689,7 @@ export type BookingBillBreakdownMaxOrderByAggregateInput = {
   waiterCharge?: Prisma.SortOrder
   bartenderCharge?: Prisma.SortOrder
   cleanerCharge?: Prisma.SortOrder
+  singerCharge?: Prisma.SortOrder
   menuTotal?: Prisma.SortOrder
   guestRate?: Prisma.SortOrder
   guestCount?: Prisma.SortOrder
@@ -685,6 +711,7 @@ export type BookingBillBreakdownMinOrderByAggregateInput = {
   waiterCharge?: Prisma.SortOrder
   bartenderCharge?: Prisma.SortOrder
   cleanerCharge?: Prisma.SortOrder
+  singerCharge?: Prisma.SortOrder
   menuTotal?: Prisma.SortOrder
   guestRate?: Prisma.SortOrder
   guestCount?: Prisma.SortOrder
@@ -704,6 +731,7 @@ export type BookingBillBreakdownSumOrderByAggregateInput = {
   waiterCharge?: Prisma.SortOrder
   bartenderCharge?: Prisma.SortOrder
   cleanerCharge?: Prisma.SortOrder
+  singerCharge?: Prisma.SortOrder
   menuTotal?: Prisma.SortOrder
   guestRate?: Prisma.SortOrder
   guestCount?: Prisma.SortOrder
@@ -753,6 +781,7 @@ export type BookingBillBreakdownCreateWithoutBookingInput = {
   waiterCharge?: number
   bartenderCharge?: number
   cleanerCharge?: number
+  singerCharge?: number
   menuTotal?: number
   guestRate?: number
   guestCount?: number
@@ -773,6 +802,7 @@ export type BookingBillBreakdownUncheckedCreateWithoutBookingInput = {
   waiterCharge?: number
   bartenderCharge?: number
   cleanerCharge?: number
+  singerCharge?: number
   menuTotal?: number
   guestRate?: number
   guestCount?: number
@@ -809,6 +839,7 @@ export type BookingBillBreakdownUpdateWithoutBookingInput = {
   waiterCharge?: Prisma.IntFieldUpdateOperationsInput | number
   bartenderCharge?: Prisma.IntFieldUpdateOperationsInput | number
   cleanerCharge?: Prisma.IntFieldUpdateOperationsInput | number
+  singerCharge?: Prisma.IntFieldUpdateOperationsInput | number
   menuTotal?: Prisma.IntFieldUpdateOperationsInput | number
   guestRate?: Prisma.IntFieldUpdateOperationsInput | number
   guestCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -829,6 +860,7 @@ export type BookingBillBreakdownUncheckedUpdateWithoutBookingInput = {
   waiterCharge?: Prisma.IntFieldUpdateOperationsInput | number
   bartenderCharge?: Prisma.IntFieldUpdateOperationsInput | number
   cleanerCharge?: Prisma.IntFieldUpdateOperationsInput | number
+  singerCharge?: Prisma.IntFieldUpdateOperationsInput | number
   menuTotal?: Prisma.IntFieldUpdateOperationsInput | number
   guestRate?: Prisma.IntFieldUpdateOperationsInput | number
   guestCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -852,6 +884,7 @@ export type BookingBillBreakdownSelect<ExtArgs extends runtime.Types.Extensions.
   waiterCharge?: boolean
   bartenderCharge?: boolean
   cleanerCharge?: boolean
+  singerCharge?: boolean
   menuTotal?: boolean
   guestRate?: boolean
   guestCount?: boolean
@@ -874,6 +907,7 @@ export type BookingBillBreakdownSelectCreateManyAndReturn<ExtArgs extends runtim
   waiterCharge?: boolean
   bartenderCharge?: boolean
   cleanerCharge?: boolean
+  singerCharge?: boolean
   menuTotal?: boolean
   guestRate?: boolean
   guestCount?: boolean
@@ -896,6 +930,7 @@ export type BookingBillBreakdownSelectUpdateManyAndReturn<ExtArgs extends runtim
   waiterCharge?: boolean
   bartenderCharge?: boolean
   cleanerCharge?: boolean
+  singerCharge?: boolean
   menuTotal?: boolean
   guestRate?: boolean
   guestCount?: boolean
@@ -918,6 +953,7 @@ export type BookingBillBreakdownSelectScalar = {
   waiterCharge?: boolean
   bartenderCharge?: boolean
   cleanerCharge?: boolean
+  singerCharge?: boolean
   menuTotal?: boolean
   guestRate?: boolean
   guestCount?: boolean
@@ -931,7 +967,7 @@ export type BookingBillBreakdownSelectScalar = {
   createdAt?: boolean
 }
 
-export type BookingBillBreakdownOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bookingId" | "cookCharge" | "chefCharge" | "waiterCharge" | "bartenderCharge" | "cleanerCharge" | "menuTotal" | "guestRate" | "guestCount" | "guestAmount" | "eventCharges" | "platformFee" | "ingredientTotal" | "ingredientsPaid" | "ingredientsOrdered" | "totalAmount" | "createdAt", ExtArgs["result"]["bookingBillBreakdown"]>
+export type BookingBillBreakdownOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bookingId" | "cookCharge" | "chefCharge" | "waiterCharge" | "bartenderCharge" | "cleanerCharge" | "singerCharge" | "menuTotal" | "guestRate" | "guestCount" | "guestAmount" | "eventCharges" | "platformFee" | "ingredientTotal" | "ingredientsPaid" | "ingredientsOrdered" | "totalAmount" | "createdAt", ExtArgs["result"]["bookingBillBreakdown"]>
 export type BookingBillBreakdownInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
 }
@@ -955,6 +991,7 @@ export type $BookingBillBreakdownPayload<ExtArgs extends runtime.Types.Extension
     waiterCharge: number
     bartenderCharge: number
     cleanerCharge: number
+    singerCharge: number
     menuTotal: number
     guestRate: number
     guestCount: number
@@ -1397,6 +1434,7 @@ export interface BookingBillBreakdownFieldRefs {
   readonly waiterCharge: Prisma.FieldRef<"BookingBillBreakdown", 'Int'>
   readonly bartenderCharge: Prisma.FieldRef<"BookingBillBreakdown", 'Int'>
   readonly cleanerCharge: Prisma.FieldRef<"BookingBillBreakdown", 'Int'>
+  readonly singerCharge: Prisma.FieldRef<"BookingBillBreakdown", 'Int'>
   readonly menuTotal: Prisma.FieldRef<"BookingBillBreakdown", 'Int'>
   readonly guestRate: Prisma.FieldRef<"BookingBillBreakdown", 'Int'>
   readonly guestCount: Prisma.FieldRef<"BookingBillBreakdown", 'Int'>
