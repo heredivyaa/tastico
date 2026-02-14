@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ChefHat, ArrowRight } from "lucide-react";
+import { ChefHat, ArrowRight, Mic } from "lucide-react";
 import { FaGlassMartini, FaUserTie } from "react-icons/fa";
 import { GiCook, GiVacuumCleaner } from "react-icons/gi";
 import { useDispatch, useSelector } from "react-redux";
@@ -26,6 +26,7 @@ const services: Service[] = [
   { name: "Bartender", price: "₹499+", icon: FaGlassMartini, value: "BARTENDER" },
   { name: "Waiter", price: "₹499+", icon: FaUserTie, value: "WAITER" },
   { name: "Cleaner", price: "₹499+", icon: GiVacuumCleaner, value: "CLEANER" },
+  { name: "Singer", price: "₹3999+", icon: Mic, value: "SINGER" },
 ];
 
 export default function BookingServicesSection() {

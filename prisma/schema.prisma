@@ -60,6 +60,7 @@ enum ServiceCategory {
   BARTENDER
   WAITER
   CLEANER
+  SINGER
 }
 
 enum StateName {
@@ -921,6 +922,7 @@ model BookingBillBreakdown {
   waiterCharge  Int @default(0)
   bartenderCharge Int @default(0)
   cleanerCharge Int @default(0)
+  singerCharge Int @default(0)
 
   // ----------------------------
   // MENU & GUEST

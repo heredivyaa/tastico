@@ -10,7 +10,9 @@ export type ServiceCategory =
   | "COOK"
   | "BARTENDER"
   | "WAITER"
-  | "CLEANER";
+  | "CLEANER"
+  | "SINGER";
+
 
 export interface BookingItem {
   menuItemId: string;
