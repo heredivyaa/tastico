@@ -86,7 +86,7 @@ export default function Footer() {
               {[
                 {
                   Icon: FaInstagram,
-                  href: "https://instagram.com",
+                  href: "https://www.instagram.com/tastico_official/",
                   label: "Instagram",
                 },
                 {
