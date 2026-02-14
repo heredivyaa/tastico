@@ -8,7 +8,7 @@ type Admin = {
   name: string;
   email: string;
   phone: string;
-  role:string;
+  role: string;
   createdAt: string;
 };
 
@@ -31,7 +31,7 @@ export default function ManageAdminsPage() {
   const fetchAdmins = async () => {
     try {
       setLoading(true);
-      const res = await fetch("/api/admin/dashboard/manage-admins");  // tansqueay pe karna hai ise ok
+      const res = await fetch("/api/admin/dashboard/manage-admins");
       const data = await res.json();
 
       if (!res.ok) throw new Error(data.message);
@@ -80,7 +80,8 @@ export default function ManageAdminsPage() {
      UI
   ---------------------------------------- */
   return (
-    <div className="space-y-6 max-w-full overflow-x-hidden">
+    <div className="space-y-6 px-2 sm:px-6  max-w-7xl ">
+
       {/* PAGE HEADER */}
       <div className="card">
         <h1 className="card-title text-lg sm:text-xl">Manage Admins</h1>
@@ -90,13 +91,15 @@ export default function ManageAdminsPage() {
       </div>
 
       {/* CREATE ADMIN */}
-      <div className="card w-full sm:max-w-xl">
+      <div className="card w-full max-w-full sm:max-w-xl">
         <div className="card-header">
-          <h2 className="card-title text-base sm:text-lg">Create New Admin</h2>
+          <h2 className="card-title text-base sm:text-lg">
+            Create New Admin
+          </h2>
         </div>
 
         <div className="card-content">
-          <div className="grid gap-3 sm:gap-4">
+          <div className="grid gap-4">
             {["name", "email", "phone", "password"].map((field) => (
               <input
                 key={field}
@@ -106,16 +109,7 @@ export default function ManageAdminsPage() {
                 onChange={(e) =>
                   setForm({ ...form, [field]: e.target.value })
                 }
-                className="
-                  w-full rounded-md
-                  bg-input text-foreground
-                  border border-border
-                  px-3 py-2 text-sm
-                  placeholder:text-muted-foreground
-                  focus-visible:outline-none
-                  focus-visible:ring-2
-                  focus-visible:ring-ring
-                "
+                className="w-full rounded-md bg-input text-foreground border border-border px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             ))}
           </div>
@@ -139,41 +133,92 @@ export default function ManageAdminsPage() {
         </div>
 
         {loading ? (
-          <p className="text-muted-foreground p-4">Loading admins...</p>
+          <p className="text-muted-foreground p-4">
+            Loading admins...
+          </p>
         ) : admins.length === 0 ? (
-          <p className="text-muted-foreground p-4">No admins found</p>
+          <p className="text-muted-foreground p-4">
+            No admins found
+          </p>
         ) : (
-          <div className="overflow-x-auto -mx-4 sm:mx-0">
-            <div className="inline-block min-w-full align-middle">
-              <table className="w-full text-sm">
-                <thead className="bg-muted">
-                  <tr className="text-left text-muted-foreground">
-                    <th className="px-3 py-2 text-xs sm:text-sm whitespace-nowrap">Name</th>
-                    <th className="px-3 py-2 text-xs sm:text-sm whitespace-nowrap">Email</th>
-                    <th className="px-3 py-2 text-xs sm:text-sm whitespace-nowrap">Phone</th>
-                    <th className="px-3 py-2 text-xs sm:text-sm whitespace-nowrap">Role</th>
-                    <th className="px-3 py-2 text-xs sm:text-sm whitespace-nowrap">Created</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {admins.map((admin) => (
-                    <tr
-                      key={admin.id}
-                      className="border-t border-border hover:bg-muted/40"
-                    >
-                      <td className="px-3 py-2 text-xs sm:text-sm whitespace-nowrap">{admin.name}</td>
-                      <td className="px-3 py-2 text-xs sm:text-sm whitespace-nowrap">{admin.email}</td>
-                      <td className="px-3 py-2 text-xs sm:text-sm whitespace-nowrap">{admin.phone}</td>
-                      <td className="px-3 py-2 text-xs sm:text-sm whitespace-nowrap">{admin.role}</td>
-                      <td className="px-3 py-2 text-xs sm:text-sm text-muted-foreground whitespace-nowrap">
-                        {new Date(admin.createdAt).toLocaleDateString()}
-                      </td>
+          <>
+            {/* DESKTOP TABLE */}
+            <div className="hidden md:block">
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead className="bg-muted">
+                    <tr className="text-left text-muted-foreground">
+                      <th className="px-4 py-3">Name</th>
+                      <th className="px-4 py-3">Email</th>
+                      <th className="px-4 py-3">Phone</th>
+                      <th className="px-4 py-3">Role</th>
+                      <th className="px-4 py-3">Created</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {admins.map((admin) => (
+                      <tr
+                        key={admin.id}
+                        className="border-t border-border hover:bg-muted/40"
+                      >
+                        <td className="px-4 py-3">{admin.name}</td>
+                        <td className="px-4 py-3">{admin.email}</td>
+                        <td className="px-4 py-3">{admin.phone}</td>
+                        <td className="px-4 py-3">{admin.role}</td>
+                        <td className="px-4 py-3 text-muted-foreground">
+                          {new Date(
+                            admin.createdAt
+                          ).toLocaleDateString()}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
+
+            {/* MOBILE CARDS */}
+            <div className="space-y-2 md:hidden">
+              {admins.map((admin) => (
+                <div
+                  key={admin.id}
+                  className="border border-border rounded-lg p-2 bg-background shadow-sm"
+                >
+                  <div className="flex justify-between items-center mb-2">
+                    <h3 className="font-semibold text-sm">
+                      {admin.name}
+                    </h3>
+                    <span className="text-xs bg-muted px-2 py-1 rounded">
+                      {admin.role}
+                    </span>
+                  </div>
+
+                  <div className="space-y-1 text-xs text-muted-foreground">
+                    <p>
+                      <span className="font-medium text-foreground">
+                        Email:
+                      </span>{" "}
+                      {admin.email}
+                    </p>
+                    <p>
+                      <span className="font-medium text-foreground">
+                        Phone:
+                      </span>{" "}
+                      {admin.phone}
+                    </p>
+                    <p>
+                      <span className="font-medium text-foreground">
+                        Created:
+                      </span>{" "}
+                      {new Date(
+                        admin.createdAt
+                      ).toLocaleDateString()}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
         )}
       </div>
     </div>
