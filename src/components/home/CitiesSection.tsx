@@ -140,17 +140,17 @@ export default function CitiesSection() {
           <div className="space-y-4">
             <div className="inline-flex items-center gap-2 glass-card-light border border-primary/20 px-3 py-1.5 rounded-full backdrop-blur-md hover-glow mb-2">
               <MapPinCheck className="w-3.5 h-3.5 text-primary animate-pulse" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary/80">
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/70">
                 Available Locations
               </span>
             </div>
-            <h2 className="text-foreground text-5xl md:text-5xl font-black leading-none tracking-tighter">
+            <h2 className="text-foreground text-5xl md:text-6xl font-extrabold leading-none tracking-wide uppercase">
               <span className="relative inline-block">
-                NOW LIVE
+                <span className="gradient-text-shine">NOW LIVE</span>
                 <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent blur-sm" />
               </span>
               <br />
-              <span className="gradient-text-shine">IN YOUR CITY.</span>
+              <span className="gradient-text-shine">IN YOUR CITY</span>
             </h2>
 
             <p className="text-muted-foreground max-w-lg text-lg leading-relaxed">

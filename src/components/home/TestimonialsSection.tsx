@@ -152,17 +152,17 @@ export default function TestimonialsSection() {
           <div className="space-y-4">
             <div className="inline-flex items-center gap-2 glass-card-light border border-primary/20 px-3 py-1.5 rounded-full backdrop-blur-md hover-glow mb-2">
               <FaStar className="w-3.5 h-3.5 text-primary animate-pulse" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary/80">
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/70">
                 Customer Reviews
               </span>
             </div>
-            <h2 className="text-foreground text-3xl md:text-4xl font-black leading-none tracking-tighter">
+            <h2 className="text-foreground text-3xl md:text-5xl font-extrabold leading-none tracking-wide uppercase">
               <span className="relative inline-block">
-                TOP RATED PROFESSIONALS
+                <span className="gradient-text-shine">TOP RATED</span>
                 <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent blur-sm" />
               </span>
               <br />
-              <span className="gradient-text-shine">BY HOSTS.</span>
+              <span className="gradient-text-shine">BY HOSTS</span>
             </h2>
 
             <p className="text-muted-foreground max-w-lg text-lg leading-relaxed">

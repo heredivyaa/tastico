@@ -3,12 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules";
+import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import { Sparkles, ArrowRight, Calendar } from "lucide-react";
 
 import "swiper/css";
 import "swiper/css/autoplay";
 import "swiper/css/pagination";
+import "swiper/css/navigation";
 
 import { useEventList } from "@/hooks/admin/event/useEventList";
 import { Spinner } from "../ui/spinner";
@@ -28,111 +29,189 @@ export default function EventsSection() {
   if (isError || !events.length) return null;
 
   return (
-    <section className="bg-brand-forest py-20 relative overflow-hidden animate-on-scroll">
-      {/* Enhanced Background Decor with animations */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-brand-green/5 blur-[100px] rounded-full animate-float" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 blur-[150px] rounded-full animate-float" style={{ animationDelay: '2s' }} />
+    <section className="bg-brand-forest py-12 sm:py-16 md:py-20 relative overflow-hidden animate-on-scroll">
+      {/* Simple Background Effects */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-brand-green/10 blur-[120px] rounded-full animate-float" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-orange/5 blur-[150px] rounded-full animate-float" style={{ animationDelay: '2s' }} />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         
         {/* Enhanced HEADER with gradient accents */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 glass-card-light border border-white/20 px-3 py-1.5 rounded-full backdrop-blur-md hover-glow">
-              <Sparkles className="w-3.5 h-3.5 text-brand-orange animate-pulse" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/80">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 md:mb-12 gap-4 sm:gap-6">
+          <div className="space-y-3 sm:space-y-4">
+            <div className="inline-flex items-center gap-2 glass-card-light border border-white/20 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full backdrop-blur-md hover-glow">
+              <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-orange animate-pulse" />
+              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.3em] text-white/70">
                 Signature Celebrations
               </span>
             </div>
-            <h2 className="text-4xl md:text-6xl font-black text-white leading-tight tracking-tighter">
-              UPCOMING{" "}
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-wide uppercase">
+              <span className="gradient-text-shine">UPCOMING EVENTS</span>{" "}
               <span className="relative inline-block">
-                <span className="text-brand-green gradient-text-shine">EVENTS</span>
                 <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-brand-green to-transparent blur-sm" />
               </span>
               <span className="text-brand-green">.</span>
             </h2>
+            <p className="text-white/60 max-w-lg text-sm sm:text-base font-medium leading-relaxed">
+              Curated hospitality for moments that deserve nothing less than perfection.
+            </p>
           </div>
-          <p className="text-white/50 max-w-xs text-sm font-medium leading-relaxed">
-            Curated hospitality for moments that deserve nothing less than perfection.
-          </p>
         </div>
 
-        {/* SWIPER: Optimized for Mobile */}
-        <Swiper
-          modules={[Autoplay, Pagination]}
-          spaceBetween={12} // Reduced space for mobile
-          slidesPerView={1.8} // More cards visible on mobile
-          loop={events.length > 4}
-          speed={1000}
-          autoplay={{ delay: 5000, disableOnInteraction: false }}
-          pagination={{ clickable: true }}
-          breakpoints={{
-            480: { slidesPerView: 2.5, spaceBetween: 16 },
-            640: { slidesPerView: 2.8, spaceBetween: 20 },
-            1024: { slidesPerView: 3.5, spaceBetween: 24 },
-            1280: { slidesPerView: 4.2, spaceBetween: 24 },
-          }}
-          className="event-swiper !pb-12"
-        >
-          {events.map((event: any) => (
-            <SwiperSlide key={event.id}>
-              <Link href={`/services/events/${event.id}`} className="block group">
-                {/* Mobile-Optimized Card Size */}
-                <div className="relative aspect-[3/4] sm:aspect-[4/5] rounded-lg overflow-hidden border border-white/10 transition-all duration-500 group-hover:border-brand-orange/40 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-black/50">
-                  
-                  {/* Enhanced IMAGE with zoom effect */}
-                  <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                    style={{
-                      backgroundImage: `url(${event.image?.url || '/event.jpg'})`,
-                    }}
-                  />
+        {/* Smooth Premium SWIPER */}
+        <div className="relative">
+          <Swiper
+            modules={[Autoplay, Pagination, Navigation]}
+            spaceBetween={16}
+            slidesPerView={1.5}
+            loop={events.length > 3}
+            speed={600}
+            autoplay={{ 
+              delay: 3500, 
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true 
+            }}
+            pagination={{ 
+              clickable: true,
+              dynamicBullets: true,
+              dynamicMainBullets: 3
+            }}
+            navigation={{
+              nextEl: '.event-button-next',
+              prevEl: '.event-button-prev',
+            }}
+            breakpoints={{
+              480: { slidesPerView: 2, spaceBetween: 18 },
+              640: { slidesPerView: 2.3, spaceBetween: 20 },
+              768: { slidesPerView: 2.5, spaceBetween: 22 },
+              1024: { slidesPerView: 3, spaceBetween: 24 },
+              1280: { slidesPerView: 3.5, spaceBetween: 28 },
+            }}
+            className="event-swiper-smooth pb-14"
+          >
+            {events.map((event: any, index: number) => (
+              <SwiperSlide key={event.id}>
+                <Link 
+                  href={`/services/events/${event.id}`} 
+                  className="block group"
+                >
+                  {/* Smooth Premium Card - Mobile Optimized */}
+                  <div className="relative aspect-[3/4.2] sm:aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden border-2 border-white/10 transition-all duration-500 ease-out group-hover:border-brand-orange/50 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-brand-orange/20 bg-brand-forest/50">
+                    
+                    {/* Image with smooth zoom */}
+                    <div className="absolute inset-0 overflow-hidden">
+                      <div
+                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
+                        style={{
+                          backgroundImage: `url(${event.image?.url || '/event.jpg'})`,
+                        }}
+                      />
+                    </div>
 
-                  {/* Enhanced OVERLAYS with gradient depth */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-forest via-brand-forest/40 to-transparent opacity-90 group-hover:opacity-95 transition-opacity duration-500" />
-                  <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-brand-orange/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                    {/* Smooth gradient overlays */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-brand-forest via-brand-forest/60 to-transparent transition-opacity duration-500" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-transparent to-brand-orange/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                  {/* Enhanced MINI BADGE with pulse */}
-                  <div className="absolute top-5 right-5 z-20">
-                    <div className="relative">
-                      <div className="absolute inset-0 bg-brand-orange/40 blur-xl rounded-xl animate-pulse" />
-                      <div className="relative bg-gradient-to-br from-brand-orange to-brand-orange/80 p-2.5 rounded-xl shadow-2xl transform group-hover:rotate-12 group-hover:scale-110 transition-all duration-500">
-                        <Calendar className="w-4 h-4 text-white" />
+                    {/* Smooth shine effect */}
+                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                      <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+                    </div>
+
+                    {/* Calendar Badge - Mobile Optimized */}
+                    <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20">
+                      <div className="relative transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
+                        <div className="absolute inset-0 bg-brand-orange/40 blur-xl rounded-xl animate-pulse" />
+                        <div className="relative bg-gradient-to-br from-brand-orange to-brand-orange/80 p-2 sm:p-3 rounded-lg sm:rounded-xl shadow-xl">
+                          <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Enhanced BOTTOM CONTENT with glassmorphism - Mobile Optimized */}
-                  <div className="absolute inset-0 p-3 sm:p-4 md:p-6 flex flex-col justify-end">
-                    <div className="space-y-2 sm:space-y-3 relative z-10">
-                      <h3 className="text-sm sm:text-lg md:text-xl font-black text-white leading-tight sm:leading-none tracking-tight group-hover:text-brand-orange transition-colors duration-300 line-clamp-2">
-                        {event.name}
-                      </h3>
-                      
-                      <div className="glass-card-light backdrop-blur-md p-2 sm:p-3 rounded-lg sm:rounded-2xl border border-white/20 group-hover:bg-brand-green group-hover:border-brand-green transition-all duration-300 hover-lift">
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <p className="text-[8px] sm:text-[9px] font-bold text-white/60 group-hover:text-brand-forest/70 uppercase tracking-wider">Starts from</p>
-                            <p className="text-sm sm:text-base md:text-lg font-black text-white group-hover:text-brand-forest">₹{event.price}</p>
-                          </div>
-                          <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white flex items-center justify-center text-brand-forest group-hover:translate-x-1 group-hover:scale-110 transition-all duration-300 shadow-lg">
-                            <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
+                    {/* Content - Mobile Optimized */}
+                    <div className="absolute inset-0 p-3 sm:p-4 md:p-5 flex flex-col justify-end">
+                      <div className="space-y-2 sm:space-y-3 relative z-10">
+                        
+                        {/* Event Badge - Mobile Optimized */}
+                        <div className="inline-flex w-fit">
+                          <span className="text-[8px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-1 sm:px-3 sm:py-1.5 bg-brand-green/20 text-brand-green border border-brand-green/30 rounded-full backdrop-blur-md">
+                            Special Event
+                          </span>
+                        </div>
+
+                        {/* Title - Mobile Optimized */}
+                        <h3 className="text-sm sm:text-lg md:text-xl lg:text-2xl font-black text-white leading-tight tracking-tight group-hover:text-brand-orange transition-colors duration-300 line-clamp-2">
+                          {event.name}
+                        </h3>
+                        
+                        {/* Price Card - Mobile Optimized */}
+                        <div className="glass-card-light backdrop-blur-xl p-2.5 sm:p-3 md:p-4 rounded-lg sm:rounded-xl border border-white/20 group-hover:bg-brand-green/90 group-hover:border-brand-green transition-all duration-300">
+                          <div className="flex items-center justify-between gap-2">
+                            <div>
+                              <p className="text-[8px] sm:text-[9px] md:text-[10px] font-bold text-white/70 group-hover:text-brand-forest/80 uppercase tracking-wider">Starting From</p>
+                              <p className="text-base sm:text-xl md:text-2xl lg:text-3xl font-black text-white group-hover:text-brand-forest transition-colors duration-300">₹{event.price}</p>
+                            </div>
+                            <div className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full bg-white flex items-center justify-center text-brand-forest group-hover:translate-x-1 transition-all duration-300 shadow-lg flex-shrink-0">
+                              <ArrowRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 md:w-5 md:h-5" />
+                            </div>
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </Link>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+                </Link>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+
+          {/* Smooth Navigation Buttons */}
+          <button className="event-button-prev hidden lg:flex absolute -left-4 top-1/2 -translate-y-1/2 z-40 glass-card-strong backdrop-blur-xl p-3 rounded-full shadow-xl border border-white/20 hover:border-brand-orange hover:bg-brand-orange/20 transition-all duration-300 hover:scale-110 group/btn">
+            <svg className="w-5 h-5 text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          
+          <button className="event-button-next hidden lg:flex absolute -right-4 top-1/2 -translate-y-1/2 z-40 glass-card-strong backdrop-blur-xl p-3 rounded-full shadow-xl border border-white/20 hover:border-brand-orange hover:bg-brand-orange/20 transition-all duration-300 hover:scale-110 group/btn">
+            <svg className="w-5 h-5 text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <style jsx global>{`
-        .event-swiper .swiper-pagination-bullet { background: #fff !important; opacity: 0.2; }
-        .event-swiper .swiper-pagination-bullet-active { background: #00BC7D !important; opacity: 1; }
+        /* Simple Smooth Pagination */
+        .event-swiper-smooth .swiper-pagination-bullet {
+          width: 8px;
+          height: 8px;
+          background: rgba(255, 255, 255, 0.4) !important;
+          opacity: 0.6;
+          transition: all 0.3s ease !important;
+          border: 1.5px solid rgba(255, 255, 255, 0.3) !important;
+        }
+
+        .event-swiper-smooth .swiper-pagination-bullet-active {
+          width: 28px;
+          border-radius: 6px;
+          background: #00BC7D !important;
+          opacity: 1;
+          border: 2px solid rgba(0,188,125,0.5) !important;
+          box-shadow: 0 2px 8px rgba(0, 188, 125, 0.4) !important;
+        }
+
+        /* Smooth Transitions */
+        .event-swiper-smooth .swiper-slide {
+          transition: all 0.4s ease !important;
+        }
+
+        @media (min-width: 640px) {
+          .event-swiper-smooth .swiper-pagination-bullet {
+            width: 10px;
+            height: 10px;
+          }
+          .event-swiper-smooth .swiper-pagination-bullet-active {
+            width: 32px;
+          }
+        }
       `}</style>
     </section>
   );

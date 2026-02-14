@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  experimental: {
+    turbo: {
+      resolveAlias: {},
+    },
+  },
+  productionBrowserSourceMaps: false,
 };
 
 export default nextConfig;
