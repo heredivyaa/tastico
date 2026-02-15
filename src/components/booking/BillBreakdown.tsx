@@ -6,6 +6,7 @@ type Bill = {
   waiterCharge: number;
   bartenderCharge: number;
   cleanerCharge: number;
+  singerCharge: number;
 
   menuTotal: number;
   guestRate: number;
@@ -29,6 +30,7 @@ export default function BillBreakdown({ bill }: { bill: Bill }) {
     { label: "Waiter", amount: bill.waiterCharge },
     { label: "Bartender", amount: bill.bartenderCharge },
     { label: "Cleaner", amount: bill.cleanerCharge },
+    { label: "Singer", amount: bill.singerCharge }, // ✅ added
   ].filter((s) => s.amount > 0);
 
   return (
@@ -37,49 +39,25 @@ export default function BillBreakdown({ bill }: { bill: Bill }) {
 
       {/* SERVICES */}
       {services.map((s) => (
-        <div
-          key={s.label}
-          className="flex justify-between text-sm"
-        >
-          <span className="text-muted-foreground">
-            {s.label}
-          </span>
-          <span className="font-medium">₹{s.amount}</span>
-        </div>
+        <Row key={s.label} label={s.label} value={s.amount} />
       ))}
 
-      {/* GUESTS */}
-      <div className="flex justify-between text-sm">
-        <span className="text-muted-foreground">
-          Guests ({bill.guestCount} × ₹{bill.guestRate})
-        </span>
-        <span className="font-medium">
-          ₹{bill.guestAmount}
-        </span>
-      </div>
+      {/* GUESTS — only if applicable */}
+      {bill.guestAmount > 0 && (
+        <Row
+          label={`Guests (${bill.guestCount} × ₹${bill.guestRate})`}
+          value={bill.guestAmount}
+        />
+      )}
 
       {/* MENU */}
       {bill.menuTotal > 0 && (
-        <div className="flex justify-between text-sm">
-          <span className="text-muted-foreground">
-            Menu Total
-          </span>
-          <span className="font-medium">
-            ₹{bill.menuTotal}
-          </span>
-        </div>
+        <Row label="Menu Total" value={bill.menuTotal} />
       )}
 
       {/* EVENT */}
       {bill.eventCharges > 0 && (
-        <div className="flex justify-between text-sm">
-          <span className="text-muted-foreground">
-            Event Charges
-          </span>
-          <span className="font-medium">
-            ₹{bill.eventCharges}
-          </span>
-        </div>
+        <Row label="Event Charges" value={bill.eventCharges} />
       )}
 
       {/* INGREDIENTS */}
@@ -88,11 +66,11 @@ export default function BillBreakdown({ bill }: { bill: Bill }) {
           <span className="text-muted-foreground flex items-center gap-2">
             Ingredients
             {bill.ingredientsPaid ? (
-              <span className="text-xs text-success-500">
+              <span className="text-xs text-green-600">
                 (Paid)
               </span>
             ) : (
-              <span className="text-xs text-error-500">
+              <span className="text-xs text-red-600">
                 (Unpaid)
               </span>
             )}
@@ -106,20 +84,29 @@ export default function BillBreakdown({ bill }: { bill: Bill }) {
       )}
 
       {/* PLATFORM */}
-      <div className="flex justify-between text-sm">
-        <span className="text-muted-foreground">
-          Platform Fee
-        </span>
-        <span className="font-medium">
-          ₹{bill.platformFee}
-        </span>
-      </div>
+      <Row label="Platform Fee" value={bill.platformFee} />
 
       {/* TOTAL */}
-      <div className="flex justify-between font-semibold border-t pt-3">
+      <div className="flex justify-between font-semibold border-t pt-3 text-lg">
         <span>Total Amount</span>
-        <span>₹{bill.totalAmount}</span>
+        <span className="text-primary">
+          ₹{bill.totalAmount}
+        </span>
       </div>
     </div>
   );
 }
+
+/* ---------------- Reusable Row Component ---------------- */
+const Row = ({
+  label,
+  value,
+}: {
+  label: string;
+  value: number;
+}) => (
+  <div className="flex justify-between text-sm">
+    <span className="text-muted-foreground">{label}</span>
+    <span className="font-medium">₹{value}</span>
+  </div>
+);

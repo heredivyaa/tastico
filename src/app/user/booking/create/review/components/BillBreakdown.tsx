@@ -31,85 +31,85 @@ export default function BillBreakdown({
   const dispatch = useDispatch();
   const booking = useSelector((state: RootState) => state.booking);
 
+  const isSinger =
+    booking.serviceCategory.includes("SINGER");
+
   const isSelected = (service: ServiceCategory) =>
     booking.serviceCategory.includes(service);
 
   const toggleService = (service: ServiceCategory) => {
+    // ❌ If Singer selected, block toggling
+    if (isSinger) return;
+
     dispatch(toggleServiceCategory(service));
   };
 
   return (
     <div className="bg-card border border-border rounded-xl p-5 space-y-4 shadow-sm">
-      {/* SERVICES */}
-      {SERVICE_LIST.map((service) => {
-        const selected = isSelected(service);
-        const price = selected ? serviceBreakdown[service] ?? 0 : 0;
+      
+      {/* SERVICES — Hidden if Singer selected */}
+      {!isSinger &&
+        SERVICE_LIST.map((service) => {
+          const selected = isSelected(service);
+          const price = selected
+            ? serviceBreakdown[service] ?? 0
+            : 0;
 
-        return (
-          <div
-            key={service}
-            className="flex justify-between items-center"
-          >
-            <div>
-              <p className="font-medium text-foreground">
-                {service} Charges
-              </p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <button
-              onClick={() => toggleService(service)}
-              className={`
-                px-3 py-1 rounded-md text-sm font-medium transition
-                ${
-                  selected
-                    ? "bg-destructive/10 text-destructive hover:bg-destructive/20"
-                    : "bg-primary/10 text-primary hover:bg-primary/20"
-                }
-              `}
+          return (
+            <div
+              key={service}
+              className="flex justify-between items-center"
             >
-              {selected ? "Remove" : "Select"}
-            </button>
-              {selected && (
-                <p className="text-sm text-muted-foreground">
-                  ₹{price}
+              <div>
+                <p className="font-medium text-foreground">
+                  {service} Charges
                 </p>
-              )}
+              </div>
 
+              <div className="flex items-center gap-4">
+                <button
+                  onClick={() => toggleService(service)}
+                  className={`
+                    px-3 py-1 rounded-md text-sm font-medium transition
+                    ${
+                      selected
+                        ? "bg-destructive/10 text-destructive hover:bg-destructive/20"
+                        : "bg-primary/10 text-primary hover:bg-primary/20"
+                    }
+                  `}
+                >
+                  {selected ? "Remove" : "Select"}
+                </button>
+
+                {selected && (
+                  <p className="text-sm text-muted-foreground">
+                    ₹{price}
+                  </p>
+                )}
+              </div>
             </div>
-            
-            
-          </div>
-        );
-      })}
+          );
+        })}
 
+      {/* BILL SECTION */}
       <div className="border-t border-border pt-3 space-y-2">
-        {/* GUEST CHARGES */}
-        <div className="flex justify-between text-sm">
-          <span className="text-muted-foreground">
-            Guest Charges
-          </span>
-          <span className="text-muted-foreground">
-            {booking.guestCount === 1
-              ? "1 Guest × ₹100"
-              : `${booking.guestCount} Guests × ₹60`}
-          </span>
-          <span className="text-foreground font-medium">
-            ₹{guestCharges}
-          </span>
-        </div>
+        
+        {/* Guest Charges — hide if 0 */}
+        {guestCharges > 0 && (
+          <Row label="Guest Charges" value={guestCharges} />
+        )}
 
-        {/* MENU */}
+        {/* Menu */}
         {menuTotal > 0 && (
           <Row label="Menu Total" value={menuTotal} />
         )}
 
-        {/* EVENT */}
+        {/* Event */}
         {eventPrice > 0 && (
           <Row label="Event Charges" value={eventPrice} />
         )}
 
-        {/* PLATFORM */}
+        {/* Platform */}
         <Row label="Platform Fee" value={platformFee} />
       </div>
 

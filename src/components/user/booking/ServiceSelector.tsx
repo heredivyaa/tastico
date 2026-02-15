@@ -20,19 +20,46 @@ const SERVICES: { label: string; value: ServiceCategory }[] = [
   { label: "Bartender", value: "BARTENDER" },
   { label: "Waiter", value: "WAITER" },
   { label: "Cleaner", value: "CLEANER" },
+  { label: "Singer", value: "SINGER" },
 ];
-
 
 
 
 export function ServiceSelector({ selectedServices, dispatch }: any) {
   const handleServiceClick = (service: ServiceCategory) => {
-    // Make CHEF and COOK mutually exclusive
+    const isSelected = selectedServices.includes(service);
+
+    /* ---------------- SINGER LOGIC ---------------- */
+
+    // If Singer clicked
+    if (service === "SINGER") {
+      dispatch(
+        setBookingField({
+          key: "serviceCategory",
+          value: isSelected ? [] : ["SINGER"],
+        })
+      );
+      return;
+    }
+
+    // If Singer is already selected and user clicks another service
+    if (selectedServices.includes("SINGER")) {
+      dispatch(
+        setBookingField({
+          key: "serviceCategory",
+          value: [service],
+        })
+      );
+      return;
+    }
+
+    /* ---------------- CHEF / COOK LOGIC ---------------- */
+
     if (service === "CHEF") {
       dispatch(
         setBookingField({
           key: "serviceCategory",
-          value: selectedServices.includes("CHEF") ? [] : ["CHEF"],
+          value: isSelected ? [] : ["CHEF"],
         })
       );
       return;
@@ -42,13 +69,14 @@ export function ServiceSelector({ selectedServices, dispatch }: any) {
       dispatch(
         setBookingField({
           key: "serviceCategory",
-          value: selectedServices.includes("COOK") ? [] : ["COOK"],
+          value: isSelected ? [] : ["COOK"],
         })
       );
       return;
     }
 
-    // Other services behave normally (toggle)
+    /* ---------------- NORMAL TOGGLE ---------------- */
+
     dispatch(toggleServiceCategory(service));
   };
 

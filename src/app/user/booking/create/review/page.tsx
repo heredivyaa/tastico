@@ -33,6 +33,9 @@ export default function ReviewPage() {
     booking.serviceCategory.includes("CHEF") ||
     booking.serviceCategory.includes("COOK");
 
+  const isSinger =
+    booking.serviceCategory.includes("SINGER");
+
   /* ---------------- EVENT ---------------- */
   const { data: event } = useEvent(booking.eventTypeId ?? undefined);
   const eventPrice = 0;
@@ -61,8 +64,11 @@ export default function ReviewPage() {
   );
 
   /* ---------------- GUEST CHARGES ---------------- */
-  const guestCharges =
-    guestCount === 1 ? 100 : guestCount * 60;
+  const guestCharges = isSinger
+    ? 0
+    : guestCount === 1
+    ? 100
+    : guestCount * 60;
 
   /* ---------------- MENU ---------------- */
   const handleMenuPriceLoad = useCallback(
@@ -91,14 +97,14 @@ export default function ReviewPage() {
     platformFee +
     eventPrice;
 
-  /* ---------------- BILL ---------------- */
+  /* ---------------- BILL BREAKDOWN ---------------- */
   const billBreakdown: BillBreakdownType = useMemo(
     () => ({
       services: serviceBreakdown,
 
       guestCharges: {
-        guestCount,
-        rate: guestCount === 1 ? 100 : 60,
+        guestCount: isSinger ? 0 : guestCount,
+        rate: isSinger ? 0 : guestCount === 1 ? 100 : 60,
         amount: guestCharges,
       },
 
@@ -120,6 +126,7 @@ export default function ReviewPage() {
       eventPrice,
       platformFee,
       totalAmount,
+      isSinger,
     ]
   );
 
@@ -177,6 +184,7 @@ export default function ReviewPage() {
         <ServiceSummary booking={booking} />
         <EventSummary event={event} />
 
+        {/* Menu only for Chef / Cook */}
         {isChefOrCook && (
           <MenuSummary
             menuItems={booking.menuItems}

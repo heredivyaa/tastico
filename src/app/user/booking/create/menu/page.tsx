@@ -56,9 +56,13 @@ export default function MenuPage() {
   const totalPages = data?.pagination?.totalPages ?? 1;
 
   /* ---------------- HELPERS ---------------- */
+
   const isChefOrCook =
     booking.serviceCategory.includes("CHEF") ||
     booking.serviceCategory.includes("COOK");
+
+  const isSinger =
+    booking.serviceCategory.includes("SINGER");
 
   const isMenuAdded = (menuId: string) =>
     booking.menuItems.some((m) => m.menuItemId === menuId);
@@ -93,33 +97,52 @@ export default function MenuPage() {
           Select Menu & Event
         </h1>
 
-        {/* MENU FILTERS */}
-        <MenuFilters
-          search={search}
-          onSearch={setSearch}
-          category={category}
-          cuisine={cuisine}
-          categories={categories}
-          cuisines={cuisines}
-          onCategoryChange={setCategory}
-          onCuisineChange={setCuisine}
-        />
+        {/* ---------------- MENU SECTION ---------------- */}
+        {!isSinger && (
+          <>
+            <MenuFilters
+              search={search}
+              onSearch={setSearch}
+              category={category}
+              cuisine={cuisine}
+              categories={categories}
+              cuisines={cuisines}
+              onCategoryChange={setCategory}
+              onCuisineChange={setCuisine}
+            />
 
-        {/* MENU LIST */}
-        <MenuList
-          menus={menus}
-          page={page}
-          totalPages={totalPages}
-          onPageChange={setPage}
-          isMenuAdded={isMenuAdded}
-          onView={(id) => router.push(`/services/menus/${id}`)}
-          onAdd={(id) => dispatch(addMenuItem({ menuItemId: id }))}
-          onRemove={(id) => dispatch(removeMenuItem(id))}
-        />
+            <MenuList
+              menus={menus}
+              page={page}
+              totalPages={totalPages}
+              onPageChange={setPage}
+              isMenuAdded={isMenuAdded}
+              onView={(id) =>
+                router.push(`/services/menus/${id}`)
+              }
+              onAdd={(id) =>
+                dispatch(addMenuItem({ menuItemId: id }))
+              }
+              onRemove={(id) =>
+                dispatch(removeMenuItem(id))
+              }
+            />
 
-        <Separator />
+            <Separator />
+          </>
+        )}
 
-        {/* EVENT SELECTION */}
+        {/* Singer Helper Message */}
+        {isSinger && (
+          <>
+            <div className="text-center text-muted-foreground text-sm py-4">
+              Menu selection is not required for Singer service
+            </div>
+            <Separator />
+          </>
+        )}
+
+        {/* ---------------- EVENT SELECTION ---------------- */}
         <EventSelectList
           events={events}
           selectedEventId={booking.eventTypeId}
@@ -135,7 +158,7 @@ export default function MenuPage() {
 
         <Separator />
 
-        {/* SPECIAL INSTRUCTIONS */}
+        {/* ---------------- SPECIAL INSTRUCTIONS ---------------- */}
         <div className="space-y-2">
           <label className="text-sm font-medium text-foreground">
             Special Instructions
@@ -156,16 +179,18 @@ export default function MenuPage() {
           />
         </div>
 
-        {/* CONTINUE */}
+        {/* ---------------- CONTINUE BUTTON ---------------- */}
         <Button
           className="w-full h-12 text-lg"
           disabled={isChefOrCook && booking.menuItems.length === 0}
-          onClick={() => router.push("/user/booking/create/review")}
+          onClick={() =>
+            router.push("/user/booking/create/review")
+          }
         >
           Continue
         </Button>
 
-        {/* HELPER TEXT */}
+        {/* Chef/Cook Helper Text */}
         {isChefOrCook && booking.menuItems.length === 0 && (
           <p className="text-sm text-muted-foreground text-center">
             Please select at least one menu item for Chef/Cook service

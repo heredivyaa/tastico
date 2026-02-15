@@ -69,38 +69,64 @@ function calculateBill({
   const services = bill.services ?? {};
 
   const menuTotal = bill.menuTotal ?? 0;
-  const guestRate = bill.guestCharges?.rate ?? 0;
-  const guestAmount = guestRate * guestCount;
-
-  let cookCharge = 0,
-    chefCharge = 0,
-    waiterCharge = 0,
-    bartenderCharge = 0,
-    cleanerCharge = 0;
-
-  if (selectedServices.includes("COOK")) cookCharge = menuTotal + guestAmount;
-  if (selectedServices.includes("CHEF")) chefCharge = menuTotal + guestAmount;
-  if (selectedServices.includes("WAITER"))
-    waiterCharge = services.WAITER ?? 0;
-  if (selectedServices.includes("BARTENDER"))
-    bartenderCharge = services.BARTENDER ?? 0;
-  if (selectedServices.includes("CLEANER"))
-    cleanerCharge = services.CLEANER ?? 0;
-
   const ingredientTotal = bill.ingredientTotal ?? 0;
   const platformFee = bill.platformFee ?? 0;
   const eventCharges = bill.eventCharges ?? 0;
 
+  const guestRate = bill.guestCharges?.rate ?? 0;
+
+  const isSinger = selectedServices.includes("SINGER");
+
+  /* ---------------- GUEST AMOUNT ---------------- */
+  const guestAmount = isSinger ? 0 : guestRate * guestCount;
+
+  /* ---------------- SERVICE CHARGES ---------------- */
+  let cookCharge = 0;
+  let chefCharge = 0;
+  let waiterCharge = 0;
+  let bartenderCharge = 0;
+  let cleanerCharge = 0;
+  let singerCharge = 0;
+
+  // Chef & Cook → menu + guest
+  if (selectedServices.includes("COOK")) {
+    cookCharge = menuTotal + guestAmount;
+  }
+
+  if (selectedServices.includes("CHEF")) {
+    chefCharge = menuTotal + guestAmount;
+  }
+
+  // Flat services
+  if (selectedServices.includes("WAITER")) {
+    waiterCharge = services.WAITER ?? 0;
+  }
+
+  if (selectedServices.includes("BARTENDER")) {
+    bartenderCharge = services.BARTENDER ?? 0;
+  }
+
+  if (selectedServices.includes("CLEANER")) {
+    cleanerCharge = services.CLEANER ?? 0;
+  }
+
+  if (selectedServices.includes("SINGER")) {
+    singerCharge = services.SINGER ?? 0;
+  }
+
+  /* ---------------- TOTAL ---------------- */
   const totalAmount =
     cookCharge +
     chefCharge +
     waiterCharge +
     bartenderCharge +
     cleanerCharge +
+    singerCharge +
     ingredientTotal +
     platformFee +
     eventCharges;
 
+  /* ---------------- VALIDATION ---------------- */
   if (totalAmount !== expectedTotal) {
     throw new Error("Amount calculation mismatch");
   }
@@ -111,9 +137,10 @@ function calculateBill({
     waiterCharge,
     bartenderCharge,
     cleanerCharge,
+    singerCharge,
     menuTotal,
-    guestRate,
-    guestCount,
+    guestRate: isSinger ? 0 : guestRate,
+    guestCount: isSinger ? 0 : guestCount,
     guestAmount,
     ingredientTotal,
     ingredientsPaid: false,
@@ -123,6 +150,7 @@ function calculateBill({
     totalAmount,
   };
 }
+
 
 /* ======================================================
    POST HANDLER
