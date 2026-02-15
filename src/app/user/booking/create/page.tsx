@@ -7,8 +7,9 @@ export default function BookingCreateEntry() {
   const router = useRouter();
 
   useEffect(() => {
-    router.push("/user/booking/create/details");
+    router.replace("/user/booking/create/details");
   }, [router]);
+
 
   return (
     <div className="min-h-screen flex items-center justify-center">
