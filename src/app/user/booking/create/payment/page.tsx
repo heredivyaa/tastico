@@ -157,7 +157,7 @@ export default function PaymentPage() {
               </p>
 
               <p className="mt-3 font-medium text-lg">
-                📞 +91 9876543210
+                📞 +91 6209628084
               </p>
 
               <div className="mt-4 space-y-2">

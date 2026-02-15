@@ -82,6 +82,9 @@ export default function Footer() {
             <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
               Connect
             </h4>
+            <div>
+              <p>📞 +91-6209628084</p>
+            </div>
             <div className="flex gap-4">
               {[
                 {
