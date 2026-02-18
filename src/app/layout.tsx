@@ -29,8 +29,13 @@ export const metadata: Metadata = {
     "book chef online",
   ],
   applicationName: "Tastico",
-  metadataBase: new URL("https://www.tastico.in"),
-  alternates: { canonical: "/" },
+  metadataBase: new URL("https://www.tastico.co.in"),
+  alternates: {
+    canonical: "/",
+    languages: {
+      "en-IN": "/en-IN",
+    },
+  },
   icons: {
     icon: "/tasticoCap.svg",
     shortcut: "/tasticoCap.svg",
@@ -39,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://www.tastico.in",
+    url: "https://www.tastico.co.in",
     siteName: "Tastico",
     title: "Tastico | Taste At Service",
     description:
