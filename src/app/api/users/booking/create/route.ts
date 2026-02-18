@@ -252,9 +252,9 @@ export async function POST(req: Request) {
           cityId: body.cityId ?? null,
           eventTypeId: body.eventTypeId ?? null,
           totalAmount: billData.totalAmount,
-          status: BookingStatus.PAYMENT_PENDING,
+          status: selectedServices.includes("SINGER") ? BookingStatus.PENDING_ASSIGNMENT : BookingStatus.PAYMENT_PENDING,
           statusHistory: {
-            create: { status: BookingStatus.PAYMENT_PENDING },
+            create: { status: selectedServices.includes("SINGER") ? BookingStatus.PENDING_ASSIGNMENT : BookingStatus.PAYMENT_PENDING },
           },
         },
       });
@@ -287,7 +287,11 @@ export async function POST(req: Request) {
       success: true,
       message: "Booking created successfully",
       status: 201,
-      data: { bookingId: booking.id, totalAmount: billData.totalAmount },
+      data: {
+        bookingId: booking.id,
+        totalAmount: billData.totalAmount,
+        requiresApproval: selectedServices.includes("SINGER")
+      },
     });
   } catch (error) {
     return handlePrismaError(error, "Booking create error");

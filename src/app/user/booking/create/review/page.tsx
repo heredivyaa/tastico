@@ -67,8 +67,8 @@ export default function ReviewPage() {
   const guestCharges = isSinger
     ? 0
     : guestCount === 1
-    ? 100
-    : guestCount * 60;
+      ? 100
+      : guestCount * 60;
 
   /* ---------------- MENU ---------------- */
   const handleMenuPriceLoad = useCallback(
@@ -147,6 +147,10 @@ export default function ReviewPage() {
     }
   }, [booking, isChefOrCook, router]);
 
+  /* ---------------- SUCCESS SUBMISSION STATE ---------------- */
+  const [showSuccessMessage, setShowSuccessMessage] = useState(false);
+  const [successBookingId, setSuccessBookingId] = useState<string | null>(null);
+
   /* ---------------- SUBMIT ---------------- */
   const submit = () => {
     dispatch(
@@ -163,13 +167,74 @@ export default function ReviewPage() {
         billBreakdown,
       },
       {
-        onSuccess: (data) =>
-          router.push(
-            `/user/booking/create/payment?bookingId=${data.bookingId}`
-          ),
+        onSuccess: (data: any) => {
+          if (data.requiresApproval) {
+            setSuccessBookingId(data.bookingId);
+            setShowSuccessMessage(true);
+          } else {
+            router.push(
+              `/user/booking/create/payment?bookingId=${data.bookingId}`
+            );
+          }
+        },
       }
     );
   };
+
+  /* ---------------- SUCCESS UI ---------------- */
+  if (showSuccessMessage) {
+    return (
+      <div className="max-w-xl card mx-auto py-10 px-6 space-y-6  shadow-lg rounded-2xl mt-10 text-center">
+        <div className="flex justify-center">
+          <div className="bg-green-100 p-4 rounded-full">
+            <svg
+              className="w-12 h-12 text-green-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <h2 className="text-2xl font-bold ">Booking Submitted!</h2>
+
+        <div className="card p-5 text-left space-y-3">
+          <p className="font-medium text-lg text-green-600">
+            For any help, please contact: <br />
+            <span className="text-2xl font-bold">+91 6209628084</span>
+          </p>
+          <p >
+            We will check if a singer is available in your area and inform you shortly.
+          </p>
+          <p >
+            Once confirmed by the admin, you will be able to proceed with the payment.
+          </p>
+          <p className="text-sm mt-2">
+            Reference ID: #{successBookingId?.slice(0, 8).toUpperCase()}
+          </p>
+        </div>
+
+        <p className="text-lg font-medium ">
+          Thank you for choosing Tastico for your party!
+        </p>
+
+        <button
+          onClick={() => router.push("/user/dashboard")}
+          className="w-full bg-black text-white py-3 rounded-lg font-semibold hover:bg-gray-800 transition"
+        >
+          Go to Dashboard
+        </button>
+      </div>
+    );
+  }
 
   /* ---------------- UI ---------------- */
   return (

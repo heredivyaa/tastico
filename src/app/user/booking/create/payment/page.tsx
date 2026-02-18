@@ -143,47 +143,6 @@ export default function PaymentPage() {
           </span>
         </p>
 
-        {/* 🎤 SINGER FLOW */}
-        {isSinger && !otpVerified && (
-          <div className="space-y-4 text-center">
-            <div className="rounded-lg p-4 border">
-              <p className="text-lg font-semibold">
-                Singer Booking Confirmation
-              </p>
-
-              <p className="mt-2 text-sm text-gray-600">
-                Please call our support team to receive
-                your confirmation OTP.
-              </p>
-
-              <p className="mt-3 font-medium text-lg">
-                📞 +91 6209628084
-              </p>
-
-              <div className="mt-4 space-y-2">
-                <input
-                  type="text"
-                  placeholder="Enter OTP"
-                  value={otpInput}
-                  onChange={(e) =>
-                    setOtpInput(e.target.value)
-                  }
-                  className="w-full border rounded-md px-3 py-2 text-center"
-                />
-
-                <button
-                  onClick={verifyOtp}
-                  className="w-full bg-black text-white py-2 rounded-md"
-                >
-                  Verify OTP
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* AFTER OTP VERIFIED OR NORMAL SERVICE */}
-        {(otpVerified || !isSinger) && (
           <>
             {error && (
               <p className="text-red-500 text-center">
@@ -194,10 +153,10 @@ export default function PaymentPage() {
             <button
               onClick={startPayment}
               disabled={loading}
-              className={`w-full py-3 rounded-lg font-semibold transition ${
+              className={`w-full py-3 rounded-lg font-bold transition ${
                 loading
                   ? "bg-gray-400 cursor-not-allowed"
-                  : "bg-black text-white hover:bg-gray-900"
+                  : "bg-white text-red-500 hover:bg-gray-900"
               }`}
             >
               {loading
@@ -205,7 +164,7 @@ export default function PaymentPage() {
                 : "Pay Now"}
             </button>
           </>
-        )}
+
       </div>
     </div>
   );

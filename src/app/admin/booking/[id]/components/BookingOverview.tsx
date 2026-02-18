@@ -32,12 +32,41 @@ export default function BookingOverview({ booking }: any) {
           >
             {booking.status}
           </span>
-          <div>
-            {booking.status === 'COMPLETED' ? <Button size="sm" className="btn-primary mt-2" asChild>
-              <Link href={`/admin/booking/${booking.id}/payout`}>
-                Payout the Partner
-              </Link>
-            </Button> : ''}
+          <div className="flex flex-col gap-2 mt-2">
+            {booking.status === 'COMPLETED' && (
+              <Button size="sm" className="btn-primary" asChild>
+                <Link href={`/admin/booking/${booking.id}/payout`}>
+                  Payout the Partner
+                </Link>
+              </Button>
+            )}
+
+            {/* SINGER APPROVAL FLOW */}
+            {booking.status === 'PENDING_ASSIGNMENT' && (
+              <Button
+                size="sm"
+                className="bg-green-600 hover:bg-green-700 text-white"
+                onClick={async () => {
+                  try {
+                    // Inline fetch or axios
+                    // Assuming api utility is available or fetch
+                    const res = await fetch(`/api/admin/dashboard/booking/${booking.id}/approve-payment`, {
+                      method: 'POST',
+                    });
+                    if (res.ok) {
+                      window.location.reload();
+                    } else {
+                      alert("Failed to approve");
+                    }
+                  } catch (e) {
+                    console.error(e);
+                    alert("Error approving");
+                  }
+                }}
+              >
+                Approve Payment
+              </Button>
+            )}
           </div>
         </div>
       </div>
