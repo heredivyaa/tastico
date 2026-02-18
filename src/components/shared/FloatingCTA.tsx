@@ -186,7 +186,7 @@ const FloatingCTA = ({ role }: FloatingCTAProps) => {
                     </button>
 
                     <p className="text-white text-xs font-medium">
-                        Or Call us at +91 9876543210
+                        Or Call us at +91 6209628084
                     </p>
                 </div>
             </div>
