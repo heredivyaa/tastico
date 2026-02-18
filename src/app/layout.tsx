@@ -7,6 +7,7 @@ import Script from "next/script";
 import ReduxProvider from "@/store/ReduxProvider";
 import QueryProvider from "@/lib/QueryProvider";
 import ToastProvider from "@/components/providers/ToastProvider";
+import FloatingCTA from "@/components/shared/FloatingCTA";
 
 export const metadata: Metadata = {
   title: {
@@ -78,6 +79,7 @@ export default function RootLayout({
             <Navbar />
             <main>{children}</main>
             <ToastProvider />
+            <FloatingCTA />
             <Footer />
           </QueryProvider>
         </ReduxProvider>
