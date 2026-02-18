@@ -66,11 +66,16 @@ export const metadata: Metadata = {
   category: "Food & Services",
 };
 
-export default function RootLayout({
+import { getUserFromToken } from "@/lib/getUserFromToken";
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const user = await getUserFromToken();
+  const role = user?.role;
+
   return (
     <html lang="en">
       <body suppressHydrationWarning className="antialiased">
@@ -79,7 +84,7 @@ export default function RootLayout({
             <Navbar />
             <main>{children}</main>
             <ToastProvider />
-            <FloatingCTA />
+            <FloatingCTA role={role} />
             <Footer />
           </QueryProvider>
         </ReduxProvider>

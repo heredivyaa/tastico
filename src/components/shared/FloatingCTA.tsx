@@ -5,7 +5,11 @@ import { useRouter, usePathname } from "next/navigation";
 import { CalendarCheck, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const FloatingCTA = () => {
+interface FloatingCTAProps {
+    role?: string;
+}
+
+const FloatingCTA = ({ role }: FloatingCTAProps) => {
     const [isWidgetVisible, setIsWidgetVisible] = useState(false); // Controls if the *whole widget* (icon) is visible
     const [isBubbleOpen, setIsBubbleOpen] = useState(false); // Controls if the *bubble* is open
     const [isClosed, setIsClosed] = useState(false); // Controls if user manually closed everything irrevocably
@@ -20,7 +24,9 @@ const FloatingCTA = () => {
     useEffect(() => {
         setIsMounted(true);
 
-        if (pathname === "/user/booking/create") return;
+        // Don't show on booking page OR if user is ADMIN/SUPER_ADMIN
+        if (pathname === "/user/booking/create" || role === "ADMIN" || role === "SUPER_ADMIN") return;
+
         if (localStorage.getItem(STORAGE_KEY)) {
             // If already shown before, we might still want to show the ICON, just not auto-open the bubble?
             // Or user intends logic: "show icon" -> always show icon?
@@ -33,7 +39,7 @@ const FloatingCTA = () => {
             // Implies Icon should be there. 
             // I will make the widget (Icon) appear immediately (or after short delay) and STAY there.
             // The timers/exit intent might be for *auto-opening* the bubble?
-            // Let simplified:
+            // So simplified:
             // 1. Icon always slides in.
             // 2. Click Icon -> Toggle Bubble.
             setIsWidgetVisible(true);
@@ -49,7 +55,7 @@ const FloatingCTA = () => {
         // Auto-open logic could go here if requested, but user asked for "click on icon open text model".
         // So default bubble state is closed.
 
-    }, [pathname]);
+    }, [pathname, role]);
 
 
     const handleBooking = () => {
@@ -72,7 +78,7 @@ const FloatingCTA = () => {
         setIsBubbleOpen(false);
     }
 
-    if (!isMounted || pathname === "/user/booking/create" || isClosed)
+    if (!isMounted || pathname === "/user/booking/create" || isClosed || role === "ADMIN" || role === "SUPER_ADMIN")
         return null;
 
     return (
