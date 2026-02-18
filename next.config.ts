@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   async redirects() {
     return [
+      // Redirect tastico.in (any) -> https://www.tastico.co.in
       {
         source: '/:path*',
         has: [
@@ -29,6 +30,18 @@ const nextConfig: NextConfig = {
           {
             type: 'host',
             value: 'tastico.in',
+          },
+        ],
+        destination: 'https://www.tastico.co.in/:path*',
+        permanent: true,
+      },
+      // Redirect tastico.co.in (non-www) -> https://www.tastico.co.in
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'tastico.co.in',
           },
         ],
         destination: 'https://www.tastico.co.in/:path*',
