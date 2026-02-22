@@ -12,12 +12,15 @@ type BillBreakdownProps = {
   platformFee: number;
   eventPrice: number;
   totalAmount: number;
+  discount?: number;
+  couponCode?: string;
 };
 
 const SERVICE_LIST: ServiceCategory[] = [
   "CLEANER",
   "BARTENDER",
   "WAITER",
+  // "SINGER" - handled separately
 ];
 
 export default function BillBreakdown({
@@ -27,6 +30,8 @@ export default function BillBreakdown({
   platformFee,
   eventPrice,
   totalAmount,
+  discount = 0,
+  couponCode,
 }: BillBreakdownProps) {
   const dispatch = useDispatch();
   const booking = useSelector((state: RootState) => state.booking);
@@ -44,9 +49,11 @@ export default function BillBreakdown({
     dispatch(toggleServiceCategory(service));
   };
 
+  const finalAmount = Math.max(0, totalAmount - discount);
+
   return (
-    <div className="bg-card border border-border rounded-xl p-5 space-y-4 shadow-sm">
-      
+    <div className="card p-5 space-y-4">
+
       {/* SERVICES — Hidden if Singer selected */}
       {!isSinger &&
         SERVICE_LIST.map((service) => {
@@ -71,10 +78,9 @@ export default function BillBreakdown({
                   onClick={() => toggleService(service)}
                   className={`
                     px-3 py-1 rounded-md text-sm font-medium transition
-                    ${
-                      selected
-                        ? "bg-destructive/10 text-destructive hover:bg-destructive/20"
-                        : "bg-primary/10 text-primary hover:bg-primary/20"
+                    ${selected
+                      ? "bg-[var(--error-500)]/10 text-[var(--error-500)] hover:bg-[var(--error-500)]/20"
+                      : "bg-primary/10 text-primary hover:bg-primary/20"
                     }
                   `}
                 >
@@ -93,7 +99,7 @@ export default function BillBreakdown({
 
       {/* BILL SECTION */}
       <div className="border-t border-border pt-3 space-y-2">
-        
+
         {/* Guest Charges — hide if 0 */}
         {guestCharges > 0 && (
           <Row label="Guest Charges" value={guestCharges} />
@@ -111,13 +117,21 @@ export default function BillBreakdown({
 
         {/* Platform */}
         <Row label="Platform Fee" value={platformFee} />
+
+        {/* Discount */}
+        {discount > 0 && (
+          <div className="flex justify-between text-sm text-[var(--success-500)] font-medium">
+            <span>Coupon ({couponCode})</span>
+            <span>- ₹{discount}</span>
+          </div>
+        )}
       </div>
 
       {/* TOTAL */}
       <div className="flex justify-between font-semibold text-lg border-t border-border pt-3">
-        <span>Total Amount</span>
+        <span className="text-foreground">Total Amount</span>
         <span className="text-primary">
-          ₹{totalAmount}
+          ₹{finalAmount}
         </span>
       </div>
     </div>

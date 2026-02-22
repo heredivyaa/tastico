@@ -155,6 +155,11 @@ function calculateBill({
 /* ======================================================
    POST HANDLER
 ====================================================== */
+import dayjs from "dayjs";
+
+/* ======================================================
+   POST HANDLER
+====================================================== */
 export async function POST(req: Request) {
   try {
     /* ---------------- AUTH ---------------- */
@@ -229,11 +234,65 @@ export async function POST(req: Request) {
         selectedServices,
         bill: body.billBreakdown,
         guestCount: body.guestCount,
-        expectedTotal: body.totalAmount,
+        expectedTotal: body.totalAmount, // This is explicitly checked in calculateBill
       });
     } catch (err: any) {
       return sendResponse({ success: false, message: err.message, status: 400 });
     }
+
+    /* ---------------- COUPON VALIDATION ---------------- */
+    let finalAmount = billData.totalAmount;
+    let discountAmount = 0;
+    const couponId = body.couponId;
+
+    if (couponId) {
+      const coupon = await prisma.coupon.findUnique({
+        where: { id: couponId },
+      });
+
+      if (!coupon) {
+        return sendResponse({ success: false, message: "Invalid coupon", status: 400 });
+      }
+
+      if (!coupon.active) {
+        return sendResponse({ success: false, message: "Coupon inactive", status: 400 });
+      }
+
+      if (dayjs().isAfter(dayjs(coupon.expiryDate))) {
+        return sendResponse({ success: false, message: "Coupon expired", status: 400 });
+      }
+
+      if (coupon.minAmount && billData.totalAmount < coupon.minAmount) {
+        return sendResponse({ success: false, message: "Minimum amount not met for coupon", status: 400 });
+      }
+
+      // Check usage limit
+      if (coupon.maxUsagePerUser) {
+        const usageCount = await prisma.couponUsage.count({
+          where: { couponId, userId: currentUser.id },
+        });
+        if (usageCount >= coupon.maxUsagePerUser) {
+          return sendResponse({ success: false, message: "Coupon usage limit exceeded", status: 400 });
+        }
+      }
+
+      // Calculate Discount
+      if (coupon.discountType === "PERCENTAGE") {
+        discountAmount = (billData.totalAmount * coupon.discountValue) / 100;
+        if (coupon.maxDiscount && discountAmount > coupon.maxDiscount) {
+          discountAmount = coupon.maxDiscount;
+        }
+      } else if (coupon.discountType === "FLAT") {
+        discountAmount = coupon.discountValue;
+      }
+
+      if (discountAmount > billData.totalAmount) {
+        discountAmount = billData.totalAmount;
+      }
+
+      finalAmount = billData.totalAmount - discountAmount;
+    }
+
 
     /* ---------------- TRANSACTION ---------------- */
     const booking = await prisma.$transaction(async (tx) => {
@@ -251,7 +310,10 @@ export async function POST(req: Request) {
           longitude: body.longitude ?? null,
           cityId: body.cityId ?? null,
           eventTypeId: body.eventTypeId ?? null,
-          totalAmount: billData.totalAmount,
+
+          totalAmount: finalAmount, // Store Final Discounted Amount
+          couponId: couponId ?? null, // Store Coupon ID
+
           status: selectedServices.includes("SINGER") ? BookingStatus.PENDING_ASSIGNMENT : BookingStatus.PAYMENT_PENDING,
           statusHistory: {
             create: { status: selectedServices.includes("SINGER") ? BookingStatus.PENDING_ASSIGNMENT : BookingStatus.PAYMENT_PENDING },
@@ -259,8 +321,25 @@ export async function POST(req: Request) {
         },
       });
 
+      // If coupon used, record usage
+      if (couponId) {
+        await tx.couponUsage.create({
+          data: {
+            couponId,
+            userId: currentUser.id,
+            bookingId: booking.id,
+          },
+        });
+      }
+
+      // Note: We store finalAmount in billBreakdown.totalAmount too 
+      // so it matches Booking.totalAmount
       await tx.bookingBillBreakdown.create({
-        data: { bookingId: booking.id, ...billData },
+        data: {
+          bookingId: booking.id,
+          ...billData,
+          totalAmount: finalAmount
+        },
       });
 
       /* ---------------- MENU ITEMS ---------------- */
@@ -289,7 +368,8 @@ export async function POST(req: Request) {
       status: 201,
       data: {
         bookingId: booking.id,
-        totalAmount: billData.totalAmount,
+        totalAmount: finalAmount,
+        discountAmount,
         requiresApproval: selectedServices.includes("SINGER")
       },
     });

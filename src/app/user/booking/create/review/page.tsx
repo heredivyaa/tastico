@@ -6,6 +6,8 @@ import { setBookingField } from "@/store/booking/booking.slice";
 import { useCreateBooking } from "@/hooks/user/booking/useCreateBooking";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useCallback } from "react";
+import axios from "axios";
+import { toast } from "react-toastify";
 
 import ServiceSummary from "./components/ServiceSummary";
 import EventSummary from "./components/EventSummary";
@@ -19,11 +21,24 @@ import { BillBreakdown as BillBreakdownType } from "@/types/billBreakdown";
 
 export default function ReviewPage() {
   const booking = useSelector((state: RootState) => state.booking);
+  // Get user from Redux store directly
+  const user = useSelector((state: RootState) => state.auth.user);
+
   const dispatch = useDispatch();
   const router = useRouter();
   const { mutate, isPending } = useCreateBooking();
 
   const [menuPrices, setMenuPrices] = useState<Record<string, number>>({});
+
+  // Coupon State
+  const [couponCode, setCouponCode] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState<{
+    id: string;
+    code: string;
+    discount: number;
+  } | null>(null);
+  const [isCheckingCoupon, setIsCheckingCoupon] = useState(false);
+
 
   const guestCount = booking.guestCount ?? 1;
   const platformFee = 49;
@@ -97,6 +112,41 @@ export default function ReviewPage() {
     platformFee +
     eventPrice;
 
+  /* ---------------- COUPON HANDLER ---------------- */
+  const handleApplyCoupon = async () => {
+    if (!couponCode.trim()) return;
+
+    setIsCheckingCoupon(true);
+    try {
+      const res = await axios.post("/api/users/booking/coupon/validate", {
+        code: couponCode,
+        totalAmount,
+        userId: user?.id,
+      });
+
+      if (res.data.success) {
+        setAppliedCoupon({
+          id: res.data.data.couponId,
+          code: res.data.data.code,
+          discount: res.data.data.discount,
+        });
+        toast.success("Coupon applied successfully!");
+      }
+    } catch (error: any) {
+      console.error(error);
+      toast.error(error.response?.data?.message || "Failed to apply coupon");
+      setAppliedCoupon(null);
+    } finally {
+      setIsCheckingCoupon(false);
+    }
+  };
+
+  const removeCoupon = () => {
+    setAppliedCoupon(null);
+    setCouponCode("");
+  };
+
+
   /* ---------------- BILL BREAKDOWN ---------------- */
   const billBreakdown: BillBreakdownType = useMemo(
     () => ({
@@ -116,7 +166,7 @@ export default function ReviewPage() {
 
       eventCharges: eventPrice,
       platformFee,
-      totalAmount,
+      totalAmount: Math.max(0, totalAmount - (appliedCoupon?.discount || 0)), // Store final amount
     }),
     [
       serviceBreakdown,
@@ -127,6 +177,7 @@ export default function ReviewPage() {
       platformFee,
       totalAmount,
       isSinger,
+      appliedCoupon
     ]
   );
 
@@ -163,7 +214,8 @@ export default function ReviewPage() {
     mutate(
       {
         ...booking,
-        totalAmount,
+        totalAmount: totalAmount, // Send subtotal, backend re-calculates discount OR we send couponId
+        couponId: appliedCoupon?.id,
         billBreakdown,
       },
       {
@@ -238,14 +290,14 @@ export default function ReviewPage() {
 
   /* ---------------- UI ---------------- */
   return (
-    <div className="max-w-4xl mx-auto py-2 px-3 space-y-4 bg-gray-100 rounded-2xl mt-2">
+    <div className="max-w-4xl card mx-auto py-2 px-3 space-y-4 mt-2">
       {/* TITLE */}
-      <h1 className="text-3xl font-bold text-primary-foreground">
+      <h1 className="text-3xl font-bold text-foreground">
         Review Booking
       </h1>
 
       {/* SECTIONS */}
-      <div className="space-y-2">
+      <div className="space-y-4">
         <ServiceSummary booking={booking} />
         <EventSummary event={event} />
 
@@ -258,6 +310,48 @@ export default function ReviewPage() {
           />
         )}
 
+        {/* COUPON SECTION */}
+        <div className="card p-5">
+          <h3 className="card-title text-lg mb-3">Offers & Coupons</h3>
+
+          {appliedCoupon ? (
+            <div className="flex justify-between items-center bg-primary/5 border border-primary/20 p-3 rounded-lg">
+              <div className="flex items-center gap-2">
+                <span className="text-primary font-bold text-lg">
+                  %
+                </span>
+                <div>
+                  <p className="text-foreground font-medium">Coupon Applied</p>
+                  <p className="text-muted-foreground text-sm">{appliedCoupon.code} • ₹{appliedCoupon.discount} saved</p>
+                </div>
+              </div>
+              <button
+                onClick={removeCoupon}
+                className="text-[var(--error-500)] hover:opacity-80 font-medium text-sm transition-opacity"
+              >
+                Remove
+              </button>
+            </div>
+          ) : (
+            <div className="flex gap-2">
+              <input
+                type="text"
+                placeholder="Enter Coupon Code"
+                value={couponCode}
+                onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+                className="flex-1 bg-background text-foreground border border-input p-2 rounded-lg outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-muted-foreground transition-all"
+              />
+              <button
+                onClick={handleApplyCoupon}
+                disabled={!couponCode || isCheckingCoupon}
+                className="bg-primary text-primary-foreground px-4 py-2 rounded-lg font-medium disabled:opacity-50 hover:bg-primary/90 transition-colors"
+              >
+                {isCheckingCoupon ? "Applying..." : "Apply"}
+              </button>
+            </div>
+          )}
+        </div>
+
         <BillBreakdown
           serviceBreakdown={serviceBreakdown}
           guestCharges={guestCharges}
@@ -265,6 +359,8 @@ export default function ReviewPage() {
           platformFee={platformFee}
           eventPrice={eventPrice}
           totalAmount={totalAmount}
+          discount={appliedCoupon?.discount}
+          couponCode={appliedCoupon?.code}
         />
       </div>
 
