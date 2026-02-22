@@ -1,3 +1,5 @@
+import { formatServiceCategories } from "@/lib/formatServiceCategory";
+
 export default function ServiceSummary({ booking }: any) {
   return (
     <div className="bg-card border border-border rounded-xl p-5 shadow-sm space-y-3">
@@ -8,7 +10,7 @@ export default function ServiceSummary({ booking }: any) {
       <div className="space-y-1 text-sm">
         <p className="text-muted-foreground">
           <span className="font-medium text-foreground">Service:</span>{" "}
-          {booking.serviceCategory.join(", ")}
+          {formatServiceCategories(booking.serviceCategory)}
         </p>
 
         <p className="text-muted-foreground">

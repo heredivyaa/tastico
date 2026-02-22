@@ -24,10 +24,10 @@ type Service = {
 const services: Service[] = [
   { name: "Chef", price: "₹499+", icon: ChefHat, value: "CHEF" },
   { name: "Cook", price: "₹399+", icon: GiCook, value: "COOK" },
+  { name: "Singer", price: "₹3999+", icon: Mic, value: "SINGER" },
   { name: "Bartender", price: "₹499+", icon: FaGlassMartini, value: "BARTENDER" },
   { name: "Waiter", price: "₹499+", icon: FaUserTie, value: "WAITER" },
   { name: "Cleaner", price: "₹499+", icon: GiVacuumCleaner, value: "CLEANER" },
-  { name: "Singer", price: "₹3999+", icon: Mic, value: "SINGER" },
 ];
 
 export default function BookingServicesSection() {

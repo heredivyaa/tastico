@@ -2,6 +2,7 @@
 
 import { getPartnerServiceAmount } from "@/app/utils/payout/getPartnerServiceAmount";
 import { Button } from "@/components/ui/button";
+import { formatServiceCategory } from "@/lib/formatServiceCategory";
 
 /* ================= TYPES ================= */
 
@@ -29,7 +30,7 @@ export default function PartnerPayoutCard({
   onChange,
   onPayout,
 }: PartnerPayoutCardProps) {
-  
+
 
   const serviceAmount = getPartnerServiceAmount(
     partner.serviceCategory,
@@ -39,7 +40,7 @@ export default function PartnerPayoutCard({
   // ✅ default = serviceAmount, editable override
   const payoutAmount = config.amount ?? serviceAmount;
 
-  const disabled=settlement?.status=== "COMPLETED" || settlement?.status==="PROCESSING"
+  const disabled = settlement?.status === "COMPLETED" || settlement?.status === "PROCESSING"
 
   return (
     <div className="card space-y-4">
@@ -47,7 +48,7 @@ export default function PartnerPayoutCard({
       <div className="flex justify-between">
         <div>
           <p className="font-medium">{partner.name}</p>
-          <p className="text-sm text-gray-500">{partner.serviceCategory}</p>
+          <p className="text-sm text-gray-500">{formatServiceCategory(partner.serviceCategory)}</p>
           <p className="text-sm">Default UPI: {partner.documents.upiId}</p>
         </div>
 
@@ -61,7 +62,7 @@ export default function PartnerPayoutCard({
       {/* PAYOUT */}
       <div className="border rounded-md p-3 text-sm space-y-2">
         <p>
-          <b>{partner.serviceCategory} Service Amount:</b> ₹{serviceAmount}
+          <b>{formatServiceCategory(partner.serviceCategory)} Service Amount:</b> ₹{serviceAmount}
         </p>
 
         <p className="flex items-center gap-2">
@@ -91,7 +92,7 @@ export default function PartnerPayoutCard({
       </div>
 
       {/* UPI */}
-      { (
+      {(
         <input
           type="text"
           placeholder="Override UPI ID (optional)"

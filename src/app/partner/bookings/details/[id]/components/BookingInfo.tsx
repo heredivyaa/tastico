@@ -1,4 +1,5 @@
 import BillBreakdown from "@/components/booking/BillBreakdown";
+import { formatServiceCategory } from "@/lib/formatServiceCategory";
 
 export default function BookingInfo({ booking }: any) {
   const customer = booking.customer?.user;
@@ -18,7 +19,7 @@ export default function BookingInfo({ booking }: any) {
         <Grid>
           <Item label="Booking ID" value={booking.id} />
           <Item label="Status" value={booking.status} />
-          <Item label="Service Category" value={booking.serviceCategory} />
+          <Item label="Service Category" value={formatServiceCategory(booking.serviceCategory)} />
           <Item label="Total Amount" value={`₹${booking.totalAmount}`} />
           <Item label="Guest Count" value={booking.guestCount} />
         </Grid>

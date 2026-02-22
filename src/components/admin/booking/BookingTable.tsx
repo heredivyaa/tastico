@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { BookingStatusColor } from "@/components/shared/BookingStatusColor";
+import { formatServiceCategory } from "@/lib/formatServiceCategory";
 
 const formatDate = (date: string | Date) =>
   new Date(date).toLocaleDateString("en-IN", {
@@ -60,20 +61,19 @@ export default function BookingTable({ data }: { data: any[] }) {
                   </div>
                 </td>
 
-                <td className="p-3 text-center">{b.serviceCategory}</td>
+                <td className="p-3 text-center">{formatServiceCategory(b.serviceCategory)}</td>
 
-                <td className={`p-3 text-center text-xs ${
-                      isAssigned
-                        ? "bg-success-500/15 text-green-600"
-                        : "bg-error-500/15 text-orange-500"
-                    }`}>
-                  <div>ID:{b.id.slice(0,8).toUpperCase()}</div>
+                <td className={`p-3 text-center text-xs ${isAssigned
+                    ? "bg-success-500/15 text-green-600"
+                    : "bg-error-500/15 text-orange-500"
+                  }`}>
+                  <div>ID:{b.id.slice(0, 8).toUpperCase()}</div>
                   <span
                     className={`px-2 py-1 rounded font-bold`}
                   >
                     {isAssigned ? "Yes" : "No"}
                   </span>
-                  
+
                 </td>
 
                 <td className="p-3 text-center">

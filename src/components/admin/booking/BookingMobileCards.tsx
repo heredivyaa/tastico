@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { BookingStatusColor } from "@/components/shared/BookingStatusColor";
+import { formatServiceCategory } from "@/lib/formatServiceCategory";
 
 const formatDate = (date: string | Date) =>
   new Date(date).toLocaleDateString("en-IN", {
@@ -54,7 +55,7 @@ export default function BookingMobileCards({ data }: { data: any[] }) {
 
             <p className="text-sm">
               <span className="font-medium">Service:</span>{" "}
-              {b.serviceCategory}
+              {formatServiceCategory(b.serviceCategory)}
             </p>
 
             <p className="text-sm">
@@ -62,11 +63,10 @@ export default function BookingMobileCards({ data }: { data: any[] }) {
             </p>
 
             <span
-              className={`inline-block text-xs px-2 py-1 rounded ${
-                isAssigned
+              className={`inline-block text-xs px-2 py-1 rounded ${isAssigned
                   ? "bg-success-500/15 text-success-500"
                   : "bg-error-500/15 text-error-500"
-              }`}
+                }`}
             >
               Assigned: {isAssigned ? "Yes" : "No"}
             </span>

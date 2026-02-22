@@ -5,6 +5,7 @@ import { CalendarClock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BookingStatusColor } from "@/components/shared/BookingStatusColor";
 import { useRouter } from "next/navigation";
+import { formatServiceCategory } from "@/lib/formatServiceCategory";
 
 interface Props {
   bookings: any[];              // Booking[]
@@ -57,7 +58,7 @@ export default function AssignedBookingsList({
               </p>
 
               <p className="text-xs text-muted-foreground">
-                Service: {b.serviceCategory}
+                Service: {formatServiceCategory(b.serviceCategory)}
               </p>
             </div>
 
