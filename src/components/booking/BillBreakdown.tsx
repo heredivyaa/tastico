@@ -20,6 +20,9 @@ type Bill = {
   ingredientsOrdered: boolean;
   ingredientsPaid: boolean;
 
+  additionalChargeLabel?: string | null;
+  additionalChargeAmount?: number;
+
   totalAmount: number;
 };
 
@@ -81,6 +84,14 @@ export default function BillBreakdown({ bill }: { bill: Bill }) {
               : "-"}
           </span>
         </div>
+      )}
+
+      {/* ADDITIONAL (Admin-added) */}
+      {(bill.additionalChargeAmount ?? 0) > 0 && (
+        <Row
+          label={`Additional: ${bill.additionalChargeLabel ?? "Extra Charge"}`}
+          value={bill.additionalChargeAmount!}
+        />
       )}
 
       {/* PLATFORM */}

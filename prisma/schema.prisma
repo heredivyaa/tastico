@@ -947,6 +947,12 @@ model BookingBillBreakdown {
   ingredientsOrdered Boolean @default(false)
 
   // ----------------------------
+  // ADDITIONAL (ADMIN-ADDED POST-CONFIRMATION)
+  // ----------------------------
+  additionalChargeLabel  String? // e.g. "Late Night Surcharge"
+  additionalChargeAmount Int     @default(0)
+
+  // ----------------------------
   // FINAL
   // ----------------------------
   totalAmount Int

@@ -14,10 +14,11 @@ import BillBreakdown from "@/components/booking/BillBreakdown";
 import PaymentDetails from "@/components/booking/PaymentDetails";
 import GoToBackButton from "@/components/shared/GoToBackButton";
 import CommissionBreakdown from "./components/CommissionBreakdown";
+import AdditionalChargesPanel from "./components/AdditionalChargesPanel";
 
 export default function AdminBookingDetailsPage() {
   const { id } = useParams<{ id: string }>();
-  const { data: booking, isLoading, isError } =useAdminBookingDetails(id);
+  const { data: booking, isLoading, isError } = useAdminBookingDetails(id);
 
   /* ---------------- LOADING ---------------- */
   if (isLoading) {
@@ -56,6 +57,9 @@ export default function AdminBookingDetailsPage() {
         <CommissionBreakdown commission={booking.commission} />
       )}
 
+      {/* ADDITIONAL CHARGES — Admin can add post-confirmation */}
+      <AdditionalChargesPanel booking={booking} />
+
 
       {/* ASSIGNED PARTNERS */}
       <AssignedPartners booking={booking} />
@@ -93,9 +97,9 @@ export default function AdminBookingDetailsPage() {
       {/* STATUS HISTORY */}
       <StatusHistory history={booking.statusHistory} />
 
-            {/* PAYMENT DETAILS */}
+      {/* PAYMENT DETAILS */}
       {booking.payment?.length > 0 && (
-        <PaymentDetails payments={booking.payment}/>
+        <PaymentDetails payments={booking.payment} />
       )}
     </div>
   );
