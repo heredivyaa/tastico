@@ -83,7 +83,7 @@ export default function ReviewPage() {
     ? 0
     : guestCount === 1
       ? 100
-      : guestCount * 60;
+      : guestCount * 89;
 
   /* ---------------- MENU ---------------- */
   const handleMenuPriceLoad = useCallback(
@@ -154,7 +154,7 @@ export default function ReviewPage() {
 
       guestCharges: {
         guestCount: isSinger ? 0 : guestCount,
-        rate: isSinger ? 0 : guestCount === 1 ? 100 : 60,
+        rate: isSinger ? 0 : guestCount === 1 ? 100 : 89,
         amount: guestCharges,
       },
 
