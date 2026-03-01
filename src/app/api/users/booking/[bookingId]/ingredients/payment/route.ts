@@ -8,7 +8,7 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function POST(req: Request, context: any) {
   try {
-    const { bookingId } =await context.params;
+    const { bookingId } = await context.params;
 
     /* ---------------- AUTH ---------------- */
     const user = await getUserFromToken();
@@ -28,9 +28,6 @@ export async function POST(req: Request, context: any) {
       where: {
         id: bookingId,
         customer: { userId: user.id },
-      },
-      include: {
-        billBreakdown: true,
       },
     });
 
@@ -124,24 +121,34 @@ export async function POST(req: Request, context: any) {
       }
 
       /* ---- Update INGREDIENT payment ---- */
-      await prisma.payment.updateMany({
-        where: {
-          razorpayOrderId,
-          purpose: PaymentPurpose.INGREDIENT,
-        },
-        data: {
-          razorpayPaymentId,
-          status: PaymentStatus.COMPLETED,
-        },
-      });
+      await prisma.$transaction([
+        prisma.payment.updateMany({
+          where: {
+            razorpayOrderId,
+            purpose: PaymentPurpose.INGREDIENT,
+          },
+          data: {
+            razorpayPaymentId,
+            status: PaymentStatus.COMPLETED,
+          },
+        }),
 
-      /* ---- Mark ingredients paid ---- */
-      await prisma.bookingBillBreakdown.update({
-        where: { bookingId },
-        data: {
-          ingredientsPaid: true,
-        },
-      });
+        /* ---- Mark ingredients paid in Booking document ---- */
+        prisma.booking.update({
+          where: { id: bookingId },
+          data: {
+            billBreakdown: {
+              upsert: {
+                update: { ingredientsPaid: true },
+                set: {
+                  ...booking.billBreakdown,
+                  ingredientsPaid: true
+                }
+              }
+            },
+          },
+        })
+      ]);
 
       return sendResponse({
         success: true,

@@ -98,32 +98,24 @@ export async function POST(req: Request, context: any) {
     }
 
     /* ---------------- TRANSACTION ---------------- */
-    await prisma.$transaction(async (tx) => {
-      // ✅ Create new partner assignment
-      await tx.bookingPartner.create({
-        data: {
-          bookingId,
-          partnerId,
-          category: serviceCategory as ServiceCategory,
+    const isFirstAssignment = booking.status !== BookingStatus.ASSIGNED;
+
+    await prisma.booking.update({
+      where: { id: bookingId },
+      data: {
+        bookingPartners: {
+          create: {
+            partnerId,
+            category: serviceCategory as ServiceCategory,
+          }
         },
-      });
-
-      // ✅ Update booking status ONLY ONCE
-      if (booking.status !== BookingStatus.ASSIGNED) {
-        await tx.booking.update({
-          where: { id: bookingId },
-          data: {
-            status: BookingStatus.ASSIGNED,
-            assignedById: admin.id,
-          },
-        });
-
-        await tx.bookingStatusHistory.create({
-          data: {
-            bookingId,
-            status: BookingStatus.ASSIGNED,
-          },
-        });
+        ...(isFirstAssignment ? {
+          status: BookingStatus.ASSIGNED,
+          assignedById: admin.id,
+          statusHistory: {
+            push: { status: BookingStatus.ASSIGNED }
+          }
+        } : {})
       }
     });
 

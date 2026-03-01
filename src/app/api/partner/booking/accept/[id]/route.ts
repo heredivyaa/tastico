@@ -7,7 +7,7 @@ import { sendResponse } from "@/app/utils/sendResponse";
 
 export async function PUT(req: Request, context: any) {
   try {
-    const { id: bookingId } =await context.params;
+    const { id: bookingId } = await context.params;
 
     /* ---------------- AUTH ---------------- */
     const user = await getUserFromToken();
@@ -38,11 +38,8 @@ export async function PUT(req: Request, context: any) {
       include: {
         bookingPartners: true,
         customer: { include: { user: true } },
-        bookingOtp: true,
       },
     });
-
-    
 
     if (!booking) {
       return sendResponse({
@@ -89,37 +86,35 @@ export async function PUT(req: Request, context: any) {
       Math.floor(100000 + Math.random() * 900000).toString();
 
     /* ---------------- TRANSACTION ---------------- */
-    await prisma.$transaction(async (tx) => {
-      // ✅ mark THIS partner accepted
-      await tx.bookingPartner.update({
-        where: { id: assignment.id },
-        data: { accepted: true },
-      });
+    // MongoDB/Prisma: Update embedded statusHistory and bookingOtp via Booking model
+    const needsOtpCreation = !booking.bookingOtp;
+    const isFirstAcceptance = booking.status !== BookingStatus.CONFIRMED;
 
-      // ✅ create OTP only once
-      if (!booking.bookingOtp) {
-        await tx.bookingOTP.create({
-          data: {
-            bookingId,
-            arrivalOTP: otp,
-            expiresAt: booking.endTime,
-          },
-        });
-      }
-
-      // ✅ update booking status only first time
-      if (booking.status !== BookingStatus.CONFIRMED) {
-        await tx.booking.update({
-          where: { id: bookingId },
-          data: { status: BookingStatus.CONFIRMED },
-        });
-
-        await tx.bookingStatusHistory.create({
-          data: {
-            bookingId,
-            status: BookingStatus.CONFIRMED,
-          },
-        });
+    await prisma.booking.update({
+      where: { id: bookingId },
+      data: {
+        bookingPartners: {
+          updateMany: {
+            where: { partnerId: partner.id },
+            data: { accepted: true }
+          }
+        },
+        ...(needsOtpCreation ? {
+          bookingOtp: {
+            set: {
+              arrivalOTP: otp,
+              expiresAt: booking.endTime,
+              arrivalUsed: false,
+              completionUsed: false
+            }
+          }
+        } : {}),
+        ...(isFirstAcceptance ? {
+          status: BookingStatus.CONFIRMED,
+          statusHistory: {
+            push: { status: BookingStatus.CONFIRMED }
+          }
+        } : {})
       }
     });
 

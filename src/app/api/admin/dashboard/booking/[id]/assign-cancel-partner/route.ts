@@ -108,13 +108,11 @@ export async function POST(req: Request, context: any) {
           where: { id: bookingId },
           data: {
             status: BookingStatus.PENDING_ASSIGNMENT,
-          },
-        });
-
-        await tx.bookingStatusHistory.create({
-          data: {
-            bookingId,
-            status: BookingStatus.PENDING_ASSIGNMENT,
+            statusHistory: {
+              push: {
+                status: BookingStatus.PENDING_ASSIGNMENT,
+              },
+            },
           },
         });
       }

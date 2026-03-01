@@ -9,8 +9,7 @@ export async function POST(
   context: any
 ) {
   try {
-    const { id } = await context.params;
-    const bookingId = id;
+    const { id: bookingId } = await context.params;
     const { otp } = await req.json();
 
     // ---------------- AUTH (PARTNER) ----------------
@@ -41,11 +40,12 @@ export async function POST(
       where: { id: bookingId },
       include: {
         bookingPartners: true,
-        bookingOtp: true,
       },
     });
 
-    if (!booking || !booking.bookingOtp) {
+    const record = booking?.bookingOtp;
+
+    if (!booking || !record) {
       return sendResponse({
         success: false,
         message: "Booking or OTP not found",
@@ -79,8 +79,6 @@ export async function POST(
     }
 
     // ---------------- OTP VALIDATION ----------------
-    const record = booking.bookingOtp;
-
     if (
       record.completionUsed ||
       record.completionOTP !== String(otp) ||
@@ -94,30 +92,18 @@ export async function POST(
     }
 
     // ---------------- TRANSACTION ----------------
-    await prisma.$transaction(async (tx) => {
-      // Mark completion OTP as used
-      await tx.bookingOTP.update({
-        where: { id: record.id }, // ✅ CORRECT
-        data: {
-          completionUsed: true,
+    // MongoDB/Prisma: Update embedded statusHistory and bookingOtp via Booking model
+    await prisma.booking.update({
+      where: { id: bookingId },
+      data: {
+        status: BookingStatus.COMPLETED,
+        statusHistory: {
+          push: { status: BookingStatus.COMPLETED }
         },
-      });
-
-      // Update booking status
-      await tx.booking.update({
-        where: { id: bookingId },
-        data: {
-          status: BookingStatus.COMPLETED,
-        },
-      });
-
-      // Status history
-      await tx.bookingStatusHistory.create({
-        data: {
-          bookingId,
-          status: BookingStatus.COMPLETED,
-        },
-      });
+        bookingOtp: {
+          update: { completionUsed: true }
+        }
+      }
     });
 
     return sendResponse({

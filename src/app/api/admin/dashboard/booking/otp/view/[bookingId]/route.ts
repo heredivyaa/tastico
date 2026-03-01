@@ -5,26 +5,20 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function GET(
   _req: Request,
-  context:any,
+  context: any,
 ) {
   try {
 
-    const {bookingId}=await context.params;
+    const { bookingId } = await context.params;
     const admin = await getUserFromToken();
     if (!admin || (admin.role !== "ADMIN" && admin.role !== "SUPER_ADMIN")) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const otp = await prisma.bookingOTP.findUnique({
-      where: { bookingId: bookingId },
-      select: {
-        arrivalOTP: true,
-        arrivalUsed: true,
-        completionOTP: true,
-        completionUsed: true,
-        expiresAt: true,
-      },
+    const booking = await prisma.booking.findUnique({
+      where: { id: bookingId },
     });
+    const otp = booking?.bookingOtp;
 
     if (!otp) {
       return NextResponse.json(

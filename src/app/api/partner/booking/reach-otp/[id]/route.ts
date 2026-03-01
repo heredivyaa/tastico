@@ -43,7 +43,6 @@ export async function POST(
       include: {
         bookingPartners: true,
         customer: { include: { user: true } },
-        bookingOtp: true,
       },
     });
 
@@ -105,30 +104,30 @@ export async function POST(
     ).toString();
 
     // ---------------- TRANSACTION ----------------
-    await prisma.$transaction([
-      prisma.bookingOTP.update({
-        where: { id: record.id }, 
-        data: {
-          arrivalUsed: true,
-          completionOTP: completionOtp,
-          expiresAt: booking.endTime,
+    await prisma.booking.update({
+      where: { id },
+      data: {
+        status: BookingStatus.REACHED,
+        statusHistory: {
+          push: { status: BookingStatus.REACHED },
         },
-      }),
-
-      prisma.booking.update({
-        where: { id },
-        data: {
-          status: BookingStatus.REACHED,
-        },
-      }),
-
-      prisma.bookingStatusHistory.create({
-        data: {
-          bookingId: id,
-          status: BookingStatus.REACHED,
-        },
-      }),
-    ]);
+        bookingOtp: {
+          upsert: {
+            update: {
+              arrivalUsed: true,
+              completionOTP: completionOtp,
+              expiresAt: booking.endTime,
+            },
+            set: {
+              ...record,
+              arrivalUsed: true,
+              completionOTP: completionOtp,
+              expiresAt: booking.endTime,
+            }
+          }
+        }
+      },
+    });
 
 
     // ---------------- NOTIFY CUSTOMER ----------------

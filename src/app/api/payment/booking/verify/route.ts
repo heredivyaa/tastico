@@ -91,6 +91,7 @@ export async function POST(req: Request) {
     }
 
     // ---------------- TRANSACTION ----------------
+    // MongoDB/Prisma: Update embedded statusHistory via parent Booking model
     await prisma.$transaction([
       prisma.payment.update({
         where: { id: payment.id },
@@ -104,20 +105,14 @@ export async function POST(req: Request) {
         where: { id: payment.bookingId },
         data: {
           status: BookingStatus.PENDING_ASSIGNMENT,
-        },
-      }),
-
-      prisma.bookingStatusHistory.create({
-        data: {
-          bookingId: payment.bookingId,
-          status: BookingStatus.PENDING_ASSIGNMENT,
+          statusHistory: {
+            push: { status: BookingStatus.PENDING_ASSIGNMENT }
+          }
         },
       }),
     ]);
 
     // 🔔 (optional) notify admin here
-    // await sendAdminNotification(...)
-    // await sendAdminEmail(...)
 
     return NextResponse.json({
       success: true,

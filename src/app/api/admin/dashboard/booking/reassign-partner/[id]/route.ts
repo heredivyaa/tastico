@@ -16,10 +16,10 @@ export async function POST(
   context: any
 ) {
   try {
-    const { id } =await context.params;
+    const { id } = await context.params;
 
     // ---------------- AUTH ----------------
-    const admin = await getUserFromToken();
+    const admin: any = await getUserFromToken();
     if (!admin || (admin.role !== "ADMIN" && admin.role !== "SUPER_ADMIN")) {
       return NextResponse.json(
         { error: "Unauthorized" },
@@ -58,52 +58,38 @@ export async function POST(
     }
 
     // ---------------- TRANSACTION ----------------
-    await prisma.$transaction([
-      // Remove all existing partners
-      prisma.bookingPartner.deleteMany({
-        where: { bookingId: booking.id },
-      }),
+    // Consolidate updates into Booking model
+    await prisma.booking.update({
+      where: { id: booking.id },
+      data: {
+        status: BookingStatus.ASSIGNED,
+        assignedById: admin.id,
+        statusHistory: {
+          push: { status: BookingStatus.ASSIGNED }
+        },
+        bookingPartners: {
+          deleteMany: {},
+          create: {
+            partnerId: newPartnerId,
+          }
+        }
+      }
+    });
 
-      // Assign new partner
-      prisma.bookingPartner.create({
-        data: {
+    // Audit log
+    await prisma.auditLog.create({
+      data: {
+        userId: admin.id,
+        action: "BOOKING_PARTNER_REASSIGNED",
+        meta: {
           bookingId: booking.id,
-          partnerId: newPartnerId,
+          newPartnerId,
+          previousPartners: booking.bookingPartners.map(
+            (bp) => bp.partnerId
+          ),
         },
-      }),
-
-      // Update booking status + admin
-      prisma.booking.update({
-        where: { id: booking.id },
-        data: {
-          status: BookingStatus.ASSIGNED,
-          assignedById: admin.id,
-        },
-      }),
-
-      // Status history
-      prisma.bookingStatusHistory.create({
-        data: {
-          bookingId: booking.id,
-          status: BookingStatus.ASSIGNED,
-        },
-      }),
-
-      // Audit log
-      prisma.auditLog.create({
-        data: {
-          userId: admin.id,
-          action: "BOOKING_PARTNER_REASSIGNED",
-          meta: {
-            bookingId: booking.id,
-            newPartnerId,
-            previousPartners: booking.bookingPartners.map(
-              (bp) => bp.partnerId
-            ),
-          },
-        },
-      }),
-    ]);
+      },
+    });
 
     return NextResponse.json({
       success: true,
