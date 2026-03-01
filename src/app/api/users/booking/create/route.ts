@@ -147,6 +147,7 @@ function calculateBill({
     ingredientsOrdered: false,
     platformFee,
     eventCharges,
+    additionalChargeAmount: 0,
     totalAmount,
   };
 }
@@ -315,9 +316,25 @@ export async function POST(req: Request) {
           couponId: couponId ?? null, // Store Coupon ID
 
           status: selectedServices.includes("SINGER") ? BookingStatus.PENDING_ASSIGNMENT : BookingStatus.PAYMENT_PENDING,
-          statusHistory: {
-            create: { status: selectedServices.includes("SINGER") ? BookingStatus.PENDING_ASSIGNMENT : BookingStatus.PAYMENT_PENDING },
+          statusHistory: [
+            { status: selectedServices.includes("SINGER") ? BookingStatus.PENDING_ASSIGNMENT : BookingStatus.PAYMENT_PENDING },
+          ],
+
+          // Correct nested composite initialization:
+          billBreakdown: {
+            set: {
+              ...billData,
+              totalAmount: finalAmount
+            }
           },
+          bookingItems: {
+            set: (body.menuItems && Array.isArray(body.menuItems))
+              ? body.menuItems.map((item: any) => ({
+                menuItemId: item.menuItemId,
+                quantity: item.quantity || 1,
+              }))
+              : []
+          }
         },
       });
 
@@ -329,27 +346,6 @@ export async function POST(req: Request) {
             userId: currentUser.id,
             bookingId: booking.id,
           },
-        });
-      }
-
-      // Note: We store finalAmount in billBreakdown.totalAmount too 
-      // so it matches Booking.totalAmount
-      await tx.bookingBillBreakdown.create({
-        data: {
-          bookingId: booking.id,
-          ...billData,
-          totalAmount: finalAmount
-        },
-      });
-
-      /* ---------------- MENU ITEMS ---------------- */
-      if (body.menuItems && Array.isArray(body.menuItems) && body.menuItems.length > 0) {
-        await tx.bookingItem.createMany({
-          data: body.menuItems.map((item: any) => ({
-            bookingId: booking.id,
-            menuItemId: item.menuItemId,
-            quantity: item.quantity || 1,
-          })),
         });
       }
 

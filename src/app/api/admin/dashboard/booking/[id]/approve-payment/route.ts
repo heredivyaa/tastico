@@ -44,7 +44,7 @@ export async function POST(
             data: {
                 status: BookingStatus.PAYMENT_PENDING,
                 statusHistory: {
-                    create: {
+                    push: {
                         status: BookingStatus.PAYMENT_PENDING,
                     },
                 },

@@ -4,28 +4,40 @@ import { NextResponse } from "next/server";
 
 export async function POST(
   req: Request,
-  context:any
+  context: any
 ) {
   const { otp } = await req.json();
-  const {id}=await context.params;
+  const { id } = await context.params;
 
-  const bookingOtp = await prisma.bookingOTP.findUnique({
-    where: { bookingId: id},
+  const booking = await prisma.booking.findUnique({
+    where: { id },
+    select: { bookingOtp: true }
   });
+  const bookingOtp = booking?.bookingOtp;
 
   if (!bookingOtp || bookingOtp.arrivalOTP !== otp)
     return NextResponse.json({ error: "Invalid OTP" }, { status: 400 });
 
-  await prisma.bookingOTP.update({
-    where: { bookingId: id },
-    data: { arrivalUsed: true },
+  await prisma.booking.update({
+    where: { id },
+    data: {
+      bookingOtp: {
+        upsert: {
+          update: { arrivalUsed: true },
+          set: {
+            ...bookingOtp,
+            arrivalUsed: true
+          }
+        }
+      }
+    }
   });
 
   await prisma.booking.update({
     where: { id: id },
     data: {
       status: BookingStatus.REACHED,
-      statusHistory: { create: { status: BookingStatus.REACHED } },
+      statusHistory: { push: { status: BookingStatus.REACHED } },
     },
   });
 

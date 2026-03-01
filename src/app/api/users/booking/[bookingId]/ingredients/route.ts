@@ -39,7 +39,6 @@ export async function POST(req: Request, context: any) {
       },
       include: {
         bookingIngredients: true,
-        billBreakdown: true,
       },
     });
 
@@ -52,7 +51,8 @@ export async function POST(req: Request, context: any) {
     }
 
     /* ---------------- BUSINESS RULES ---------------- */
-    if (booking.bookingIngredients.length > 0) {
+    // Check if bookingIngredients is an array and not empty
+    if (booking.bookingIngredients && booking.bookingIngredients.length > 0) {
       return sendResponse({
         success: false,
         message: "Ingredients already ordered for this booking",
@@ -116,23 +116,28 @@ export async function POST(req: Request, context: any) {
     });
 
     /* ---------------- UPDATE BILL BREAKDOWN ---------------- */
-    const newTotalAmount =
-      booking.billBreakdown.totalAmount + ingredientTotal;
+    const newTotalAmount = booking.billBreakdown.totalAmount + ingredientTotal; // Assuming newTotalAmount is calculated here
 
-    await prisma.bookingBillBreakdown.update({
-      where: { bookingId },
-      data: {
-        ingredientTotal,
-        ingredientsOrdered: true,
-        ingredientsPaid: false,
-        totalAmount: newTotalAmount,
-      },
-    });
-
-    /* ---------------- UPDATE BOOKING TOTAL ---------------- */
     await prisma.booking.update({
       where: { id: bookingId },
       data: {
+        billBreakdown: {
+          upsert: {
+            update: {
+              ingredientTotal,
+              ingredientsOrdered: true,
+              ingredientsPaid: false,
+              totalAmount: newTotalAmount,
+            },
+            set: {
+              ...booking.billBreakdown,
+              ingredientTotal,
+              ingredientsOrdered: true,
+              ingredientsPaid: false,
+              totalAmount: newTotalAmount,
+            }
+          }
+        },
         totalAmount: newTotalAmount,
       },
     });
@@ -153,9 +158,6 @@ export async function POST(req: Request, context: any) {
 }
 
 
-
-
-
 export async function GET(
   _req: Request,
   context: any
@@ -170,30 +172,15 @@ export async function GET(
       });
     }
 
-    const { bookingId } =await context.params;
+    const { bookingId } = await context.params;
 
-    const booking = await prisma.booking.findFirst({
-      where: {
-        id: bookingId,
-        customer: { userId: user.id },
-      },
+    const booking = await prisma.booking.findUnique({
+      where: { id: bookingId },
       include: {
-        bookingItems: {
-          include: {
-            menuItem: {
-              include: {
-                ingredients: {
-                  include: {
-                    ingredient: true,
-                  },
-                },
-              },
-            },
-          },
-        },
+        bookingPartners: true,
+        customer: { include: { user: true } },
       },
     });
-
     if (!booking) {
       return sendResponse({
         success: false,
@@ -202,11 +189,27 @@ export async function GET(
       });
     }
 
+    /* ---------------- FETCH MENU ITEMS ---------------- */
+    const itemIds = booking.bookingItems.map(bi => bi.menuItemId);
+    const menuItems = await prisma.menuItem.findMany({
+      where: { id: { in: itemIds } },
+      include: {
+        ingredients: {
+          include: {
+            ingredient: true,
+          },
+        },
+      },
+    });
+
     /* ---------------- AGGREGATE INGREDIENTS ---------------- */
     const ingredientMap = new Map<string, any>();
 
     for (const item of booking.bookingItems) {
-      for (const mi of item.menuItem.ingredients) {
+      const menuItem = menuItems.find(mi => mi.id === item.menuItemId);
+      if (!menuItem) continue;
+
+      for (const mi of menuItem.ingredients) {
         const key = mi.ingredientId;
 
         const qty =
@@ -220,7 +223,7 @@ export async function GET(
             quantity: qty,
             pricePreview: Math.ceil(
               (qty / mi.ingredient.baseWeight) *
-                mi.ingredient.price
+              mi.ingredient.price
             ),
           });
         } else {
