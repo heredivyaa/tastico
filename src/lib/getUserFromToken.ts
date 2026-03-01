@@ -26,11 +26,7 @@ export async function getUserFromToken() {
         // PARTNER
         partnerProfile: {
           include: {
-            addresses: {
-              include: { city: true }, // ✔ matches schema
-            },
             documents: true,
-            skills: true,
           },
         },
 

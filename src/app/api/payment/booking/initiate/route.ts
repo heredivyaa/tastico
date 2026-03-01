@@ -4,7 +4,7 @@ import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import razorpay from "@/app/utils/razorpay";
-import { PaymentPurpose } from "@/generated/prisma/enums";
+import { PaymentPurpose } from "@prisma/client";
 
 export const runtime = "nodejs";
 

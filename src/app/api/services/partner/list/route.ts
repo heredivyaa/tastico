@@ -11,7 +11,7 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const cityId = searchParams.get("cityId") || undefined;
 
-    const partners = await prisma.partnerProfile.findMany({
+    const partners = (await prisma.partnerProfile.findMany({
       where: {
         isPartnerApproved: true,
         ...(cityId && {
@@ -25,71 +25,33 @@ export async function GET(req: Request) {
         createdAt: "desc",
       },
 
-      select: {
-        // ---------------- BASIC PROFILE ----------------
-        id: true,
-        yearsOfExperience: true,
-        expertise: true,
-        serviceCategories: true,
-        createdAt: true,
-
-        // ---------------- USER ----------------
+      include: {
         user: {
-          select: {
-            name: true,
-            userImage: {
-              select: { url: true },
-            },
+          include: {
+            userImage: true,
           },
         },
-
-        // ---------------- ADDRESSES ----------------
-        addresses: {
-          select: {
-            type: true,
-            line1: true,
-            line2: true,
-            pinCode: true,
-            city: {
-              select: {
-                id: true,
-                name: true,
-                district: true,
-                state: true,
-              },
-            },
-          },
-        },
-
-        // ---------------- SKILLS ----------------
-        skills: {
-          select: {
-            category: true,
-            detail: true,
-          },
-        },
-
-        // ---------------- RATINGS ----------------
-        ratings: {
-          select: {
-            rating: true,
-          },
-        },
-
-        // ---------------- CART (🔥 SIMPLE & FAST) ----------------
+        ratings: true,
         cartItems: user
           ? {
-              where: {
-                userId: user.id,
-                type: "PARTNER",
-              },
-              select: {
-                quantity: true,
-              },
-            }
+            where: {
+              userId: user.id,
+              type: "PARTNER",
+            },
+          }
           : false,
       },
+    })) as any[];
+
+    // ---------------- MANUAL CITY RESOLUTION ----------------
+    const allCityIds = Array.from(
+      new Set(partners.flatMap((p) => p.addresses.map((a: any) => a.cityId)))
+    );
+    const citiesResolved = await prisma.city.findMany({
+      where: { id: { in: allCityIds } },
+      select: { id: true, name: true, district: true, state: true },
     });
+    const cityMap = Object.fromEntries(citiesResolved.map((c) => [c.id, c]));
 
     // ---------------- FORMAT RESPONSE ----------------
     const formattedPartners = partners.map((partner) => {
@@ -98,11 +60,9 @@ export async function GET(req: Request) {
       const avgRating =
         totalRatings > 0
           ? (
-              partner.ratings.reduce(
-                (sum, r) => sum + r.rating,
-                0
-              ) / totalRatings
-            ).toFixed(1)
+            partner.ratings.reduce((sum: number, r: any) => sum + r.rating, 0) /
+            totalRatings
+          ).toFixed(1)
           : null;
 
       const cartItem = partner.cartItems?.[0];
@@ -115,7 +75,10 @@ export async function GET(req: Request) {
         createdAt: partner.createdAt,
 
         user: partner.user,
-        addresses: partner.addresses,
+        addresses: partner.addresses.map((addr: any) => ({
+          ...addr,
+          city: cityMap[addr.cityId] || null,
+        })),
         skills: partner.skills,
 
         ratingSummary: {

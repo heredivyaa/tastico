@@ -1,6 +1,6 @@
 import prisma from "@/lib/prisma";
 import { sendNotification } from "@/app/utils/helpers/notificationHelper";
-import { BookingStatus } from "@/generated/prisma/enums";
+import { BookingStatus } from "@prisma/client";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendResponse } from "@/app/utils/sendResponse";

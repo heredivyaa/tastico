@@ -53,22 +53,6 @@ export async function GET() {
                     },
                 },
 
-                addresses: {
-                    include: {
-                        city: {
-                            select: {
-                                id: true,
-                                name: true,
-                                district: true,
-                                state: true,
-                                image: { select: { url: true } },
-                            },
-                        },
-                    },
-                },
-
-                skills: true,
-
                 partnerRegistration: {
                     include: {
                         payment: true,
@@ -110,12 +94,36 @@ export async function GET() {
         }
 
         // -----------------------------
+        // MANUAL CITY RESOLUTION
+        // -----------------------------
+        const allCityIds = Array.from(new Set(profile.addresses.map((a: any) => a.cityId)));
+        const citiesResolved = await prisma.city.findMany({
+            where: { id: { in: allCityIds } },
+            select: {
+                id: true,
+                name: true,
+                district: true,
+                state: true,
+                image: { select: { url: true } },
+            },
+        });
+        const cityMap = Object.fromEntries(citiesResolved.map((c) => [c.id, c]));
+
+        const formattedProfile = {
+            ...profile,
+            addresses: profile.addresses.map((addr: any) => ({
+                ...addr,
+                city: cityMap[addr.cityId] || null,
+            })),
+        };
+
+        // -----------------------------
         // SUCCESS RESPONSE
         // -----------------------------
         return NextResponse.json({
             success: true,
             message: "Partner profile fetched successfully",
-            data: { profile },
+            data: { profile: formattedProfile },
         });
     } catch (error) {
         return handlePrismaError(error, "PARTNER PROFILE GET ERROR:")

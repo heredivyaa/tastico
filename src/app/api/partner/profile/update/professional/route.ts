@@ -36,7 +36,7 @@ export async function PUT(req: Request) {
       );
     }
 
-    // ---------------- UPDATE PROFILE ----------------
+    // ---------------- UPDATE PROFILE & SKILLS (EMBEDDED) ----------------
     await prisma.partnerProfile.update({
       where: { id: profile.id },
       data: {
@@ -44,23 +44,14 @@ export async function PUT(req: Request) {
         expertise,
         serviceCategories,
         preferredLocations,
+        ...(Array.isArray(skills) && {
+          skills: skills.map((skill: any) => ({
+            category: skill.category,
+            detail: skill.detail,
+          })),
+        }),
       },
     });
-
-    // ---------------- UPDATE SKILLS (REPLACE) ----------------
-    if (Array.isArray(skills)) {
-      await prisma.partnerSkill.deleteMany({
-        where: { profileId: profile.id },
-      });
-
-      await prisma.partnerSkill.createMany({
-        data: skills.map((skill: any) => ({
-          profileId: profile.id,
-          category: skill.category,
-          detail: skill.detail,
-        })),
-      });
-    }
 
     return NextResponse.json({
       success: true,

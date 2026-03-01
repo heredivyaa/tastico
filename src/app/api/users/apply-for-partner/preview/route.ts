@@ -20,8 +20,6 @@ export async function GET() {
     const profile = await prisma.partnerProfile.findUnique({
       where: { userId: user.id },
       include: {
-        addresses: { include: { city: true } },
-        skills: true,
         documents: {
           include: {
             aadhaarFront: true,
@@ -43,11 +41,27 @@ export async function GET() {
       });
     }
 
+    // ---------------- MANUAL CITY RESOLUTION ----------------
+    const allCityIds = Array.from(new Set(profile.addresses.map((a: any) => a.cityId)));
+    const citiesResolved = await prisma.city.findMany({
+      where: { id: { in: allCityIds } },
+      select: { id: true, name: true, district: true, state: true },
+    });
+    const cityMap = Object.fromEntries(citiesResolved.map((c) => [c.id, c]));
+
+    const formattedProfile = {
+      ...profile,
+      addresses: profile.addresses.map((addr: any) => ({
+        ...addr,
+        city: cityMap[addr.cityId] || null,
+      })),
+    };
+
     return NextResponse.json({
       success: true,
       message: "Partner profile preview fetched successfully",
       data: {
-        profile,
+        profile: formattedProfile,
       },
     });
   } catch (error) {

@@ -1,7 +1,7 @@
 import prisma from "@/lib/prisma";
 import crypto from "crypto";
 import razorpay from "@/app/utils/razorpay";
-import { PaymentPurpose, PaymentStatus } from "@/generated/prisma/enums";
+import { PaymentPurpose, PaymentStatus } from "@prisma/client";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { sendResponse } from "@/app/utils/sendResponse";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";

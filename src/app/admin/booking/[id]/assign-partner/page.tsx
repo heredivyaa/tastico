@@ -14,7 +14,7 @@ import {
 } from "@/hooks/admin/booking";
 import { usePartners } from "@/hooks/services/partner/usePartners";
 import GoToBackButton from "@/components/shared/GoToBackButton";
-import { ServiceCategory } from "@/generated/prisma/enums";
+import { ServiceCategory } from "@prisma/client";
 import AssignedPartners from "../components/AssignedPartners";
 
 /* ================= TYPES ================= */

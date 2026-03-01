@@ -58,8 +58,6 @@ export async function GET(
             certificationImage: true,
           },
         },
-        addresses: { include: { city: true } },
-        skills: true,
         partnerRegistration: { include: { payment: true } },
       },
     });
@@ -76,10 +74,26 @@ export async function GET(
       );
     }
 
+    // ---------------- MANUAL CITY RESOLUTION ----------------
+    const allCityIds = Array.from(new Set(partner.addresses.map((a: any) => a.cityId)));
+    const citiesResolved = await prisma.city.findMany({
+      where: { id: { in: allCityIds } },
+      select: { id: true, name: true, district: true, state: true },
+    });
+    const cityMap = Object.fromEntries(citiesResolved.map((c) => [c.id, c]));
+
+    const formattedPartner = {
+      ...partner,
+      addresses: partner.addresses.map((addr: any) => ({
+        ...addr,
+        city: cityMap[addr.cityId] || null,
+      })),
+    };
+
     return NextResponse.json({
       success: true,
       message: "Partner profile fetched successfully",
-      data: { partner },
+      data: { partner: formattedPartner },
     });
   } catch (error) {
     return handlePrismaError(error, "Error Partner profileId route");

@@ -6,7 +6,7 @@ import {
   BookingStatus,
   PaymentStatus,
   PaymentPurpose,
-} from "@/generated/prisma/enums";
+} from "@prisma/client";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export const runtime = "nodejs";

@@ -1,4 +1,4 @@
-import { ServiceCategory } from "@/generated/prisma/enums";
+import { ServiceCategory } from "@prisma/client";
 
 /* ================= SERVICE CHARGE RESOLVER ================= */
 

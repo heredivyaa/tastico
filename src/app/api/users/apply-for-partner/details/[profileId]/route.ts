@@ -5,7 +5,7 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 
 export async function PUT(
   req: Request,
-  context:any
+  context: any
 ) {
   try {
     const { profileId } = await context.params;
@@ -43,35 +43,26 @@ export async function PUT(
     if (!profile || profile.userId !== user.id)
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
-    await prisma.$transaction([
-      prisma.partnerProfile.update({
-        where: { id: profileId },
-        data: {
-          yearsOfExperience,
-          expertise,
-          serviceCategories,
-          preferredLocations: preferredLocations ?? [],
-        },
-      }),
-
-      prisma.partnerAddress.deleteMany({ where: { profileId } }),
-      prisma.partnerSkill.deleteMany({ where: { profileId } }),
-
-      prisma.partnerAddress.createMany({
-        data: addresses.map((a: any) => ({
-          ...a,
-          profileId,
+    await prisma.partnerProfile.update({
+      where: { id: profileId },
+      data: {
+        yearsOfExperience,
+        expertise,
+        serviceCategories,
+        preferredLocations: preferredLocations ?? [],
+        addresses: addresses.map((a: any) => ({
+          type: a.type,
+          line1: a.line1,
+          line2: a.line2,
           pinCode: Number(a.pinCode),
+          cityId: a.cityId,
         })),
-      }),
-
-      prisma.partnerSkill.createMany({
-        data: skills.map((s: any) => ({
-          ...s,
-          profileId,
+        skills: skills.map((s: any) => ({
+          category: s.category,
+          detail: s.detail,
         })),
-      }),
-    ]);
+      },
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

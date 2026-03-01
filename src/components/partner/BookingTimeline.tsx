@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { BookingStatus } from "@/generated/prisma/enums";
+import { BookingStatus } from "@prisma/client";
 import { usePartnerBookingDetails } from "@/hooks/partner/usePartnerBookings";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/lib/api";

@@ -1,4 +1,4 @@
-import { ServiceCategory } from "@/generated/prisma/enums";
+import { ServiceCategory } from "@prisma/client";
 
 export function calculateServicePrice(
   serviceCategory: ServiceCategory,

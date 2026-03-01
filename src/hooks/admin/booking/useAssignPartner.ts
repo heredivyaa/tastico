@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/lib/api";
-import { ServiceCategory } from "@/generated/prisma/enums";
+import { ServiceCategory } from "@prisma/client";
 
 type AssignPartnerPayload = {
   bookingId: string;

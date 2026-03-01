@@ -3,7 +3,7 @@ import { getUserFromToken } from "@/lib/getUserFromToken";
 import { calculatePartnerServiceCommission } from "@/app/utils/helpers/calculatePartnerServiceCommission";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendResponse } from "@/app/utils/sendResponse";
-import { ServiceCategory } from "@/generated/prisma/enums";
+import { ServiceCategory } from "@prisma/client";
 
 export async function GET(req: Request, context: any) {
   try {

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
-import { BookingStatus } from "@/generated/prisma/enums";
+import { BookingStatus } from "@prisma/client";
 import { sendResponse } from "@/app/utils/sendResponse";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 

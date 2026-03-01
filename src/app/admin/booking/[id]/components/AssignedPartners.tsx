@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { ServiceCategory } from "@/generated/prisma/enums";
+import { ServiceCategory } from "@prisma/client";
 import { useAssignCancelPartner } from "@/hooks/admin/booking/useAssignCancelPartner";
 
 export default function AssignedPartners({ booking }: any) {

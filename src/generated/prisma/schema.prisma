@@ -1,0 +1,799 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+// =====================================
+// ENUMS
+// =====================================
+
+enum UserRole {
+  CUSTOMER
+  PARTNER
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum BookingStatus {
+  PAYMENT_PENDING
+  PAYMENT_FAILED
+  PENDING_ASSIGNMENT
+  ASSIGNED
+  CONFIRMED
+  REACHED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum IngredientRequestStatus {
+  PENDING
+  APPROVED
+  OUT_FOR_DELIVERY
+  DELIVERED
+  REJECTED
+}
+
+enum DeliveryStatus {
+  ASSIGNED
+  OUT_FOR_DELIVERY
+  DELIVERED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum ServiceCategory {
+  CHEF
+  COOK
+  BARTENDER
+  WAITER
+  CLEANER
+  SINGER
+}
+
+enum StateName {
+  AndhraPradesh
+  ArunachalPradesh
+  Assam
+  Bihar
+  Chhattisgarh
+  Goa
+  Gujarat
+  Haryana
+  HimachalPradesh
+  Jharkhand
+  Karnataka
+  Kerala
+  MadhyaPradesh
+  Maharashtra
+  Manipur
+  Meghalaya
+  Mizoram
+  Nagaland
+  Odisha
+  Punjab
+  Rajasthan
+  Sikkim
+  TamilNadu
+  Telangana
+  Tripura
+  UttarPradesh
+  Uttarakhand
+  WestBengal
+  AndamanNicobarIslands
+  Chandigarh
+  DadraNagarHaveliDamanDiu
+  Delhi
+  JammuKashmir
+  Ladakh
+  Lakshadweep
+  Puducherry
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum IngredientUnit {
+  GM
+  ML
+}
+
+enum PaymentPurpose {
+  BOOKING
+  INGREDIENT
+  PARTNERREG
+  REFUND
+}
+
+enum SettlementStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum RefundStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum CartItemType {
+  PARTNER
+  MENU_ITEM
+  EVENT_TYPE
+}
+
+// =====================================
+// COMPOSITE TYPES (Embedded in MongoDB)
+// =====================================
+
+type BookingBillBreakdown {
+  cookCharge             Int
+  chefCharge             Int
+  waiterCharge           Int
+  bartenderCharge        Int
+  cleanerCharge          Int
+  singerCharge           Int
+  menuTotal              Int
+  guestRate              Int
+  guestCount             Int
+  guestAmount            Int
+  eventCharges           Int
+  platformFee            Int
+  ingredientTotal        Int
+  ingredientsPaid        Boolean
+  ingredientsOrdered     Boolean
+  additionalChargeLabel  String?
+  additionalChargeAmount Int
+  totalAmount            Int
+  createdAt              DateTime @default(now())
+}
+
+type BookingOTP {
+  arrivalOTP     String
+  arrivalUsed    Boolean  @default(false)
+  completionOTP  String?
+  completionUsed Boolean  @default(false)
+  expiresAt      DateTime
+}
+
+type BookingStatusHistory {
+  status    BookingStatus
+  changedAt DateTime      @default(now())
+}
+
+type BookingItem {
+  menuItemId String @db.ObjectId
+  quantity   Int
+}
+
+type PartnerAddress {
+  type    String
+  line1   String
+  line2   String?
+  pinCode Int
+  cityId  String  @db.ObjectId
+}
+
+type PartnerSkill {
+  category ServiceCategory
+  detail   String?
+}
+
+type MenuItemPriceHistory {
+  price       Int
+  effectiveAt DateTime @default(now())
+}
+
+type IngredientDeliveryOTP {
+  otp       String
+  isUsed    Boolean  @default(false)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+// =====================================
+// CORE MODELS
+// =====================================
+
+model Image {
+  id     String @id @default(auto()) @map("_id") @db.ObjectId
+  url    String
+  fileId String
+
+  city         City?
+  eventType    EventType?
+  cuisine      Cuisine?
+  menuCategory MenuCategory?
+  menuItem     MenuItem?
+  heroSlides   HeroSlide[]
+  user         User?         @relation("ProfileImage")
+
+  // Documents relations (Referencing for consistency if needed, but could be embedded)
+  aadhaarFrontDocs PartnerDocuments? @relation("AadhaarFrontImage")
+  aadhaarBackDocs  PartnerDocuments? @relation("AadhaarBackImage")
+  certDocs         PartnerDocuments? @relation("CertificationImage")
+}
+
+model User {
+  id       String   @id @default(auto()) @map("_id") @db.ObjectId
+  name     String
+  email    String   @unique
+  phone    String   @unique
+  password String
+  role     UserRole @default(CUSTOMER)
+
+  userImageId String? @unique @db.ObjectId
+  userImage   Image?  @relation("ProfileImage", fields: [userImageId], references: [id])
+
+  isEmailVerified Boolean @default(false)
+  isPhoneVerified Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  customerProfile CustomerProfile?
+  partnerProfile  PartnerProfile?
+
+  handledUpdates   ProfileUpdateRequest[] @relation("ProfileUpdateHandledBy")
+  assignedBookings Booking[]              @relation("BookingAssignedBy")
+
+  couponUsages         CouponUsage[]
+  notifications        Notification[]
+  auditLogs            AuditLog[]
+  authoredMenuItems    MenuItem[]
+  cartItems            UserCartItem[]
+  processedSettlements PartnerSettlement[] @relation("SettlementProcessedByAdmin")
+  initiatedRefunds     Refund[]            @relation("RefundInitiatedByAdmin")
+}
+
+model CustomerProfile {
+  id     String @id @default(auto()) @map("_id") @db.ObjectId
+  userId String @unique @db.ObjectId
+  user   User   @relation(fields: [userId], references: [id])
+
+  addressId String?  @db.ObjectId
+  address   Address? @relation(fields: [addressId], references: [id])
+
+  bookings Booking[] @relation("CustomerBookings")
+  ratings  Rating[]  @relation("CustomerRating")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PartnerProfile {
+  id     String @id @default(auto()) @map("_id") @db.ObjectId
+  userId String @unique @db.ObjectId
+  user   User   @relation(fields: [userId], references: [id])
+
+  yearsOfExperience  Int?
+  expertise          String?
+  serviceCategories  ServiceCategory[]
+  preferredLocations Json?
+  isPartnerApproved  Boolean           @default(false)
+
+  documents PartnerDocuments?
+
+  // Embedded Arrays for simplicity and performance in MongoDB
+  addresses PartnerAddress[]
+  skills    PartnerSkill[]
+
+  partnerRegistration  PartnerRegistration?
+  staff                Staff[]
+  assignedPartners     BookingPartner[]
+  ratings              Rating[]               @relation("PartnerRating")
+  updateRequests       ProfileUpdateRequest[] @relation("ProfileUpdateForPartner")
+  cartItems            UserCartItem[]
+  settlements          PartnerSettlement[]
+  ingredientDeliveries IngredientDelivery[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ProfileUpdateRequest {
+  id         String        @id @default(auto()) @map("_id") @db.ObjectId
+  profileId  String        @db.ObjectId
+  changes    Json
+  status     RequestStatus @default(PENDING)
+  createdAt  DateTime      @default(now())
+  reviewedAt DateTime?
+  adminId    String?       @db.ObjectId
+
+  profile PartnerProfile @relation("ProfileUpdateForPartner", fields: [profileId], references: [id])
+  admin   User?          @relation("ProfileUpdateHandledBy", fields: [adminId], references: [id])
+}
+
+model PartnerDocuments {
+  id        String         @id @default(auto()) @map("_id") @db.ObjectId
+  profileId String         @unique @db.ObjectId
+  profile   PartnerProfile @relation(fields: [profileId], references: [id])
+
+  aadhaarFrontId String? @unique @db.ObjectId
+  aadhaarFront   Image?  @relation("AadhaarFrontImage", fields: [aadhaarFrontId], references: [id])
+
+  aadhaarBackId String? @unique @db.ObjectId
+  aadhaarBack   Image?  @relation("AadhaarBackImage", fields: [aadhaarBackId], references: [id])
+
+  certificationImageId String? @unique @db.ObjectId
+  certificationImage   Image?  @relation("CertificationImage", fields: [certificationImageId], references: [id])
+
+  aadhaarNumber     String?
+  panNumber         String?
+  bankAccountNumber String?
+  ifscCode          String?
+  upiId             String?
+}
+
+model Address {
+  id      String  @id @default(auto()) @map("_id") @db.ObjectId
+  line1   String
+  line2   String?
+  pinCode Int
+
+  customers CustomerProfile[]
+}
+
+model City {
+  id       String    @id @default(auto()) @map("_id") @db.ObjectId
+  state    StateName
+  district String
+  name     String    @unique
+
+  imageId String? @unique @db.ObjectId
+  image   Image?  @relation(fields: [imageId], references: [id])
+
+  bookings Booking[]
+  offers   Offer[]
+}
+
+model Offer {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  title         String
+  description   String?
+  discountType  String
+  discountValue Int
+  startDate     DateTime
+  endDate       DateTime
+  isActive      Boolean  @default(true)
+
+  cityId          String?          @db.ObjectId
+  minAmount       Int?
+  serviceCategory ServiceCategory?
+
+  city     City?     @relation(fields: [cityId], references: [id])
+  bookings Booking[]
+}
+
+model Coupon {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  code            String   @unique
+  description     String?
+  discountType    String
+  discountValue   Int
+  maxDiscount     Int?
+  minAmount       Int?
+  expiryDate      DateTime
+  active          Boolean  @default(true)
+  maxUsagePerUser Int?
+
+  usages   CouponUsage[]
+  bookings Booking[]
+}
+
+model CouponUsage {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  couponId  String   @db.ObjectId
+  userId    String   @db.ObjectId
+  bookingId String   @db.ObjectId
+  usedAt    DateTime @default(now())
+
+  coupon  Coupon  @relation(fields: [couponId], references: [id])
+  user    User    @relation(fields: [userId], references: [id])
+  booking Booking @relation(fields: [bookingId], references: [id])
+}
+
+model EventType {
+  id          String  @id @default(auto()) @map("_id") @db.ObjectId
+  name        String  @unique
+  price       Int
+  description String?
+
+  imageId String? @unique @db.ObjectId
+  image   Image?  @relation(fields: [imageId], references: [id])
+
+  iconName  String?
+  bookings  Booking[]
+  cartItems UserCartItem[]
+}
+
+model Cuisine {
+  id   String @id @default(auto()) @map("_id") @db.ObjectId
+  name String @unique
+
+  imageId String? @unique @db.ObjectId
+  image   Image?  @relation(fields: [imageId], references: [id])
+
+  iconName  String?
+  menuItems MenuItem[]
+}
+
+model MenuCategory {
+  id   String @id @default(auto()) @map("_id") @db.ObjectId
+  name String @unique
+
+  imageId String? @unique @db.ObjectId
+  image   Image?  @relation(fields: [imageId], references: [id])
+
+  menuItems MenuItem[]
+}
+
+model MenuItem {
+  id          String  @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  description String?
+  price       Int
+  weight      Int?
+  isVeg       Boolean @default(true)
+
+  imageId String? @unique @db.ObjectId
+  image   Image?  @relation(fields: [imageId], references: [id])
+
+  categoryId String @db.ObjectId
+  cuisineId  String @db.ObjectId
+
+  category MenuCategory @relation(fields: [categoryId], references: [id])
+  cuisine  Cuisine      @relation(fields: [cuisineId], references: [id])
+  authorId String       @db.ObjectId
+  author   User         @relation(fields: [authorId], references: [id])
+
+  priceHistory MenuItemPriceHistory[]
+  ratings      Rating[]               @relation("MenuItemRating")
+  cartItems    UserCartItem[]
+  ingredients  MenuIngredient[]
+}
+
+model MenuItemPriceHistory_Model {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  menuItemId  String   @db.ObjectId
+  price       Int
+  effectiveAt DateTime @default(now())
+}
+
+model Booking {
+  id           String  @id @default(auto()) @map("_id") @db.ObjectId
+  customerId   String  @db.ObjectId
+  assignedById String? @db.ObjectId
+
+  offerId     String? @db.ObjectId
+  couponId    String? @db.ObjectId
+  eventTypeId String? @db.ObjectId
+  cityId      String? @db.ObjectId
+
+  serviceCategory ServiceCategory
+  bookingDate     DateTime
+  startTime       DateTime
+  endTime         DateTime
+  guestCount      Int
+
+  addressLine1 String
+  addressLine2 String?
+  latitude     Float?
+  longitude    Float?
+
+  totalAmount Int
+  status      BookingStatus @default(PAYMENT_PENDING)
+
+  bookingNotes        String?
+  specialInstructions String?
+  chooseStaff         Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Embedded Data
+  billBreakdown BookingBillBreakdown?
+  bookingOtp    BookingOTP?
+  statusHistory BookingStatusHistory[]
+  bookingItems  BookingItem[]
+
+  // Relations
+  customer   CustomerProfile @relation("CustomerBookings", fields: [customerId], references: [id])
+  assignedBy User?           @relation("BookingAssignedBy", fields: [assignedById], references: [id])
+
+  offer  Offer?  @relation(fields: [offerId], references: [id])
+  coupon Coupon? @relation(fields: [couponId], references: [id])
+
+  eventType EventType? @relation(fields: [eventTypeId], references: [id])
+  city      City?      @relation(fields: [cityId], references: [id])
+
+  partnerSettlement  PartnerSettlement?
+  refund             Refund?
+  ingredientDelivery IngredientDelivery?
+
+  bookingPartners    BookingPartner[]
+  staffAssignments   StaffAssignment[]
+  payment            Payment[]
+  ratings            Rating[]
+  couponUsages       CouponUsage[]
+  bookingIngredients BookingIngredient[]
+}
+
+model BookingPartner {
+  id         String           @id @default(auto()) @map("_id") @db.ObjectId
+  bookingId  String           @db.ObjectId
+  partnerId  String           @db.ObjectId
+  category   ServiceCategory?
+  accepted   Boolean          @default(false)
+  assignedAt DateTime         @default(now())
+
+  booking Booking        @relation(fields: [bookingId], references: [id])
+  partner PartnerProfile @relation(fields: [partnerId], references: [id])
+
+  @@unique([bookingId, partnerId])
+}
+
+model Ingredient {
+  id         String         @id @default(auto()) @map("_id") @db.ObjectId
+  name       String         @unique
+  baseUnit   IngredientUnit
+  baseWeight Int
+  price      Int
+  isActive   Boolean        @default(true)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  menuIngredients    MenuIngredient[]
+  bookingIngredients BookingIngredient[]
+}
+
+model MenuIngredient {
+  id           String         @id @default(auto()) @map("_id") @db.ObjectId
+  menuItemId   String         @db.ObjectId
+  ingredientId String         @db.ObjectId
+  quantity     Int
+  unit         IngredientUnit
+
+  menuItem   MenuItem   @relation(fields: [menuItemId], references: [id])
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id])
+
+  @@unique([menuItemId, ingredientId])
+}
+
+model BookingIngredient {
+  id           String         @id @default(auto()) @map("_id") @db.ObjectId
+  bookingId    String         @db.ObjectId
+  ingredientId String         @db.ObjectId
+  name         String
+  unit         IngredientUnit
+  quantity     Int
+  price        Int
+  createdAt    DateTime       @default(now())
+
+  booking    Booking    @relation(fields: [bookingId], references: [id])
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id])
+}
+
+model Staff {
+  id        String         @id @default(auto()) @map("_id") @db.ObjectId
+  profileId String         @db.ObjectId
+  profile   PartnerProfile @relation(fields: [profileId], references: [id])
+
+  rating  Float @default(0)
+  reviews Int   @default(0)
+
+  assignments StaffAssignment[]
+  ratings     Rating[]          @relation("StaffRating")
+}
+
+model StaffAssignment {
+  id        String @id @default(auto()) @map("_id") @db.ObjectId
+  bookingId String @db.ObjectId
+  staffId   String @db.ObjectId
+
+  booking Booking @relation(fields: [bookingId], references: [id])
+  staff   Staff   @relation(fields: [staffId], references: [id])
+}
+
+model Payment {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  bookingId String?  @db.ObjectId
+  booking   Booking? @relation(fields: [bookingId], references: [id])
+
+  purpose PaymentPurpose?
+
+  partnerRegId String?              @unique @db.ObjectId
+  partnerReg   PartnerRegistration? @relation(fields: [partnerRegId], references: [id])
+
+  razorpayOrderId   String        @unique
+  razorpayPaymentId String?
+  amount            Int
+  status            PaymentStatus @default(PENDING)
+  createdAt         DateTime      @default(now())
+
+  refund Refund? @relation("PaymentRefund")
+}
+
+model PartnerRegistration {
+  id        String         @id @default(auto()) @map("_id") @db.ObjectId
+  profileId String         @unique @db.ObjectId
+  profile   PartnerProfile @relation(fields: [profileId], references: [id])
+
+  paymentId String?  @unique @db.ObjectId
+  payment   Payment?
+
+  isPartnerApproved Boolean  @default(false)
+  createdAt         DateTime @default(now())
+}
+
+model OTP {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  email     String   @unique
+  phone     String?
+  otp       String
+  createdAt DateTime @default(now())
+}
+
+model Rating {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  customerId String?  @db.ObjectId
+  partnerId  String?  @db.ObjectId
+  staffId    String?  @db.ObjectId
+  menuItemId String?  @db.ObjectId
+  bookingId  String   @db.ObjectId
+  rating     Int
+  createdAt  DateTime @default(now())
+
+  customer CustomerProfile? @relation("CustomerRating", fields: [customerId], references: [id])
+  partner  PartnerProfile?  @relation("PartnerRating", fields: [partnerId], references: [id])
+  staff    Staff?           @relation("StaffRating", fields: [staffId], references: [id])
+  menuItem MenuItem?        @relation("MenuItemRating", fields: [menuItemId], references: [id])
+  booking  Booking          @relation(fields: [bookingId], references: [id])
+
+  review Review?
+}
+
+model Review {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  ratingId   String   @unique @db.ObjectId
+  reviewText String?
+  createdAt  DateTime @default(now())
+
+  rating Rating @relation(fields: [ratingId], references: [id])
+}
+
+model Notification {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  title     String
+  message   String
+  seen      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model AuditLog {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String?  @db.ObjectId
+  action    String
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+}
+
+model HeroSlide {
+  id       String  @id @default(auto()) @map("_id") @db.ObjectId
+  title    String
+  subtitle String?
+  imageId  String  @db.ObjectId
+  image    Image   @relation(fields: [imageId], references: [id])
+
+  order    Int     @unique
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model UserCartItem {
+  id     String       @id @default(auto()) @map("_id") @db.ObjectId
+  userId String       @db.ObjectId
+  type   CartItemType
+
+  partnerId   String? @db.ObjectId
+  menuItemId  String? @db.ObjectId
+  eventTypeId String? @db.ObjectId
+
+  quantity Int @default(1)
+
+  user User @relation(fields: [userId], references: [id])
+
+  partner   PartnerProfile? @relation(fields: [partnerId], references: [id])
+  menuItem  MenuItem?       @relation(fields: [menuItemId], references: [id])
+  eventType EventType?      @relation(fields: [eventTypeId], references: [id])
+
+  @@unique([userId, partnerId])
+  @@unique([userId, menuItemId])
+  @@unique([userId, eventTypeId])
+}
+
+model PartnerSettlement {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  bookingId String @unique @db.ObjectId
+  partnerId String @db.ObjectId
+
+  bookingAmount     Int
+  partnerPercentage Int
+  partnerAmount     Int
+  platformAmount    Int
+
+  partnerUpiId      String
+  payoutReferenceId String?
+
+  status             SettlementStatus @default(PENDING)
+  processedByAdminId String?          @db.ObjectId
+  processedAt        DateTime?
+
+  booking     Booking        @relation(fields: [bookingId], references: [id])
+  partner     PartnerProfile @relation(fields: [partnerId], references: [id])
+  processedBy User?          @relation("SettlementProcessedByAdmin", fields: [processedByAdminId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model Refund {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  bookingId String @unique @db.ObjectId
+  paymentId String @unique @db.ObjectId
+
+  amount           Int
+  razorpayRefundId String?
+
+  status             RefundStatus @default(PENDING)
+  initiatedByAdminId String?      @db.ObjectId
+  processedAt        DateTime?
+
+  booking Booking @relation(fields: [bookingId], references: [id])
+  payment Payment @relation("PaymentRefund", fields: [paymentId], references: [id])
+  admin   User?   @relation("RefundInitiatedByAdmin", fields: [initiatedByAdminId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model IngredientDelivery {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  bookingId String @unique @db.ObjectId
+  partnerId String @db.ObjectId
+
+  status DeliveryStatus @default(ASSIGNED)
+
+  assignedAt  DateTime  @default(now())
+  pickedUpAt  DateTime?
+  deliveredAt DateTime?
+
+  booking Booking        @relation(fields: [bookingId], references: [id])
+  partner PartnerProfile @relation(fields: [partnerId], references: [id])
+
+  otp IngredientDeliveryOTP?
+}

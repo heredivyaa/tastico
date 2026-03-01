@@ -2,7 +2,7 @@ import { getUserFromToken } from "@/lib/getUserFromToken";
 import { redirect } from "next/navigation";
 import { SidebarProvider } from "@/components/admin/SidebarContext";
 import AdminShell from "@/components/admin/AdminShell";
-import { UserRole } from "@/generated/prisma/enums";
+import { UserRole } from "@prisma/client";
 
 export const dynamic = "force-dynamic";
 

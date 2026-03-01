@@ -79,42 +79,31 @@ export async function PUT(req: Request) {
       );
     }
 
-    // ---------------- ADDRESS UPSERT ----------------
-    const existingAddress = await prisma.partnerAddress.findFirst({
-      where: {
-        profileId: profile.id,
-        type: "CURRENT",
+    // ---------------- ADDRESS UPDATE (EMBEDDED) ----------------
+    // Since PartnerAddress is a composite type in MongoDB, we update it via PartnerProfile
+    const updatedAddresses = [...profile.addresses];
+    const currentAddressIndex = updatedAddresses.findIndex(a => a.type === "CURRENT");
+
+    const newAddress = {
+      type: "CURRENT",
+      line1,
+      line2,
+      pinCode,
+      cityId,
+    };
+
+    if (currentAddressIndex >= 0) {
+      updatedAddresses[currentAddressIndex] = newAddress;
+    } else {
+      updatedAddresses.push(newAddress);
+    }
+
+    await prisma.partnerProfile.update({
+      where: { id: profile.id },
+      data: {
+        addresses: updatedAddresses as any,
       },
     });
-
-    if (existingAddress) {
-      await prisma.partnerAddress.update({
-        where: { id: existingAddress.id },
-        data: {
-          line1,
-          line2,
-          pinCode,
-          city: {
-            connect: { id: cityId },
-          },
-        },
-      });
-    } else {
-      await prisma.partnerAddress.create({
-        data: {
-          type: "CURRENT",
-          line1,
-          line2,
-          pinCode,
-          city: {
-            connect: { id: cityId },
-          },
-          profile: {
-            connect: { id: profile.id },
-          },
-        },
-      });
-    }
 
     // ---------------- SUCCESS ----------------
     return NextResponse.json({

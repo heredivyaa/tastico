@@ -13,13 +13,13 @@ export async function GET(_req: Request, context: any) {
     // AUTH (ADMIN ONLY)
     // ----------------------------
     const admin = await isAdmin();
-        if (!admin) {
-          return sendResponse({
-            success: false,
-            message: "Access denied. Admins only.",
-            status: 403,
-          });
-        }
+    if (!admin) {
+      return sendResponse({
+        success: false,
+        message: "Access denied. Admins only.",
+        status: 403,
+      });
+    }
 
     // ----------------------------
     // FETCH BOOKING
@@ -30,18 +30,7 @@ export async function GET(_req: Request, context: any) {
         city: true,
         eventType: true,
         payment: true,
-        bookingOtp: true,
-        billBreakdown: true,
 
-        bookingItems: {
-          include: {
-            menuItem: {
-              include: {
-                image: true,
-              },
-            },
-          },
-        },
 
         bookingPartners: {
           include: {
@@ -60,11 +49,6 @@ export async function GET(_req: Request, context: any) {
           },
         },
 
-        statusHistory: {
-          orderBy: {
-            changedAt: "desc",
-          },
-        },
 
         ratings: {
           include: {
@@ -121,13 +105,33 @@ export async function GET(_req: Request, context: any) {
     );
 
     // ----------------------------
+    // FETCH MENU ITEMS MANUALLY
+    // (since bookingItems is composite)
+    // ----------------------------
+    const menuItemIds = booking.bookingItems?.map(item => item.menuItemId) || [];
+    const menuItems = menuItemIds.length > 0
+      ? await prisma.menuItem.findMany({
+        where: { id: { in: menuItemIds } },
+        include: { image: true }
+      })
+      : [];
+
+    // ----------------------------
     // RESPONSE SHAPING
     // ----------------------------
     const responseData = {
       ...booking,
+      bookingItems: booking.bookingItems?.map(item => ({
+        ...item,
+        menuItem: menuItems.find(mi => mi.id === item.menuItemId)
+      })) || [],
+
+      statusHistory: [...(booking.statusHistory || [])].sort((a, b) =>
+        new Date(b.changedAt).getTime() - new Date(a.changedAt).getTime()
+      ),
 
       commission: {
-        baseAmount: commissionBaseAmount, 
+        baseAmount: commissionBaseAmount,
         partner: {
           percentage: commission.partnerPercent,
           amount: commission.partnerAmount,
@@ -146,16 +150,16 @@ export async function GET(_req: Request, context: any) {
 
         customer: r.customer
           ? {
-              id: r.customer.user.id,
-              name: r.customer.user.name,
-            }
+            id: r.customer.user.id,
+            name: r.customer.user.name,
+          }
           : null,
 
         partner: r.partner
           ? {
-              id: r.partner.id,
-              name: r.partner.user.name,
-            }
+            id: r.partner.id,
+            name: r.partner.user.name,
+          }
           : null,
 
         staffId: r.staffId,
@@ -169,6 +173,6 @@ export async function GET(_req: Request, context: any) {
       data: responseData,
     });
   } catch (err) {
-    return handlePrismaError(err,'Booking Details Fetch Route Error');
+    return handlePrismaError(err, 'Booking Details Fetch Route Error');
   }
 }

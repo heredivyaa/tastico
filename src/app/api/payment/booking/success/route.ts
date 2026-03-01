@@ -2,7 +2,7 @@ import prisma from "@/lib/prisma";
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendResponse } from "@/app/utils/sendResponse";
-import { PaymentPurpose, PaymentStatus } from "@/generated/prisma/enums";
+import { PaymentPurpose, PaymentStatus } from "@prisma/client";
 
 export const runtime = "nodejs";
 

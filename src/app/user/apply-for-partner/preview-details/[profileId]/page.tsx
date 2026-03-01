@@ -50,7 +50,7 @@ export default function PreviewPage() {
         <div className="card space-y-4">
           <PreviewHeader
             paymentPending={
-              profile.partnerRegistration.paymentId === null
+              !profile.partnerRegistration || profile.partnerRegistration.paymentId === null
             }
           />
 

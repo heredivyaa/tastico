@@ -20,7 +20,7 @@ export default function BookingMenuItems({ items }: any) {
 
             return (
               <div
-                key={item.id}
+                key={item.menuItemId}
                 className="flex items-center justify-between gap-4 p-4 border border-border rounded-lg hover:bg-muted transition"
               >
                 {/* ================= LEFT ================= */}
