@@ -45,36 +45,37 @@ export async function PATCH(req: Request, context: any) {
             });
         }
 
-        // ── Fetch existing breakdown ──────────────────────────
-        const breakdown = await prisma.bookingBillBreakdown.findUnique({
-            where: { bookingId: id },
+        // ── Fetch existing booking with breakdown ──────────────────────────
+        const booking = await prisma.booking.findUnique({
+            where: { id },
+            select: { billBreakdown: true, totalAmount: true }
         });
 
-        if (!breakdown) {
+        if (!booking || !booking.billBreakdown) {
             return sendResponse({
                 success: false,
-                message: "Bill breakdown not found for this booking.",
+                message: "Booking or Bill breakdown not found.",
                 status: 404,
             });
         }
 
+        const breakdown = booking.billBreakdown;
         const previousAdditional = breakdown.additionalChargeAmount ?? 0;
-        const newTotal = breakdown.totalAmount - previousAdditional + amount;
+        const newTotal = (breakdown.totalAmount - previousAdditional) + amount;
 
-        // ── Update breakdown ──────────────────────────────────
-        const updated = await prisma.bookingBillBreakdown.update({
-            where: { bookingId: id },
-            data: {
-                additionalChargeLabel: label.trim(),
-                additionalChargeAmount: amount,
-                totalAmount: newTotal,
-            },
-        });
-
-        // ── Sync Booking.totalAmount ──────────────────────────
-        await prisma.booking.update({
+        // ── Update booking and embedded breakdown ──────────────────────────
+        const updatedBooking = await prisma.booking.update({
             where: { id },
-            data: { totalAmount: newTotal },
+            data: {
+                totalAmount: newTotal,
+                billBreakdown: {
+                    update: {
+                        additionalChargeLabel: label.trim(),
+                        additionalChargeAmount: amount,
+                        totalAmount: newTotal,
+                    }
+                }
+            },
         });
 
         // ── Audit log ─────────────────────────────────────────
@@ -95,7 +96,7 @@ export async function PATCH(req: Request, context: any) {
         return sendResponse({
             success: true,
             message: "Additional charge added successfully.",
-            data: updated,
+            data: updatedBooking.billBreakdown,
         });
     } catch (err) {
         return handlePrismaError(err, "Additional Charges PATCH Route Error");
