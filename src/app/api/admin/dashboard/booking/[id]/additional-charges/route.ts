@@ -69,10 +69,18 @@ export async function PATCH(req: Request, context: any) {
             data: {
                 totalAmount: newTotal,
                 billBreakdown: {
-                    update: {
-                        additionalChargeLabel: label.trim(),
-                        additionalChargeAmount: amount,
-                        totalAmount: newTotal,
+                    upsert: {
+                        update: {
+                            additionalChargeLabel: label.trim(),
+                            additionalChargeAmount: amount,
+                            totalAmount: newTotal,
+                        },
+                        set: {
+                            ...breakdown,
+                            additionalChargeLabel: label.trim(),
+                            additionalChargeAmount: amount,
+                            totalAmount: newTotal,
+                        }
                     }
                 }
             },
