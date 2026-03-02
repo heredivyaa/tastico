@@ -15,34 +15,18 @@ export async function GET(_req: Request, context: any) {
       });
     }
 
-    const { id } =await context.params;
+    const { id } = await context.params;
 
     /* ---------------- FETCH BOOKING ---------------- */
+    // Composite types (bookingItems, statusHistory, bookingOtp, billBreakdown) are automatically included in MongoDB.
+    // They are NOT allowed in the 'include' block.
     const booking = await prisma.booking.findFirst({
       where: {
         id,
         customer: { userId: user.id },
       },
       include: {
-        /* MENU ITEMS */
-        bookingItems: {
-          include: {
-            menuItem: {
-              select: {
-                id: true,
-                name: true,
-                price: true,
-                isVeg: true,
-                image: true,
-              },
-            },
-          },
-        },
-
-        /* EVENT */
         eventType: true,
-
-        /* PARTNERS */
         bookingPartners: {
           include: {
             partner: {
@@ -60,8 +44,6 @@ export async function GET(_req: Request, context: any) {
             },
           },
         },
-
-        /* PAYMENT */
         payment: {
           orderBy: { createdAt: "desc" },
           select: {
@@ -74,19 +56,6 @@ export async function GET(_req: Request, context: any) {
             createdAt: true,
           },
         },
-
-        /* STATUS */
-        statusHistory: {
-          orderBy: { changedAt: "desc" },
-        },
-
-        /* OTP */
-        bookingOtp: true,
-
-        /* BILL */
-        billBreakdown: true,
-
-        /* USER REVIEWS */
         ratings: {
           where: {
             customer: { userId: user.id },
@@ -107,6 +76,22 @@ export async function GET(_req: Request, context: any) {
       });
     }
 
+    /* ---------------- FETCH MENU ITEMS MANUALLY ---------------- */
+    // Since bookingItems is a composite array with manual relations, we fetch the details separately.
+    const menuItemIds = booking.bookingItems.map((item) => item.menuItemId);
+    const menuItems = await prisma.menuItem.findMany({
+      where: { id: { in: menuItemIds } },
+      select: {
+        id: true,
+        name: true,
+        price: true,
+        isVeg: true,
+        image: true,
+      },
+    });
+
+    const menuItemsMap = new Map(menuItems.map((m) => [m.id, m]));
+
     /* ---------------- RESPONSE SHAPING ---------------- */
     const responseData = {
       id: booking.id,
@@ -122,14 +107,18 @@ export async function GET(_req: Request, context: any) {
       billBreakdown: booking.billBreakdown,
 
       /* MENU */
-      menuItems: booking.bookingItems.map((item) => ({
-        menuItemId: item.menuItem.id,
-        name: item.menuItem.name,
-        price: item.menuItem.price,
-        isVeg: item.menuItem.isVeg,
-        quantity: item.quantity,
-        total: item.menuItem.price * item.quantity,
-      })),
+      menuItems: booking.bookingItems.map((item) => {
+        const detail = menuItemsMap.get(item.menuItemId);
+        return {
+          menuItemId: item.menuItemId,
+          name: detail?.name ?? "Unknown",
+          price: detail?.price ?? 0,
+          isVeg: detail?.isVeg ?? false,
+          image: detail?.image ?? null,
+          quantity: item.quantity,
+          total: (detail?.price ?? 0) * item.quantity,
+        };
+      }),
 
       /* PARTNERS */
       assignedPartners: booking.bookingPartners.map((bp) => ({

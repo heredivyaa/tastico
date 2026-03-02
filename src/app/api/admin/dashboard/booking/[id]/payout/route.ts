@@ -26,7 +26,7 @@ export async function GET(req: NextRequest, context: any) {
       });
     }
 
-    const { id: bookingId } =await context.params;
+    const { id: bookingId } = await context.params;
 
     const booking = await prisma.booking.findUnique({
       where: { id: bookingId },
@@ -38,7 +38,6 @@ export async function GET(req: NextRequest, context: any) {
             },
           },
         },
-        billBreakdown: true,
         partnerSettlement: true,
       },
     });
@@ -93,7 +92,7 @@ export async function POST(req: NextRequest, context: any) {
       });
     }
 
-    const { id: bookingId } =await context.params;
+    const { id: bookingId } = await context.params;
     const { partnerId, payoutAmount, upiId } = await req.json();
 
     if (!partnerId) {
@@ -107,7 +106,6 @@ export async function POST(req: NextRequest, context: any) {
     const booking = await prisma.booking.findUnique({
       where: { id: bookingId },
       include: {
-        billBreakdown: true,
         bookingPartners: {
           where: { partnerId },
           include: {
@@ -163,7 +161,7 @@ export async function POST(req: NextRequest, context: any) {
 
     /* ================= PAYOUT CALC ================= */
 
-    const {partnerAmount,partnerPercentage,platformAmount,} = calculatePartnerPayout({
+    const { partnerAmount, partnerPercentage, platformAmount, } = calculatePartnerPayout({
       serviceCharge,
       totalBookingAmount: booking.totalAmount,
       manualPayoutAmount: payoutAmount,

@@ -31,16 +31,11 @@ export async function GET(req: Request) {
     }
 
     /* ---------------- FETCH BOOKING ---------------- */
+    // billBreakdown and bookingItems are composite types and cannot be included.
     const booking = await prisma.booking.findUnique({
       where: { id: bookingId },
       include: {
         customer: true,
-        billBreakdown: true, // ✅ IMPORTANT
-        bookingItems: {
-          include: {
-            menuItem: true,
-          },
-        },
         payment: true,
       },
     });
@@ -78,6 +73,19 @@ export async function GET(req: Request) {
       });
     }
 
+    /* ---------------- FETCH MENU ITEMS MANUALLY ---------------- */
+    const menuItemIds = booking.bookingItems.map((item) => item.menuItemId);
+    const menuItems = await prisma.menuItem.findMany({
+      where: { id: { in: menuItemIds } },
+      select: {
+        id: true,
+        name: true,
+        price: true,
+        isVeg: true,
+      },
+    });
+    const menuItemsMap = new Map(menuItems.map((m) => [m.id, m]));
+
     /* ---------------- SUCCESS ---------------- */
     return sendResponse({
       success: true,
@@ -106,14 +114,17 @@ export async function GET(req: Request) {
           createdAt: bookingPayment.createdAt,
         },
 
-        menuItems: booking.bookingItems.map((item) => ({
-          menuItemId: item.menuItemId,
-          name: item.menuItem.name,
-          price: item.menuItem.price,
-          isVeg: item.menuItem.isVeg,
-          quantity: item.quantity,
-          total: item.menuItem.price * item.quantity,
-        })),
+        menuItems: booking.bookingItems.map((item) => {
+          const detail = menuItemsMap.get(item.menuItemId);
+          return {
+            menuItemId: item.menuItemId,
+            name: detail?.name ?? "Unknown",
+            price: detail?.price ?? 0,
+            isVeg: detail?.isVeg ?? false,
+            quantity: item.quantity,
+            total: (detail?.price ?? 0) * item.quantity,
+          };
+        }),
       },
       status: 200,
     });
