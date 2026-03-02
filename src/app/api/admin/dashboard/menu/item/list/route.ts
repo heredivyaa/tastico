@@ -16,10 +16,6 @@ export async function GET() {
           },
         },
         image: true,
-        priceHistory: {
-          orderBy: { effectiveAt: "desc" },
-          take: 5,
-        },
       },
       orderBy: { name: "asc" },
     });

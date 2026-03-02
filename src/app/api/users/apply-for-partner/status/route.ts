@@ -20,8 +20,6 @@ export async function GET() {
     const profile = await prisma.partnerProfile.findUnique({
       where: { userId: user.id },
       include: {
-        addresses: true,
-        skills: true,
         documents: true,
         partnerRegistration: {
           include: { payment: true },

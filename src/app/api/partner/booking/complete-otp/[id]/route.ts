@@ -101,7 +101,10 @@ export async function POST(
           push: { status: BookingStatus.COMPLETED }
         },
         bookingOtp: {
-          update: { completionUsed: true }
+          set: {
+            ...record,
+            completionUsed: true,
+          }
         }
       }
     });

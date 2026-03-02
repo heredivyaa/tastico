@@ -36,7 +36,6 @@ export async function GET(req: Request, context: any) {
     const booking = await prisma.booking.findUnique({
       where: { id: bookingId },
       include: {
-        billBreakdown: true,
         payment: true,
         bookingPartners: {
           where: {
@@ -103,21 +102,21 @@ export async function GET(req: Request, context: any) {
     /* ---------------- COMMISSION ---------------- */
     const commission = calculatePartnerServiceCommission(serviceAmount);
 
-    const res={
-        
-        ...booking,
-        serviceCategory,
-        serviceAmount,
-        commissionBaseAmount: serviceAmount,
-        partnerServiceCharge: {
-          percentage: commission.partnerPercent,
-          amount: commission.partnerAmount,
-        },
-        platformServiceCharge: {
-          percentage: commission.platformPercent,
-          amount: commission.platformAmount,
-        },
-      };
+    const res = {
+
+      ...booking,
+      serviceCategory,
+      serviceAmount,
+      commissionBaseAmount: serviceAmount,
+      partnerServiceCharge: {
+        percentage: commission.partnerPercent,
+        amount: commission.partnerAmount,
+      },
+      platformServiceCharge: {
+        percentage: commission.platformPercent,
+        amount: commission.platformAmount,
+      },
+    };
 
     /* ---------------- RESPONSE ---------------- */
     return sendResponse({

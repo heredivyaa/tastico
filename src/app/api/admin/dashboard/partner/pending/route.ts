@@ -27,8 +27,6 @@ export async function GET() {
     include: {
       user: true,
       documents: true,
-      addresses: true,
-      skills: true,
     },
   });
 

@@ -47,7 +47,6 @@ export async function GET() {
                 },
               },
             },
-            billBreakdown: true,
           },
         },
       },

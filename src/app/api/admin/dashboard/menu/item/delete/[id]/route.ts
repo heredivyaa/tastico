@@ -9,7 +9,7 @@ import { sendResponse } from "@/app/utils/sendResponse";
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: Promise<{ id: string }> } 
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     // ---------------- AUTH CHECK ----------------
@@ -46,10 +46,7 @@ export async function DELETE(
     }
 
 
-    // ---------------- DELETE PRICE HISTORY ----------------
-    await prisma.menuItemPriceHistory.deleteMany({
-      where: { menuItemId: id },
-    });
+
 
     // ---------------- DELETE MENU ITEM ----------------
     await prisma.menuItem.delete({
@@ -60,7 +57,7 @@ export async function DELETE(
     if (existing.image) {
       try {
         if (existing.image.fileId) {
-          await deleteImage(existing.image.fileId); 
+          await deleteImage(existing.image.fileId);
         }
       } catch (err) {
         console.warn("Image delete failed, continuing delete", err);
@@ -71,7 +68,7 @@ export async function DELETE(
       });
     }
 
-    
+
 
     // ---------------- SUCCESS ----------------
     return sendResponse(
@@ -79,7 +76,7 @@ export async function DELETE(
         success: true,
         message: "Menu item deleted successfully",
         data: {},
-        status: 200 ,
+        status: 200,
       }
     );
 

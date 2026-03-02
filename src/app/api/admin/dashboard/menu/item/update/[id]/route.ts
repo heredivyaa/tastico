@@ -13,13 +13,13 @@ export async function PUT(
   try {
     // ---------------- AUTH CHECK ----------------
     const admin = await isAdmin();
-        if (!admin) {
-          return sendResponse({
-            success: false,
-            message: "Access denied. Admins only.",
-            status: 403,
-          });
-        }
+    if (!admin) {
+      return sendResponse({
+        success: false,
+        message: "Access denied. Admins only.",
+        status: 403,
+      });
+    }
 
     // ---------------- PARAMS ----------------
     const { id } = await params; // ✅ must await
@@ -93,16 +93,6 @@ export async function PUT(
       }
     }
 
-    // ---------------- PRICE HISTORY ----------------
-    if (price !== undefined && Number(price) !== existing.price) {
-      await prisma.menuItemPriceHistory.create({
-        data: {
-          menuItemId: id,
-          price: Number(price),
-        },
-      });
-    }
-
     // ---------------- UPDATE MENU ITEM ----------------
     const updatedMenuItem = await prisma.menuItem.update({
       where: { id },
@@ -116,11 +106,16 @@ export async function PUT(
         weight: weight ?? existing.weight,
         categoryId: categoryId ?? existing.categoryId,
         cuisineId: cuisineId ?? existing.cuisineId,
-        isVeg: isVeg ?? existing.isVeg, // ✅ ADD
-        // author stays unchanged
+        isVeg: isVeg ?? existing.isVeg,
         authorId: existing.authorId,
-
         imageId,
+
+        // Update price history only if price changed
+        ...(price !== undefined && Number(price) !== existing.price ? {
+          priceHistory: {
+            push: { price: Number(price) }
+          }
+        } : {})
       },
       include: { image: true },
     });
