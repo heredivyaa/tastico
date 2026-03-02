@@ -41,7 +41,7 @@ export default function MenuSection() {
       {/* Animated background gradients */}
       <div className="absolute top-1/4 left-0 w-96 h-96 bg-primary/5 blur-[120px] rounded-full animate-float" />
       <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-primary/5 blur-[120px] rounded-full animate-float" style={{ animationDelay: '3s' }} />
-      
+
       {/* Enhanced HEADING with decorative elements */}
       <div className="text-center space-y-4 mb-12 px-6 relative z-10">
         <div className="inline-flex items-center justify-center gap-3 mb-2">
@@ -111,7 +111,7 @@ function MenuCard({ menu }: { menu: Category }) {
             z-0
           "
         />
-        
+
         {/* Glow effect on hover */}
         <div className="absolute -inset-6 bg-primary/20 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0" />
 

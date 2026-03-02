@@ -139,7 +139,23 @@
   }
 
   html {
+    scroll-behavior: smooth;
     transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    animation: body-fade-in 1.5s ease-out;
+  }
+
+  @keyframes body-fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
   }
 }
 
@@ -148,42 +164,27 @@
 ====================================================== */
 @layer components {
   button {
-    @apply inline-flex items-center justify-center gap-2
-           rounded-md px-4 py-2 text-sm font-medium
-           transition-colors duration-200
-           focus-visible:outline-none
-           focus-visible:ring-2
-           focus-visible:ring-ring
-           focus-visible:ring-offset-2
-           disabled:pointer-events-none
-           disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
   }
 
   .btn-primary {
-    @apply bg-primary text-primary-foreground
-           hover:bg-primary/90
-           active:bg-primary/85;
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/85;
   }
 
   .btn-secondary {
-    @apply bg-secondary text-secondary-foreground
-           hover:bg-secondary/80
-           active:bg-secondary/70;
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 active:bg-secondary/70;
   }
 
   .btn-outline {
-    @apply border border-border bg-transparent text-foreground
-           hover:bg-accent hover:text-accent-foreground;
+    @apply border border-border bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground;
   }
 
   .btn-ghost {
-    @apply bg-transparent text-foreground
-           hover:bg-muted;
+    @apply bg-transparent text-foreground hover:bg-muted;
   }
 
   .btn-destructive {
-    @apply bg-[var(--error-500)] text-white
-           hover:opacity-90;
+    @apply bg-[var(--error-500)] text-white hover:opacity-90;
   }
 }
 
@@ -194,23 +195,15 @@
 ====================================================== */
 @layer components {
   .card {
-    @apply bg-card text-card-foreground
-           border border-border
-           rounded-xl
-           p-2 sm:p-5
-           shadow-sm
-           transition-colors;
+    @apply bg-card text-card-foreground border border-border rounded-xl p-2 sm:p-5 shadow-sm transition-colors;
   }
 
   .card-hover {
-    @apply hover:bg-muted/40
-           hover:shadow-md
-           transition;
+    @apply hover:bg-muted/40 hover:shadow-md transition;
   }
 
   .card-header {
-    @apply flex items-center justify-between
-           mb-3;
+    @apply flex items-center justify-between mb-3;
   }
 
   .card-title {
@@ -226,20 +219,122 @@
   }
 
   .card-footer {
-    @apply pt-4 mt-4
-           border-t border-border
-           flex items-center justify-end gap-3;
+    @apply pt-4 mt-4 border-t border-border flex items-center justify-end gap-3;
   }
 }
 
 /* ======================================================
-   CUSTOM ANIMATIONS
+   SCROLL ANIMATION SYSTEM (OPTIMIZED)
+====================================================== */
+.animate-on-scroll {
+  opacity: 0;
+  /* Only target transform and opacity for GPU acceleration */
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  /* Prevent flickering */
+}
+
+.animate-on-scroll.slide-up {
+  transform: translateY(30px);
+}
+
+.animate-on-scroll.slide-left {
+  transform: translateX(-30px);
+}
+
+.animate-on-scroll.slide-right {
+  transform: translateX(30px);
+}
+
+.animate-on-scroll.zoom-in {
+  transform: scale(0.95);
+}
+
+.animate-on-scroll.flip-in {
+  transform: perspective(1000px) rotateX(-10deg);
+}
+
+.animate-on-scroll.is-visible {
+  opacity: 1 !important;
+  transform: translate(0) scale(1) perspective(1000px) rotateX(0) !important;
+}
+
+/* Staggered Delay System */
+.delay-100 {
+  transition-delay: 100ms;
+}
+
+.delay-200 {
+  transition-delay: 200ms;
+}
+
+.delay-300 {
+  transition-delay: 300ms;
+}
+
+/* ======================================================
+   CONTINUOUS ANIMATIONS (LIGHTWEIGHT)
+====================================================== */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.animate-float {
+  /* Reduced movement for better performance */
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-soft {
+
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-soft {
+  /* Simplified: remove scale, only opacity */
+  animation: pulse-soft 4s ease-in-out infinite;
+}
+
+/* Optimize background blobs: use translate3d to force GPU */
+.bg-blob-optimized {
+  transform: translate3d(0, 0, 0);
+  pointer-events: none;
+}
+
+/* Lift interaction for cards (Targeted) */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+}
+
+/* ======================================================
+   HERO ENTRANCE (IMMEDIATE)
 ====================================================== */
 @keyframes fade-in-up {
   0% {
     opacity: 0;
     transform: translateY(20px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -247,6 +342,5 @@
 }
 
 .animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out forwards;
-  opacity: 0;
+  animation: fade-in-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }

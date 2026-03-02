@@ -8,6 +8,8 @@ export const useScrollAnimation = () => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
+          // Once visible, we can stop observing this specific element
+          observer.unobserve(entry.target);
         }
       });
     };
@@ -17,13 +19,28 @@ export const useScrollAnimation = () => {
       rootMargin: '0px 0px -50px 0px',
     });
 
-    // Observe all elements with the animate-on-scroll class
-    const animateElements = document.querySelectorAll('.animate-on-scroll');
-    animateElements.forEach((el) => observer.observe(el));
+    const scanAndObserve = () => {
+      const animateElements = document.querySelectorAll('.animate-on-scroll:not(.is-visible)');
+      animateElements.forEach((el) => observer.observe(el));
+    };
+
+    // Initial scan
+    scanAndObserve();
+
+    // Watch for new elements being added to the DOM (like after API calls)
+    const mutationObserver = new MutationObserver(() => {
+      scanAndObserve();
+    });
+
+    mutationObserver.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
 
     // Cleanup
     return () => {
-      animateElements.forEach((el) => observer.unobserve(el));
+      observer.disconnect();
+      mutationObserver.disconnect();
     };
   }, []);
 };

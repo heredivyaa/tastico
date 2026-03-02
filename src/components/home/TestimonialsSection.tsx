@@ -142,10 +142,10 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
 export default function TestimonialsSection() {
   return (
     <section className="bg-background py-24 border-t border-border relative overflow-hidden animate-on-scroll">
-      {/* Animated background gradients */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-primary/5 blur-[120px] rounded-full animate-float" />
-      <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-primary/5 blur-[120px] rounded-full animate-float" style={{ animationDelay: '2s' }} />
-      
+      {/* Animated background gradients - OPTIMIZED */}
+      <div className="absolute top-1/2 left-0 w-96 h-96 bg-primary/5 blur-[64px] rounded-full animate-float bg-blob-optimized" />
+      <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-primary/5 blur-[64px] rounded-full animate-float bg-blob-optimized" style={{ animationDelay: '2s' }} />
+
       <div className="relative z-10 max-w-7xl mx-auto px-6 space-y-16">
         {/* Enhanced HEADER with gradient accents */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">

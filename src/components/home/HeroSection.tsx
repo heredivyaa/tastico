@@ -34,6 +34,10 @@ export default function HeroSection() {
     <section className="sm:py-1">
       <div className="max-w-[1600px]  sm:px-1">
         <div className="relative group shadow-lg rounded-md overflow-hidden">
+          {/* Floating Decorative Elements */}
+          <div className="absolute top-10 right-10 w-32 h-32 bg-primary/20 blur-3xl rounded-full animate-pulse-soft z-10 pointer-events-none" />
+          <div className="absolute bottom-20 left-10 w-48 h-48 bg-primary/10 blur-[80px] rounded-full animate-float z-10 pointer-events-none" />
+
           <Swiper
             modules={[Autoplay, Navigation, Pagination, EffectCreative]}
             loop={true}
@@ -50,8 +54,8 @@ export default function HeroSection() {
               },
             }}
             speed={800}
-            autoplay={{ 
-              delay: 3500, 
+            autoplay={{
+              delay: 3500,
               disableOnInteraction: false,
               pauseOnMouseEnter: true
             }}
@@ -59,7 +63,7 @@ export default function HeroSection() {
               nextEl: ".swiper-button-next-custom",
               prevEl: ".swiper-button-prev-custom",
             }}
-            pagination={{ 
+            pagination={{
               clickable: true,
               dynamicBullets: true,
               dynamicMainBullets: 3
@@ -95,7 +99,7 @@ export default function HeroSection() {
                             {slide.title}
                           </span>
                         </h1>
-                        
+
                         {/* Subtitle with enhanced shadow for depth */}
                         {slide.subtitle && (
                           <p className="text-sm xs:text-base sm:text-lg md:text-xl lg:text-2xl text-white/95 font-medium max-w-xs sm:max-w-md md:max-w-lg lg:max-w-xl leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
@@ -116,7 +120,7 @@ export default function HeroSection() {
                               </svg>
                             </span>
                           </Link>
-                          
+
                           <Link
                             href="/services"
                             className="group btn-modern btn-outline-glow backdrop-blur-md bg-white/10 hover:bg-white hover:text-[#800020] focus-ring text-xs sm:text-sm md:text-base px-5 sm:px-6 md:px-8 py-2.5 sm:py-3 md:py-3.5 shadow-xl"
@@ -155,7 +159,7 @@ export default function HeroSection() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
-          
+
           <button className="swiper-button-next-custom absolute right-1 sm:right-2 md:right-4 top-1/2 -translate-y-1/2 z-30 glass-card-light p-2 sm:p-3 md:p-4 shadow-2xl rounded-lg sm:rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300 hover:glass-card-strong hover:scale-110 hover:shadow-primary focus-ring btn-icon">
             <svg className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />

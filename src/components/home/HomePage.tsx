@@ -8,6 +8,7 @@ import BookingServicesSection from './BookingServicesSection'
 import CitiesSection from './CitiesSection'
 import EventsSection from './EventsSection'
 import MenuSection from './MenuSection'
+import DishSliderSection from './DishSliderSection'
 import TestimonialsSection from './TestimonialsSection'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { RootState } from '@/store'
@@ -36,34 +37,41 @@ const HomePage = () => {
       {/* Main content sections with enhanced responsive spacing */}
       <div className="space-y-6 xs:space-y-8 sm:space-y-10 md:space-y-12 lg:space-y-16">
         {/* Booking Services Section */}
-        <section className="animate-on-scroll">
+        <section className="animate-on-scroll slide-up">
           <BookingServicesSection />
         </section>
 
         {/* Staff Sliders Section */}
-        <section className="animate-on-scroll">
+        <section className="animate-on-scroll slide-left">
           <StaffSlidersSection />
         </section>
 
         {/* Events Section */}
-        <section className="animate-on-scroll">
+        <section className="animate-on-scroll slide-right">
           <EventsSection />
         </section>
 
-        {/* Menu Section — hidden for Bartender & Singer */}
+        {/* Cities Section */}
+        <section className="animate-on-scroll zoom-in">
+          <CitiesSection />
+        </section>
+
+        {/* Menu Category Section — hidden for Bartender & Singer */}
         {showMenu && (
-          <section className="animate-on-scroll">
+          <section className="animate-on-scroll slide-up">
             <MenuSection />
           </section>
         )}
 
-        {/* Cities Section */}
-        <section className="animate-on-scroll">
-          <CitiesSection />
-        </section>
+        {/* Featured Dish Slider — New Section */}
+        {showMenu && (
+          <section className="animate-on-scroll flip-in">
+            <DishSliderSection />
+          </section>
+        )}
 
         {/* Customer Testimonials */}
-        <section className="animate-on-scroll">
+        <section className="animate-on-scroll zoom-in">
           <TestimonialsSection />
         </section>
       </div>
