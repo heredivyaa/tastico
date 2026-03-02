@@ -76,6 +76,7 @@ export async function GET() {
       prisma.partnerProfile.findMany({
         where: {
           isPartnerApproved: false,
+          user: { name: { not: "" } }, // Check a string field to ensure the join works without triggering ObjectID validation
           partnerRegistration: {
             is: {
               payment: {
@@ -95,6 +96,7 @@ export async function GET() {
       // Pending payment / incomplete registration
       prisma.partnerProfile.findMany({
         where: {
+          user: { name: { not: "" } }, // Check a string field to ensure the join works without triggering ObjectID validation
           OR: [
             { partnerRegistration: { is: null } },
             {
@@ -194,9 +196,9 @@ export async function GET() {
           totalUsers,
           totalBookings,
           totalPartners,
-          totalRevenue,          
-          monthlyRevenue,        
-          todaysBookings,        
+          totalRevenue,
+          monthlyRevenue,
+          todaysBookings,
           pendingApproval,
           pendingPayment,
           pendingBookingAssign,

@@ -42,6 +42,11 @@ export const authService = {
     return api.post("/auth/verify-email", data);
   },
 
+  /* ================= REGISTER PARTNER (UNIFIED) ================= */
+  async registerPartner(formData: FormData) {
+    return api.post("/auth/register-partner", formData);
+  },
+
   /* ================= LOGOUT ================= */
   async logout() {
     return api.get("/auth/logout");

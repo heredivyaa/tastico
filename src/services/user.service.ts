@@ -19,7 +19,7 @@ export const userService = {
   // ===============================
   async getApplyPartnerStatus() {
     const res = await api.get("/users/apply-for-partner/status");
-    return res;
+    return res as any;
   },
 
   // ===============================
@@ -29,25 +29,25 @@ export const userService = {
     const res = await api.post("/users/apply-for-partner/registration");
     return res.data;
   },
-  
+
   // ===============================
-    // STEP-2: BASIC DETAILS ✅
-    // ===============================
-    async saveBasicDetails(
-      profileId: string,
-      data: {
-        yearsOfExperience: number;
-        expertise: string;
-        serviceCategories: string[];
-        preferredLocations?: string[];
-      }
-    ) {
-      const res = await api.put(
-        `/users/apply-for-partner/details/${profileId}`,
-        data
-      );
-      return res.data;
-    },
+  // STEP-2: BASIC DETAILS ✅
+  // ===============================
+  async saveBasicDetails(
+    profileId: string,
+    data: {
+      yearsOfExperience: number;
+      expertise: string;
+      serviceCategories: string[];
+      preferredLocations?: string[];
+    }
+  ) {
+    const res = await api.put(
+      `/users/apply-for-partner/details/${profileId}`,
+      data
+    );
+    return res.data;
+  },
 
   // ===============================
   // STEP-4: KYC UPLOAD

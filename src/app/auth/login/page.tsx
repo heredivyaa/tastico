@@ -138,16 +138,27 @@ export default function LoginPage() {
         </form>
 
         {/* LINKS */}
-        <div className="text-center space-y-2">
-          <p className="text-sm text-muted-foreground">
-            Don&apos;t have an account?{" "}
-            <Link
-              href="/auth/register"
-              className="text-primary font-medium hover:underline"
-            >
-              Register
-            </Link>
-          </p>
+        <div className="text-center space-y-4 pt-4 border-t border-border">
+          <div className="space-y-1">
+            <p className="text-sm text-muted-foreground">
+              Don&apos;t have an account?{" "}
+              <Link
+                href="/auth/register"
+                className="text-primary font-medium hover:underline"
+              >
+                Register
+              </Link>
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Want to become a partner?{" "}
+              <Link
+                href="/auth/apply-for-partner"
+                className="text-primary font-medium hover:underline"
+              >
+                Apply Here
+              </Link>
+            </p>
+          </div>
 
           <p className="text-sm text-muted-foreground">
             Forgot your password?{" "}

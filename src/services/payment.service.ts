@@ -5,10 +5,9 @@ export const paymentService = {
   // STEP-6: CREATE PARTNER REG ORDER
   // ===============================
   async createPartnerOrder() {
-    const res = await api.post("/payment/create-order", {
-      type: "PARTNER_REGISTRATION",
+    return api.post("/payment/create-order", {
+      type: "PARTNER_REG",
     });
-    return res.data;
   },
 
   // ===============================
@@ -19,7 +18,6 @@ export const paymentService = {
     razorpayPaymentId: string;
     razorpaySignature: string;
   }) {
-    const res = await api.post("/payment/verify", data);
-    return res.data;
+    return api.post("/payment/verify", data);
   },
 };
