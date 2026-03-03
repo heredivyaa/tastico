@@ -150,7 +150,7 @@ export default function EventsSection() {
                               <p className="text-[8px] sm:text-[9px] md:text-[10px] font-bold text-white/70 group-hover:text-brand-forest/80 uppercase tracking-wider">Starting From</p>
                               <p className="text-base sm:text-xl md:text-2xl lg:text-3xl font-black text-white group-hover:text-brand-forest transition-colors duration-300">₹{event.price}</p>
                             </div>
-                            <div className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full bg-white flex items-center justify-center text-brand-forest group-hover:translate-x-1 transition-all duration-300 shadow-lg flex-shrink-0">
+                            <div className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full bg-primary-foreground flex items-center justify-center text-brand-forest group-hover:translate-x-1 transition-all duration-300 shadow-lg flex-shrink-0">
                               <ArrowRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 md:w-5 md:h-5" />
                             </div>
                           </div>

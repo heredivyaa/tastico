@@ -37,7 +37,7 @@ export default function MenuSection() {
   if (!categories.length) return null;
 
   return (
-    <section className="bg-background py-24 relative border-t border-border overflow-hidden animate-on-scroll">
+    <section className="bg-background py-10 relative border-t border-border overflow-hidden animate-on-scroll">
       {/* Animated background gradients */}
       <div className="absolute top-1/4 left-0 w-96 h-96 bg-primary/5 blur-[120px] rounded-full animate-float" />
       <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-primary/5 blur-[120px] rounded-full animate-float" style={{ animationDelay: '3s' }} />
