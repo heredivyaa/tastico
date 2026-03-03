@@ -110,12 +110,12 @@ export default function DishSliderSection() {
 }
 
 function DishCard({ dish }: { dish: any }) {
-    const imageUrl = dish.image?.url || "/menu-placeholder.jpg";
+    const imageUrl = dish.image?.url || "/demoMenu.png";
 
     return (
         <div className="group relative bg-card rounded-[2.5rem] border border-border overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20 hover:border-primary/30 h-full">
             {/* Image Wrapper */}
-            <div className="relative h-64 w-full overflow-hidden">
+            <div className="relative h-36 sm:h-64 w-full overflow-hidden">
                 <Image
                     src={imageUrl}
                     alt={dish.name}
@@ -124,10 +124,10 @@ function DishCard({ dish }: { dish: any }) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
 
-                {/* Price Tag */}
+                {/* Price Tag
                 <div className="absolute bottom-4 left-4 bg-primary text-white px-4 py-2 rounded-2xl font-black text-xl shadow-lg">
                     ₹{dish.price}
-                </div>
+                </div> */}
 
                 {/* Category Badge */}
                 <div className="absolute top-4 right-4 bg-white/10 backdrop-blur-md border border-white/20 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
@@ -136,14 +136,14 @@ function DishCard({ dish }: { dish: any }) {
             </div>
 
             {/* Content */}
-            <div className="p-8 space-y-4">
+            <div className="p-4 space-y-2">
                 <div className="flex items-center justify-between">
                     <span className={`text-[10px] font-black uppercase tracking-[0.2em] px-2 py-0.5 rounded ${dish.isVeg ? 'bg-green-500/10 text-green-500' : 'bg-red-500/10 text-red-500'}`}>
                         {dish.isVeg ? 'Veg' : 'Non-Veg'}
                     </span>
                     <div className="flex items-center gap-1 text-yellow-500">
                         <Star className="w-3.5 h-3.5 fill-current" />
-                        <span className="text-xs font-bold text-foreground">4.9</span>
+                        <span className="text-xs font-bold text-foreground">4.7</span>
                     </div>
                 </div>
 
@@ -158,7 +158,7 @@ function DishCard({ dish }: { dish: any }) {
                 {/* Action */}
                 <Link
                     href={`/user/booking/create`}
-                    className="flex items-center justify-center gap-2 w-full py-4 bg-muted hover:bg-primary hover:text-white rounded-2xl transition-all duration-300 group/btn"
+                    className="flex items-center justify-center gap-2 w-full py-4 bg-muted hover:bg-primary  hover:text-primary-foreground rounded-2xl transition-all duration-300 group/btn"
                 >
                     <span className="text-xs font-black uppercase tracking-[0.2em]">Add to Booking</span>
                     <ShoppingCart className="w-4 h-4 transition-transform group-hover/btn:scale-110" />

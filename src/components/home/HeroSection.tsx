@@ -50,9 +50,9 @@ export default function HeroSection() {
             effect="fade"
             parallax={true}
             fadeEffect={{ crossFade: true }}
-            speed={1200}
+            speed={1000}
             autoplay={{
-              delay: 5000,
+              delay: 3000,
               disableOnInteraction: false,
               pauseOnMouseEnter: true
             }}
