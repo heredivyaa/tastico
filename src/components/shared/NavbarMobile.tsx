@@ -80,9 +80,9 @@ export default function MobileNavbar({
           href={`/${role === "customer" ? "user/dashboard" : role === "super_admin" ? "admin" : role}/notifications`}
           className="relative"
         >
-          <Bell className="h-6 w-6 text-[#800020] hover:opacity-80" />
+          <Bell className="h-6 w-6 text-primary" />
           {count > 0 && (
-            <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-[#800020] text-white  hover:opacity-80 text-xs font-bold rounded-full flex items-center justify-center">
+            <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-primary text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-pulse">
               {count > 9 ? "9+" : count}
             </span>
           )}
@@ -149,8 +149,8 @@ export default function MobileNavbar({
               <DropdownMenuItem asChild>
                 <Link
                   href={`/${role === "customer"
-                      ? "user/dashboard"
-                      : role
+                    ? "user/dashboard"
+                    : role
                     }/notifications`}
                   className="flex items-center justify-between w-full"
                 >
@@ -160,7 +160,7 @@ export default function MobileNavbar({
                   </div>
 
                   {count > 0 && (
-                    <span className="min-w-[18px] h-[18px] px-1 text-[11px] font-bold rounded-full bg-[#800020] text-white flex items-center justify-center">
+                    <span className="min-w-[18px] h-[18px] px-1 text-[11px] font-bold rounded-full bg-primary text-white flex items-center justify-center animate-pulse">
                       {count > 9 ? "9+" : count}
                     </span>
                   )}

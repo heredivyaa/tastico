@@ -39,10 +39,10 @@ export default async function Navbar() {
   let roleLinks = PUBLIC_LINKS;
   if (role === "CUSTOMER") roleLinks = USER_LINKS;
   if (role === "PARTNER") roleLinks = PARTNER_LINKS;
-  if (role === "ADMIN" || role==="SUPER_ADMIN") roleLinks = ADMIN_LINKS;
+  if (role === "ADMIN" || role === "SUPER_ADMIN") roleLinks = ADMIN_LINKS;
 
   return (
-    <header className="sticky  top-0 z-50 border-b bg-white backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-primary/10 bg-background/80 backdrop-blur-lg">
       <nav className="mx-auto flex items-center justify-between sm:mx-20 p-2 sm:px-1">
 
         {/* LOGO */}

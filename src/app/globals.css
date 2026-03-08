@@ -51,6 +51,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  --background-image-gradient-main: var(--gradient-main);
+  --background-image-gradient-bg: var(--gradient-bg);
+
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
@@ -58,68 +61,74 @@
 }
 
 /* ======================================================
-   LIGHT MODE (DEFAULT) — MEHRUN / MAROON
+   LIGHT MODE (DEFAULT)
 ====================================================== */
 :root {
-  --background: oklch(0.33 0.16 20);
-  --foreground: oklch(0.98 0 0);
+  --background: oklch(0.99 0.01 65);
+  --foreground: oklch(0.30 0.05 45);
 
-  --card: oklch(0.38 0.14 20);
-  --card-foreground: oklch(0.98 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.30 0.05 45);
 
-  --primary: oklch(0.98 0 0);
-  --primary-foreground: oklch(0.33 0.16 20);
+  --primary: oklch(0.45 0.18 20);
+  --primary-foreground: oklch(0.99 0.01 65);
 
-  --secondary: oklch(0.42 0.12 20);
-  --secondary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.93 0.03 20);
+  --secondary-foreground: oklch(0.45 0.18 20);
 
-  --muted: oklch(0.40 0.10 20);
-  --muted-foreground: oklch(0.90 0 0);
+  --muted: oklch(0.96 0.02 65);
+  --muted-foreground: oklch(0.45 0.05 45);
 
-  --accent: oklch(0.45 0.14 20);
-  --accent-foreground: oklch(0.98 0 0);
+  --accent: oklch(0.55 0.15 20);
+  --accent-foreground: oklch(0.45 0.18 20);
 
-  --border: oklch(1 0 0 / 15%);
-  --input: oklch(1 0 0 / 18%);
+  --border: oklch(0.90 0.02 65);
+  --input: oklch(0.90 0.02 65);
 
-  --ring: oklch(0.98 0 0);
+  --ring: oklch(0.45 0.18 20);
 
-  --sidebar: oklch(0.36 0.14 20);
-  --sidebar-foreground: oklch(0.98 0 0);
-  --sidebar-border: var(--border);
+  --sidebar: oklch(0.98 0.01 65);
+  --sidebar-foreground: oklch(0.30 0.05 45);
+  --sidebar-border: oklch(0.90 0.02 65);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
+
+  --gradient-main: linear-gradient(135deg, oklch(0.55 0.15 20) 0%, oklch(0.45 0.18 20) 100%);
+  --gradient-bg: linear-gradient(to bottom, oklch(0.99 0.01 65), oklch(1 0 0));
 }
 
 /* ======================================================
-   DARK MODE — TRUE BLACK
+   DARK MODE
 ====================================================== */
 .dark {
-  --background: oklch(0 0 0);
-  --foreground: oklch(0.96 0 0);
+  --background: oklch(0.18 0.02 45);
+  --foreground: oklch(0.85 0.04 60);
 
-  --card: oklch(0.14 0.01 285);
-  --card-foreground: oklch(0.96 0 0);
+  --card: oklch(0.22 0.02 45);
+  --card-foreground: oklch(0.85 0.04 60);
 
-  --primary: oklch(0.58 0.18 20);
-  --primary-foreground: oklch(0 0 0);
+  --primary: oklch(0.55 0.15 20);
+  --primary-foreground: oklch(0.99 0.01 65);
 
-  --secondary: oklch(0.20 0.01 285);
-  --secondary-foreground: oklch(0.96 0 0);
+  --secondary: oklch(0.30 0.08 20);
+  --secondary-foreground: oklch(0.85 0.04 60);
 
-  --muted: oklch(0.22 0.01 285);
-  --muted-foreground: oklch(0.70 0.02 285);
+  --muted: oklch(0.25 0.02 45);
+  --muted-foreground: oklch(0.70 0.04 60);
 
-  --accent: oklch(0.24 0.01 285);
-  --accent-foreground: oklch(0.96 0 0);
+  --accent: oklch(0.40 0.12 20);
+  --accent-foreground: oklch(0.85 0.04 60);
 
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 16%);
 
-  --ring: oklch(0.58 0.18 20);
+  --ring: oklch(0.55 0.15 20);
 
-  --sidebar: oklch(0 0 0);
-  --sidebar-foreground: oklch(0.96 0 0);
+  --sidebar: oklch(0.15 0.02 45);
+  --sidebar-foreground: oklch(0.85 0.04 60);
+
+  --gradient-main: linear-gradient(135deg, oklch(0.35 0.10 20) 0%, oklch(0.45 0.18 20) 100%);
+  --gradient-bg: linear-gradient(180deg, oklch(0.18 0.02 45) 0%, oklch(0.12 0.02 45) 100%);
 }
 
 /* ======================================================
@@ -131,7 +140,9 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-foreground antialiased min-h-screen;
+    background-image: var(--gradient-bg);
+    background-attachment: fixed;
   }
 
   a {
@@ -141,11 +152,6 @@
   html {
     scroll-behavior: smooth;
     transition: background-color 300ms ease, color 300ms ease;
-  }
-
-  body {
-    @apply bg-background text-foreground antialiased;
-    animation: body-fade-in 1.5s ease-out;
   }
 
   @keyframes body-fade-in {
@@ -164,62 +170,36 @@
 ====================================================== */
 @layer components {
   button {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-95;
   }
 
   .btn-primary {
-    @apply bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/85;
+    @apply bg-gradient-main text-primary-foreground shadow-lg shadow-primary/20 hover:shadow-primary/40 hover:brightness-110;
   }
 
   .btn-secondary {
-    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 active:bg-secondary/70;
+    @apply bg-secondary text-secondary-foreground border border-primary/10 hover:bg-secondary/80;
   }
 
   .btn-outline {
-    @apply border border-border bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground;
+    @apply border-2 border-primary/20 bg-transparent text-foreground hover:border-primary hover:bg-primary/5 hover:text-primary;
   }
 
   .btn-ghost {
-    @apply bg-transparent text-foreground hover:bg-muted;
-  }
-
-  .btn-destructive {
-    @apply bg-[var(--error-500)] text-white hover:opacity-90;
+    @apply bg-transparent text-foreground hover:bg-primary/10 hover:text-primary;
   }
 }
-
-
 
 /* ======================================================
    CARD SYSTEM
 ====================================================== */
 @layer components {
   .card {
-    @apply bg-card text-card-foreground border border-border rounded-xl p-2 sm:p-5 shadow-sm transition-colors;
+    @apply bg-card/80 backdrop-blur-md text-card-foreground border border-white/10 rounded-2xl p-6 shadow-xl shadow-black/5 transition-all duration-500;
   }
 
   .card-hover {
-    @apply hover:bg-muted/40 hover:shadow-md transition;
-  }
-
-  .card-header {
-    @apply flex items-center justify-between mb-3;
-  }
-
-  .card-title {
-    @apply text-lg font-semibold text-foreground;
-  }
-
-  .card-description {
-    @apply text-sm text-muted-foreground;
-  }
-
-  .card-content {
-    @apply space-y-3;
-  }
-
-  .card-footer {
-    @apply pt-4 mt-4 border-t border-border flex items-center justify-end gap-3;
+    @apply hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10 hover:border-primary/20;
   }
 }
 

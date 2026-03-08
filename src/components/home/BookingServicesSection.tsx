@@ -24,9 +24,9 @@ const services: Service[] = [
   { name: "Chef", price: "₹499+", value: "CHEF", imgUrl: "/images/staffService/Chef.png" },
   { name: "Cook", price: "₹399+", value: "COOK", imgUrl: "/images/staffService/Cook.png" },
   { name: "Singer", price: "₹3999+", value: "SINGER", imgUrl: "/images/staffService/Singer.png" },
-  { name: "Bartender", price: "₹499+", value: "BARTENDER", imgUrl: "/images/staffService/Bartender.png"},
+  { name: "Bartender", price: "₹499+", value: "BARTENDER", imgUrl: "/images/staffService/Bartender.png" },
   { name: "Waiter", price: "₹499+", value: "WAITER", imgUrl: "/images/staffService/Waiter.png" },
-  { name: "Cleaner", price: "₹499+", value: "CLEANER", imgUrl: "/images/staffService/Cleaner.png"},
+  { name: "Cleaner", price: "₹499+", value: "CLEANER", imgUrl: "/images/staffService/Cleaner.png" },
 ];
 
 export default function BookingServicesSection() {
@@ -70,7 +70,7 @@ export default function BookingServicesSection() {
   };
 
   return (
-    <section className="py-16 sm:py-10 md:py-10 text-white relative overflow-hidden bg-background">
+    <section className="py-16 sm:py-10 md:py-10 text-foreground relative overflow-hidden bg-background">
       {/* Background Decorative Elements - Responsive sizes */}
       <div className="absolute top-0 -left-10 w-48 sm:w-72 h-48 sm:h-72 bg-primary/10 blur-[80px] sm:blur-[120px] rounded-full" />
       <div className="absolute bottom-0 -right-10 w-48 sm:w-72 h-48 sm:h-72 bg-primary/5 blur-[80px] sm:blur-[120px] rounded-full" />
@@ -84,7 +84,7 @@ export default function BookingServicesSection() {
           <h2 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter uppercase leading-[0.9] sm:leading-none">
             RESERVE YOUR <span className="text-primary italic">ELITE</span> <br className="xs:hidden" /> STAFF
           </h2>
-          <p className="mt-4 sm:mt-6 text-white/50 max-w-xl mx-auto text-xs sm:text-sm md:text-base font-medium px-4">
+          <p className="mt-4 sm:mt-6 text-muted-foreground max-w-xl mx-auto text-xs sm:text-sm md:text-base font-medium px-4">
             Discover unmatched expertise for your home or events with our highly vetted specialist team.
           </p>
         </div>
@@ -101,9 +101,9 @@ export default function BookingServicesSection() {
                 className={`
                   relative group rounded-[1.5rem] xs:rounded-[2rem] overflow-hidden cursor-pointer 
                   transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]
-                  bg-card/30 border border-white/5
+                  bg-card/30 border border-border/10
                   hover:-translate-y-2 sm:hover:-translate-y-3 hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.5)] sm:hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)]
-                  ${active ? "border-primary/50 ring-1 ring-primary/20" : "hover:border-white/20"}
+                  ${active ? "border-primary/50 ring-1 ring-primary/20" : "hover:border-foreground/20"}
                 `}
               >
                 {/* Image Container - Responsive Height */}
@@ -124,13 +124,13 @@ export default function BookingServicesSection() {
                 {/* Content Overlay */}
                 <div className="absolute inset-0 flex flex-col justify-end p-4 xs:p-5">
                   <div className="transform transition-transform duration-500 group-hover:-translate-y-1 sm:group-hover:-translate-y-2">
-                    <h3 className="text-lg xs:text-xl sm:text-2xl font-black mb-1 tracking-tighter uppercase">
+                    <h3 className="text-lg xs:text-xl sm:text-2xl font-black mb-1 tracking-tighter uppercase text-white">
                       {service.name}
                     </h3>
 
                     <div className="flex items-center justify-between mt-1 sm:mt-2">
                       <div className="flex flex-col">
-                        <span className="text-[8px] sm:text-[9px] font-bold text-white/40 uppercase tracking-widest leading-none sm:leading-normal">Starts</span>
+                        <span className="text-[8px] sm:text-[9px] font-bold text-white/60 uppercase tracking-widest leading-none sm:leading-normal">Starts</span>
                         <span className="text-sm sm:text-base md:text-lg font-black text-primary">
                           {service.price}
                         </span>

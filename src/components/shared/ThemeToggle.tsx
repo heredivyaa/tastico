@@ -20,15 +20,16 @@ export function ThemeToggle() {
     <button
       onClick={toggleTheme}
       className="
-        p-2 rounded-full
-        border border-border
-        bg-background
-        hover:bg-muted
-        transition
+        p-2 rounded-xl
+        border border-primary/20
+        bg-primary/5
+        hover:bg-primary/20
+        transition-all duration-300
+        active:scale-95
       "
       aria-label="Toggle theme"
     >
-      {isDark ? <Sun className="h-5 w-5 text-white" /> : <Moon className="h-5 w-5 text-white" />}
+      {isDark ? <Sun className="h-5 w-5 text-primary" /> : <Moon className="h-5 w-5 text-primary" />}
     </button>
   );
 }

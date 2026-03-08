@@ -30,16 +30,16 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
   /* ---------- GUEST ---------- */
   if (!user) {
     return (
-      <div className="hidden md:flex items-center gap-4 text-[#800020]">
+      <div className="hidden md:flex items-center gap-4 text-foreground">
         {publicLinks.map((link: any) => (
-          <Link key={link.name} href={link.href} className="font-medium hover:opacity-80 text-[#800020]">
+          <Link key={link.name} href={link.href} className="font-semibold hover:text-primary transition-colors">
             {link.name}
           </Link>
         ))}
 
         <Link
           href="/auth/login"
-          className="px-5 py-2 rounded-full bg-[#800020] text-white hover:opacity-90"
+          className="btn-primary px-6 rounded-full"
         >
           Login / Register
         </Link>
@@ -48,13 +48,13 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
     );
   }
 
-  const role=user.role.toLowerCase();
+  const role = user.role.toLowerCase();
   /* ---------- AUTH ---------- */
   return (
-    <div className="hidden md:flex items-center gap-4 text-[#800020]">
-      <div className="flex items-center gap-4">
+    <div className="hidden md:flex items-center gap-6 text-foreground">
+      <div className="flex items-center gap-6">
         {roleLinks.map((link: any) => (
-          <Link key={link.name} href={link.href} className="font-medium text-[#800020] hover:opacity-80">
+          <Link key={link.name} href={link.href} className="font-semibold hover:text-primary transition-colors">
             {link.name}
           </Link>
         ))}
@@ -63,11 +63,11 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
       {/* Notifications */}
       <Link
         href={`/${role === "customer" ? "user/dashboard" : role === "super_admin" ? "admin" : role}/notifications`}
-        className="relative"
+        className="relative hover:scale-110 transition-transform"
       >
-        <Bell className="h-6 w-6 text-[#800020] hover:opacity-80" />
+        <Bell className="h-6 w-6 text-primary" />
         {count > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-[#800020] text-white  hover:opacity-80 text-xs font-bold rounded-full flex items-center justify-center">
+          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-primary text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-pulse">
             {count > 9 ? "9+" : count}
           </span>
         )}
@@ -75,14 +75,14 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
 
       <div>
 
-        {role !== "partner" ? 
-        <Link
-          href={`${role==="customer"?'/user/dashboard/cart':'/admin/cart'}`}
-          className="relative flex items-center justify-center gap-1 hover:opacity-80"
-        >
-          <ShoppingCart className="h-6 w-6 text-[#800020]" />
-          <p className="text-[#800020]">Cart</p>
-        </Link> : null}
+        {role !== "partner" ?
+          <Link
+            href={`${role === "customer" ? '/user/dashboard/cart' : '/admin/cart'}`}
+            className="relative flex items-center justify-center gap-2 hover:text-primary transition-colors"
+          >
+            <ShoppingCart className="h-6 w-6 text-primary" />
+            <p className="font-semibold">Cart</p>
+          </Link> : null}
       </div>
 
       {/* Profile */}
@@ -102,17 +102,15 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
           </button>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent className="bg-white border rounded-xl shadow-lg">
-          <DropdownMenuLabel className=" text-[#800020] font-bold">
-
+        <DropdownMenuContent className="bg-card border-primary/20 rounded-2xl shadow-2xl p-2 min-w-[200px] backdrop-blur-xl">
+          <DropdownMenuLabel className="p-3">
             <div className="flex justify-between items-center gap-4">
               <div>
-                {userName}
-                <p className="text-[10px]">{user.role}</p>
+                <p className="text-foreground font-bold">{userName}</p>
+                <p className="text-[10px] text-primary uppercase tracking-wider font-semibold">{user.role}</p>
               </div>
               <ThemeToggle />
             </div>
-
           </DropdownMenuLabel>
 
           <DropdownMenuSeparator />

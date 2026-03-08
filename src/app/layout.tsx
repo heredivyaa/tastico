@@ -87,7 +87,7 @@ export default async function RootLayout({
         <ReduxProvider>
           <QueryProvider>
             <Navbar />
-            <main>{children}</main>
+            <main className="bg-background">{children}</main>
             <ToastProvider />
             <FloatingCTA role={role} />
             <Footer />

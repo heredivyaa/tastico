@@ -207,7 +207,7 @@ export default function UnifiedPartnerRegistration() {
                             }
                         });
                     },
-                    theme: { color: "#800020" }
+                    theme: { color: "#A0151F" }
                 });
                 rzp.open();
             },

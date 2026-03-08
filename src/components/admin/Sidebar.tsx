@@ -64,26 +64,26 @@ export default function Sidebar() {
       className={`
         fixed top-0 left-0 z-40 h-screen
         hidden md:flex
-        ${collapsed ? "w-16" : "w-64"}
-        bg-card text-foreground
-        border-r border-border
+        ${collapsed ? "w-20" : "w-72"}
+        bg-card/50 backdrop-blur-xl text-foreground
+        border-r border-primary/10
         flex-col
-        transition-all duration-300
+        transition-all duration-500 ease-in-out
       `}
     >
       {/* LOGO + TOGGLE */}
-      <div className="flex items-center justify-between px-4 py-4 border-b border-border">
+      <div className="flex items-center justify-between px-6 py-8">
         {!collapsed && (
-          <span className="text-xl font-bold tracking-wide">
-            Admin Panel
+          <span className="text-2xl font-black tracking-tighter text-primary">
+            TASTICO
           </span>
         )}
 
         <button
           onClick={toggle}
-          className="text-muted-foreground hover:text-foreground transition"
+          className="p-2 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all duration-300"
         >
-          {collapsed ? <ChevronRight /> : <ChevronLeft />}
+          {collapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
         </button>
       </div>
 
@@ -151,23 +151,22 @@ function MenuSection({
             href={item.href}
             className={`
               flex items-center
-              ${collapsed ? "justify-center" : "gap-3"}
-              px-2 py-2 rounded-lg
-              transition
-              ${
-                active
-                  ? "bg-primary text-primary-foreground"
-                  : "hover:bg-muted text-muted-foreground hover:text-foreground"
+              ${collapsed ? "justify-center" : "gap-4"}
+              mx-3 px-3 py-3 rounded-2xl
+              transition-all duration-300
+              ${active
+                ? "bg-gradient-main text-primary-foreground shadow-lg shadow-primary/30"
+                : "hover:bg-primary/5 text-muted-foreground hover:text-primary"
               }
             `}
             title={collapsed ? item.name : undefined}
           >
-            <div className="w-9 h-9 flex items-center justify-center">
-              <Icon size={20} />
+            <div className={`flex items-center justify-center ${active ? "scale-110" : ""}`}>
+              <Icon size={22} strokeWidth={active ? 2.5 : 2} />
             </div>
 
             {!collapsed && (
-              <span className="text-sm whitespace-nowrap">
+              <span className={`text-sm font-bold tracking-tight ${active ? "opacity-100" : "opacity-80"}`}>
                 {item.name}
               </span>
             )}

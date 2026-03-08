@@ -104,7 +104,7 @@ export default function IngredientOrder({
           onSuccess?.();
         },
         theme: {
-          color: "#800020", // 🔥 Mehrun – consistent branding
+          color: "#A0151F",
         },
       });
 

@@ -31,11 +31,11 @@ export default function OtpVerifyModal({ booking, onClose, onVerified }:
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-md bg-white rounded-lg p-6 shadow">
-        <div className="flex justify-between items-center mb-4">
-          <h3 className="font-semibold">Verify Booking OTP</h3>
-          <button onClick={onClose} className="p-1 rounded hover:bg-gray-100"><X /></button>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-300">
+      <div className="w-full max-w-md bg-card/90 backdrop-blur-xl border border-primary/20 rounded-[2rem] p-8 shadow-2xl scale-in-center animate-in zoom-in-95 duration-300">
+        <div className="flex justify-between items-center mb-6">
+          <h3 className="text-xl font-bold tracking-tight text-foreground">Verify OTP</h3>
+          <button onClick={onClose} className="p-2 rounded-xl hover:bg-primary/10 text-primary transition-colors"><X size={20} /></button>
         </div>
 
         <p className="text-sm text-gray-600 mb-4">Booking: <strong>{booking.id}</strong> • {booking.customer?.user?.name}</p>
@@ -43,17 +43,17 @@ export default function OtpVerifyModal({ booking, onClose, onVerified }:
         <input
           value={otp}
           onChange={(e) => setOtp(e.target.value)}
-          placeholder="Enter OTP"
-          className="w-full p-3 border rounded mb-3 text-center text-lg"
+          placeholder="Enter 6-digit OTP"
+          className="w-full h-16 bg-muted border-2 border-primary/10 focus:border-primary rounded-2xl mb-6 text-center text-3xl font-black tracking-[0.5em] transition-all outline-none"
         />
 
         {error && <p className="text-red-600 text-sm mb-2">{error}</p>}
 
-        <div className="flex gap-2">
-          <button onClick={submit} disabled={loading} className="flex-1 py-2 bg-[#800020] text-white rounded">
-            {loading ? "Verifying..." : "Verify"}
+        <div className="flex flex-col gap-3">
+          <button onClick={submit} disabled={loading} className="btn-primary w-full h-12 rounded-xl text-lg">
+            {loading ? "Verifying..." : "Confirm & Verify"}
           </button>
-          <button onClick={onClose} className="flex-1 py-2 border rounded">Cancel</button>
+          <button onClick={onClose} className="btn-ghost w-full">Cancel</button>
         </div>
       </div>
     </div>

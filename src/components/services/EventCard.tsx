@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 type EventCardProps = {
   event: {
@@ -16,17 +17,17 @@ type EventCardProps = {
 };
 
 const EventCard = ({ event }: EventCardProps) => {
+  const router = useRouter();
   return (
-    <Link
-      href={`/services/events/${event.id}`}
+    <div
+      onClick={() => router.push(`/services/events/${event.id}`)}
       className="
+        border border-border
+        rounded-xl p-3
         bg-card text-card-foreground
-        rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-5
-        border border-white/20
-        transition-all
-        hover:-translate-y-1
-        hover:shadow-2xl
-        flex flex-col gap-2 sm:gap-3
+        flex flex-col gap-2
+        transition
+        hover:shadow-md
       "
     >
       <div className="relative w-full h-24 sm:h-32 md:h-36 rounded-lg sm:rounded-xl overflow-hidden">
@@ -54,7 +55,7 @@ const EventCard = ({ event }: EventCardProps) => {
           </p>
         )}
       </div>
-    </Link>
+    </div>
   );
 };
 
