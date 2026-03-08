@@ -26,8 +26,7 @@ export default function Footer() {
           </div>
 
           <p className="text-muted-foreground min-w-1/2 text-sm leading-relaxed max-w-sm">
-            The ultimate full-stack platform for on-demand gourmet services and
-            automated ingredient delivery. Professionalism, served fresh.
+            Trusted In Comfortable Occasions. Bringing professional chefs & hospitality experts to your home.
           </p>
         </div>
 
