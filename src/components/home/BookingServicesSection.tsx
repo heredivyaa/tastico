@@ -20,7 +20,6 @@ type Service = {
   imgUrl: string;
 };
 
-
 const services: Service[] = [
   { name: "Chef", price: "₹499+", value: "CHEF", imgUrl: "/images/staffService/Chef.png" },
   { name: "Cook", price: "₹399+", value: "COOK", imgUrl: "/images/staffService/Cook.png" },
