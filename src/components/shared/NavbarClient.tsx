@@ -39,7 +39,7 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
 
         <Link
           href="/auth/login"
-          className="btn-primary px-6 rounded-full"
+          className="btn-primary px-4 py-2 rounded-full"
         >
           Login / Register
         </Link>
