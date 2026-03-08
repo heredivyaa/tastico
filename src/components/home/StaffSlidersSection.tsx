@@ -88,7 +88,7 @@ export default function StaffSlidersSection() {
   );
 
   return (
-    <section className="bg-background py-24 relative overflow-hidden">
+    <section className="bg-background py-10 sm:py-12 md:py-14 relative overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6 space-y-8">
 
         {/* HERO */}

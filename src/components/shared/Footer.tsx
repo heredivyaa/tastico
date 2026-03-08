@@ -6,7 +6,7 @@ import { FaInstagram, FaTwitter, FaLinkedin } from "react-icons/fa";
 
 export default function Footer() {
   return (
-    <footer className="bg-background text-foreground border-t border-border pt-20 pb-10">
+    <footer className="bg-background text-foreground border-border pt-20 pb-10">
       <div className="max-w-7xl mx-auto px-6">
 
         {/* ================= TOP ================= */}

@@ -12,6 +12,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/effect-fade";
+import { Spinner } from "../ui/spinner";
 
 export default function HeroSection() {
   const [slides, setSlides] = useState<any[]>([]);
@@ -28,7 +29,9 @@ export default function HeroSection() {
     loadSlides();
   }, []);
 
-  if (!slides.length) return <div className="h-[200px] sm:h-[250px] md:h-[400px] lg:h-[500px] animate-pulse bg-muted/20" />;
+  if (!slides.length) return <div className="min-h-56 flex justify-center items-center">
+    <Spinner size={40} className="text-primary" />
+  </div>
 
   return (
     <section className="relative overflow-hidden">

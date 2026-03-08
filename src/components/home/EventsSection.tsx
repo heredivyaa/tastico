@@ -29,7 +29,7 @@ export default function EventsSection() {
   if (isError || !events.length) return null;
 
   return (
-    <section className="bg-background py-12 sm:py-16 md:py-20 relative overflow-hidden animate-on-scroll border-y border-border">
+    <section className="bg-background py-6 sm:py-8 md:py-10 relative overflow-hidden animate-on-scroll  border-border">
       {/* Simple Background Effects */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-brand-green/10 blur-[120px] rounded-full animate-float" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-orange/5 blur-[150px] rounded-full animate-float" style={{ animationDelay: '2s' }} />
