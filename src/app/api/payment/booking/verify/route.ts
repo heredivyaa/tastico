@@ -8,6 +8,8 @@ import {
   PaymentPurpose,
 } from "@prisma/client";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
+import { transporter } from "@/app/utils/mailer";
+import { getBookingConfirmationEmail } from "@/app/utils/emailTemplates";
 
 export const runtime = "nodejs";
 
@@ -111,6 +113,25 @@ export async function POST(req: Request) {
         },
       }),
     ]);
+
+    // Send Confirmation Email to User
+    try {
+      const fullBooking = await prisma.booking.findUnique({
+        where: { id: payment.bookingId },
+      });
+      if (fullBooking && user.email) {
+        const emailHtml = getBookingConfirmationEmail(fullBooking, user);
+        await transporter.sendMail({
+          from: `"Tastico" <${process.env.EMAIL_USER}>`,
+          to: user.email,
+          subject: `Booking Confirmed! - #${fullBooking.id.slice(-6).toUpperCase()}`,
+          html: emailHtml,
+        });
+        console.log(`Verification confirmation email sent to ${user.email}`);
+      }
+    } catch (emailError) {
+      console.error("Failed to send verification confirmation email:", emailError);
+    }
 
     // 🔔 (optional) notify admin here
 

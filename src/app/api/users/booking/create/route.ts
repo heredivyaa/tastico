@@ -5,6 +5,8 @@ import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { sendResponse } from "@/app/utils/sendResponse";
 import { notifyAdmins } from "@/app/utils/helpers/notifyAdmins";
 import { isAdmin } from "@/lib/isAdmin";
+import { transporter } from "@/app/utils/mailer";
+import { getBookingConfirmationEmail } from "@/app/utils/emailTemplates";
 
 /* ======================================================
    TIME UTILS
@@ -357,6 +359,24 @@ export async function POST(req: Request) {
       title: "New Booking Created",
       message: `Booking ${booking.id} pending assignment`,
     });
+
+    // Send Confirmation Email to User
+    try {
+      if (currentUser.email) {
+        const emailHtml = getBookingConfirmationEmail(booking, currentUser);
+        await transporter.sendMail({
+          from: `"Tastico" <${process.env.EMAIL_USER}>`,
+          to: currentUser.email,
+          subject: `Booking Confirmed! - #${booking.id.toString().slice(-6).toUpperCase()}`,
+          html: emailHtml,
+        });
+        console.log(`Confirmation email sent to ${currentUser.email}`);
+      }
+    } catch (emailError) {
+      console.error("Failed to send confirmation email:", emailError);
+      // We don't want to fail the whole request if email fails, 
+      // but it's good to log it.
+    }
 
     return sendResponse({
       success: true,
