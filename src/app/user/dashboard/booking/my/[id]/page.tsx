@@ -134,12 +134,47 @@ export default function BookingDetailsPage() {
           </div>
         ))}
 
-        <div className="flex justify-between text-sm">
+        {/* SINGER */}
+        {bill.singerCharge > 0 && (
+          <div className="flex justify-between text-sm">
+            <span>Singer</span>
+            <span>₹{bill.singerCharge}</span>
+          </div>
+        )}
+
+        <div className="flex justify-between text-sm font-medium">
           <span>
             Guests ({bill.guestCount} × ₹{bill.guestRate})
           </span>
           <span>₹{bill.guestAmount}</span>
         </div>
+
+        {/* MENU */}
+        {bill.menuTotal > 0 && (
+          <div className="flex justify-between text-sm">
+            <span>Menu Total</span>
+            <span>₹{bill.menuTotal}</span>
+          </div>
+        )}
+
+        {/* EVENT */}
+        {bill.eventCharges > 0 && (
+          <div className="flex justify-between text-sm">
+            <span>Event Charges</span>
+            <span>₹{bill.eventCharges}</span>
+          </div>
+        )}
+
+        {/* ADDITIONAL (Admin-added) */}
+        {(bill.additionalChargeAmount ?? 0) > 0 && (
+          <div className="flex justify-between text-sm text-[var(--error-500)] font-medium">
+            <span>
+              Additional:{" "}
+              {bill.additionalChargeLabel ?? "Extra Charge"}
+            </span>
+            <span>+ ₹{bill.additionalChargeAmount}</span>
+          </div>
+        )}
 
         {bill.ingredientsOrdered && (
           <div className="flex justify-between text-sm">
@@ -153,9 +188,9 @@ export default function BookingDetailsPage() {
           <span>₹{bill.platformFee}</span>
         </div>
 
-        <div className="flex justify-between font-bold border-t pt-2">
+        <div className="flex justify-between font-bold border-t pt-2 text-lg">
           <span>Total</span>
-          <span>₹{bill.totalAmount}</span>
+          <span className="text-primary">₹{bill.totalAmount}</span>
         </div>
       </div>
 

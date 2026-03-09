@@ -25,7 +25,7 @@ export default function AdditionalChargesPanel({ booking }: Props) {
 
     const handleSubmit = () => {
         const parsedAmount = parseFloat(amount);
-        if (!label.trim() || isNaN(parsedAmount) || parsedAmount <= 0) return;
+        if (!label.trim() || isNaN(parsedAmount) || parsedAmount < 0) return;
 
         mutate(
             { label: label.trim(), amount: parsedAmount },
@@ -34,6 +34,19 @@ export default function AdditionalChargesPanel({ booking }: Props) {
                     setLabel("");
                     setAmount("");
                 },
+            }
+        );
+    };
+
+    const handleRemove = () => {
+        if (!window.confirm("Are you sure you want to remove this additional charge?")) return;
+        mutate(
+            { label: "Removed", amount: 0 },
+            {
+                onSuccess: () => {
+                    setLabel("");
+                    setAmount("");
+                }
             }
         );
     };
@@ -48,14 +61,26 @@ export default function AdditionalChargesPanel({ booking }: Props) {
 
             {/* Existing charge (if any) */}
             {existingAmount > 0 && (
-                <div className="flex justify-between items-center bg-muted rounded-lg px-4 py-2 text-sm">
-                    <span className="text-muted-foreground">
-                        Current:{" "}
-                        <span className="font-medium text-foreground">
-                            {existingLabel}
+                <div className="flex justify-between items-center bg-primary/5 border border-primary/20 rounded-lg px-4 py-3 text-sm">
+                    <div className="flex flex-col">
+                        <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">
+                            Current Additional Charge
                         </span>
-                    </span>
-                    <span className="font-bold text-primary">₹{existingAmount}</span>
+                        <span className="font-semibold text-foreground">
+                            {existingLabel || "Extra Charge"}
+                        </span>
+                    </div>
+                    <div className="flex items-center gap-4">
+                        <span className="font-black text-primary text-lg">₹{existingAmount}</span>
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleRemove()}
+                            className="text-destructive hover:text-destructive hover:bg-destructive/10 h-8"
+                        >
+                            Remove
+                        </Button>
+                    </div>
                 </div>
             )}
 

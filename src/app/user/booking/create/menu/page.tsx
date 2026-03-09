@@ -24,7 +24,7 @@ import { Spinner } from "@/components/ui/spinner";
 
 import MenuFilters from "@/components/booking/MenuFilters";
 import MenuList from "@/components/booking/MenuList";
-import EventSelectList from "@/components/booking/EventSelectList";
+import EventSelectDropdown from "@/components/booking/EventSelectDropdown";
 
 const ITEMS_PER_PAGE = 5;
 
@@ -97,6 +97,20 @@ export default function MenuPage() {
           Select Menu & Event
         </h1>
 
+        {/* ---------------- EVENT SELECTION ---------------- */}
+        <EventSelectDropdown
+          events={events}
+          selectedEventId={booking.eventTypeId}
+          onSelect={(id) =>
+            dispatch(
+              setBookingField({
+                key: "eventTypeId",
+                value: id,
+              })
+            )
+          }
+        />
+
         {/* ---------------- MENU SECTION ---------------- */}
         {!isSinger && (
           <>
@@ -142,19 +156,7 @@ export default function MenuPage() {
           </>
         )}
 
-        {/* ---------------- EVENT SELECTION ---------------- */}
-        <EventSelectList
-          events={events}
-          selectedEventId={booking.eventTypeId}
-          onSelect={(id) =>
-            dispatch(
-              setBookingField({
-                key: "eventTypeId",
-                value: id,
-              })
-            )
-          }
-        />
+        
 
         <Separator />
 

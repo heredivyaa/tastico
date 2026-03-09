@@ -37,10 +37,10 @@ export async function PATCH(req: Request, context: any) {
             });
         }
 
-        if (!amount || typeof amount !== "number" || amount <= 0) {
+        if (amount === undefined || typeof amount !== "number" || amount < 0) {
             return sendResponse({
                 success: false,
-                message: "Charge amount must be a positive number.",
+                message: "Charge amount must be a non-negative number.",
                 status: 400,
             });
         }

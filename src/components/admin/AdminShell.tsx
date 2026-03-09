@@ -31,7 +31,7 @@ export default function AdminShell({
         {/* <Topbar /> */}
 
         {/* MAIN CONTENT */}
-        <main className="p-4 pb-20 pt-20 md:pt-4 md:pb-4">
+        <main className="md:p-20 pb-20 pt-20 md:pt-4 md:pb-4">
           {children}
         </main>
 
