@@ -138,7 +138,7 @@ export default function CitiesSection() {
 
           <div className="hidden md:block text-right glass-card p-6 rounded-2xl border border-primary/20 hover-lift">
             <p className="text-primary font-black text-4xl leading-none bg-gradient-to-br from-primary to-primary/70 bg-clip-text text-transparent">
-              {cities.length}
+              {cities.length} +
             </p>
             <p className="text-muted-foreground text-xs font-bold uppercase tracking-widest mt-2">
               Active Locations

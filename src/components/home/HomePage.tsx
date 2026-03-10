@@ -41,10 +41,7 @@ const HomePage = () => {
           <BookingServicesSection />
         </section>
 
-        {/* Staff Sliders Section */}
-        <section className="animate-on-scroll slide-left">
-          <StaffSlidersSection />
-        </section>
+        
 
         {/* Events Section */}
         <section className="animate-on-scroll slide-right">
@@ -56,19 +53,22 @@ const HomePage = () => {
           <CitiesSection />
         </section>
 
-        {/* Menu Category Section — hidden for Bartender & Singer */}
-        {showMenu && (
+        {/* Menu Category Section  */}
+ 
           <section className="animate-on-scroll slide-up">
             <MenuSection />
           </section>
-        )}
 
-        {/* Featured Dish Slider — New Section */}
-        {showMenu && (
+        {/* Featured Dish Slider*/}
+        
           <section className="animate-on-scroll flip-in">
             <DishSliderSection />
           </section>
-        )}
+      
+        {/* Staff Sliders Section */}
+        <section className="animate-on-scroll slide-left">
+          <StaffSlidersSection />
+        </section>
 
         {/* Customer Testimonials */}
         <section className="animate-on-scroll zoom-in">
