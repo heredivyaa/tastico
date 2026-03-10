@@ -29,7 +29,7 @@ import { useEffect, useMemo, useRef } from "react";
 
 /* ---------------- CONSTANTS ---------------- */
 const COOK_MAX_GUESTS = 6;
-const ONE_DAY_IN_MS = 12 * 60 * 60 * 1000;
+const ONE_DAY_IN_MS = 6 * 60 * 60 * 1000;
 
 /* ---------------- GUEST INPUT ---------------- */
 function GuestInput({ booking, dispatch }: any) {
@@ -82,7 +82,7 @@ export default function BookingDetailsPage() {
     if (start.getTime() - now.getTime() < ONE_DAY_IN_MS) {
       return {
         disabled: true,
-        reason: "Booking must be done at least 12 hours before service time",
+        reason: "Booking must be done at least 6 hours before service time",
       };
     }
 
