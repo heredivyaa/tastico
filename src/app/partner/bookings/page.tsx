@@ -108,7 +108,7 @@ export default function PartnerBookingsPage() {
                   </span>
 
                   <p className="text-lg font-bold text-foreground">
-                    ₹{b.totalAmount}
+                    Settle Amount: ₹{b.settleAmount}
                   </p>
                 </div>
 

@@ -20,7 +20,7 @@ export default function BookingInfo({ booking }: any) {
           <Item label="Booking ID" value={booking.id} />
           <Item label="Status" value={booking.status} />
           <Item label="Service Category" value={formatServiceCategory(booking.serviceCategory)} />
-          <Item label="Total Amount" value={`₹${booking.totalAmount}`} />
+          <Item label="Settle Amount" value={`₹${booking.partnerServiceCharge?.amount ?? "-"}`} />
           <Item label="Guest Count" value={booking.guestCount} />
         </Grid>
       </Section>
