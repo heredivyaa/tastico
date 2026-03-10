@@ -66,7 +66,17 @@ export default function EditCityPage() {
 
   /* ---------------- UPDATE ---------------- */
   const { mutate: updateCity, isPending } = useMutation({
-    mutationFn: () => cityService.update(id, form),
+    mutationFn: () => {
+      const { image, ...rest } = form;
+      const payload: any = { ...rest };
+
+      // Prevent uploading existing URL as new image
+      if (image && image.startsWith("data:image")) {
+        payload.image = image;
+      }
+
+      return cityService.update(id, payload);
+    },
     onSuccess: () => {
       toast.success("City updated successfully");
       router.back();

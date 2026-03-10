@@ -58,8 +58,13 @@ export default function EditCategoryPage() {
   function handleUpdate() {
     if (!form.name.trim()) return;
 
+    const payload = { ...form };
+    if (payload.image && !payload.image.startsWith("data:image")) {
+      delete (payload as any).image;
+    }
+
     updateCategory.mutate(
-      { id, data: form },
+      { id, data: payload },
       {
         onSuccess: () => {
           router.back();

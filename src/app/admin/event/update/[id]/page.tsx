@@ -79,7 +79,11 @@ export default function UpdateEventPage() {
         name: form.name.trim(),
         price: Number(form.price),
         description: form.description || null,
-        image: form.image || null,
+        // Only send if it's a new Base64 string
+        image:
+          form.image && form.image.startsWith("data:image")
+            ? form.image
+            : undefined,
       });
 
       toast.success("Event updated successfully");
