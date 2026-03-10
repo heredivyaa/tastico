@@ -9,7 +9,7 @@ interface Props {
     booking: any;
 }
 
-const NON_CHARGEABLE_STATUSES = ["PAYMENT_PENDING", "PAYMENT_FAILED", "CANCELLED"];
+const NON_CHARGEABLE_STATUSES = ["COMPLETED", "CANCELLED"];
 
 export default function AdditionalChargesPanel({ booking }: Props) {
     const [label, setLabel] = useState("");
