@@ -4,3 +4,4 @@ export * from "./useAssignPartner";
 export * from "./useViewOtp";
 export * from "./useReassignPartner";
 export * from "./useAddAdditionalCharge";
+export * from "./useUpdateBookingItems";

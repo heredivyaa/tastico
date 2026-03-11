@@ -65,7 +65,7 @@ export default function AdminBookingDetailsPage() {
       <AssignedPartners booking={booking} />
 
       {/* MENU ITEMS */}
-      <BookingMenuItems items={booking.bookingItems} />
+      <BookingMenuItems bookingId={booking.id} items={booking.bookingItems} />
 
       {/* CUSTOMER */}
       <CustomerDetails customer={booking.customer} />
