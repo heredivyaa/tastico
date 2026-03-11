@@ -142,6 +142,16 @@ export default function PaymentPage() {
             {bookingId}
           </span>
         </p>
+
+        <div className="bg-primary/5 rounded-xl p-6 text-center border border-primary/10">
+          <p className="text-sm text-gray-500 uppercase tracking-wider mb-1">
+            Amount to Pay
+          </p>
+          <p className="text-4xl font-extrabold text-primary">
+            ₹{booking?.billBreakdown?.totalAmount || 0}
+          </p>
+        </div>
+
           <>
             {error && (
               <p className="text-red-500 text-center">
