@@ -161,3 +161,77 @@ export async function GET(_req: Request, context: any) {
     return handlePrismaError(error, "Get My Booking Details Route");
   }
 }
+
+export async function PATCH(_req: Request, context: any) {
+  try {
+    /* ---------------- AUTH ---------------- */
+    const user = await getUserFromToken();
+    if (!user) {
+      return sendResponse({
+        success: false,
+        message: "Unauthorized access",
+        status: 401,
+      });
+    }
+
+    const { id } = await context.params;
+
+    /* ---------------- FETCH BOOKING ---------------- */
+    const booking = await prisma.booking.findFirst({
+      where: {
+        id,
+        customer: { userId: user.id },
+      },
+    });
+
+    if (!booking) {
+      return sendResponse({
+        success: false,
+        message: "Booking not found",
+        status: 404,
+      });
+    }
+
+    /* ---------------- VALIDATE STATUS ---------------- */
+    const restrictStatuses: any[] = [
+      "COMPLETED",
+      "CANCELLED",
+      "IN_PROGRESS",
+      "REACHED",
+    ];
+
+    if (restrictStatuses.includes(booking.status)) {
+      return sendResponse({
+        success: false,
+        message: `Booking cannot be cancelled because it is already ${booking.status.replace(
+          "_",
+          " "
+        )}`,
+        status: 400,
+      });
+    }
+
+    /* ---------------- UPDATE BOOKING ---------------- */
+    const updatedBooking = await prisma.booking.update({
+      where: { id },
+      data: {
+        status: "CANCELLED",
+        statusHistory: {
+          push: {
+            status: "CANCELLED",
+            changedAt: new Date(),
+          },
+        },
+      },
+    });
+
+    return sendResponse({
+      success: true,
+      message: "Booking cancelled successfully",
+      data: { status: updatedBooking.status },
+      status: 200,
+    });
+  } catch (error) {
+    return handlePrismaError(error, "Cancel My Booking Route");
+  }
+}

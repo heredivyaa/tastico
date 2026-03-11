@@ -3,6 +3,7 @@
 import { useParams, useRouter } from "next/navigation";
 import { Spinner } from "@/components/ui/spinner";
 import { useMyBookingDetails } from "@/hooks/user/booking/useMyBookingDetails";
+import { useCancelBooking } from "@/hooks/user/booking/useCancelBooking";
 import {
   BookingStatusColor,
   formatDate,
@@ -12,6 +13,7 @@ import IngredientOrder from "@/components/booking/IngredientOrder";
 import PaymentDetails from "@/components/booking/PaymentDetails";
 import ReviewRating from "@/components/booking/ReviewRating";
 import SubmittedReview from "@/components/booking/SubmittedReview";
+import { useState } from "react";
 
 export default function BookingDetailsPage() {
   const { id: bookingId } = useParams<{ id: string }>();
@@ -23,6 +25,22 @@ export default function BookingDetailsPage() {
     isError,
     refetch,
   } = useMyBookingDetails(bookingId);
+
+  const { mutate: cancelBooking, isPending: isCancelling } = useCancelBooking();
+
+  const handleCancel = () => {
+    if (confirm("Are you sure you want to cancel this booking?")) {
+      cancelBooking(bookingId, {
+        onSuccess: () => {
+          alert("Booking cancelled successfully");
+          refetch();
+        },
+        onError: (err: any) => {
+          alert(err.message || "Failed to cancel booking");
+        },
+      });
+    }
+  };
 
   /* ---------------- LOADING ---------------- */
   if (isLoading) {
@@ -50,6 +68,14 @@ export default function BookingDetailsPage() {
     (r: any) => r.partnerId === partnerId
   );
 
+  const cancellableStatuses = [
+    "PAYMENT_PENDING",
+    "PENDING_ASSIGNMENT",
+    "ASSIGNED",
+    "CONFIRMED",
+  ];
+  const isCancellable = cancellableStatuses.includes(booking.status);
+
   /* ---------------- SERVICE CHARGES ---------------- */
   const serviceCharges = [
     { label: "Cook", value: bill.cookCharge },
@@ -61,13 +87,31 @@ export default function BookingDetailsPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-6 card space-y-2">
-      {/* BACK */}
-      <button
-        onClick={() => router.back()}
-        className="text-sm text-muted-foreground underline"
-      >
-        ← Back to bookings
-      </button>
+      <div className="flex justify-between items-start">
+        {/* BACK */}
+        <button
+          onClick={() => router.back()}
+          className="text-sm text-muted-foreground underline"
+        >
+          ← Back to bookings
+        </button>
+
+        {/* CANCEL BUTTON */}
+        {isCancellable && (
+          <button
+            onClick={handleCancel}
+            disabled={isCancelling}
+            className="
+              px-4 py-2 rounded-lg 
+              bg-error/10 text-error font-semibold text-sm
+              hover:bg-error hover:text-white 
+              transition-colors disabled:opacity-50
+            "
+          >
+            {isCancelling ? "Cancelling..." : "Cancel Booking"}
+          </button>
+        )}
+      </div>
 
       {/* TITLE */}
       <h1 className="text-3xl font-bold">
