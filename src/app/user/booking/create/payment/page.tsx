@@ -142,7 +142,6 @@ export default function PaymentPage() {
             {bookingId}
           </span>
         </p>
-
           <>
             {error && (
               <p className="text-red-500 text-center">
@@ -156,7 +155,7 @@ export default function PaymentPage() {
               className={`w-full py-3 rounded-lg font-bold transition ${
                 loading
                   ? "bg-gray-400 cursor-not-allowed"
-                  : "bg-white text-red-500 hover:bg-gray-900"
+                  : "bg-primary text-white hover:bg-gray-700"
               }`}
             >
               {loading

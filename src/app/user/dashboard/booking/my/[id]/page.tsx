@@ -14,6 +14,7 @@ import PaymentDetails from "@/components/booking/PaymentDetails";
 import ReviewRating from "@/components/booking/ReviewRating";
 import SubmittedReview from "@/components/booking/SubmittedReview";
 import { useState } from "react";
+import Link from "next/link";
 
 export default function BookingDetailsPage() {
   const { id: bookingId } = useParams<{ id: string }>();
@@ -101,7 +102,7 @@ export default function BookingDetailsPage() {
           <button
             onClick={handleCancel}
             disabled={isCancelling}
-            className="
+            className=" bg-primary
               px-4 py-2 rounded-lg 
               bg-error/10 text-error font-semibold text-sm
               hover:bg-error hover:text-white 
@@ -111,6 +112,15 @@ export default function BookingDetailsPage() {
             {isCancelling ? "Cancelling..." : "Cancel Booking"}
           </button>
         )}
+      </div>
+      <div>
+        {booking.status === "PAYMENT_PENDING" && (
+                <Link href={`/user/booking/create/payment?bookingId=${booking.id}`}>
+                  <p className="mt-2 text-sm font-medium text-warning">
+                    ⚠ Payment pending — tap to complete payment
+                  </p>
+                </Link>
+              )}
       </div>
 
       {/* TITLE */}

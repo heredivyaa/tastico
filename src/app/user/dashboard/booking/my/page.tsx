@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Spinner } from "@/components/ui/spinner";
 import { useMyBookings } from "@/hooks/user/booking/useMyBookings";
 import { BookingStatusColor } from "@/components/shared/BookingStatusColor";
+import Link from "next/link";
 
 export default function MyBookingsPage() {
   const router = useRouter();
@@ -60,11 +61,7 @@ export default function MyBookingsPage() {
             <div
               key={b.id}
               onClick={() => {
-                router.push(
-                  isPaymentPending
-                    ? `/user/booking/create/payment?bookingId=${b.id}`
-                    : `/user/dashboard/booking/my/${b.id}`
-                );
+                router.push(`/user/dashboard/booking/my/${b.id}`);
               }}
               className="
                 p-5 rounded-xl
@@ -105,9 +102,11 @@ export default function MyBookingsPage() {
               </div>
 
               {isPaymentPending && (
-                <p className="mt-2 text-sm font-medium text-warning">
-                  ⚠ Payment pending — tap to complete payment
-                </p>
+                <Link href={`/user/booking/create/payment?bookingId=${b.id}`}>
+                  <p className="mt-2 text-sm font-medium text-warning">
+                    ⚠ Payment pending — tap to complete payment
+                  </p>
+                </Link>
               )}
             </div>
           );
