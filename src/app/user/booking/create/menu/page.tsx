@@ -16,6 +16,7 @@ import {
 } from "@/hooks/services/menu/useMenuFilters";
 import { useMenus } from "@/hooks/services/menu/useMenus";
 import useEvents from "@/hooks/services/event/useEvents";
+import { formatServiceCategories } from "@/lib/formatServiceCategory";
 
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -61,8 +62,12 @@ export default function MenuPage() {
     booking.serviceCategory.includes("CHEF") ||
     booking.serviceCategory.includes("COOK");
 
-  const isSinger =
-    booking.serviceCategory.includes("SINGER");
+  const isBartender = booking.serviceCategory.includes("BARTENDER");
+
+  const hideMenuSection =
+    booking.serviceCategory.includes("SINGER") ||
+    booking.serviceCategory.includes("CLEANER") ||
+    booking.serviceCategory.includes("WAITER");
 
   const isMenuAdded = (menuId: string) =>
     booking.menuItems.some((m) => m.menuItemId === menuId);
@@ -70,6 +75,18 @@ export default function MenuPage() {
   useEffect(() => {
     setPage(1);
   }, [search, category, cuisine]);
+
+  useEffect(() => {
+    if (isBartender && cuisines.length > 0 && !cuisine && !search && !category) {
+      const bevCuisine = cuisines.find((c: any) => 
+        c.name.toLowerCase().includes("beverage") || 
+        c.name.toLowerCase().includes("drink")
+      );
+      if (bevCuisine) {
+        setCuisine(bevCuisine.id);
+      }
+    }
+  }, [isBartender, cuisines, cuisine, search, category]);
 
   /* ---------------- LOADING ---------------- */
   if (menusLoading || eventsLoading) {
@@ -112,7 +129,7 @@ export default function MenuPage() {
         />
 
         {/* ---------------- MENU SECTION ---------------- */}
-        {!isSinger && (
+        {!hideMenuSection && (
           <>
             <MenuFilters
               search={search}
@@ -146,11 +163,11 @@ export default function MenuPage() {
           </>
         )}
 
-        {/* Singer Helper Message */}
-        {isSinger && (
+        {/* Simple Service Helper Message */}
+        {hideMenuSection && (
           <>
             <div className="text-center text-muted-foreground text-sm py-4">
-              Menu selection is not required for Singer service
+              Menu selection is not required for {formatServiceCategories(booking?.serviceCategory || [])} service
             </div>
             <Separator />
           </>
@@ -184,7 +201,7 @@ export default function MenuPage() {
         {/* ---------------- CONTINUE BUTTON ---------------- */}
         <Button
           className="w-full h-12 text-lg"
-          disabled={isChefOrCook && booking.menuItems.length === 0}
+          disabled={(isChefOrCook || isBartender) && booking.menuItems.length === 0}
           onClick={() =>
             router.push("/user/booking/create/review")
           }
@@ -192,10 +209,10 @@ export default function MenuPage() {
           Continue
         </Button>
 
-        {/* Chef/Cook Helper Text */}
-        {isChefOrCook && booking.menuItems.length === 0 && (
+        {/* Chef/Cook/Bartender Helper Text */}
+        {(isChefOrCook || isBartender) && booking.menuItems.length === 0 && (
           <p className="text-sm text-muted-foreground text-center">
-            Please select at least one menu item for Chef/Cook service
+            Please select at least one {isBartender ? "drink" : "menu item"} for {isBartender ? "Bartender" : "Chef/Cook"} service
           </p>
         )}
       </div>
