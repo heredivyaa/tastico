@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { CalendarCheck, X } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 interface FloatingCTAProps {
@@ -10,185 +12,206 @@ interface FloatingCTAProps {
 }
 
 const FloatingCTA = ({ role }: FloatingCTAProps) => {
-    const [isWidgetVisible, setIsWidgetVisible] = useState(false); // Controls if the *whole widget* (icon) is visible
-    const [isBubbleOpen, setIsBubbleOpen] = useState(false); // Controls if the *bubble* is open
-    const [isClosed, setIsClosed] = useState(false); // Controls if user manually closed everything irrevocably
+    const [isWidgetVisible, setIsWidgetVisible] = useState(false);
+    const [isBubbleOpen, setIsBubbleOpen] = useState(false);
     const [isMounted, setIsMounted] = useState(false);
+    const [activeType, setActiveType] = useState<"booking" | "whatsapp">("booking");
+    const [isUserInteracted, setIsUserInteracted] = useState(false);
 
     const router = useRouter();
     const pathname = usePathname();
 
-    const STORAGE_KEY = "floating_cta_shown";
+    const WHATSAPP_NUMBER = "916209628084";
+    const WHATSAPP_MESSAGE = "Hi Tastico, I need help with booking a service.";
 
-    // Widget Appearance Logic (Timers, Exit Intent)
+    // Logic to handle auto-cycling
     useEffect(() => {
         setIsMounted(true);
-
+        
         // Don't show on booking page OR if user is ADMIN/SUPER_ADMIN
         if (pathname === "/user/booking/create" || role === "ADMIN" || role === "SUPER_ADMIN") return;
 
-        if (localStorage.getItem(STORAGE_KEY)) {
-            // If already shown before, we might still want to show the ICON, just not auto-open the bubble?
-            // Or user intends logic: "show icon" -> always show icon?
-            // User's code said: if (localStorage.getItem(STORAGE_KEY)) return; -> this effectively hid the *whole widget* forever after one show.
-            // I will assume for "Always show icon" requirement, we shouldn't hide it forever. 
-            // But to respect user's previous code, maybe they meant "Don't auto-popup". 
-            // Let's make the ICON always appear after mount, but BUBBLE only opens on click or refined logic.
-            // Actually, let's stick to the user's manual logic for *slide-in* of the widget, but maybe relax the "return" so the icon is reachable.
-            // REVISION: The user said "make like show icon when click on icon the open text model". 
-            // Implies Icon should be there. 
-            // I will make the widget (Icon) appear immediately (or after short delay) and STAY there.
-            // The timers/exit intent might be for *auto-opening* the bubble?
-            // So simplified:
-            // 1. Icon always slides in.
-            // 2. Click Icon -> Toggle Bubble.
+        // Slide in the icon initially
+        const slideInTimer = setTimeout(() => {
             setIsWidgetVisible(true);
-            return;
-        }
+        }, 1500);
 
-        // Default: Show widget immediately/quickly
-        setTimeout(() => {
-            setIsWidgetVisible(true);
-            localStorage.setItem(STORAGE_KEY, "true");
-        }, 1000);
+        // Auto-open/close cycle
+        let cycleInterval: NodeJS.Timeout;
+        
+        const runCycle = () => {
+            if (isUserInteracted) return;
 
-        // Auto-open logic could go here if requested, but user asked for "click on icon open text model".
-        // So default bubble state is closed.
+            // Step 1: Show Booking
+            setActiveType("booking");
+            setIsBubbleOpen(true);
 
-    }, [pathname, role]);
+            // Step 2: Hide after 6 seconds
+            setTimeout(() => {
+                if (isUserInteracted) return;
+                setIsBubbleOpen(false);
 
+                // Step 3: Show WhatsApp after a 4 second pause
+                setTimeout(() => {
+                    if (isUserInteracted) return;
+                    setActiveType("whatsapp");
+                    setIsBubbleOpen(true);
 
-    const handleBooking = () => {
+                    // Step 4: Hide after 6 seconds
+                    setTimeout(() => {
+                        if (isUserInteracted) return;
+                        setIsBubbleOpen(false);
+                    }, 6000);
+                }, 4000);
+            }, 6000);
+        };
+
+        // Start cycle after initial delay
+        const initialDelay = setTimeout(runCycle, 6000);
+
+        return () => {
+            clearTimeout(slideInTimer);
+            clearTimeout(initialDelay);
+        };
+    }, [pathname, role, isUserInteracted]);
+
+    const handleBooking = useCallback(() => {
+        setIsBubbleOpen(false);
+        setIsUserInteracted(true);
         router.push("/user/booking/create");
-    };
+    }, [router]);
+
+    const handleWhatsapp = useCallback(() => {
+        setIsBubbleOpen(false);
+        setIsUserInteracted(true);
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+        window.open(url, "_blank");
+    }, []);
 
     const toggleBubble = (e: React.MouseEvent) => {
         e.stopPropagation();
-        setIsBubbleOpen((prev) => !prev);
-    }
-
-    const handleCloseWidget = (e: React.MouseEvent) => {
-        e.stopPropagation();
-        setIsWidgetVisible(false);
-        setTimeout(() => setIsClosed(true), 400);
+        if (isBubbleOpen) {
+            setIsBubbleOpen(false);
+        } else {
+            setIsBubbleOpen(true);
+        }
+        setIsUserInteracted(true);
     };
 
     const handleCloseBubble = (e: React.MouseEvent) => {
         e.stopPropagation();
         setIsBubbleOpen(false);
-    }
+        setIsUserInteracted(true);
+    };
 
-    if (!isMounted || pathname === "/user/booking/create" || isClosed || role === "ADMIN" || role === "SUPER_ADMIN")
+    if (!isMounted || pathname === "/user/booking/create" || role === "ADMIN" || role === "SUPER_ADMIN")
         return null;
 
     return (
         <div
             className={cn(
-                "fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col-reverse sm:flex-row items-end sm:items-center gap-3 sm:gap-4",
-                "transition-all duration-500 ease-in-out",
-                isWidgetVisible
-                    ? "translate-x-0 opacity-100"
-                    : "translate-x-[120%] opacity-0"
+                "fixed bottom-6 right-6 z-50 flex flex-col-reverse items-end gap-4",
+                "transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                isWidgetVisible ? "translate-x-0 opacity-100" : "translate-x-[150%] opacity-0"
             )}
         >
-            {/* Icon Button */}
+            {/* Main Action Button */}
             <button
                 onClick={toggleBubble}
-                className="bg-blue-600 p-3 sm:p-4 rounded-full shadow-xl text-white
-          hover:scale-110 active:scale-95 transition-transform duration-300
-          animate-pulse z-50"
-                aria-label="Toggle Booking Info"
+                className={cn(
+                    "relative w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-[0_15px_30px_rgba(0,0,0,0.3)] flex items-center justify-center transition-all duration-500",
+                    "hover:scale-110 active:scale-95 group overflow-hidden border border-white/20",
+                    activeType === "booking" 
+                        ? "bg-primary text-primary-foreground" 
+                        : "bg-[#25D366] text-white" // Official WhatsApp Green
+                )}
+                aria-label="Contact Support"
             >
-                <CalendarCheck size={22} />
+                {/* Ping Effect (Attracted Attention) */}
+                <div className={cn(
+                    "absolute inset-0 rounded-full animate-ping opacity-25",
+                    activeType === "booking" ? "bg-white" : "bg-green-300"
+                )} />
+                
+                <div className="relative z-10 transition-all duration-500 transform group-hover:rotate-12">
+                    {activeType === "booking" ? (
+                        <CalendarCheck size={28} strokeWidth={2.5} />
+                    ) : (
+                        <FaWhatsapp size={34} />
+                    )}
+                </div>
+
+                {/* Glass Glint */}
+                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent rotate-45 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
             </button>
 
-            {/* Bubble */}
+            {/* Notification Bubble */}
             <div
-                onClick={handleBooking} // Clicking bubble body still books
                 className={cn(
-                    "relative cursor-pointer bg-gradient-to-r from-blue-500 to-blue-700 backdrop-blur-sm ring-1 ring-white/20 p-4 sm:p-5 rounded-2xl shadow-2xl w-[85vw] sm:w-auto max-w-[280px] sm:max-w-[320px] transition-all duration-300 origin-bottom-right sm:origin-right",
-                    isBubbleOpen
-                        ? "scale-100 opacity-100 visible"
-                        : "scale-90 opacity-0 invisible absolute right-0 bottom-16 sm:bottom-auto sm:right-20 pointer-events-none"
-                    // Positioning when hidden to animate from icon roughly
+                    "relative max-w-[260px] sm:max-w-[300px] transition-all duration-500 origin-bottom-right",
+                    isBubbleOpen 
+                        ? "scale-100 opacity-100 translate-y-0" 
+                        : "scale-75 opacity-0 translate-y-4 pointer-events-none"
                 )}
             >
-                {/* Triangle pointer (desktop only) */}
-                <div
-                    className="hidden sm:block absolute -right-2 top-1/2 -translate-y-1/2 w-0 h-0
-            border-t-[8px] border-t-transparent
-            border-l-[10px] border-l-blue-700
-            border-b-[8px] border-b-transparent"
-                // Changed from Left to Right border mostly because flex-row-reverse logic 
-                // Wait, standard row: Icon (left/right?)
-                // Layout: flex-col-reverse (mobile) / flex-row (desktop)
-                // Code above has Icon FIRST in DOM. 
-                // Flex row: Icon -> Bubble. 
-                // If Icon is on Right of screen, usually Icon is Rightmost element.
-                // So structure should be: Bubble -> Icon (Flex Row).
-                // Current code: Icon -> Bubble. 
-                // If `items-end`, and `flex-col-reverse`:
-                // Mobile: Bottom=Icon, Top=Bubble. Correct.
-                // Desktop `sm:flex-row`: Left=Icon, Right=Bubble.
-                // Position: Fixed Bottom Right.
-                // If Icon is Left and Bubble Right -> Icon is further from screen edge? 
-                // Usually floating buttons are rightmost.
-                // So Desktop should probably be [Bubble] [Icon] -> flex-row.
-                // The previous code had: `flex-col-reverse sm:flex-row`.
-                // User had: Icon (Left/First) ... Bubble (Right/Second).
-                // Parent is Bottom Right.
-                // So: [Icon] [Bubble] | (Screen Edge)
-                // That means Icon is to the LEFT of Bubble.
-                // That pushes the bubble off-screen if parent is `right-6`.
-                // Wait, previous code `flex-col-reverse sm:flex-row`.
-                // If parent is `right-6`, the whole flex container is anchored at right-6.
-                // Children align end? or start? 
-                // Defaults to stretch/start.
-                // If [Icon] [Bubble], and anchored Right.
-                // Then Bubble is rightmost. Icon is left of Bubble.
-                // So [Icon] [Bubble] | 
-                // This works.
-                // The pointer on bubble should point to LEFT (to the icon).
-                />
-                {/* Mobile Pointer (Bottom) */}
-                <div
-                    className="sm:hidden absolute -bottom-2 right-6 w-0 h-0
-            border-l-[8px] border-l-transparent
-            border-t-[10px] border-t-blue-700
-            border-r-[8px] border-r-transparent"
-                />
+                <div className={cn(
+                    "p-4 sm:p-5 rounded-[2rem] shadow-2xl backdrop-blur-xl border border-white/20 relative overflow-hidden",
+                    activeType === "booking" 
+                        ? "bg-primary/95 text-primary-foreground" 
+                        : "bg-[#128C7E]/95 text-white" // Deep WhatsApp Green for contrast
+                )}>
+                    {/* Branded Background Glow */}
+                    <div className="absolute -top-10 -left-10 w-32 h-32 bg-white/10 rounded-full blur-3xl" />
 
-                {/* Close Button (Close just bubble? or widget? user request 'open text model', implies bubble is toggleable. close button inside probably closes bubble) */}
-                <button
-                    onClick={handleCloseBubble}
-                    className="absolute -top-2 -right-2 bg-white rounded-full p-1
-            text-gray-500 hover:text-red-500 shadow-md transition-colors z-10"
-                    aria-label="Close"
-                >
-                    <X size={14} />
-                </button>
-
-                {/* Content */}
-                <div className="flex flex-col gap-3">
-                    <p className="text-white text-sm font-medium leading-snug">
-                        Need help booking? Click below to reserve your slot.
-                    </p>
-
+                    {/* Close Button */}
                     <button
-                        onClick={(e) => {
-                            e.stopPropagation(); // Prevent double triggering if parent click also books
-                            handleBooking();
-                        }}
-                        className="bg-white text-blue-600 text-sm font-bold py-2 px-5
-              rounded-full w-fit shadow-sm hover:bg-blue-50 transition-colors"
+                        onClick={handleCloseBubble}
+                        className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/10 hover:bg-black/20 text-white flex items-center justify-center transition-colors"
                     >
-                        Book Now
+                        <X size={14} />
                     </button>
 
-                    <p className="text-white text-xs font-medium">
-                        Or Call us at +91 6209628084
-                    </p>
+                    <div className="flex flex-col gap-3 relative z-10">
+                        <div className="flex items-center gap-2">
+                             <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center p-1.5 shadow-inner">
+                                 <Image 
+                                    src="/tasticoCap.svg" 
+                                    alt="Logo" 
+                                    width={20} 
+                                    height={20} 
+                                    className="object-contain" 
+                                 />
+                             </div>
+                             <span className="font-bold text-[10px] uppercase tracking-widest opacity-80">
+                                 {activeType === "booking" ? "Book A Service" : "Chat Support"}
+                             </span>
+                        </div>
+                        
+                        <p className="text-[13px] sm:text-sm font-semibold leading-relaxed tracking-tight">
+                            {activeType === "booking" 
+                                ? "Host the perfect party! Book trusted chefs and bartenders for your home event." 
+                                : "Need help? Our team is active now on WhatsApp for any queries."}
+                        </p>
+
+                        <button
+                            onClick={activeType === "booking" ? handleBooking : handleWhatsapp}
+                            className={cn(
+                                "py-2 px-5 rounded-full text-xs sm:text-sm font-black shadow-lg transition-all active:scale-95 self-start uppercase tracking-wider",
+                                activeType === "booking"
+                                    ? "bg-white text-primary hover:bg-gray-100"
+                                    : "bg-white text-[#128C7E] hover:bg-gray-100"
+                            )}
+                        >
+                            {activeType === "booking" ? "Reserve Now" : "Message Us"}
+                        </button>
+                    </div>
                 </div>
+
+                {/* Floating Pointer Shadow */}
+                <div className={cn(
+                    "absolute -bottom-2 right-8 w-5 h-5 rotate-45 border-r border-b border-white/10 shadow-xl",
+                    activeType === "booking" ? "bg-primary/95" : "bg-[#128C7E]/95"
+                )} />
             </div>
         </div>
     );
