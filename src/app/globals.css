@@ -307,6 +307,48 @@
 }
 
 /* ======================================================
+   GLASSMORPISM SYSTEM
+====================================================== */
+.glass-card-light {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card-strong {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ======================================================
+   TEXT EFFECTS
+====================================================== */
+.gradient-text-shine {
+    background: linear-gradient(
+        to right,
+        #fff 20%,
+        rgba(255, 255, 255, 0.7) 40%,
+        rgba(255, 255, 255, 0.7) 60%,
+        #fff 80%
+    );
+    background-size: 200% auto;
+    color: #fff;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* ======================================================
    HERO ENTRANCE (IMMEDIATE)
 ====================================================== */
 @keyframes fade-in-up {

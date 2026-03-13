@@ -72,16 +72,32 @@ export async function uploadImage(
     // 🟢 CASE 2: REGULAR FILE UPLOAD
     // ------------------------------------------
     else {
-      const f = file as File;
+      const f = file as unknown as File;
+      const mimeType = f.type?.toLowerCase();
 
-      if (!allowedImageTypes.includes(f.type)) {
-        throw new Error("Invalid image type");
+      // Some tools send empty mime type or application/octet-stream for binary data
+      const isUnknownType = !mimeType || mimeType === "application/octet-stream";
+      
+      let isAllowed = allowedImageTypes.includes(mimeType);
+
+      // fallback to extension check if mime type is unknown
+      if (!isAllowed && isUnknownType && f.name) {
+        const ext = f.name.split('.').pop()?.toLowerCase();
+        const allowedExts = ["jpg", "jpeg", "png", "webp", "gif", "svg", "bmp", "ico", "heif", "heic"];
+        if (ext && allowedExts.includes(ext)) {
+          isAllowed = true;
+        }
+      }
+
+      if (!isAllowed) {
+        console.error(`Invalid image type attempted: "${mimeType}" for file: "${f.name}"`);
+        throw new Error(`Invalid image type: ${mimeType || "unknown"}. Allowed: jpg, png, webp, etc.`);
       }
 
       const bytes = await f.arrayBuffer();
       buffer = Buffer.from(bytes);
 
-      fileName = `${Date.now()}-${f.name}`;
+      fileName = `${Date.now()}-${f.name.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
     }
 
     // ------------------------------------------

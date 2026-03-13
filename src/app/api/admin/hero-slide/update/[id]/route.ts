@@ -42,10 +42,13 @@ export async function PUT(req: Request, context: any) {
     let imageId = slide.imageId;
 
     // 🔁 Replace image if new provided
-    if (newImage) {
+    const isNewFile = newImage instanceof File && newImage.size > 0;
+    
+    if (isNewFile) {
+      console.log(`Uploading new image for slide ${id}:`, newImage.name, newImage.type, newImage.size);
       const uploaded = await uploadImage(
         newImage,
-        slide.image.fileId
+        slide.image?.fileId
       );
 
       await prisma.image.update({

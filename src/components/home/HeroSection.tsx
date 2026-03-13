@@ -48,14 +48,16 @@ export default function HeroSection() {
           <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-primary/10 blur-[120px] rounded-full animate-float z-10 pointer-events-none" />
 
           <Swiper
-            modules={[Autoplay, Navigation, Pagination, EffectFade, Parallax]}
-            loop={true}
+            key={slides.length} // Force re-initialization when slides change
+            modules={[Autoplay, Navigation, Pagination, EffectFade]} // Removed Parallax as it conflicts with EffectFade
+            loop={slides.length > 1} // Only loop if more than 1 slide
             effect="fade"
-            parallax={true}
             fadeEffect={{ crossFade: true }}
+            observer={true}
+            observeParents={true}
             speed={1000}
             autoplay={{
-              delay: 3000,
+              delay: 4000,
               disableOnInteraction: false,
               pauseOnMouseEnter: true
             }}
@@ -73,21 +75,22 @@ export default function HeroSection() {
             className="w-full h-[300px] xs:h-[400px] sm:h-[500px] md:h-[600px] lg:h-[700px] xl:h-[750px]"
           >
             {slides.map((slide, index) => (
-              <SwiperSlide key={slide.id}>
+              <SwiperSlide key={slide.id || index}>
                 <div className="relative w-full h-full overflow-hidden">
 
-                  {/* Background Image with Parallax & Ken Burns Effect */}
-                  <div
-                    className="absolute inset-0 scale-110"
-                    data-swiper-parallax="30%"
-                  >
-                    <Image
-                      src={slide.image?.url}
-                      alt={slide.title}
-                      fill
-                      priority={index === 0}
-                      className="object-cover transition-transform duration-[10000ms] ease-linear group-hover:scale-125"
-                    />
+                  {/* Background Image with Ken Burns Effect */}
+                  <div className="absolute inset-0 scale-110">
+                    {slide.image?.url ? (
+                      <Image
+                        src={slide.image.url}
+                        alt={slide.title || "Hero Slide"}
+                        fill
+                        priority={index === 0}
+                        className="object-cover transition-transform duration-[10000ms] ease-linear group-hover:scale-125"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 bg-neutral-900" /> // Fallback for missing images
+                    )}
 
                     {/* Gradient Depth Overlays */}
                     <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/40 to-transparent z-10" />
@@ -98,34 +101,22 @@ export default function HeroSection() {
                   <div className="absolute inset-0 flex items-center justify-start px-6 sm:px-12 md:px-20 lg:px-24 xl:px-32 z-20">
                     <div className="max-w-4xl">
 
-                      {/* Subtitle / Category Badge */}
-
-
-                      {/* Title with Parallax & Modern Shine */}
-                      <h1
-                        data-swiper-parallax="-400"
-                        className="text-3xl xs:text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-[1.1] mb-2 tracking-tight drop-shadow-2xl"
-                      >
+                      {/* Title with Modern Shine */}
+                      <h1 className="text-3xl xs:text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-[1.1] mb-2 tracking-tight drop-shadow-2xl">
                         <span className="inline-block gradient-text-shine">
                           {slide.title}
                         </span>
                       </h1>
 
-                      {/* Subtitle with Parallax */}
+                      {/* Subtitle */}
                       {slide.subtitle && (
-                        <p
-                          data-swiper-parallax="-600"
-                          className="text-base sm:text-xl lg:text-2xl text-white/80 font-medium max-w-xl md:max-w-2xl leading-relaxed mb-10 drop-shadow-lg"
-                        >
+                        <p className="text-base sm:text-xl lg:text-2xl text-white/80 font-medium max-w-xl md:max-w-2xl leading-relaxed mb-10 drop-shadow-lg scale-in-opacity">
                           {slide.subtitle}
                         </p>
                       )}
 
                       {/* Staggered Buttons */}
-                      <div
-                        data-swiper-parallax="-800"
-                        className="flex flex-wrap gap-1 sm:gap-4"
-                      >
+                      <div className="flex flex-wrap gap-1 sm:gap-4">
                         <Link
                           href="/user/booking/create"
                           className="group relative px-4 py-2 rounded-xl bg-primary text-primary-foreground font-black text-sm sm:text-base uppercase tracking-wider transition-all duration-300 hover:scale-105 active:scale-95 shadow-xl shadow-primary/20 overflow-hidden"
