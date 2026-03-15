@@ -81,8 +81,8 @@ export default function BookingServicesSection() {
           <div className="inline-block px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[8px] sm:text-[10px] font-bold uppercase tracking-[0.2em] mb-3 sm:mb-4">
             Our Professionals
           </div>
-          <h2 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter uppercase leading-[0.9] sm:leading-none">
-            RESERVE YOUR <span className="text-primary italic">ELITE</span> <br className="xs:hidden" /> STAFF
+          <h2 className="text-4xl md:text-6xl font-black text-foreground uppercase tracking-tight">
+            Reserve Your <span className="text-primary">Elite Staff</span>
           </h2>
           <p className="mt-4 sm:mt-6 text-muted-foreground max-w-xl mx-auto text-xs sm:text-sm md:text-base font-medium px-4">
             Discover unmatched expertise for your home or events with our highly vetted specialist team.

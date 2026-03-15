@@ -45,12 +45,8 @@ export default function EventsSection() {
                 Signature Celebrations
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground leading-tight tracking-wide uppercase">
-              <span className="gradient-text-shine">UPCOMING EVENTS</span>{" "}
-              <span className="relative inline-block">
-                <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-brand-green to-transparent blur-sm" />
-              </span>
-              <span className="text-brand-green">.</span>
+            <h2 className="text-4xl md:text-6xl font-black text-foreground uppercase tracking-tight">
+              Upcoming <span className="text-primary">Events</span>
             </h2>
             <p className="text-muted-foreground max-w-lg text-sm sm:text-base font-medium leading-relaxed">
               Curated hospitality for moments that deserve nothing less than perfection.

@@ -156,13 +156,8 @@ export default function TestimonialsSection() {
                 Customer Reviews
               </span>
             </div>
-            <h2 className="text-foreground text-3xl md:text-5xl font-extrabold leading-none tracking-wide uppercase">
-              <span className="relative inline-block">
-                <span className="gradient-text-shine">TOP RATED</span>
-                <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent blur-sm" />
-              </span>
-              <br />
-              <span className="gradient-text-shine">BY HOSTS</span>
+            <h2 className="text-4xl md:text-6xl font-black text-foreground uppercase tracking-tight">
+              Top Rated <span className="text-primary">By Hosts</span>
             </h2>
 
             <p className="text-muted-foreground max-w-lg text-lg leading-relaxed">

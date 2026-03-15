@@ -98,9 +98,8 @@ export default function StaffSlidersSection() {
             <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/70">Elite Professionals</span>
             <div className="h-px w-12 bg-gradient-to-l from-transparent to-primary" />
           </div>
-          <h2 className="relative text-4xl md:text-6xl font-extrabold text-foreground uppercase tracking-wide inline-block">
-            <span className="gradient-text-shine">YOUR EXPERT SERVICES</span>
-            <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent blur-sm" />
+          <h2 className="text-4xl md:text-6xl font-black text-foreground uppercase tracking-tight">
+            Your Expert <span className="text-primary">Services</span>
           </h2>
           <p className="text-muted-foreground text-md font-medium leading-relaxed max-w-2xl mx-auto">
             Hand-picked professionals verified for elite hospitality.

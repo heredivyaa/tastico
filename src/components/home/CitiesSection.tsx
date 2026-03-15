@@ -121,13 +121,8 @@ export default function CitiesSection() {
                 Available Locations
               </span>
             </div>
-            <h2 className="text-foreground text-5xl md:text-6xl font-extrabold leading-none tracking-wide uppercase">
-              <span className="relative inline-block">
-                <span className="gradient-text-shine">NOW LIVE</span>
-                <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent blur-sm" />
-              </span>
-              <br />
-              <span className="gradient-text-shine">IN YOUR CITY</span>
+            <h2 className="text-4xl md:text-6xl font-black text-foreground uppercase tracking-tight">
+              Now Live <span className="text-primary">In Your City</span>
             </h2>
 
             <p className="text-muted-foreground max-w-lg text-lg leading-relaxed">
