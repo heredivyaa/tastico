@@ -134,6 +134,11 @@ export default function BillBreakdown({
           ₹{finalAmount}
         </span>
       </div>
+      {(booking.serviceCategory.includes("WAITER") || booking.serviceCategory.includes("CLEANER")) && (
+        <p className="text-xs text-muted-foreground text-center font-medium mt-1">
+          Service duration will be 4 hours
+        </p>
+      )}
     </div>
   );
 }
