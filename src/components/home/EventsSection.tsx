@@ -108,19 +108,11 @@ export default function EventsSection() {
                       />
                     </div>
 
-                    {/* Smooth gradient overlays */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent transition-opacity duration-500" />
-                    <div className="absolute inset-0 bg-gradient-to-br from-transparent to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                    {/* Smooth shine effect */}
-                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                      <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
-                    </div>
+                    {/* Smooth gradient overlays removed */}
 
                     {/* Calendar Badge - Mobile Optimized */}
                     <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20">
                       <div className="relative transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
-                        <div className="absolute inset-0 bg-brand-orange/40 blur-xl rounded-xl animate-pulse" />
                         <div className="relative bg-gradient-to-br from-brand-orange to-brand-orange/80 p-2 sm:p-3 rounded-lg sm:rounded-xl shadow-xl">
                           <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                         </div>
@@ -130,13 +122,6 @@ export default function EventsSection() {
                     {/* Content - Mobile Optimized */}
                     <div className="absolute inset-0 p-3 sm:p-4 md:p-5 flex flex-col justify-end">
                       <div className="space-y-2 sm:space-y-3 relative z-10">
-
-                        {/* Event Badge - Mobile Optimized */}
-                        <div className="inline-flex w-fit">
-                          <span className="text-[8px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-1 sm:px-3 sm:py-1.5 bg-brand-green/20 text-brand-green border border-brand-green/30 rounded-full backdrop-blur-md">
-                            Special Event
-                          </span>
-                        </div>
 
                         {/* Title - Mobile Optimized */}
                         <h3 className="text-sm sm:text-lg md:text-xl lg:text-2xl font-black text-foreground leading-tight tracking-tight group-hover:text-primary transition-colors duration-300 line-clamp-2">
