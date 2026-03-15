@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 import Navbar from "@/components/shared/Navbar";
@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     "private chef India",
     "home catering platform",
     "book chef online",
+    "home party service",
   ],
   applicationName: "Tastico",
   metadataBase: new URL("https://www.tastico.co.in"),
@@ -37,9 +38,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/tasticoCap.svg",
-    shortcut: "/tasticoCap.svg",
-    apple: "/tasticoCap.svg",
+    icon: "/tasticoCap.svg?v=1",
+    shortcut: "/tasticoCap.svg?v=1",
+    apple: "/tasticoCap.svg?v=1",
   },
   openGraph: {
     type: "website",
@@ -70,6 +71,7 @@ export const metadata: Metadata = {
   },
   category: "Food & Services",
 };
+
 
 import { getUserFromToken } from "@/lib/getUserFromToken";
 
