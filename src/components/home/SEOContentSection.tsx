@@ -4,7 +4,7 @@ import { ChefHat, GlassWater, Sparkles, Users } from 'lucide-react';
 
 const SEOContentSection = () => {
   return (
-    <section className="bg-background py-16 sm:py-24 relative overflow-hidden border-t border-border/10">
+    <section className="bg-background py-4 relative overflow-hidden border-t border-border/10">
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-primary/5 to-transparent pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -96,27 +96,6 @@ const SEOContentSection = () => {
                 Meet Servicing Staff &rarr;
               </Link>
             </div>
-          </div>
-        </div>
-
-        {/* Quick Links / Cities / Navigation (Internal Linking) */}
-        <div className="mt-16 pt-8 border-t border-border/10 text-center">
-          <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-4">
-            Quick Navigation & Booking
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-            <Link href="/" className="text-xs sm:text-sm font-medium hover:text-primary transition-colors">
-              Home
-            </Link>
-            <Link href="/services" className="text-xs sm:text-sm font-medium hover:text-primary transition-colors">
-              Our Services
-            </Link>
-            <Link href="/contact-us" className="text-xs sm:text-sm font-medium hover:text-primary transition-colors">
-              Contact Us
-            </Link>
-            <Link href="/partner" className="text-xs sm:text-sm font-medium hover:text-primary transition-colors">
-              Join as Partner
-            </Link>
           </div>
         </div>
       </div>
