@@ -10,6 +10,7 @@ import EventsSection from './EventsSection'
 import MenuSection from './MenuSection'
 import DishSliderSection from './DishSliderSection'
 import TestimonialsSection from './TestimonialsSection'
+import SEOContentSection from './SEOContentSection'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { RootState } from '@/store'
 
@@ -74,9 +75,14 @@ const HomePage = () => {
         <section className="animate-on-scroll zoom-in">
           <TestimonialsSection />
         </section>
+
+        {/* SEO Keywords Section */}
+        <section className="animate-on-scroll slide-up">
+          <SEOContentSection />
+        </section>
       </div>
     </div>
   )
 }
 
-export default HomePage
+export default HomePage;

@@ -189,8 +189,8 @@ const FloatingCTA = ({ role }: FloatingCTAProps) => {
                         
                         <p className="text-[13px] sm:text-sm font-semibold leading-relaxed tracking-tight">
                             {activeType === "booking" 
-                                ? "Host the perfect party! Book trusted chefs and bartenders for your home event." 
-                                : "Need help? Our team is active now on WhatsApp for any queries."}
+                                ? "Host the perfect party! Book trusted chefs & bartenders. Call +91-6209628084 for bookings." 
+                                : "Need help? Chat with us on WhatsApp or Call +91-6209628084 directly."}
                         </p>
 
                         <button
