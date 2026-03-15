@@ -62,6 +62,13 @@ export default function BookingDetailsPage() {
   const { data, isLoading } = useCities();
   const cities: City[] = data?.cities ?? [];
 
+  const isWaiterOrCleanerOnly = useMemo(() => {
+    return (
+      booking.serviceCategory.every((s: any) => s === "WAITER" || s === "CLEANER") &&
+      booking.serviceCategory.length > 0
+    );
+  }, [booking.serviceCategory]);
+
   /* ---------------- PURE VALIDATION (NO SIDE EFFECTS) ---------------- */
   const validation = useMemo(() => {
     if (!booking.cityId)
@@ -89,7 +96,7 @@ export default function BookingDetailsPage() {
     if (!booking.addressLine1)
       return { disabled: true, reason: "Please enter address" };
 
-    if (booking.guestCount < 1)
+    if (!isWaiterOrCleanerOnly && booking.guestCount < 1)
       return { disabled: true, reason: "Guest count must be at least 1" };
 
     if (booking.latitude === null || booking.longitude === null)
@@ -137,7 +144,8 @@ export default function BookingDetailsPage() {
 
           <DateAndTime booking={booking} dispatch={dispatch} />
 
-          <GuestInput booking={booking} dispatch={dispatch} />
+          {/* Guest Input - Hidden if only Waiter/Cleaner */}
+          {!isWaiterOrCleanerOnly && <GuestInput booking={booking} dispatch={dispatch} />}
 
           <AddressSection booking={booking} dispatch={dispatch} />
 

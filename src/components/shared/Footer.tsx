@@ -54,6 +54,7 @@ export default function Footer() {
                 ["Help Center", "/"],
                 ["Safety Protocols", "/"],
                 ["Contact Us", "/"],
+                ["Cancellation Policy", "/cancellation-policy"],
               ],
             },
           ].map((section) => (
@@ -130,18 +131,24 @@ export default function Footer() {
             © {new Date().getFullYear()} Tastico Platform. Built for Excellence.
           </p>
 
-          <div className="flex gap-8 text-[11px] font-bold uppercase tracking-widest">
+          <div className="flex gap-8 text-[11px] font-bold uppercase tracking-widest relative z-10">
             <Link
-              href="/"
+              href="/privacy-policy"
               className="text-muted-foreground hover:text-primary transition"
             >
               Privacy Policy
             </Link>
             <Link
-              href="/"
+              href="/terms-of-service"
               className="text-muted-foreground hover:text-primary transition"
             >
               Terms of Service
+            </Link>
+            <Link
+              href="/cancellation-policy"
+              className="text-muted-foreground hover:text-primary transition"
+            >
+              Cancellation Policy
             </Link>
           </div>
         </div>

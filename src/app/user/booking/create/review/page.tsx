@@ -79,11 +79,9 @@ export default function ReviewPage() {
   );
 
   /* ---------------- GUEST CHARGES ---------------- */
-  const guestCharges = isSinger
-    ? 0
-    : guestCount === 1
-      ? 100
-      : guestCount * 89;
+  const guestCharges = isChefOrCook
+    ? (guestCount === 1 ? 100 : guestCount * 89)
+    : 0;
 
   /* ---------------- MENU ---------------- */
   const handleMenuPriceLoad = useCallback(
@@ -153,8 +151,8 @@ export default function ReviewPage() {
       services: serviceBreakdown,
 
       guestCharges: {
-        guestCount: isSinger ? 0 : guestCount,
-        rate: isSinger ? 0 : guestCount === 1 ? 100 : 89,
+        guestCount: isChefOrCook ? guestCount : 0,
+        rate: isChefOrCook ? (guestCount === 1 ? 100 : 89) : 0,
         amount: guestCharges,
       },
 

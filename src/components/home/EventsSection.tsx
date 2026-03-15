@@ -88,7 +88,7 @@ export default function EventsSection() {
             {events.map((event: any, index: number) => (
               <SwiperSlide key={event.id}>
                 <Link
-                  href={`/services/events/${event.id}`}
+                  href={`/user/booking/create/details`}
                   className="block group"
                 >
                   {/* Smooth Premium Card - Mobile Optimized */}
