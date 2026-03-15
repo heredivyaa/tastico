@@ -5,24 +5,23 @@ import { CheckCircle, AlertOctagon } from "lucide-react";
 
 const cancellationPageData = {
   hero: {
-    title: "Cancellation & Refund Policy",
-    subtitle: "Please review our refund guidelines prior to making slot bookings for accurate service assignments.",
+    title: "TASTICO — Cancellation & Refund Policy",
+    subtitle: "At TASTICO, we understand that plans can change. Our cancellation and refund policy is designed to be fair to both customers and service professionals (chefs, cooks, waiters, bartenders & cleaners).",
   },
   sections: [
     {
-      title: "1. Standard Cancellations Timeline",
+      title: "Cancellation & On-Hold Policy (TASTICO)",
       points: [
-        "Cancel before 24 hours of start time → **50% refund**",
-        "Cancel within 24 hours of start time → **No refund** (Zero settlement for assigned professionals block fees)",
-        "Bookings on hold fees **₹199** valid for standard 3 months duration lock accurately.",
+        "**NON Refundable policy**",
+        "If you cancel within 24 hours, no refund will be applicable.",
+        "If you cancel before 24 hours of the service time, 50% of the booking amount will be refunded.",
       ]
     },
     {
-      title: "2. Safe Support Disputes process",
+      title: "Booking On-Hold Options",
       points: [
-        "Refund processing triggers only via formal dashboard cancellation clicks securely aligned.",
-        "Operational delays resulting professionals absence distributes full coverage refunds automatically.",
-        "Support settlement processed back via Razorpay instruments aggregates duration 5-7 bank days standard timing.",
+        "However, if the cancellation is within 24 hours, you can put your booking on hold instead of cancelling by paying **₹199**.",
+        "Once on hold, you get a validity of up to **1 month**, and you can reactivate your booking anytime within the **3-month period** at no extra charge.",
       ]
     }
   ]

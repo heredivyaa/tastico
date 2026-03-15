@@ -112,16 +112,22 @@ export default function Step1() {
 
           <div>
             <p className="font-semibold text-foreground mb-1">
-              संपर्क करें
+              संपर्क करें / Support
             </p>
-            <p>Customer Support: 📞 +91-XXXXXXXXXX</p>
-            <p>Experts Support: 📞 +91-XXXXXXXXXX</p>
-            <p>Email: ✉ hello.tastico@gmail.com</p>
+            <p>Phone: 📞 6209628084</p>
+            <p>Email: ✉ help.tatsico@gmail.com</p>
           </div>
 
           <p className="text-xs text-muted-foreground">
             © 2025 TASTICO. All Rights Reserved.
           </p>
+        </div>
+
+        {/* Support Info Banner */}
+        <div className="bg-primary/10 border border-primary/20 p-3 rounded-xl text-center space-y-1">
+          <p className="text-xs font-bold text-primary uppercase tracking-wider">Sahayata / Support ke liye</p>
+          <p className="text-sm font-black text-foreground">📞 6209628084</p>
+          <p className="text-xs text-muted-foreground">✉ help.tatsico@gmail.com</p>
         </div>
 
         {/* ACTION */}
