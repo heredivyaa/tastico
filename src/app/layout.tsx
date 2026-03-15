@@ -8,8 +8,11 @@ import ReduxProvider from "@/store/ReduxProvider";
 import QueryProvider from "@/lib/QueryProvider";
 import ToastProvider from "@/components/providers/ToastProvider";
 import FloatingCTA from "@/components/shared/FloatingCTA";
+import { Suspense } from "react";
+import GoogleAnalytics from "@/components/shared/GoogleAnalytics";
 
 export const metadata: Metadata = {
+
   title: {
     default: "Tastico | Taste At Service",
     template: "%s | Tastico",
@@ -101,7 +104,11 @@ export default async function RootLayout({
           strategy="afterInteractive"
         />
 
-        {/* Google Analytics */}
+        {/* Google Analytics with client navigation tracking */}
+        <Suspense fallback={null}>
+          <GoogleAnalytics GA_MEASUREMENT_ID="G-SQC4E6C58F" />
+        </Suspense>
+
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-SQC4E6C58F"
           strategy="afterInteractive"
@@ -114,6 +121,7 @@ export default async function RootLayout({
             gtag('config', 'G-SQC4E6C58F');
           `}
         </Script>
+
 
       </body>
     </html>
