@@ -151,9 +151,9 @@ function DishCard({ dish }: { dish: any }) {
                     {dish.name}
                 </h3>
 
-                <p className="text-muted-foreground text-sm line-clamp-2 min-h-[2.5rem]">
+                {/* <p className="text-muted-foreground text-sm line-clamp-2 min-h-[2.5rem]">
                     {dish.description || "A masterfully crafted dish using only the finest ingredients for a gourmet experience."}
-                </p>
+                </p> */}
 
                 {/* Action */}
                 <Link
