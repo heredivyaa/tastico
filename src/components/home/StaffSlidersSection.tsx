@@ -22,11 +22,13 @@ function StaffRowSlider({ title, data, speed = 6000 }: RowSliderProps) {
   return (
     <div className="relative space-y-10 md:px-10">
       {/* HEADER */}
-      <div className="flex items-center gap-4">
-        <h3 className="text-2xl md:text-3xl font-black text-foreground uppercase tracking-tight">
-          {title}
-        </h3>
-      </div>
+      {title && (
+        <div className="flex items-center gap-4">
+          <h3 className="text-2xl md:text-3xl font-black text-foreground uppercase tracking-tight">
+            {title}
+          </h3>
+        </div>
+      )}
 
       {/* SLIDER */}
       <div className="relative">
@@ -77,15 +79,7 @@ export default function StaffSlidersSection() {
 
   if (isError || !partners.length) return null;
 
-  const chefStaff = partners.filter((p: any) =>
-    p.serviceCategories?.some((c: string) => c === "CHEF" || c === "COOK")
-  );
-  const bartenderStaff = partners.filter((p: any) =>
-    p.serviceCategories?.includes("BARTENDER")
-  );
-  const waiterStaff = partners.filter((p: any) =>
-    p.serviceCategories?.some((c: string) => c === "WAITER" || c === "CLEANER")
-  );
+  // All partners in continuous view row
 
   return (
     <section className="bg-background py-10 sm:py-12 md:py-14 relative overflow-hidden">
@@ -109,9 +103,7 @@ export default function StaffSlidersSection() {
 
         {/* SLIDERS */}
         <div className="space-y-4">
-          <StaffRowSlider title="👩🏻‍🍳 Chef & Cook " data={chefStaff} speed={8000} />
-          <StaffRowSlider title="🍸 Bartender" data={bartenderStaff} speed={7000} />
-          <StaffRowSlider title="🍽️ Waiter & 🧹 Cleaner Service" data={waiterStaff} speed={6000} />
+          <StaffRowSlider title="" data={partners} speed={7000} />
         </div>
 
       </div>
