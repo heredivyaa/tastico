@@ -77,16 +77,18 @@ export default function MenuPage() {
   }, [search, category, cuisine]);
 
   useEffect(() => {
-    if (isBartender && cuisines.length > 0 && !cuisine && !search && !category) {
-      const bevCuisine = cuisines.find((c: any) => 
-        c.name.toLowerCase().includes("beverage") || 
+    if (isBartender && categories.length > 0 && !category && !search && !cuisine) {
+      // Find a category that represents drinks/cocktails to set as default filter
+      const defaultCat = categories.find((c: any) => 
+        c.name.toLowerCase().includes("cocktail") || 
+        c.name.toLowerCase().includes("mocktail") ||
         c.name.toLowerCase().includes("drink")
       );
-      if (bevCuisine) {
-        setCuisine(bevCuisine.id);
+      if (defaultCat) {
+        setCategory(defaultCat.id);
       }
     }
-  }, [isBartender, cuisines, cuisine, search, category]);
+  }, [isBartender, categories, category, search, cuisine]);
 
   /* ---------------- LOADING ---------------- */
   if (menusLoading || eventsLoading) {
