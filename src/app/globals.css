@@ -139,10 +139,16 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
   body {
     @apply bg-background text-foreground antialiased min-h-screen;
     background-image: var(--gradient-bg);
     background-attachment: fixed;
+    overflow-y: visible;
   }
 
   a {
