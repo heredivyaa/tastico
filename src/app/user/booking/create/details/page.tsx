@@ -35,16 +35,20 @@ const ONE_DAY_IN_MS = 6 * 60 * 60 * 1000;
 function GuestInput({ booking, dispatch }: any) {
   return (
     <div className="space-y-2">
-      <Label>Guests</Label>
+      <Label>Guests (Upto 5 yrs old not counted)</Label>
       <Input
         type="number"
         min={1}
+        max={150}
         value={booking.guestCount}
+        placeholder="Enter number of guests"
         onChange={(e) => {
+          const value = Number(e.target.value);
+          if (value < 0 || value > 150) return;
           dispatch(
             setBookingField({
               key: "guestCount",
-              value: Number(e.target.value),
+              value: value,
             })
           );
         }}

@@ -15,6 +15,7 @@ export default function PaymentPage() {
   const params = useSearchParams();
   const router = useRouter();
   const bookingId = params.get("bookingId");
+  const paymentType = params.get("paymentType") || "FULL";
 
   const { data: booking, isLoading } =
     useMyBookingDetails(bookingId || "");
@@ -55,7 +56,7 @@ export default function PaymentPage() {
 
       const res = await api.post(
         "/payment/booking/initiate",
-        { bookingId }
+        { bookingId, paymentType }
       );
 
       const {
@@ -145,10 +146,14 @@ export default function PaymentPage() {
 
         <div className="bg-primary/5 rounded-xl p-6 text-center border border-primary/10">
           <p className="text-sm text-gray-500 uppercase tracking-wider mb-1">
-            Amount to Pay
+            {paymentType === "ADVANCE" ? "Advance to Pay" : "Amount to Pay"}
           </p>
           <p className="text-4xl font-extrabold text-primary">
-            ₹{booking?.billBreakdown?.totalAmount || 0}
+            ₹{paymentType === "ADVANCE" && 
+              (booking?.serviceCategory === "CHEF" || 
+               booking?.serviceCategory === "COOK" || 
+               booking?.serviceCategory === "BARTENDER") 
+               ? 500 : (booking?.billBreakdown?.totalAmount || 0)}
           </p>
         </div>
 

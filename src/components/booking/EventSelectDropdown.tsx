@@ -40,9 +40,6 @@ export default function EventSelectDropdown({
                         <SelectItem key={event.id} value={event.id} className="p-2">
                             <div className="flex items-center justify-between w-full gap-4 ">
                                 <span className="text-semibold">{event.name}</span>
-                                <span className="text-xs text-foreground italic">
-                                    ₹{event.price}
-                                </span>
                             </div>
                         </SelectItem>
                     ))}

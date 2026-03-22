@@ -39,6 +39,7 @@ export default function ReviewPage() {
   } | null>(null);
   const [isCheckingCoupon, setIsCheckingCoupon] = useState(false);
 
+  const [paymentType, setPaymentType] = useState<"FULL" | "ADVANCE">("ADVANCE");
 
   const guestCount = booking.guestCount ?? 1;
   const platformFee = 49;
@@ -47,6 +48,8 @@ export default function ReviewPage() {
   const isChefOrCook =
     booking.serviceCategory.includes("CHEF") ||
     booking.serviceCategory.includes("COOK");
+
+  const isBartender = booking.serviceCategory.includes("BARTENDER");
 
   const isSinger =
     booking.serviceCategory.includes("SINGER");
@@ -223,7 +226,7 @@ export default function ReviewPage() {
             setShowSuccessMessage(true);
           } else {
             router.push(
-              `/user/booking/create/payment?bookingId=${data.bookingId}`
+              `/user/booking/create/payment?bookingId=${data.bookingId}&paymentType=${paymentType}`
             );
           }
         },
@@ -349,6 +352,38 @@ export default function ReviewPage() {
             </div>
           )}
         </div>
+
+        {/* PAYMENT OPTION SELECTOR */}
+        {(isChefOrCook || isBartender) && (
+          <div className="card p-5 space-y-3">
+            <h3 className="card-title text-lg font-bold">Payment Option</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button
+                onClick={() => setPaymentType("ADVANCE")}
+                className={`p-4 border-2 rounded-xl text-left cursor-pointer transition-all ${
+                  paymentType === "ADVANCE"
+                    ? "border-primary bg-primary/5"
+                    : "border-border hover:border-primary/50"
+                }`}
+              >
+                <p className="font-bold text-foreground">Advance Payment</p>
+                <p className="text-sm text-muted-foreground mt-1">Pay ₹500 to confirm booking</p>
+              </button>
+              
+              <button
+                onClick={() => setPaymentType("FULL")}
+                className={`p-4 border-2 rounded-xl text-left cursor-pointer transition-all ${
+                  paymentType === "FULL"
+                    ? "border-primary bg-primary/5"
+                    : "border-border hover:border-primary/50"
+                }`}
+              >
+                <p className="font-bold text-foreground">Full Payment</p>
+                <p className="text-sm text-muted-foreground mt-1">Pay full amount now</p>
+              </button>
+            </div>
+          </div>
+        )}
 
         <BillBreakdown
           serviceBreakdown={serviceBreakdown}

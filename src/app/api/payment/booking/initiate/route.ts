@@ -23,7 +23,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const { bookingId } = await req.json();
+    const { bookingId, paymentType } = await req.json();
 
     if (!bookingId) {
       return NextResponse.json(
@@ -68,7 +68,15 @@ export async function POST(req: Request) {
     }
 
     // ---------------- AMOUNT (SERVER CONTROLLED) ----------------
-    const amount = booking.totalAmount;
+    let amount = booking.totalAmount;
+
+    // Advance payment check
+    if (paymentType === "ADVANCE" && 
+        (booking.serviceCategory === "CHEF" || 
+         booking.serviceCategory === "COOK" || 
+         booking.serviceCategory === "BARTENDER")) {
+        amount = 500;
+    }
 
     if (!amount || amount <= 0) {
       return NextResponse.json(
