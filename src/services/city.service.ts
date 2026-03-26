@@ -20,4 +20,9 @@ export const cityService = {
     const res = await api.put(`/admin/dashboard/city/update/${id}`, data);
     return res.data;
   },
+
+  async remove(id: string) {
+    const res = await api.delete(`/admin/dashboard/city/delete/${id}`);
+    return res.data;
+  },
 };

@@ -4,6 +4,9 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { useCityList } from "@/hooks/admin/city/useCityList";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { cityService } from "@/services/city.service";
+import { toast } from "react-toastify";
 
 export default function CityListPage() {
   const {
@@ -11,6 +14,25 @@ export default function CityListPage() {
     isLoading,
     isError,
   } = useCityList();
+
+  const queryClient = useQueryClient();
+
+  const deleteCityMutation = useMutation({
+    mutationFn: (id: string) => cityService.remove(id),
+    onSuccess: () => {
+      toast.success("City deleted successfully");
+      queryClient.invalidateQueries({ queryKey: ["admin-cities"] });
+    },
+    onError: (error: any) => {
+      toast.error(error?.response?.data?.message || "Failed to delete city");
+    },
+  });
+
+  const handleDelete = (id: string) => {
+    if (confirm("Are you sure you want to delete this city?")) {
+      deleteCityMutation.mutate(id);
+    }
+  };
 
   /* ---------------- LOADING ---------------- */
   if (isLoading) {
@@ -109,11 +131,21 @@ export default function CityListPage() {
                   </td>
 
                   <td className="p-3 text-center">
-                    <Link href={`/admin/city/update/${city.id}`}>
-                      <Button size="sm" variant="outline">
-                        Edit
+                    <div className="flex items-center justify-center gap-2">
+                      <Link href={`/admin/city/update/${city.id}`}>
+                        <Button size="sm" variant="outline">
+                          Edit
+                        </Button>
+                      </Link>
+                      <Button 
+                        size="sm" 
+                        variant="destructive"
+                        onClick={() => handleDelete(city.id)}
+                        disabled={deleteCityMutation.isPending}
+                      >
+                        Delete
                       </Button>
-                    </Link>
+                    </div>
                   </td>
                 </tr>
               ))
@@ -144,11 +176,21 @@ export default function CityListPage() {
                   </p>
                 </div>
 
-                <Link href={`/admin/city/update/${city.id}`}>
-                  <Button size="sm" variant="outline">
-                    Edit
+                <div className="flex gap-2">
+                  <Link href={`/admin/city/update/${city.id}`}>
+                    <Button size="sm" variant="outline">
+                      Edit
+                    </Button>
+                  </Link>
+                  <Button 
+                    size="sm" 
+                    variant="destructive"
+                    onClick={() => handleDelete(city.id)}
+                    disabled={deleteCityMutation.isPending}
+                  >
+                    Delete
                   </Button>
-                </Link>
+                </div>
               </div>
 
               {city.image?.url ? (
