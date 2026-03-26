@@ -11,6 +11,13 @@ import { City } from "@/types/city";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
   Card,
   CardContent,
   CardHeader,
@@ -36,23 +43,28 @@ function GuestInput({ booking, dispatch }: any) {
   return (
     <div className="space-y-2">
       <Label>Guests (Upto 5 yrs old not counted)</Label>
-      <Input
-        type="number"
-        min={1}
-        max={150}
-        value={booking.guestCount}
-        placeholder="Enter number of guests"
-        onChange={(e) => {
-          const value = Number(e.target.value);
-          if (value < 0 || value > 150) return;
+      <Select
+        value={booking.guestCount?.toString() || ""}
+        onValueChange={(val) => {
           dispatch(
             setBookingField({
               key: "guestCount",
-              value: value,
+              value: Number(val),
             })
           );
         }}
-      />
+      >
+        <SelectTrigger>
+          <SelectValue placeholder="Select number of guests" />
+        </SelectTrigger>
+        <SelectContent>
+          {Array.from({ length: 150 }, (_, i) => i + 1).map((num) => (
+            <SelectItem key={num} value={num.toString()}>
+              {num}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </div>
   );
 }
