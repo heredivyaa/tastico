@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
@@ -16,7 +17,7 @@ import {
   Menu as MenuIcon,
   MapPin,
   Gift,
-  Image,
+  Image as ImageIcon,
 } from "lucide-react";
 
 import { useSidebar } from "./SidebarContext";
@@ -44,7 +45,7 @@ const manageMenu: MenuItem[] = [
   { name: "City Manager", icon: MapPin, href: "/admin/city/list" },
   { name: "Event Manager", icon: Calendar, href: "/admin/event/list" },
   { name: "Offers & Coupons", icon: Gift, href: "/admin/offers-coupons" },
-  { name: "Hero Slider", icon: Image, href: "/admin/hero-slide" },
+  { name: "Hero Slider", icon: ImageIcon, href: "/admin/hero-slide" },
   { name: "Admin Manager", icon: Users, href: "/admin/manage-admins" },
 ];
 
@@ -72,11 +73,9 @@ export default function Sidebar() {
       `}
     >
       {/* LOGO + TOGGLE */}
-      <div className="flex items-center justify-between px-6 py-8">
+      <div className="flex items-center mt-10 justify-between px-2 py-8">
         {!collapsed && (
-          <span className="text-2xl font-black tracking-tighter text-primary">
-            TASTICO
-          </span>
+          <Image src="/tasticoCap.svg" alt="Tastico" width={50} height={50} />
         )}
 
         <button

@@ -7,7 +7,6 @@ import Script from "next/script";
 import ReduxProvider from "@/store/ReduxProvider";
 import QueryProvider from "@/lib/QueryProvider";
 import ToastProvider from "@/components/providers/ToastProvider";
-import FloatingCTA from "@/components/shared/FloatingCTA";
 import { Suspense } from "react";
 import GoogleAnalytics from "@/components/shared/GoogleAnalytics";
 
@@ -123,7 +122,7 @@ export default async function RootLayout({
             <Navbar />
             <main className="bg-background">{children}</main>
             <ToastProvider />
-            <FloatingCTA role={role} />
+            
             <Footer />
           </QueryProvider>
         </ReduxProvider>

@@ -13,11 +13,13 @@ import TestimonialsSection from './TestimonialsSection'
 import SEOContentSection from './SEOContentSection'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { RootState } from '@/store'
+import FloatingCTA from '../shared/FloatingCTA';
+import { getUserFromToken } from '@/lib/getUserFromToken';
 
 // Menu section only for food services (CHEF / COOK)
 const HIDE_MENU_FOR: string[] = ['BARTENDER', 'SINGER', 'WAITER', 'CLEANER'];
 
-const HomePage = () => {
+const HomePage = async () => {
   // Enable scroll animations
   useScrollAnimation();
 
@@ -30,8 +32,11 @@ const HomePage = () => {
     selectedServices.length === 0 ||
     !selectedServices.some((s) => HIDE_MENU_FOR.includes(s));
 
+   
+
   return (
     <div className="min-h-screen w-full overflow-x-hidden">
+      <FloatingCTA  />
       {/* Hero Section */}
       <HeroSection />
 

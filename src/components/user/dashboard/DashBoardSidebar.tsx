@@ -25,29 +25,23 @@ export default function DashBoardSidebar() {
     <aside
       className={`
         hidden md:flex flex-col
-        bg-card border-r border-border
         sticky top-0 h-screen
-        overflow-y-auto
-        transition-all duration-300 ease-in-out
-        ${collapsed ? "w-20" : "w-64"}
+        bg-card/50 backdrop-blur-xl border-r border-primary/10
+        transition-all duration-500 ease-in-out
+        ${collapsed ? "w-20" : "w-72"}
       `}
     >
       {/* ---------- Header ---------- */}
-      <div className="flex  items-center justify-between p-4 border-b border-border">
+      <div className="flex items-center justify-between px-6 py-8">
         {!collapsed && (
-          <h2 className="text-lg font-semibold tracking-wide text-foreground">
-            Dashboard
-          </h2>
+          <span className="text-xl font-black tracking-tighter text-primary">
+            DASHBOARD
+          </span>
         )}
 
         <button
           onClick={() => setCollapsed((prev) => !prev)}
-          className="
-            p-2 rounded-md
-            text-muted-foreground
-            hover:bg-muted hover:text-foreground
-            transition
-          "
+          className="p-2 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all duration-300"
           aria-label="Toggle sidebar"
         >
           {collapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
@@ -55,7 +49,7 @@ export default function DashBoardSidebar() {
       </div>
 
       {/* ---------- Navigation ---------- */}
-      <nav className="flex-1 px-2 py-4 space-y-1">
+      <nav className="flex-1 px-2 py-4 space-y-2 overflow-y-auto">
         {dashboardMenu.map((item) => {
           const active = pathname.startsWith(item.href);
           const Icon = item.icon;
@@ -66,19 +60,26 @@ export default function DashBoardSidebar() {
               href={item.href}
               title={collapsed ? item.label : undefined}
               className={`
-                flex items-center gap-3
-                rounded-lg px-3 py-2
-                text-sm font-medium
-                transition-all
+                flex items-center
+                ${collapsed ? "justify-center" : "gap-4"}
+                mx-2 px-3 py-3 rounded-2xl
+                transition-all duration-300
                 ${
                   active
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    ? "bg-gradient-main text-primary-foreground shadow-lg shadow-primary/30"
+                    : "hover:bg-primary/5 text-muted-foreground hover:text-primary"
                 }
               `}
             >
-              <Icon size={20} />
-              {!collapsed && <span>{item.label}</span>}
+              <div className={`flex items-center justify-center ${active ? "scale-110" : ""}`}>
+                <Icon size={22} strokeWidth={active ? 2.5 : 2} />
+              </div>
+              
+              {!collapsed && (
+                <span className={`text-sm font-bold tracking-tight ${active ? "opacity-100" : "opacity-80"}`}>
+                  {item.label}
+                </span>
+              )}
             </Link>
           );
         })}

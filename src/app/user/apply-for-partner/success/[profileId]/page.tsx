@@ -61,7 +61,7 @@ export default function PartnerApplySuccessPage() {
             <Info label="Expertise" value={data.expertise} />
             <Info
               label="Service Categories"
-              value={data.serviceCategories.join(", ")}
+              value={data.serviceCategories?.join(", ") || "None"}
             />
             <Info
               label="Approval Status"

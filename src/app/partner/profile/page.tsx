@@ -94,11 +94,11 @@ export default function ProfilePage() {
           <Info label="Expertise" value={profile.expertise} />
           <Info
             label="Service Categories"
-            value={profile.serviceCategories.join(", ")}
+            value={profile.serviceCategories?.join(", ") || "None"}
           />
           <Info
             label="Preferred Locations"
-            value={profile.preferredLocations.join(", ")}
+            value={profile.preferredLocations?.join(", ") || "None"}
           />
         </Section>
 

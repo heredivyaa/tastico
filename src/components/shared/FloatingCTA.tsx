@@ -7,11 +7,9 @@ import { FaWhatsapp } from "react-icons/fa";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-interface FloatingCTAProps {
-    role?: string;
-}
 
-const FloatingCTA = ({ role }: FloatingCTAProps) => {
+
+const FloatingCTA = () => {
     const [isWidgetVisible, setIsWidgetVisible] = useState(false);
     const [isBubbleOpen, setIsBubbleOpen] = useState(false);
     const [isMounted, setIsMounted] = useState(false);
@@ -28,8 +26,8 @@ const FloatingCTA = ({ role }: FloatingCTAProps) => {
     useEffect(() => {
         setIsMounted(true);
         
-        // Don't show on booking page OR if user is ADMIN/SUPER_ADMIN
-        if (pathname === "/user/booking/create" || role === "ADMIN" || role === "SUPER_ADMIN") return;
+        // Only show on Landing Page 
+        if (pathname !== "/") return;
 
         // Slide in the icon initially
         const slideInTimer = setTimeout(() => {
@@ -73,7 +71,7 @@ const FloatingCTA = ({ role }: FloatingCTAProps) => {
             clearTimeout(slideInTimer);
             clearTimeout(initialDelay);
         };
-    }, [pathname, role, isUserInteracted]);
+    }, [pathname, isUserInteracted]);
 
     const handleBooking = useCallback(() => {
         setIsBubbleOpen(false);
@@ -104,7 +102,7 @@ const FloatingCTA = ({ role }: FloatingCTAProps) => {
         setIsUserInteracted(true);
     };
 
-    if (!isMounted || pathname === "/user/booking/create" || role === "ADMIN" || role === "SUPER_ADMIN")
+    if (!isMounted || pathname !== "/")
         return null;
 
     return (
