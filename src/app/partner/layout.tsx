@@ -1,5 +1,7 @@
 import { getUserFromToken } from "@/lib/getUserFromToken";
 import { redirect } from "next/navigation";
+import { SidebarProvider } from "@/components/partner/SidebarContext";
+import PartnerShell from "@/components/partner/PartnerShell";
 
 export const dynamic = "force-dynamic";
 
@@ -19,5 +21,9 @@ export default async function PartnerLayout({
 
 
 
-  return children;
+  return (
+    <SidebarProvider>
+      <PartnerShell>{children}</PartnerShell>
+    </SidebarProvider>
+  );
 }

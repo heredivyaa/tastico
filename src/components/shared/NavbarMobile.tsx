@@ -75,19 +75,21 @@ export default function MobileNavbar({
     <div className="md:hidden flex gap-2">
 
       {/* Notifications */}
-      <div className="flex items-center">
-        <Link
-          href={`/${role === "customer" ? "user/dashboard" : role === "super_admin" ? "admin" : role}/notifications`}
-          className="relative"
-        >
-          <Bell className="h-6 w-6 text-primary" />
-          {count > 0 && (
-            <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-primary text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-pulse">
-              {count > 9 ? "9+" : count}
-            </span>
-          )}
-        </Link>
-      </div>
+      {user && (
+        <div className="flex items-center">
+          <Link
+            href={`/${role === "customer" ? "user/dashboard" : role === "super_admin" ? "admin" : role}/notifications`}
+            className="relative"
+          >
+            <Bell className="h-6 w-6 text-primary" />
+            {count > 0 && (
+              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-primary text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-pulse">
+                {count > 9 ? "9+" : count}
+              </span>
+            )}
+          </Link>
+        </div>
+      )}
 
       {/* 🛒 CART (NEW) */}
       {user && role !== "partner" && (
