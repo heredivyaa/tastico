@@ -108,7 +108,7 @@ const FloatingCTA = () => {
     return (
         <div
             className={cn(
-                "fixed bottom-6 right-6 z-50 flex flex-col-reverse items-end gap-4",
+                "fixed bottom-6 right-6 z-50 flex flex-col-reverse items-end gap-2",
                 "transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]",
                 isWidgetVisible ? "translate-x-0 opacity-100" : "translate-x-[150%] opacity-0"
             )}
@@ -117,7 +117,7 @@ const FloatingCTA = () => {
             <button
                 onClick={toggleBubble}
                 className={cn(
-                    "relative w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-[0_15px_30px_rgba(0,0,0,0.3)] flex items-center justify-center transition-all duration-500",
+                    "relative w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-[0_15px_30px_rgba(0,0,0,0.3)] flex items-center justify-center transition-all duration-500",
                     "hover:scale-110 active:scale-95 group overflow-hidden border border-white/20",
                     activeType === "booking" 
                         ? "bg-primary text-primary-foreground" 
@@ -135,7 +135,7 @@ const FloatingCTA = () => {
                     {activeType === "booking" ? (
                         <CalendarCheck size={28} strokeWidth={2.5} />
                     ) : (
-                        <FaWhatsapp size={34} />
+                        <FaWhatsapp size={30} />
                     )}
                 </div>
 
@@ -153,7 +153,7 @@ const FloatingCTA = () => {
                 )}
             >
                 <div className={cn(
-                    "p-4 sm:p-5 rounded-[2rem] shadow-2xl backdrop-blur-xl border border-white/20 relative overflow-hidden",
+                    "p-2 sm:p-3 rounded-[2rem] shadow-2xl backdrop-blur-xl border border-white/20 relative overflow-hidden",
                     activeType === "booking" 
                         ? "bg-primary/95 text-primary-foreground" 
                         : "bg-[#128C7E]/95 text-white" // Deep WhatsApp Green for contrast
@@ -169,7 +169,7 @@ const FloatingCTA = () => {
                         <X size={14} />
                     </button>
 
-                    <div className="flex flex-col gap-3 relative z-10">
+                    <div className="flex flex-col gap-1 relative z-10">
                         <div className="flex items-center gap-2">
                              <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center p-1.5 shadow-inner">
                                  <Image 
@@ -185,7 +185,7 @@ const FloatingCTA = () => {
                              </span>
                         </div>
                         
-                        <p className="text-[13px] sm:text-sm font-semibold leading-relaxed tracking-tight">
+                        <p className="text-[10px] sm:text-sm font-semibold leading-relaxed tracking-tight">
                             {activeType === "booking" 
                                 ? "Host the perfect party! Book trusted chefs & bartenders. Call +91-6209628084 for bookings." 
                                 : "Need help? Chat with us on WhatsApp or Call +91-6209628084 directly."}
@@ -194,7 +194,7 @@ const FloatingCTA = () => {
                         <button
                             onClick={activeType === "booking" ? handleBooking : handleWhatsapp}
                             className={cn(
-                                "py-2 px-5 rounded-full text-xs sm:text-sm font-black shadow-lg transition-all active:scale-95 self-start uppercase tracking-wider",
+                                "py-2 px-5 rounded-full text-[8px] sm:text-sm font-black shadow-lg transition-all active:scale-95 self-start uppercase tracking-wider",
                                 activeType === "booking"
                                     ? "bg-white text-primary hover:bg-gray-100"
                                     : "bg-white text-[#128C7E] hover:bg-gray-100"
