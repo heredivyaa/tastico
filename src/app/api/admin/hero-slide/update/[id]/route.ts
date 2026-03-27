@@ -20,12 +20,24 @@ export async function PUT(req: Request, context: any) {
 
      // ✅ await params (Next.js 16)
     const { id } = await context.params;
-    const form = await req.formData();
-
-    const title = form.get("title") as string;
-    const subtitle = form.get("subtitle") as string | null;
-    const isActive = form.get("isActive") === "true";
-    const newImage = form.get("image") as File | null;
+    const contentType = req.headers.get("content-type") || "";
+    let title: string | undefined;
+    let subtitle: string | null = null;
+    let isActive: boolean | undefined;
+    let newImage: File | null = null;
+    
+    if (contentType.includes("multipart/form-data")) {
+      const form = await req.formData();
+      title = form.get("title") as string;
+      subtitle = (form.get("subtitle") as string) || null;
+      isActive = form.get("isActive") === "true";
+      newImage = form.get("image") as File | null;
+    } else {
+      const body = await req.json();
+      if (body.title !== undefined) title = body.title;
+      if (body.subtitle !== undefined) subtitle = body.subtitle;
+      if (body.isActive !== undefined) isActive = body.isActive;
+    }
 
     const slide = await prisma.heroSlide.findUnique({
       where: { id },
@@ -42,9 +54,7 @@ export async function PUT(req: Request, context: any) {
     let imageId = slide.imageId;
 
     // 🔁 Replace image if new provided
-    const isNewFile = newImage instanceof File && newImage.size > 0;
-    
-    if (isNewFile) {
+    if (newImage instanceof File && newImage.size > 0) {
       console.log(`Uploading new image for slide ${id}:`, newImage.name, newImage.type, newImage.size);
       const uploaded = await uploadImage(
         newImage,

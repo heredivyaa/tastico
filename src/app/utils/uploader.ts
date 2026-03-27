@@ -41,7 +41,8 @@ export async function deleteImage(previousFileId: string) {
 
     await imagekit.deleteFile(previousFileId);
   } catch (error: any) {
-    throw new Error(error.message || "Image delete failed");
+    console.error("Image delete failed:", error.message || "Unknown error");
+    // We swallow the error so that the rest of the flow (like uploads) can succeed even if the old image is missing
   }
 }
 
