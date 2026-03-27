@@ -6,7 +6,7 @@ import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
 
-export async function PUT(req: Request, context: any) {
+export async function PUT(req: Request, context: { params: Promise<{ id: string }> }) {
   try {
     // ---------------- AUTH CHECK ----------------
         const isadmin = await isAdmin();
@@ -81,9 +81,10 @@ export async function PUT(req: Request, context: any) {
 
     return NextResponse.json({ success: true, slide: updated });
 
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
     return NextResponse.json(
-      { error: error.message },
+      { error: message },
       { status: 400 }
     );
   }

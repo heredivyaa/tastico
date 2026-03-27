@@ -56,10 +56,14 @@ export async function DELETE(_: Request, { params }: RouteContext) {
         where: { id },
       });
 
-      // 3️⃣ Delete image record
-      await tx.image.delete({
-        where: { id: slide.imageId },
-      });
+      // 3️⃣ Delete image record (Safely)
+      try {
+        await tx.image.delete({
+          where: { id: slide.imageId },
+        });
+      } catch (err: any) {
+        console.warn("Image record deletion suppressed (likely due to other dependencies):", err.message);
+      }
 
       // 4️⃣ Fix order
       await tx.heroSlide.updateMany({
@@ -70,9 +74,10 @@ export async function DELETE(_: Request, { params }: RouteContext) {
 
     return NextResponse.json({ success: true });
 
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
     return NextResponse.json(
-      { error: error.message },
+      { error: message },
       { status: 400 }
     );
   }

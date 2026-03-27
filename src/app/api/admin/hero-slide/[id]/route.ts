@@ -7,7 +7,7 @@ import { NextResponse } from "next/server";
 
 export async function GET(
   _req: Request,
-  context:any
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
     // ---------------- AUTH CHECK ----------------

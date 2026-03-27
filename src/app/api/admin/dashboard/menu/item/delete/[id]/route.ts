@@ -63,9 +63,13 @@ export async function DELETE(
         console.warn("Image delete failed, continuing delete", err);
       }
 
-      await prisma.image.delete({
-        where: { id: existing.image.id },
-      });
+      try {
+        await prisma.image.delete({
+          where: { id: existing.image.id },
+        });
+      } catch (err: any) {
+        console.warn("Could not delete Image record during menu item delete:", err.message);
+      }
     }
 
 
