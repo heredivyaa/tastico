@@ -133,13 +133,12 @@ export default function CityListPage() {
                   <td className="p-3 text-center">
                     <div className="flex items-center justify-center gap-2">
                       <Link href={`/admin/city/update/${city.id}`}>
-                        <Button size="sm" variant="outline">
+                        <Button size="sm" >
                           Edit
                         </Button>
                       </Link>
                       <Button 
                         size="sm" 
-                        variant="destructive"
                         onClick={() => handleDelete(city.id)}
                         disabled={deleteCityMutation.isPending}
                       >
