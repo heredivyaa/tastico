@@ -86,18 +86,17 @@ export default function StaffSlidersSection() {
       <div className="max-w-[1400px] mx-auto px-6 space-y-8">
 
         {/* HERO */}
-        <div className="space-y-4 text-center">
-          <div className="inline-flex items-center justify-center gap-3 mb-2">
-            <div className="h-px w-12 bg-gradient-to-r from-transparent to-primary" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/70">Elite Professionals</span>
-            <div className="h-px w-12 bg-gradient-to-l from-transparent to-primary" />
+        <div className="space-y-4 text-left max-w-2xl px-2">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="h-px w-12 bg-gradient-to-r from-primary to-transparent" />
+            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary transition-all hover:tracking-[0.4em] duration-500 cursor-default">Elite Professionals</span>
           </div>
-          <h2 className="text-4xl md:text-6xl font-black text-foreground uppercase tracking-tight">
-            Your Expert <span className="text-primary">Services</span>
+          <h2 className="text-4xl md:text-6xl font-black text-foreground uppercase tracking-tight leading-none">
+            Your Expert <span className="text-primary italic">Services</span>
           </h2>
-          <p className="text-muted-foreground text-md font-medium leading-relaxed max-w-2xl mx-auto">
-            Hand-picked professionals verified for elite hospitality.
-            Select your staff, Cook, Bartender, Waiter, Cleaner and we'll calculate the menu.
+          <p className="text-muted-foreground text-sm sm:text-base font-medium leading-relaxed border-l-2 border-primary/20 pl-4">
+            Hand-picked professionals verified for elite hospitality. 
+            Trusted partners for your most curated home experiences.
           </p>
         </div>
 

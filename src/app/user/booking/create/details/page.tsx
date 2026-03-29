@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/store";
 import { setBookingField, ServiceCategory } from "@/store/booking/booking.slice";
 import { useRouter } from "next/navigation";
+import { addHours, isBefore, parse } from "date-fns";
 import { useCities } from "@/hooks/useCities";
 import { City } from "@/types/city";
 
@@ -36,7 +37,7 @@ import { useEffect, useMemo, useRef } from "react";
 
 /* ---------------- CONSTANTS ---------------- */
 const COOK_MAX_GUESTS = 6;
-const ONE_DAY_IN_MS = 6 * 60 * 60 * 1000;
+const MIN_LEAD_TIME_HOURS = 6;
 
 /* ---------------- GUEST INPUT ---------------- */
 function GuestInput({ booking, dispatch }: any) {
@@ -99,10 +100,10 @@ export default function BookingDetailsPage() {
     if (!booking.startTime || !booking.endTime)
       return { disabled: true, reason: "Please select start and end time" };
 
-    const start = new Date(`${booking.bookingDate}T${booking.startTime}`);
-    const now = new Date();
+    const selectedStart = parse(`${booking.bookingDate} ${booking.startTime}`, "yyyy-MM-dd hh:mm a", new Date());
+    const minLeadTime = addHours(new Date(), MIN_LEAD_TIME_HOURS);
 
-    if (start.getTime() - now.getTime() < ONE_DAY_IN_MS) {
+    if (isBefore(selectedStart, minLeadTime)) {
       return {
         disabled: true,
         reason: "Booking must be done at least 6 hours before service time",

@@ -77,15 +77,16 @@ export default function BookingServicesSection() {
 
       <div className="max-w-7xl mx-auto px-4 xs:px-6 relative z-10">
         {/* HEADER */}
-        <div className="text-center mb-12 sm:mb-16 md:mb-24 animate-on-scroll slide-up">
-          <div className="inline-block px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[8px] sm:text-[10px] font-bold uppercase tracking-[0.2em] mb-3 sm:mb-4">
+        <div className="text-left mb-12 sm:mb-16 md:mb-24 animate-on-scroll slide-up max-w-2xl">
+          <div className="inline-block px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[8px] sm:text-[10px] font-black uppercase tracking-[0.2em] mb-3 sm:mb-4 transition-all hover:bg-primary/20 cursor-default">
             Our Professionals
           </div>
-          <h2 className="text-4xl md:text-6xl font-black text-foreground uppercase tracking-tight">
-            Reserve Your <span className="text-primary">Elite Staff</span>
+          <h2 className="text-4xl md:text-6xl font-black text-foreground uppercase tracking-tight leading-[1.1]">
+            Reserve Your <br className="hidden sm:block" /> <span className="text-primary italic">Elite Staff</span>
           </h2>
-          <p className="mt-4 sm:mt-6 text-muted-foreground max-w-xl mx-auto text-xs sm:text-sm md:text-base font-medium px-4">
-            Discover unmatched expertise for your home or events with our highly vetted specialist team.
+          <p className="mt-4 sm:mt-6 text-muted-foreground text-xs sm:text-sm md:text-base font-medium leading-relaxed border-l-2 border-primary/20 pl-4">
+            Discover unmatched expertise for your home or events with our highly vetted specialist team. 
+            Elevating your hospitality experience to world-class standards.
           </p>
         </div>
 

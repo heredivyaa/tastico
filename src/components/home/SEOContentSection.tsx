@@ -8,12 +8,13 @@ const SEOContentSection = () => {
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-primary/5 to-transparent pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center mb-12">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-foreground uppercase tracking-tight">
-            Premium <span className="text-primary">Hospitality Services</span> For Your Home
+        <div className="text-left mb-12 max-w-3xl">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-foreground uppercase tracking-tight leading-tight">
+            Premium <span className="text-primary italic">Hospitality Services</span> <br className="hidden sm:block" /> For Your Home
           </h2>
-          <p className="mt-4 text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base font-medium">
-            Tastico brings professional culinary and service experts to your doorstep, making your home events effortless and memorable.
+          <p className="mt-6 text-muted-foreground text-sm sm:text-base font-medium leading-relaxed border-l-2 border-primary/20 pl-6">
+            Tastico brings professional culinary and service experts to your doorstep, 
+            making your home events effortless and memorable. Elevating the art of hosting.
           </p>
         </div>
 

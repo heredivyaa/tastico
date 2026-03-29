@@ -6,22 +6,23 @@ import { CheckCircle, AlertOctagon } from "lucide-react";
 const cancellationPageData = {
   hero: {
     title: "TASTICO — Cancellation & Refund Policy",
-    subtitle: "At TASTICO, we understand that plans can change. Our cancellation and refund policy is designed to be fair to both customers and service professionals (chefs, cooks, waiters, bartenders & cleaners).",
+    subtitle: "At TASTICO, we understand that plans can change. Our cancellation and refund policy is designed to be fair to both customers and service professionals (CHEFS, COOKS, BARTENDERS, SINGER, WAITER AND CLEANERS).",
   },
   sections: [
     {
-      title: "Cancellation & On-Hold Policy (TASTICO)",
+      title: "CANCELLATTION PLOICY (TASTICO)",
       points: [
         "**NON Refundable policy**",
-        "If you cancel within 24 hours, no refund will be applicable.",
-        "If you cancel before 24 hours of the service time, 50% of the booking amount will be refunded.",
+        "If you cancel within **24 hours**, no refund will be applicable.",
+        "If you cancel before **24 hours** of the service time, **50%** of the advance booking amount will be refunded.",
       ]
     },
     {
-      title: "Booking On-Hold Options",
+      title: "CHANGE BOOKING DATE",
       points: [
-        "However, if the cancellation is within 24 hours, you can put your booking on hold instead of cancelling by paying **₹199**.",
-        "Once on hold, you get a validity of up to **1 month**, and you can reactivate your booking anytime within the **3-month period** at no extra charge.",
+        "However, if the cancellation is within 24 hours, you can change the booking date by paying **₹199**, instead of cancelling.",
+        "Before the booking time of **24hours**, you can change the booking date in free.",
+        "Once booking date change, you get a validity of up to **1 month**, and you can take the service by choosing the date within the month.",
       ]
     }
   ]

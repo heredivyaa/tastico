@@ -22,7 +22,7 @@ export default function Footer() {
                 priority
               />
             </div>
-            <h3 className="text-4xl font-bold">Tastico</h3>
+            <h3 className="text-4xl font-bold text-[#A11321]">Tastico</h3>
           </div>
 
           <p className="text-muted-foreground min-w-1/2 text-sm leading-relaxed max-w-sm">

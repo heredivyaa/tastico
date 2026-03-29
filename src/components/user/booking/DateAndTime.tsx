@@ -1,7 +1,7 @@
 "use client";
 
-import { format } from "date-fns";
-import { CalendarIcon } from "lucide-react";
+import { format, addHours, isBefore, startOfDay, parse } from "date-fns";
+import { CalendarIcon, AlertCircle } from "lucide-react";
 
 import { setBookingField } from "@/store/booking/booking.slice";
 
@@ -39,12 +39,38 @@ export function DateAndTime({ booking, dispatch }: any) {
   const splitTime = (time?: string | null) =>
     time ? time.split(/[: ]/) : ["", "", ""];
 
-  /* ---------- UI ---------- */
+  /* ---------- VALIDATION ---------- */
+  const minTimeForBooking = addHours(new Date(), 6);
+
+  const getCombinedDate = (dateStr: string, timeStr: string) => {
+    try {
+      return parse(`${dateStr} ${timeStr}`, "yyyy-MM-dd hh:mm a", new Date());
+    } catch {
+      return null;
+    }
+  };
+
+  const isTimeTooSoon = (dateStr: string, timeStr?: string) => {
+    if (!dateStr || !timeStr) return false;
+    const selectedDateTime = getCombinedDate(dateStr, timeStr);
+    if (!selectedDateTime) return false;
+    return isBefore(selectedDateTime, minTimeForBooking);
+  };
+
+  const timeError = isTimeTooSoon(booking.bookingDate, booking.startTime);
+
   return (
     <div className="space-y-6">
       {/* DATE */}
       <div className="space-y-1 ">
-        <Label>Date</Label>
+        <div className="flex justify-between items-center">
+          <Label>Date</Label>
+          {timeError && (
+            <span className="text-xs text-destructive flex items-center gap-1 font-semibold">
+              <AlertCircle size={12} /> Minimum 6 hours lead time required
+            </span>
+          )}
+        </div>
 
         <Popover>
           <PopoverTrigger asChild>
@@ -78,9 +104,10 @@ export function DateAndTime({ booking, dispatch }: any) {
                 }
               }}
               disabled={(date) => {
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                return date < today;
+                const now = new Date();
+                const minLeadTime = addHours(now, 6);
+                // Disable all dates before the date that contains the 6th hour from now
+                return isBefore(startOfDay(date), startOfDay(minLeadTime));
               }}
               initialFocus
             />

@@ -14,7 +14,7 @@ export const contactPageData = {
     title: "About Us",
     paragraphs: [
       "TASTICO is India’s trusted home-service platform that brings professional chefs and hospitality experts directly to your doorstep. All partners are verified and trained in hygiene & safety standards.",
-      "We offer experienced Chefs, Cooks, Bartenders, Waiters, Cleaners, Ingredients Delivery and Designer Cakes — for any occasion.",
+      "We offer experienced Chefs, Cooks, Bartenders, Waiters, Cleaners, Ingredients Delivery and Singers — for any occasion.",
       "Whether it’s a family dinner, birthday celebration, anniversary, house party, festival cooking or corporate event — we ensure restaurant-style taste and world-class service in the comfort of your home.",
       "At TASTICO, we believe great food creates great memories — and home is the best place to experience both.",
     ],
@@ -39,7 +39,7 @@ export const contactPageData = {
       { title: "Bartenders", desc: "Cocktail & mocktail specialists" },
       { title: "Cleaners", desc: "Post-party cleaning & assistance" },
       { title: "Ingredients Delivery", desc: "Fresh ingredients delivered" },
-      { title: "Designer Cake ⭐", desc: "Custom premium cakes for all celebrations" },
+      { title: "Singer", desc: "Professional live music/singer for all celebrations" },
     ],
   },
 
@@ -85,12 +85,12 @@ export const contactPageData = {
     points: [
       "Cancel before 24 hours → 50% refund",
       "Cancel within 24 hours → No refund",
-      "Put booking on hold for ₹199 (valid for 3 months)",
+      "Put booking on hold for ₹199 (valid for 1 month)",
     ],
   },
 
   footer: {
     email: "support@tastico.in | hello.tastico@gmail.com",
-    phones: "Customer: +91-XXXXXXXXXX | Experts: +91-XXXXXXXXXX",
+    phones: "Customer: +91-6209628084",
   },
 };
