@@ -19,7 +19,7 @@ import { getUserFromToken } from '@/lib/getUserFromToken';
 // Menu section only for food services (CHEF / COOK)
 const HIDE_MENU_FOR: string[] = ['BARTENDER', 'SINGER', 'WAITER', 'CLEANER'];
 
-const HomePage = async () => {
+const HomePage = () => {
   // Enable scroll animations
   useScrollAnimation();
 

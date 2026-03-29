@@ -100,14 +100,23 @@ export default function BookingDetailsPage() {
     if (!booking.startTime || !booking.endTime)
       return { disabled: true, reason: "Please select start and end time" };
 
-    const selectedStart = parse(`${booking.bookingDate} ${booking.startTime}`, "yyyy-MM-dd hh:mm a", new Date());
-    const minLeadTime = addHours(new Date(), MIN_LEAD_TIME_HOURS);
+    try {
+      const selectedStart = parse(
+        `${booking.bookingDate} ${booking.startTime}`,
+        "yyyy-MM-dd hh:mm a",
+        new Date()
+      );
+      const minLeadTime = addHours(new Date(), MIN_LEAD_TIME_HOURS);
 
-    if (isBefore(selectedStart, minLeadTime)) {
-      return {
-        disabled: true,
-        reason: "Booking must be done at least 6 hours before service time",
-      };
+      if (isNaN(selectedStart.getTime()) || isBefore(selectedStart, minLeadTime)) {
+        return {
+          disabled: true,
+          reason: "Booking must be done at least 6 hours before service time",
+        };
+      }
+    } catch (err) {
+      console.error("Validation error:", err);
+      return { disabled: true, reason: "Invalid date or time format" };
     }
 
     if (!booking.addressLine1)

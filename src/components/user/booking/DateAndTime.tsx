@@ -53,7 +53,7 @@ export function DateAndTime({ booking, dispatch }: any) {
   const isTimeTooSoon = (dateStr: string, timeStr?: string) => {
     if (!dateStr || !timeStr) return false;
     const selectedDateTime = getCombinedDate(dateStr, timeStr);
-    if (!selectedDateTime) return false;
+    if (!selectedDateTime || isNaN(selectedDateTime.getTime())) return false;
     return isBefore(selectedDateTime, minTimeForBooking);
   };
 
