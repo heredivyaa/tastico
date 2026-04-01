@@ -37,27 +37,27 @@ export default function MenuSection() {
   if (!categories.length) return null;
 
   return (
-    <section className="bg-background py-10 relative border-t border-border overflow-hidden animate-on-scroll">
+    <section className="bg-background py-10  relative border-t border-border overflow-hidden animate-on-scroll">
       {/* Animated background gradients */}
       <div className="absolute top-1/4 left-0 w-96 h-96 bg-primary/5 blur-[120px] rounded-full animate-float" />
       <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-primary/5 blur-[120px] rounded-full animate-float" style={{ animationDelay: '3s' }} />
 
+
+      {/* ================= SWIPER (MATCHES CITIES WIDTH) ================= */}
       {/* Enhanced HEADING with decorative elements */}
-      <div className="text-left space-y-4 mb-16 px-6 relative z-10 max-w-2xl">
+      <div className="relative z-10 max-w-7xl mx-auto">
         <div className="flex items-center gap-3 mb-2">
-          <div className="h-px w-12 bg-gradient-to-r from-primary to-transparent" />
+          <div className="h-px w-12 bg-linear-to-r from-primary to-transparent" />
           <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary transition-all hover:tracking-[0.4em] duration-500 cursor-default">Premium Selection</span>
         </div>
         <h2 className="text-4xl md:text-5xl font-black text-foreground uppercase tracking-tight leading-none">
           World <span className="text-primary italic">Cuisines</span>
         </h2>
         <p className="text-muted-foreground text-sm sm:text-base leading-relaxed border-l-2 border-primary/20 pl-4">
-          Explore curated menus crafted by our professional chefs — 
+          Explore curated menus crafted by our professional chefs —
           crafted with precision to satisfy every palate.
         </p>
       </div>
-
-      {/* ================= SWIPER (MATCHES CITIES WIDTH) ================= */}
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <Swiper
           modules={[Autoplay]}
