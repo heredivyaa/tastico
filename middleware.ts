@@ -21,7 +21,10 @@ export async function middleware(req: NextRequest) {
   // 1. GLOBAL REDIRECTION (Force https://www.tastico.co.in)
   // -------------------------------------------------------------
   // Skip localhost (development)
-  const isDev = host.includes("localhost") || host.includes("127.0.0.1");
+  const isDev = 
+    host.includes("localhost") || 
+    host.includes("127.0.0.1") || 
+    host.endsWith(".vercel.app");
   const targetHost = "www.tastico.co.in";
 
   if (!isDev && host !== targetHost) {
