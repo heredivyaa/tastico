@@ -144,6 +144,21 @@ export default function UnifiedPartnerRegistration() {
             onSuccess: (res: any) => {
                 if (res.success) {
                     toast.success(res.message);
+                    
+                    if (res.action === "PAYMENT_PENDING") {
+                        // They are already verified, they just need to log in to pay
+                        toast.info("Please login to complete your payment");
+                        router.push("/auth/login");
+                        return;
+                    }
+
+                    if (res.action === "VERIFY_EMAIL") {
+                        // Ensure the email state is synced if it came from the existing user
+                        if (res.data?.email) {
+                            setFormData(prev => ({ ...prev, email: res.data.email }));
+                        }
+                    }
+
                     setView("VERIFY_OTP");
                 }
             },

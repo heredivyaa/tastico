@@ -70,11 +70,66 @@ export async function POST(req: Request) {
         // Check existing
         const existing = await prisma.user.findFirst({
             where: { OR: [{ email }, { phone }] },
-            include: { partnerProfile: { include: { partnerRegistration: true } } }
+            include: { 
+                partnerProfile: { 
+                    include: { 
+                        partnerRegistration: {
+                            include: { payment: true }
+                        } 
+                    } 
+                } 
+            }
         });
 
-        if (existing && existing.isEmailVerified) {
-            return NextResponse.json({ success: false, message: "Email or Phone already registered and verified." }, { status: 400 });
+        if (existing) {
+            // Case 1: Unverified Email
+            if (!existing.isEmailVerified) {
+                // Resend OTP
+                const otp = generateOTP();
+                await prisma.oTP.upsert({
+                    where: { email: existing.email },
+                    update: { otp, createdAt: new Date() },
+                    create: { email: existing.email, otp },
+                });
+
+                // Send OTP Email
+                await transporter.sendMail({
+                    to: existing.email,
+                    subject: "Verify your Partner Account - TASTICO",
+                    html: `
+                        <div style="font-family: Arial, sans-serif; padding: 20px;">
+                          <h2>Welcome back to TASTICO, ${existing.name}!</h2>
+                          <p>You have already started your registration. Please use this new OTP to verify your email:</p>
+                          <h1 style="color: #800020; letter-spacing: 5px;">${otp}</h1>
+                          <p>This OTP is valid for 10 minutes. Please complete your registration.</p>
+                        </div>
+                    `,
+                });
+
+                return NextResponse.json({
+                    success: true,
+                    message: "Account exists but email is not verified. A new OTP has been sent.",
+                    action: "VERIFY_EMAIL",
+                    data: { email: existing.email }
+                });
+            }
+
+            // Case 2: Verified but Payment Pending
+            const hasPaid = existing.partnerProfile?.partnerRegistration?.payment?.status === "COMPLETED";
+            if (!hasPaid) {
+                return NextResponse.json({
+                    success: true,
+                    message: "Email verified but payment is pending. Please complete the registration fee.",
+                    action: "PAYMENT_PENDING",
+                    data: { email: existing.email }
+                });
+            }
+
+            // Case 3: Fully registered
+            return NextResponse.json({ 
+                success: false, 
+                message: "Email or Phone already registered, verified, and paid." 
+            }, { status: 400 });
         }
 
         // 3. HASH PASSWORD
@@ -97,33 +152,6 @@ export async function POST(req: Request) {
             const imgBack = await tx.image.create({ data: backUpload });
             const imgProfile = profileUpload ? await tx.image.create({ data: profileUpload }) : null;
             const imgCert = certUpload ? await tx.image.create({ data: certUpload }) : null;
-
-            // If user exists but is not verified, we'll clean up their old profile and metadata
-            if (existing && !existing.isEmailVerified) {
-                if (existing.partnerProfile) {
-                    const profId = existing.partnerProfile.id;
-                    
-                    // Fetch images to delete from Image table (but they stay in ImageKit unless we delete them there too)
-                    // For now, let's just clear DB records to avoid unique constraints
-                    await tx.partnerRegistration.deleteMany({ where: { profileId: profId } });
-                    
-                    const docs = await tx.partnerDocuments.findUnique({ where: { profileId: profId } });
-                    if (docs) {
-                        await tx.partnerDocuments.delete({ where: { id: docs.id } });
-                        // Delete image metadata records
-                        const imageIds = [docs.aadhaarFrontId, docs.aadhaarBackId, docs.certificationImageId].filter(Boolean) as string[];
-                        await tx.image.deleteMany({ where: { id: { in: imageIds } } });
-                    }
-                    
-                    await tx.partnerProfile.delete({ where: { id: profId } });
-                }
-                
-                if (existing.userImageId) {
-                    await tx.image.deleteMany({ where: { id: existing.userImageId } });
-                }
-
-                await tx.user.delete({ where: { id: existing.id } });
-            }
 
             // Create User
             const user = await tx.user.create({
