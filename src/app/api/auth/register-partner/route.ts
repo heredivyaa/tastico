@@ -15,18 +15,25 @@ export async function POST(req: Request) {
         const form = await req.formData();
 
         // 1. EXTRACT DATA
-        const name = form.get("name") as string;
-        const email = form.get("email") as string;
-        const phone = form.get("phone") as string;
+        const name = (form.get("name") as string)?.trim();
+        const email = (form.get("email") as string)?.toLowerCase().trim();
+        const phone = (form.get("phone") as string)?.trim();
         const password = form.get("password") as string;
 
-        const yearsOfExperience = Number(form.get("yearsOfExperience"));
-        const expertise = form.get("expertise") as string;
-        const serviceCategories = JSON.parse(form.get("serviceCategories") as string) as ServiceCategory[];
-        const skillDetail = form.get("skillDetail") as string;
+        const yearsOfExperience = Number(form.get("yearsOfExperience")) || 0;
+        const expertise = (form.get("expertise") as string) || "";
+        
+        let serviceCategories: ServiceCategory[] = [];
+        try {
+            serviceCategories = JSON.parse(form.get("serviceCategories") as string || "[]");
+        } catch (e) {
+            return NextResponse.json({ success: false, message: "Invalid service categories format" }, { status: 400 });
+        }
 
-        const line1 = form.get("line1") as string;
-        const pinCode = Number(form.get("pinCode"));
+        const skillDetail = (form.get("skillDetail") as string) || "";
+
+        const line1 = (form.get("line1") as string) || "";
+        const pinCode = Number(form.get("pinCode")) || 0;
         const cityId = form.get("cityId") as string;
 
         const aadhaarNumber = form.get("aadhaarNumber") as string;
@@ -45,23 +52,42 @@ export async function POST(req: Request) {
             return NextResponse.json({ success: false, message: "Missing required fields or documents" }, { status: 400 });
         }
 
+        // Validate mandatory file existence and size
+        if (!(aadhaarFront instanceof File) || aadhaarFront.size === 0) {
+            return NextResponse.json({ success: false, message: "Aadhaar Front image is missing or empty" }, { status: 400 });
+        }
+        if (!(aadhaarBack instanceof File) || aadhaarBack.size === 0) {
+            return NextResponse.json({ success: false, message: "Aadhaar Back image is missing or empty" }, { status: 400 });
+        }
+        if (!(idProof instanceof File) || idProof.size === 0) {
+            return NextResponse.json({ success: false, message: "ID Proof / Certificate is missing or empty" }, { status: 400 });
+        }
+
+        if (serviceCategories.length === 0) {
+            return NextResponse.json({ success: false, message: "Please select at least one service category" }, { status: 400 });
+        }
+
         // Check existing
         const existing = await prisma.user.findFirst({
-            where: { OR: [{ email }, { phone }] }
+            where: { OR: [{ email }, { phone }] },
+            include: { partnerProfile: { include: { partnerRegistration: true } } }
         });
-        if (existing) {
-            return NextResponse.json({ success: false, message: "Email or Phone already registered" }, { status: 400 });
+
+        if (existing && existing.isEmailVerified) {
+            return NextResponse.json({ success: false, message: "Email or Phone already registered and verified." }, { status: 400 });
         }
 
         // 3. HASH PASSWORD
         const hashedPassword = await bcrypt.hash(password, 10);
 
         // 4. UPLOAD IMAGES
+        const isValidFile = (f: any): f is File => f instanceof File && f.size > 0;
+
         const [frontUpload, backUpload, profileUpload, certUpload] = await Promise.all([
             uploadImage(aadhaarFront),
             uploadImage(aadhaarBack),
-            profilePicture ? uploadImage(profilePicture) : null,
-            idProof ? uploadImage(idProof) : null,
+            isValidFile(profilePicture) ? uploadImage(profilePicture) : null,
+            uploadImage(idProof),
         ]);
 
         // 5. DATABASE TRANSACTION
@@ -72,6 +98,33 @@ export async function POST(req: Request) {
             const imgProfile = profileUpload ? await tx.image.create({ data: profileUpload }) : null;
             const imgCert = certUpload ? await tx.image.create({ data: certUpload }) : null;
 
+            // If user exists but is not verified, we'll clean up their old profile and metadata
+            if (existing && !existing.isEmailVerified) {
+                if (existing.partnerProfile) {
+                    const profId = existing.partnerProfile.id;
+                    
+                    // Fetch images to delete from Image table (but they stay in ImageKit unless we delete them there too)
+                    // For now, let's just clear DB records to avoid unique constraints
+                    await tx.partnerRegistration.deleteMany({ where: { profileId: profId } });
+                    
+                    const docs = await tx.partnerDocuments.findUnique({ where: { profileId: profId } });
+                    if (docs) {
+                        await tx.partnerDocuments.delete({ where: { id: docs.id } });
+                        // Delete image metadata records
+                        const imageIds = [docs.aadhaarFrontId, docs.aadhaarBackId, docs.certificationImageId].filter(Boolean) as string[];
+                        await tx.image.deleteMany({ where: { id: { in: imageIds } } });
+                    }
+                    
+                    await tx.partnerProfile.delete({ where: { id: profId } });
+                }
+                
+                if (existing.userImageId) {
+                    await tx.image.deleteMany({ where: { id: existing.userImageId } });
+                }
+
+                await tx.user.delete({ where: { id: existing.id } });
+            }
+
             // Create User
             const user = await tx.user.create({
                 data: {
@@ -79,7 +132,7 @@ export async function POST(req: Request) {
                     email,
                     phone,
                     password: hashedPassword,
-                    role: "PARTNER",
+                    role: "CUSTOMER", // Start as CUSTOMER until approved
                     userImageId: imgProfile?.id,
                     isEmailVerified: false,
                 },
@@ -98,10 +151,10 @@ export async function POST(req: Request) {
                         pinCode,
                         cityId,
                     }],
-                    skills: [{
+                    skills: serviceCategories.length > 0 ? [{
                         category: serviceCategories[0],
                         detail: skillDetail,
-                    }],
+                    }] : [],
                 },
             });
 

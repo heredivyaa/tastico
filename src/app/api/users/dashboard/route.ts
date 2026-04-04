@@ -51,20 +51,34 @@ export async function GET() {
         }),
       ]);
 
+    const partnerProfile = await prisma.partnerProfile.findFirst({
+      where: { userId: user.id },
+      include: {
+        partnerRegistration: {
+          include: { payment: true }
+        }
+      }
+    });
+
     return NextResponse.json({
-      data:{
+      data: {
         user: {
-        id: user.id,
-        name: user.name,
-        email: user.email,
+          id: user.id,
+          name: user.name,
+          email: user.email,
+        },
+        stats: {
+          totalBookings,
+          activeBookings,
+          notifications,
+        },
+        partnerStatus: partnerProfile ? {
+          isApproved: partnerProfile.isPartnerApproved,
+          hasPaid: partnerProfile.partnerRegistration?.payment?.status === "COMPLETED",
+          registrationId: partnerProfile.partnerRegistration?.id
+        } : null,
       },
-      stats: {
-        totalBookings,
-        activeBookings,
-        notifications,
-      },
-      },
-      success:true
+      success: true
     });
   } catch (error) {
     return handlePrismaError(error,"User dashboard error:")

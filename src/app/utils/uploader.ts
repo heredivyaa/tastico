@@ -59,6 +59,11 @@ export async function uploadImage(
     let buffer: Buffer;
     let fileName: string;
 
+    // Check if it's an empty File object
+    if (file instanceof File && file.size === 0) {
+        throw new Error("File is empty (size 0)");
+    }
+
     // ------------------------------------------
     // 🟢 CASE 1: BASE64 IMAGE STRING
     // ------------------------------------------
