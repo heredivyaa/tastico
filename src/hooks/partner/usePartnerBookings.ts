@@ -8,14 +8,31 @@ import api from "@/lib/api";
 /* ======================================================
    LIST ALL PARTNER BOOKINGS
 ====================================================== */
-export const usePartnerBookings = () =>
-  useQuery({
-    queryKey: ["partner-bookings"],
+interface PartnerBookingFilters {
+  search?: string;
+  fromDate?: string;
+  toDate?: string;
+  status?: string;
+}
+
+export const usePartnerBookings = (filters: PartnerBookingFilters = {}) => {
+  const { search = "", fromDate, toDate, status } = filters;
+
+  return useQuery({
+    queryKey: ["partner-bookings", search, fromDate, toDate, status],
     queryFn: async () => {
-      const res = await api.get("/partner/booking");
+      const params = new URLSearchParams();
+      if (search) params.set("search", search);
+      if (fromDate) params.set("fromDate", fromDate);
+      if (toDate) params.set("toDate", toDate);
+      if (status) params.set("status", status);
+      const query = params.toString() ? `?${params.toString()}` : "";
+      const res = await api.get(`/partner/booking${query}`);
       return res.data;
     },
   });
+};
+
 
 /* ======================================================
    ASSIGNED BOOKINGS

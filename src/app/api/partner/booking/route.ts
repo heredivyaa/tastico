@@ -4,7 +4,7 @@ import { sendResponse } from "@/app/utils/sendResponse";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import { calculatePartnerServiceCommission } from "@/app/utils/helpers/calculatePartnerServiceCommission";
 
-export async function GET() {
+export async function GET(req: Request) {
   try {
     const user = await getUserFromToken();
     if (!user || user.role !== "PARTNER") {
@@ -19,17 +19,53 @@ export async function GET() {
       where: { userId: user.id },
     });
 
+    if (!partner) {
+      return sendResponse({ success: false, message: "Partner profile not found", status: 404 });
+    }
+
+    const { searchParams } = new URL(req.url);
+    const search = searchParams.get("search")?.trim() || "";
+    const fromDate = searchParams.get("fromDate");
+    const toDate = searchParams.get("toDate");
+    const status = searchParams.get("status");
+
+    // Build where clause
+    const where: any = {
+      bookingPartners: { some: { partnerId: partner.id } },
+    };
+
+    // Status filter
+    if (status) where.status = status;
+
+    // Date filter
+    if (fromDate || toDate) {
+      where.bookingDate = {
+        ...(fromDate && { gte: new Date(fromDate) }),
+        ...(toDate && { lte: new Date(toDate) }),
+      };
+    }
+
+    // Search filter: by booking ID or customer name
+    if (search) {
+      const isObjectId = /^[a-f\d]{24}$/i.test(search);
+      if (isObjectId) {
+        where.id = search;
+      } else {
+        where.customer = {
+          user: {
+            name: { contains: search, mode: "insensitive" },
+          },
+        };
+      }
+    }
+
     const bookings = await prisma.booking.findMany({
-      where: {
-        bookingPartners: {
-          some: { partnerId: partner!.id },
-        },
-      },
+      where,
       include: {
         customer: { include: { user: true } },
         city: true,
         bookingPartners: {
-          where: { partnerId: partner!.id },
+          where: { partnerId: partner.id },
         },
       },
       orderBy: { createdAt: "desc" },
@@ -39,7 +75,6 @@ export async function GET() {
       const assignment = b.bookingPartners[0];
       const serviceCategory = assignment?.category;
 
-      // Calculate settlement
       let serviceAmount = 0;
       if (b.billBreakdown && serviceCategory) {
         const field = `${serviceCategory.toLowerCase()}Charge` as keyof typeof b.billBreakdown;
@@ -61,6 +96,6 @@ export async function GET() {
       message: "Bookings fetched successfully",
     });
   } catch (error) {
-    return handlePrismaError(error, 'Fetch booking failded')
+    return handlePrismaError(error, "Fetch partner bookings");
   }
 }

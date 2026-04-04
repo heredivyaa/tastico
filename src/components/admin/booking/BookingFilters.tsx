@@ -111,10 +111,10 @@ export default function BookingFilters({
 
       {/* SEARCH */}
       <Input
-        placeholder="Search name / phone"
+        placeholder="Search by name, phone or Booking ID"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        className="w-[240px]"
+        className="w-[280px]"
       />
     </div>
   );

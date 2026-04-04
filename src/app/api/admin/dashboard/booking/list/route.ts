@@ -48,16 +48,25 @@ export async function GET(req: Request) {
       where.bookingPartners = { none: {} };
     }
 
-    // 🔍 SEARCH (name / phone)
+    // 🔍 SEARCH (booking id / name / phone)
     if (search) {
-      where.customer = {
-        user: {
-          OR: [
-            { name: { contains: search, mode: "insensitive" } },
-            { phone: { contains: search } },
-          ],
-        },
-      };
+      // Check if the search looks like a MongoDB ObjectId (24 hex chars)
+      const isObjectId = /^[a-f\d]{24}$/i.test(search.trim());
+
+      if (isObjectId) {
+        // Direct booking ID lookup
+        where.id = search.trim();
+      } else {
+        // Search by customer name or phone
+        where.customer = {
+          user: {
+            OR: [
+              { name: { contains: search, mode: "insensitive" } },
+              { phone: { contains: search } },
+            ],
+          },
+        };
+      }
     }
 
     // ---------------- QUERY ----------------

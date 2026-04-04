@@ -1,9 +1,25 @@
 import BillBreakdown from "@/components/booking/BillBreakdown";
 import { formatServiceCategory } from "@/lib/formatServiceCategory";
+import { Lock } from "lucide-react";
+
+// Returns true if current time >= 3 hours before booking startTime
+function canRevealContact(startTime: string | Date | null): boolean {
+  if (!startTime) return false;
+  const start = new Date(startTime).getTime();
+  const threeHoursBefore = start - 3 * 60 * 60 * 1000;
+  return Date.now() >= threeHoursBefore;
+}
+
+const HIDDEN_MSG = (
+  <span className="inline-flex items-center gap-1 text-muted-foreground italic">
+    <Lock size={12} /> Booking se 3 ghante pehle dikhaya jayega
+  </span>
+);
 
 export default function BookingInfo({ booking }: any) {
   const customer = booking.customer?.user;
   const city = booking.city;
+  const reveal = canRevealContact(booking.startTime);
 
   return (
     <div className="card space-y-2 w-full max-w-3xl">
@@ -108,23 +124,13 @@ export default function BookingInfo({ booking }: any) {
               <span className="font-semibold">Name:</span> {customer.name}
             </p>
             <p>
-              <span className="font-semibold">Email:</span> {customer.email}
+              <span className="font-semibold">Phone:</span>{" "}
+              {reveal ? customer.phone : HIDDEN_MSG}
             </p>
             <p>
-              <span className="font-semibold">Phone:</span>{" "}
-              {(() => {
-                if (!booking?.startTime) return "Hidden until 3 hours before booking";
-
-                const startTime = new Date(booking.startTime).getTime();
-                const threeHoursBefore = startTime - 3 * 60 * 60 * 1000;
-                const now = Date.now();
-
-                return now >= threeHoursBefore
-                  ? customer.phone
-                  : "Booking se 3 ghante pehle dikhaya jayega";
-              })()}
+              <span className="font-semibold">Email:</span>{" "}
+              {reveal ? customer.email : HIDDEN_MSG}
             </p>
-
           </div>
         </Section>
       )}
