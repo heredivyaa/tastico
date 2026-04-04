@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { format, addHours, isBefore, startOfDay, parse } from "date-fns";
 import { CalendarIcon, AlertCircle } from "lucide-react";
 
@@ -22,7 +23,51 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
+const FIXED_DURATIONS: Record<string, number> = {
+  WAITER: 4,
+  CLEANER: 4,
+  SINGER: 3,
+  BARTENDER: 6,
+};
+
 export function DateAndTime({ booking, dispatch }: any) {
+  const fixedCategories = booking.serviceCategory.filter(
+    (s: any) => FIXED_DURATIONS[s] !== undefined
+  );
+  const isFixed = fixedCategories.length > 0;
+  const durationHours = isFixed
+    ? Math.max(...fixedCategories.map((s: any) => FIXED_DURATIONS[s]))
+    : 0;
+
+  useEffect(() => {
+    if (isFixed && booking.startTime && booking.bookingDate) {
+      try {
+        const startDateTime = parse(
+          `${booking.bookingDate} ${booking.startTime}`,
+          "yyyy-MM-dd hh:mm a",
+          new Date()
+        );
+        if (!isNaN(startDateTime.getTime())) {
+          const calculatedEnd = addHours(startDateTime, durationHours);
+          const endTimeStr = format(calculatedEnd, "hh:mm a");
+
+          if (endTimeStr !== booking.endTime) {
+            dispatch(setBookingField({ key: "endTime", value: endTimeStr }));
+          }
+        }
+      } catch (err) {
+        console.error("Error calculating auto end time:", err);
+      }
+    }
+  }, [
+    isFixed,
+    durationHours,
+    booking.startTime,
+    booking.bookingDate,
+    booking.endTime,
+    dispatch,
+  ]);
+
   /* ---------- TIME OPTIONS ---------- */
   const hours = Array.from({ length: 12 }, (_, i) =>
     String(i + 1).padStart(2, "0")
@@ -30,11 +75,8 @@ export function DateAndTime({ booking, dispatch }: any) {
   const minutes = ["00", "15", "30", "45"];
   const periods = ["AM", "PM"];
 
-  const buildTime = (
-    h?: string,
-    m?: string,
-    p?: string
-  ) => `${h || "01"}:${m || "00"} ${p || "AM"}`;
+  const buildTime = (h?: string, m?: string, p?: string) =>
+    `${h || "01"}:${m || "00"} ${p || "AM"}`;
 
   const splitTime = (time?: string | null) =>
     time ? time.split(/[: ]/) : ["", "", ""];
@@ -62,7 +104,7 @@ export function DateAndTime({ booking, dispatch }: any) {
   return (
     <div className="space-y-6">
       {/* DATE */}
-      <div className="space-y-1 ">
+      <div className="space-y-1">
         <div className="flex justify-between items-center">
           <Label>Date</Label>
           {timeError && (
@@ -89,9 +131,7 @@ export function DateAndTime({ booking, dispatch }: any) {
             <Calendar
               mode="single"
               selected={
-                booking.bookingDate
-                  ? new Date(booking.bookingDate)
-                  : undefined
+                booking.bookingDate ? new Date(booking.bookingDate) : undefined
               }
               onSelect={(date) => {
                 if (date) {
@@ -106,7 +146,6 @@ export function DateAndTime({ booking, dispatch }: any) {
               disabled={(date) => {
                 const now = new Date();
                 const minLeadTime = addHours(now, 6);
-                // Disable all dates before the date that contains the 6th hour from now
                 return isBefore(startOfDay(date), startOfDay(minLeadTime));
               }}
               initialFocus
@@ -139,6 +178,7 @@ export function DateAndTime({ booking, dispatch }: any) {
           hours={hours}
           minutes={minutes}
           periods={periods}
+          disabled={isFixed}
           onChange={(time: string) =>
             dispatch(setBookingField({ key: "endTime", value: time }))
           }
@@ -161,6 +201,7 @@ function TimeBlock({
   onChange,
   buildTime,
   splitTime,
+  disabled = false,
 }: any) {
   const [h, m, p] = splitTime(value);
 
@@ -171,10 +212,9 @@ function TimeBlock({
       <div className="flex gap-2">
         {/* HOUR */}
         <Select
+          disabled={disabled}
           value={h}
-          onValueChange={(hour) =>
-            onChange(buildTime(hour, m, p))
-          }
+          onValueChange={(hour) => onChange(buildTime(hour, m, p))}
         >
           <SelectTrigger className="w-[80px]">
             <SelectValue placeholder="HH" />
@@ -190,10 +230,9 @@ function TimeBlock({
 
         {/* MINUTES */}
         <Select
+          disabled={disabled}
           value={m}
-          onValueChange={(min) =>
-            onChange(buildTime(h, min, p))
-          }
+          onValueChange={(min) => onChange(buildTime(h, min, p))}
         >
           <SelectTrigger className="w-[80px]">
             <SelectValue placeholder="MM" />
@@ -209,10 +248,9 @@ function TimeBlock({
 
         {/* AM / PM */}
         <Select
+          disabled={disabled}
           value={p}
-          onValueChange={(period) =>
-            onChange(buildTime(h, m, period))
-          }
+          onValueChange={(period) => onChange(buildTime(h, m, period))}
         >
           <SelectTrigger className="w-[80px]">
             <SelectValue placeholder="AM" />
