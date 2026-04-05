@@ -11,6 +11,11 @@ export default function BookingOverview({ booking }: any) {
   const isPartnerAssigned = booking.bookingPartners?.length > 0;
   const review = booking.reviews?.[0];
 
+  // Show assign option only after at least one payment is COMPLETED
+  const hasAnyPayment = booking.payment?.some(
+    (p: any) => p.status === "COMPLETED"
+  );
+
   return (
     <div className="bg-card text-card-foreground p-6 rounded-xl border border-border shadow-sm space-y-6">
       {/* ================= HEADER ================= */}
@@ -137,7 +142,7 @@ export default function BookingOverview({ booking }: any) {
         <Info label="Amount" value={`₹${booking.totalAmount}`} />
 
         {/* Partner */}
-        <div className="space-y-1 flex items-center">
+        <div className="space-y-1 flex items-center gap-2 flex-wrap">
           <p className="text-muted-foreground font-bold">Partner:-</p>
 
           {isPartnerAssigned ? (
@@ -145,19 +150,23 @@ export default function BookingOverview({ booking }: any) {
               Assigned
             </span>
           ) : (
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-2 py-1 rounded text-xs font-medium bg-error-500/15 text-error-500">
-                Pending
-              </span>
-            </div>
+            <span className="px-2 py-1 rounded text-xs font-medium bg-error-500/15 text-error-500">
+              Pending
+            </span>
           )}
-          <div>
+
+          {/* Assign button — only after payment received */}
+          {hasAnyPayment ? (
             <Button size="sm" className="btn-primary" asChild>
               <Link href={`/admin/booking/${booking.id}/assign-partner`}>
                 Assign
               </Link>
             </Button>
-          </div>
+          ) : (
+            <span className="text-xs text-orange-500 font-medium bg-orange-50 px-2 py-1 rounded">
+              ⚠ Payment pending — Assign after payment
+            </span>
+          )}
         </div>
       </div>
     </div>

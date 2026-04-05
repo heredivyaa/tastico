@@ -94,6 +94,36 @@ export default function AssignPartnerPage() {
     );
   }
 
+  /* ================= PAYMENT GUARD ================= */
+  const hasAnyPayment = booking.payment?.some(
+    (p: any) => p.status === "COMPLETED"
+  );
+
+  if (!hasAnyPayment) {
+    return (
+      <div className="max-w-3xl mx-auto space-y-4">
+        <GoToBackButton />
+        <div className="card p-8 text-center space-y-3">
+          <p className="text-4xl">💳</p>
+          <h2 className="text-xl font-bold text-foreground">
+            Payment Not Received Yet
+          </h2>
+          <p className="text-muted-foreground text-sm">
+            Partner can only be assigned after the customer has made at
+            least an advance payment for this booking.
+          </p>
+          <p className="text-xs text-orange-500 font-medium">
+            Booking #{booking.id.slice(-5).toUpperCase()} — Status:{" "}
+            {booking.status}
+          </p>
+          <Button variant="outline" onClick={() => router.push(`/admin/booking/${booking.id}`)}>
+            Back to Booking
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   /* ================= ASSIGN HANDLER ================= */
   const handleAssign = () => {
     if (!selectedPartner || !selectedService) return;
@@ -125,7 +155,7 @@ export default function AssignPartnerPage() {
       <div className="card p-6">
         <h1 className="text-2xl font-bold">Assign Partner</h1>
         <p className="text-md text-muted-foreground">
-          Booking ID: {booking.id.substring(0, 8).toUpperCase()}
+          Booking ID: {booking.id.slice(-5).toUpperCase()}
         </p>
       </div>
 
