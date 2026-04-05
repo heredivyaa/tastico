@@ -1,10 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { BookingStatusColor } from "@/components/shared/BookingStatusColor";
 import { formatServiceCategory } from "@/lib/formatServiceCategory";
-import { Copy, Check } from "lucide-react";
 
 const formatDate = (date: string | Date) =>
   new Date(date).toLocaleDateString("en-IN", {
@@ -19,30 +17,6 @@ const formatTime = (date: string | Date) =>
     minute: "2-digit",
     hour12: true,
   });
-
-function CopyIdButton({ id }: { id: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = (e: React.MouseEvent) => {
-    e.stopPropagation(); // prevent row click navigation
-    navigator.clipboard.writeText(id);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
-
-  return (
-    <div className="flex items-center gap-1.5 font-mono text-xs">
-      <span className="text-muted-foreground">{id.slice(0, 8).toUpperCase()}...</span>
-      <button
-        onClick={handleCopy}
-        title="Copy full booking ID"
-        className="p-0.5 rounded hover:bg-muted transition text-muted-foreground hover:text-foreground"
-      >
-        {copied ? <Check size={12} className="text-green-500" /> : <Copy size={12} />}
-      </button>
-    </div>
-  );
-}
 
 export default function BookingTable({ data }: { data: any[] }) {
   const router = useRouter();
@@ -74,7 +48,7 @@ export default function BookingTable({ data }: { data: any[] }) {
               >
                 {/* BOOKING ID */}
                 <td className="p-3">
-                  <CopyIdButton id={b.id} />
+                  <span className="font-mono font-bold text-xs">{b.id.slice(-5).toUpperCase()}</span>
                 </td>
 
                 {/* CUSTOMER */}

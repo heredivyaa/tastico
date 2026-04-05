@@ -271,7 +271,7 @@ export default function ReviewPage() {
             Once confirmed by the admin, you will be able to proceed with the payment.
           </p>
           <p className="text-sm mt-2">
-            Reference ID: #{successBookingId?.slice(0, 8).toUpperCase()}
+            Reference ID: #{successBookingId?.slice(-5).toUpperCase()}
           </p>
         </div>
 

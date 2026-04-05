@@ -33,7 +33,7 @@ export default function BookingInfoCard({
       <div className="flex justify-between items-center card">
         <p>
           <b>Booking ID:</b>{" "}
-          {bookingId.slice(0, 8).toUpperCase()}
+          {bookingId.slice(-5).toUpperCase()}
         </p>
 
         <p>

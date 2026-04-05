@@ -4,7 +4,7 @@ import { useState } from "react";
 import { BookingStatusColor } from "@/components/shared/BookingStatusColor";
 import { Spinner } from "@/components/ui/spinner";
 import { usePartnerBookings } from "@/hooks/partner/usePartnerBookings";
-import { MapPin, Search, X, CalendarIcon, Copy, Check, Lock } from "lucide-react";
+import { MapPin, Search, X, CalendarIcon, Lock } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -20,24 +20,6 @@ function canRevealContact(startTime: string | Date | null): boolean {
   return Date.now() >= start - 3 * 60 * 60 * 1000;
 }
 
-function CopyIdButton({ id }: { id: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <button
-      onClick={(e) => {
-        e.stopPropagation();
-        navigator.clipboard.writeText(id);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1500);
-      }}
-      title="Copy full booking ID"
-      className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition"
-    >
-      <span className="font-mono">{id.slice(0, 8).toUpperCase()}...</span>
-      {copied ? <Check size={11} className="text-green-500" /> : <Copy size={11} />}
-    </button>
-  );
-}
 
 export default function PartnerBookingsPage() {
   const router = useRouter();
@@ -200,7 +182,7 @@ export default function PartnerBookingsPage() {
                   </p>
                   <p className="flex items-center gap-1">
                     <span>Booking ID:</span>
-                    <CopyIdButton id={b.id} />
+                    <span className="font-mono font-bold">{b.id.slice(-5).toUpperCase()}</span>
                   </p>
                 </div>
 

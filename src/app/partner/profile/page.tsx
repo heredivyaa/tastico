@@ -46,7 +46,7 @@ export default function ProfilePage() {
               </div>
 
               <div className="space-y-1">
-                <h1 className="text-2xl font-bold ">Partner Id: <span className="text-orange-500">{profile.id.slice(0, 8).toUpperCase()}</span></h1>
+                <h1 className="text-2xl font-bold ">Partner Id: <span className="text-orange-500">{profile.id.slice(-5).toUpperCase()}</span></h1>
                 <h1 className="text-2xl font-bold">{profile.user.name}</h1>
                 <p className="text-muted-foreground">{profile.user.email}</p>
                 <p className="text-muted-foreground">Ph: {profile.user.phone}</p>

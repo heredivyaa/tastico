@@ -64,7 +64,7 @@ export default function AdminPartnerListPage() {
                       {p.user?.name ?? "Unnamed Partner"}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      ID: {p.id.slice(0, 8)}
+                      ID: {p.id.slice(-5).toUpperCase()}
                     </p>
                   </div>
 

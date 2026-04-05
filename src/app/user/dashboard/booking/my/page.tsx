@@ -76,7 +76,7 @@ export default function MyBookingsPage() {
                 {/* LEFT */}
                 <div>
                   <p className="font-semibold text-foreground">
-                    ID: {b.id.slice(0, 8).toUpperCase()}
+                    ID: {b.id.slice(-5).toUpperCase()}
                   </p>
                   <p className="text-sm text-muted-foreground">
                     {new Date(b.bookingDate).toDateString()}

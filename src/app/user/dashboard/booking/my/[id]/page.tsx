@@ -125,7 +125,7 @@ export default function BookingDetailsPage() {
 
       {/* TITLE */}
       <h1 className="text-3xl font-bold">
-        Booking ID: {booking.id.slice(0, 8).toUpperCase()}
+        Booking ID: {booking.id.slice(-5).toUpperCase()}
       </h1>
 
       {/* SUMMARY */}

@@ -106,7 +106,7 @@ export default function PaymentSuccessPage() {
         <div className="bg-card space-y-2 text-sm rounded-xl border border-border p-4">
           <p>
             <span className="font-semibold">Booking ID:</span>{" "}
-            {booking.id.slice(0, 8).toUpperCase()}
+            {booking.id.slice(-5).toUpperCase()}
           </p>
 
           <div className="flex items-center gap-2">

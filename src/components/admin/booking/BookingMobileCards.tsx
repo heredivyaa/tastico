@@ -41,9 +41,7 @@ export default function BookingMobileCards({ data }: { data: any[] }) {
               </div>
 
               <span
-                className={`text-xs px-2 py-1 rounded ${BookingStatusColor(
-                  b.status
-                )}`}
+                className={`text-xs px-2 py-1 rounded ${BookingStatusColor(b.status)}`}
               >
                 {b.status}
               </span>
@@ -51,6 +49,11 @@ export default function BookingMobileCards({ data }: { data: any[] }) {
 
             <p className="text-sm text-muted-foreground">
               {formatDate(b.bookingDate)} • {formatTime(b.startTime)}
+            </p>
+
+            <p className="text-sm flex items-center gap-1">
+              <span className="font-medium">Booking ID:</span>
+              <span className="font-mono font-bold">{b.id.slice(-5).toUpperCase()}</span>
             </p>
 
             <p className="text-sm">
@@ -63,10 +66,11 @@ export default function BookingMobileCards({ data }: { data: any[] }) {
             </p>
 
             <span
-              className={`inline-block text-xs px-2 py-1 rounded ${isAssigned
+              className={`inline-block text-xs px-2 py-1 rounded ${
+                isAssigned
                   ? "bg-success-500/15 text-success-500"
                   : "bg-error-500/15 text-error-500"
-                }`}
+              }`}
             >
               Assigned: {isAssigned ? "Yes" : "No"}
             </span>

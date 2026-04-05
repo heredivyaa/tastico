@@ -20,7 +20,7 @@ export default function BookingOverview({ booking }: any) {
             Booking Overview
           </h2>
           <p className="text-sm text-muted-foreground">
-            #{booking.id.slice(0, 8).toUpperCase()}
+            #{booking.id.slice(-5).toUpperCase()}
           </p>
         </div>
 
