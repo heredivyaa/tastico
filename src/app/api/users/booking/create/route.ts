@@ -227,7 +227,17 @@ export async function POST(req: Request) {
         status: 400,
       });
     }
+    /* ---------------- LEAD TIME CHECK (6 HOURS) ---------------- */
+    const MIN_LEAD_TIME_HOURS = 6;
+    const minLeadTime = dayjs().add(MIN_LEAD_TIME_HOURS, "hour");
 
+    if (dayjs(startTime).isBefore(minLeadTime)) {
+      return sendResponse({
+        success: false,
+        message: `Minimum ${MIN_LEAD_TIME_HOURS} hours lead time required. Your booking must start after ${minLeadTime.format("hh:mm A")}.`,
+        status: 400,
+      });
+    }
 
 
     /* ---------------- BILL ---------------- */

@@ -117,7 +117,8 @@ export default function ReviewPage() {
 
   const partnerPercent = getPartnerPercentage(totalAmount);
   const advancePercent = 100 - partnerPercent;
-  const advanceAmount = Math.ceil((totalAmount * advancePercent) / 100);
+  const finalAmount = Math.max(0, totalAmount - (appliedCoupon?.discount || 0));
+  const advanceAmount = Math.ceil((finalAmount * advancePercent) / 100);
 
   /* ---------------- COUPON HANDLER ---------------- */
   const handleApplyCoupon = async () => {
