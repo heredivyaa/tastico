@@ -1,5 +1,5 @@
 "use client";
-
+import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/store";
 import { setBookingField, ServiceCategory } from "@/store/booking/booking.slice";
@@ -44,6 +44,7 @@ function GuestInput({ booking, dispatch }: any) {
   return (
     <div className="space-y-2">
       <Label>Guests (Upto 5 yrs old not counted)</Label>
+
       <Select
         value={booking.guestCount?.toString() || ""}
         onValueChange={(val) => {
@@ -55,10 +56,10 @@ function GuestInput({ booking, dispatch }: any) {
           );
         }}
       >
-        <SelectTrigger>
+        <SelectTrigger className="w-24 bg-primary-foreground">
           <SelectValue placeholder="Select number of guests" />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent className="text-center bg-primary-foreground">
           {Array.from({ length: 150 }, (_, i) => i + 1).map((num) => (
             <SelectItem key={num} value={num.toString()}>
               {num}
@@ -118,24 +119,7 @@ export default function BookingDetailsPage() {
     if (!booking.startTime || !booking.endTime)
       return { disabled: true, reason: "Please select start and end time" };
 
-    try {
-      const selectedStart = parse(
-        `${booking.bookingDate} ${booking.startTime}`,
-        "yyyy-MM-dd hh:mm a",
-        new Date()
-      );
-      const minLeadTime = addHours(new Date(), MIN_LEAD_TIME_HOURS);
-
-      if (isNaN(selectedStart.getTime()) || isBefore(selectedStart, minLeadTime)) {
-        return {
-          disabled: true,
-          reason: "Booking must be done at least 6 hours before service time",
-        };
-      }
-    } catch (err) {
-      console.error("Validation error:", err);
-      return { disabled: true, reason: "Invalid date or time format" };
-    }
+// No longer disabling here, so we can show toast on click
 
     if (!booking.addressLine1)
       return { disabled: true, reason: "Please enter address" };
@@ -158,7 +142,31 @@ export default function BookingDetailsPage() {
     }
 
     return { disabled: false, reason: "" };
-  }, [booking]);
+  }, [booking, isWaiterOrCleanerOnly]);
+
+  const handleContinue = () => {
+    if (validation.disabled) return;
+
+    // Check 6 hours lead time for specific toast
+    try {
+      const selectedStart = parse(
+        `${booking.bookingDate} ${booking.startTime}`,
+        "yyyy-MM-dd hh:mm a",
+        new Date()
+      );
+      const minLeadTime = addHours(new Date(), MIN_LEAD_TIME_HOURS);
+
+      if (isNaN(selectedStart.getTime()) || isBefore(selectedStart, minLeadTime)) {
+        toast.error("Minimum 6 hours lead time required");
+        return;
+      }
+    } catch (err) {
+      toast.error("Invalid date or time format");
+      return;
+    }
+
+    router.push("/user/booking/create/menu");
+  };
 
 
   /* ---------------- UI ---------------- */
@@ -207,7 +215,7 @@ export default function BookingDetailsPage() {
           <Button
             className="w-full h-12 text-lg"
             disabled={validation.disabled}
-            onClick={() => router.push("/user/booking/create/menu")}
+            onClick={handleContinue}
           >
             Continue
           </Button>

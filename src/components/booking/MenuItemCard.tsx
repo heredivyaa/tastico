@@ -22,30 +22,30 @@ export default function MenuItemCard({
 }: MenuItemCardProps) {
   return (
     <Card className="py-1">
-      <CardContent className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4">
+      <CardContent className="flex items-center justify-between gap-2 sm:gap-4 p-3 sm:p-4">
         
         {/* LEFT */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 sm:gap-4">
           <Image
             src={item.image?.url || "/menu.png"}
             alt={item.name}
             width={84}
             height={64}
-            className="rounded-md object-cover"
+            className="rounded-md object-cover w-[70px] h-[55px] sm:w-[84px] sm:h-[64px]"
           />
 
           <div>
-            <p className="font-semibold text-base sm:text-lg">
+            <p className="font-semibold text-sm sm:text-base md:text-lg">
               {item.name}
             </p>
 
-            <div className="flex flex-wrap items-center gap-2 mt-1">
-              <Badge variant="secondary">
+            <div className="flex flex-wrap items-center gap-1 sm:gap-2 mt-1">
+              <Badge variant="secondary" className="text-xs sm:text-sm">
                 ₹{item.price}
               </Badge>
 
               {added && (
-                <Badge className="bg-green-600 text-white">
+                <Badge className="text-xs sm:text-sm">
                   Added
                 </Badge>
               )}
@@ -54,10 +54,11 @@ export default function MenuItemCard({
         </div>
 
         {/* RIGHT */}
-        <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+        <div className="flex flex-col sm:flex-row gap-1 sm:gap-2">
           <Button
             variant="outline"
-            className="w-full sm:w-auto"
+            size="sm"
+            className="px-4 py-2 text-xs sm:text-sm"
             onClick={onView}
           >
             View
@@ -65,15 +66,16 @@ export default function MenuItemCard({
 
           {!added ? (
             <Button
-              className="w-full sm:w-auto bg-green-500 hover:bg-green-700"
+              size="sm"
+              className="px-4 py-2 text-xs sm:text-sm"
               onClick={onAdd}
             >
               Add
             </Button>
           ) : (
             <Button
-              
-              className="w-full sm:w-auto bg-red-500 hover:bg-red-700"
+              size="sm"
+              className="px-2 py-1 text-xs sm:text-sm"
               onClick={onRemove}
             >
               Remove

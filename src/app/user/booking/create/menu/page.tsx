@@ -27,7 +27,7 @@ import MenuFilters from "@/components/booking/MenuFilters";
 import MenuList from "@/components/booking/MenuList";
 import EventSelectDropdown from "@/components/booking/EventSelectDropdown";
 
-const ITEMS_PER_PAGE = 5;
+const ITEMS_PER_PAGE = 8;
 
 export default function MenuPage() {
   const dispatch = useDispatch();
