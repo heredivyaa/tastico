@@ -29,6 +29,15 @@ export async function GET(
             userImage: {
               select: { url: true },
             },
+            authoredMenuItems: {
+              select: {
+                id: true,
+                name: true,
+                image: {
+                  select: { url: true },
+                },
+              },
+            },
           },
         },
 
@@ -42,6 +51,18 @@ export async function GET(
         ratings: {
           select: {
             rating: true,
+          },
+        },
+
+        // ---------------- BOOKINGS DONE ----------------
+        assignedPartners: {
+          where: {
+            booking: {
+              status: "COMPLETED",
+            },
+          },
+          select: {
+            id: true,
           },
         },
       },

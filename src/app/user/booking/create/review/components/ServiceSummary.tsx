@@ -19,8 +19,13 @@ export default function ServiceSummary({ booking }: any) {
         </p>
 
         <p className="text-muted-foreground">
-          <span className="font-medium text-foreground">Time:</span>{" "}
-          {booking.startTime} – {booking.endTime}
+          <span className="font-medium text-foreground">Arrival Time:</span>{" "}
+          {booking.startTime}
+        </p>
+
+        <p className="text-muted-foreground">
+          <span className="font-medium text-foreground">End Time:</span>{" "}
+          {booking.endTime}
         </p>
 
         <p className="text-muted-foreground">
