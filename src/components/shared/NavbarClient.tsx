@@ -86,10 +86,10 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
       </div>
 
       {/* Profile */}
-      <DropdownMenu>
+      <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
-          <button className="flex items-center gap-1 text-[#800020]">
-            <Avatar>
+          <button className="flex items-center gap-1 text-[#800020] outline-none">
+            <Avatar className="h-9 w-9">
               {profileImage ? (
                 <AvatarImage src={profileImage} />
               ) : (
@@ -102,7 +102,7 @@ export default function NavbarClient({ user, roleLinks, publicLinks }: any) {
           </button>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent className="bg-card border-primary/20 rounded-2xl shadow-2xl p-2 min-w-[200px] backdrop-blur-xl">
+        <DropdownMenuContent className="bg-card border-primary/20 rounded-2xl shadow-2xl p-2 min-w-[220px] z-100 max-h-[85vh] overflow-y-auto">
           <DropdownMenuLabel className="p-3">
             <div className="flex justify-between items-center gap-4">
               <div>

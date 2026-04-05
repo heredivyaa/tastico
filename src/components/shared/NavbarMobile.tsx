@@ -72,7 +72,7 @@ export default function MobileNavbar({
       : "/admin/cart";
 
   return (
-    <div className="md:hidden flex gap-2">
+    <div className="md:hidden flex items-center gap-3">
 
       {/* Notifications */}
       {user && (
@@ -102,10 +102,10 @@ export default function MobileNavbar({
       )}
 
 
-      <DropdownMenu>
+      <DropdownMenu modal={false}>
         {/* TRIGGER */}
         <DropdownMenuTrigger asChild>
-          <button className="relative m-0">
+          <button className="relative m-0 outline-none">
             <Avatar className="h-8 w-8 bg-muted text-muted-foreground">
               {user ? (
                 avatarUrl ? (
@@ -129,7 +129,8 @@ export default function MobileNavbar({
         {/* CONTENT */}
         <DropdownMenuContent
           align="end"
-          className="w-56 mr-3 rounded-xl border bg-card shadow-lg"
+          sideOffset={8}
+          className="w-56 rounded-2xl border bg-card shadow-2xl p-2 z-100 max-h-[80vh] overflow-y-auto"
         >
           {/* HEADER */}
           <DropdownMenuLabel className="flex justify-between items-center font-bold">
