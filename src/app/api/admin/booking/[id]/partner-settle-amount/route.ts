@@ -39,7 +39,7 @@ export async function PATCH(req: NextRequest, context: any) {
           manualSettleAmount !== null && manualSettleAmount !== undefined
             ? Number(manualSettleAmount)
             : null,
-      },
+      } as any,
     });
 
     return sendResponse({
