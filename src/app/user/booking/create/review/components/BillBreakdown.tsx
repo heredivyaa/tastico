@@ -18,7 +18,7 @@ type BillBreakdownProps = {
 
 const SERVICE_LIST: ServiceCategory[] = [
   "CLEANER",
-  "BARTENDER",
+  // "BARTENDER",
   "WAITER",
   // "SINGER" - handled separately
 ];
