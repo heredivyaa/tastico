@@ -102,15 +102,24 @@ export async function GET(req: Request, context: any) {
     /* ---------------- COMMISSION ---------------- */
     const commission = calculatePartnerServiceCommission(serviceAmount);
 
-    const res = {
+    // Use admin manual override if set, else auto-calculated
+    const finalPartnerAmount =
+      (assignment as any).manualSettleAmount !== null &&
+      (assignment as any).manualSettleAmount !== undefined
+        ? (assignment as any).manualSettleAmount
+        : commission.partnerAmount;
 
+    const res = {
       ...booking,
       serviceCategory,
       serviceAmount,
       commissionBaseAmount: serviceAmount,
       partnerServiceCharge: {
         percentage: commission.partnerPercent,
-        amount: commission.partnerAmount,
+        amount: finalPartnerAmount,
+        isManualOverride:
+          (assignment as any).manualSettleAmount !== null &&
+          (assignment as any).manualSettleAmount !== undefined,
       },
       platformServiceCharge: {
         percentage: commission.platformPercent,

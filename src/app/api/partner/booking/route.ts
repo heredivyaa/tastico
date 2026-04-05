@@ -83,10 +83,17 @@ export async function GET(req: Request) {
 
       const { partnerAmount } = calculatePartnerServiceCommission(serviceAmount);
 
+      // Use admin's manual override if set, else auto-calculated
+      const manualAmt = (assignment as any).manualSettleAmount;
+      const settleAmount =
+        manualAmt !== null && manualAmt !== undefined
+          ? manualAmt
+          : partnerAmount;
+
       return {
         ...b,
         serviceCategory,
-        settleAmount: partnerAmount,
+        settleAmount,
       };
     });
 

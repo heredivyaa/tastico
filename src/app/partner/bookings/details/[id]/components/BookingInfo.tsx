@@ -55,8 +55,17 @@ export default function BookingInfo({ booking }: any) {
             />
 
             <Item
-              label={`Your Service Charge`}
-              value={`₹${booking.partnerServiceCharge.amount}`}
+              label="Your Settle Amount"
+              value={
+                <span className="font-bold text-green-600">
+                  ₹{booking.partnerServiceCharge.amount}
+                  {booking.partnerServiceCharge.isManualOverride && (
+                    <span className="ml-2 text-[10px] bg-orange-100 text-orange-600 px-1.5 py-0.5 rounded font-semibold">
+                      Adjusted
+                    </span>
+                  )}
+                </span>
+              }
             />
           </Grid>
         </Section>

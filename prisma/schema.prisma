@@ -541,6 +541,8 @@ model BookingPartner {
   accepted  Boolean @default(false)
   assignedAt DateTime @default(now())
 
+  manualSettleAmount Int?   // Admin override for partner payout
+
   booking Booking        @relation(fields: [bookingId], references: [id])
   partner PartnerProfile @relation(fields: [partnerId], references: [id])
 
