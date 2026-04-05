@@ -27,6 +27,7 @@ export default function ReviewPage() {
   const dispatch = useDispatch();
   const router = useRouter();
   const { mutate, isPending } = useCreateBooking();
+  const [isAddingToCart, setIsAddingToCart] = useState(false);
 
   const [menuPrices, setMenuPrices] = useState<Record<string, number>>({});
 
@@ -234,6 +235,35 @@ export default function ReviewPage() {
     );
   };
 
+  /* ---------------- ADD TO CART (no payment redirect) ---------------- */
+  const addToCart = () => {
+    dispatch(
+      setBookingField({
+        key: "billBreakdown",
+        value: billBreakdown,
+      })
+    );
+
+    setIsAddingToCart(true);
+    mutate(
+      {
+        ...booking,
+        totalAmount: totalAmount,
+        couponId: appliedCoupon?.id,
+        billBreakdown,
+      },
+      {
+        onSuccess: () => {
+          toast.success("Booking saved! Complete payment anytime from My Bookings.");
+          router.push("/user/dashboard/booking/my");
+        },
+        onError: () => {
+          setIsAddingToCart(false);
+        },
+      }
+    );
+  };
+
   /* ---------------- SUCCESS UI ---------------- */
   if (showSuccessMessage) {
     return (
@@ -398,11 +428,27 @@ export default function ReviewPage() {
       </div>
 
       {/* CTA */}
-      <ConfirmButton
-        isPending={isPending}
-        disabled={isChefOrCook && booking.menuItems.length === 0}
-        onClick={submit}
-      />
+      <div className="space-y-3">
+        {/* ADD TO CART */}
+        <button
+          onClick={addToCart}
+          disabled={isPending || isAddingToCart || (isChefOrCook && booking.menuItems.length === 0)}
+          className={`w-full py-4 rounded-lg text-lg font-semibold border-2 transition ${
+            isAddingToCart
+              ? "bg-gray-100 border-gray-300 text-gray-400 cursor-not-allowed"
+              : "bg-background border-primary text-primary hover:bg-primary/5"
+          }`}
+        >
+          {isAddingToCart ? "Saving Booking..." : "🛒 Booking Add to Cart"}
+        </button>
+
+        {/* CONFIRM & PAY */}
+        <ConfirmButton
+          isPending={isPending && !isAddingToCart}
+          disabled={isChefOrCook && booking.menuItems.length === 0}
+          onClick={submit}
+        />
+      </div>
     </div>
   );
 }
