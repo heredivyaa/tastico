@@ -62,6 +62,23 @@ export default function BookingDetailsPage() {
   const { data, isLoading } = useCities();
   const cities: City[] = data?.cities ?? [];
 
+  /* Auto-select CHEF when guests > 6 */
+  useEffect(() => {
+    if (booking.guestCount > 6) {
+      const hasCook = booking.serviceCategory.includes("COOK");
+      const hasChef = booking.serviceCategory.includes("CHEF");
+      if (hasCook || !hasChef) {
+        const withoutCook = booking.serviceCategory.filter(
+          (s: string) => s !== "COOK"
+        ) as ServiceCategory[];
+        const updated: ServiceCategory[] = withoutCook.includes("CHEF")
+          ? withoutCook
+          : ["CHEF" as ServiceCategory, ...withoutCook];
+        dispatch(setBookingField({ key: "serviceCategory", value: updated }));
+      }
+    }
+  }, [booking.guestCount]);
+
   /* ---------------- PURE VALIDATION (NO SIDE EFFECTS) ---------------- */
   const validation = useMemo(() => {
     if (!booking.cityId)
@@ -96,13 +113,13 @@ export default function BookingDetailsPage() {
       return { disabled: true, reason: "Please select location on map" };
 
     if (
-      booking.guestCount >= COOK_MAX_GUESTS &&
+      booking.guestCount > COOK_MAX_GUESTS &&
       booking.serviceCategory.includes("COOK")
     ) {
       return {
         disabled: true,
         reason:
-          "Cook service is not allowed for 8 or more guests. Please choose Chef.",
+          "Cook service is not allowed for more than 6 guests. Chef has been auto-selected.",
       };
     }
 
