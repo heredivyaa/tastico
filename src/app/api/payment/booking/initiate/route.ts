@@ -5,6 +5,7 @@ import { getUserFromToken } from "@/lib/getUserFromToken";
 import { handlePrismaError } from "@/app/utils/helpers/handlePrismaError";
 import razorpay from "@/app/utils/razorpay";
 import { PaymentPurpose } from "@prisma/client";
+import { getPartnerPercentage } from "@/app/utils/payout/getPartnerPercentage";
 
 export const runtime = "nodejs";
 
@@ -72,10 +73,13 @@ export async function POST(req: Request) {
 
     // Advance payment check
     if (paymentType === "ADVANCE" && 
-        (booking.serviceCategory === "CHEF" || 
-         booking.serviceCategory === "COOK" || 
-         booking.serviceCategory === "BARTENDER")) {
-        amount = 500;
+        (booking.serviceCategory.includes("CHEF") || 
+         booking.serviceCategory.includes("COOK") || 
+         booking.serviceCategory.includes("BARTENDER"))) {
+        
+        const partnerPercent = getPartnerPercentage(booking.totalAmount);
+        const advancePercent = 100 - partnerPercent;
+        amount = Math.ceil((booking.totalAmount * advancePercent) / 100);
     }
 
     if (!amount || amount <= 0) {

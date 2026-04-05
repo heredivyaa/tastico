@@ -18,6 +18,7 @@ import BillBreakdown from "./components/BillBreakdown";
 import useEvent from "@/hooks/services/event/useEvent";
 import { calculateServicePrice } from "@/app/utils/servicePriceCalculator";
 import { BillBreakdown as BillBreakdownType } from "@/types/billBreakdown";
+import { getPartnerPercentage } from "@/app/utils/payout/getPartnerPercentage";
 
 export default function ReviewPage() {
   const booking = useSelector((state: RootState) => state.booking);
@@ -113,6 +114,10 @@ export default function ReviewPage() {
     menuTotal +
     platformFee +
     eventPrice;
+
+  const partnerPercent = getPartnerPercentage(totalAmount);
+  const advancePercent = 100 - partnerPercent;
+  const advanceAmount = Math.ceil((totalAmount * advancePercent) / 100);
 
   /* ---------------- COUPON HANDLER ---------------- */
   const handleApplyCoupon = async () => {
@@ -396,8 +401,8 @@ export default function ReviewPage() {
                     : "border-border hover:border-primary/50"
                 }`}
               >
-                <p className="font-bold text-foreground">Advance Payment</p>
-                <p className="text-sm text-muted-foreground mt-1">Pay ₹500 to confirm booking</p>
+                <p className="font-bold text-foreground">Advance Payment ({advancePercent}%)</p>
+                <p className="text-sm text-muted-foreground mt-1">Pay ₹{advanceAmount} advance to confirm booking</p>
               </button>
               
               <button

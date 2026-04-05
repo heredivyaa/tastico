@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import api from "@/lib/api";
 import { useMyBookingDetails } from "@/hooks/user/booking/useMyBookingDetails";
+import { getPartnerPercentage } from "@/app/utils/payout/getPartnerPercentage";
 
 declare global {
   interface Window {
@@ -150,10 +151,11 @@ export default function PaymentPage() {
           </p>
           <p className="text-4xl font-extrabold text-primary">
             ₹{paymentType === "ADVANCE" && 
-              (booking?.serviceCategory === "CHEF" || 
-               booking?.serviceCategory === "COOK" || 
-               booking?.serviceCategory === "BARTENDER") 
-               ? 500 : (booking?.billBreakdown?.totalAmount || 0)}
+              (booking?.serviceCategory?.includes("CHEF") || 
+               booking?.serviceCategory?.includes("COOK") || 
+               booking?.serviceCategory?.includes("BARTENDER")) 
+               ? Math.ceil((booking?.billBreakdown?.totalAmount * (100 - getPartnerPercentage(booking?.billBreakdown?.totalAmount))) / 100) 
+               : (booking?.billBreakdown?.totalAmount || 0)}
           </p>
         </div>
 
