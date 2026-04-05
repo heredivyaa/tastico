@@ -94,7 +94,7 @@ export default function MobileNavbar({
       {/* 🛒 CART (NEW) */}
       {user && role !== "partner" && (
         <>
-          <Link href={cartHref} className="flex text-primary-foreground items-center">
+          <Link href={cartHref} className="flex text-primary items-center">
             <ShoppingCart className="mr-px h-6 w-6 opacity-70" />
             Cart
           </Link>
