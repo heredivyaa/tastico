@@ -56,7 +56,9 @@ Are you sure you want to cancel this booking?`;
   const [newDate, setNewDate] = useState("");
   const [isRescheduling, setIsRescheduling] = useState(false);
 
-  const isRescheduleWithin24h = new Date(booking.bookingDate).getTime() - new Date().getTime() < 24 * 60 * 60 * 1000;
+  const isRescheduleWithin24h = booking?.bookingDate 
+    ? new Date(booking.bookingDate).getTime() - new Date().getTime() < 24 * 60 * 60 * 1000
+    : false;
 
   const handleReschedule = async () => {
     if (!newDate) {

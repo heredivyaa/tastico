@@ -64,10 +64,7 @@ export default function MenuPage() {
 
   const isBartender = booking.serviceCategory.includes("BARTENDER");
 
-  const hideMenuSection =
-    booking.serviceCategory.includes("SINGER") ||
-    booking.serviceCategory.includes("CLEANER") ||
-    booking.serviceCategory.includes("WAITER");
+  const hideMenuSection = !(isChefOrCook || isBartender);
 
   const isMenuAdded = (menuId: string) =>
     booking.menuItems.some((m) => m.menuItemId === menuId);

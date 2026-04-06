@@ -16,6 +16,9 @@ export function calculatePartnerServiceCommission(totalAmount: number) {
   } else if (totalAmount >= 1000) {
     partnerPercent = 70;
     platformPercent = 30;
+  } else if (totalAmount >= 0) {
+    partnerPercent = 100;
+    platformPercent = 0;
   }
 
   const partnerAmount = Math.round((totalAmount * partnerPercent) / 100);

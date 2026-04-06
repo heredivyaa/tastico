@@ -39,6 +39,22 @@ export default function BookingInfo({ booking }: any) {
           <Item label="Settle Amount" value={`₹${booking.partnerServiceCharge?.amount ?? "-"}`} />
           <Item label="Guest Count" value={booking.guestCount} />
         </Grid>
+              {/* ================= DATE & TIME ================= */}
+   
+        <Grid>
+          <Item
+            label="Booking Date"
+            value={new Date(booking.bookingDate).toDateString()}
+          />
+          <Item
+            label="Time"
+            value={`${new Date(
+              booking.startTime
+            ).toLocaleTimeString()} – ${new Date(
+              booking.endTime
+            ).toLocaleTimeString()}`}
+          />
+        </Grid>
       </Section>
 
       {/* ================= PARTNER SETTLEMENT ================= */}
@@ -49,10 +65,11 @@ export default function BookingInfo({ booking }: any) {
           </h3>
 
           <Grid>
-            <Item
+            {/* hide from partner */}
+            {/* <Item
               label="Service Amount (Excl. Ingredients)"
               value={`₹${booking.commissionBaseAmount ?? "-"}`}
-            />
+            /> */} 
 
             <Item
               label="Your Settle Amount"
@@ -72,23 +89,7 @@ export default function BookingInfo({ booking }: any) {
       )}
 
 
-      {/* ================= DATE & TIME ================= */}
-      <Section>
-        <Grid>
-          <Item
-            label="Booking Date"
-            value={new Date(booking.bookingDate).toDateString()}
-          />
-          <Item
-            label="Time"
-            value={`${new Date(
-              booking.startTime
-            ).toLocaleTimeString()} – ${new Date(
-              booking.endTime
-            ).toLocaleTimeString()}`}
-          />
-        </Grid>
-      </Section>
+
 
       {/* ================= LOCATION ================= */}
       <Section>
