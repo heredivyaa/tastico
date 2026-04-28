@@ -5,8 +5,8 @@ import Link from "next/link";
 import { Star, Award, ArrowRight } from "lucide-react";
 
 const ROLE_IMAGE_MAP: Record<string, string> = {
-  CHEF: "/partners/temp/chef.png",
-  COOK: "/partners/temp/chef.png",
+  CHEF: "/partners/temp/chefs.png",
+  COOK: "/partners/temp/chefs.png",
   BARTENDER: "/partners/temp/bartender.png",
   WAITER: "/partners/temp/waiter.png",
   CLEANER: "/partners/temp/cleaner.png",
@@ -14,12 +14,12 @@ const ROLE_IMAGE_MAP: Record<string, string> = {
 };
 
 function getRoleImage(categories: string[]): string {
-  if (!categories?.length) return "/partners/temp/chef.png";
+  if (!categories?.length) return "/partners/temp/chefs.png";
   for (const cat of categories) {
     const img = ROLE_IMAGE_MAP[cat?.toUpperCase()];
     if (img) return img;
   }
-  return "/partners/temp/chef.png";
+  return "/partners/temp/chefs.png";
 }
 
 export function StaffCard({ staff }: { staff: any }) {

@@ -22,7 +22,7 @@ type Service = {
 
 const services: Service[] = [
   { name: "Chef", price: "₹499+", value: "CHEF", imgUrl: "/partners/cook.jpeg" },
-  { name: "Cook", price: "₹399+", value: "COOK", imgUrl: "/partners/chef.jpeg" },
+  { name: "Cook", price: "₹399+", value: "COOK", imgUrl: "/partners/chefs.jpeg" },
   { name: "Singer", price: "₹3999+", value: "SINGER", imgUrl: "/partners/singer.jpeg" },
   { name: "Bartender", price: "₹499+", value: "BARTENDER", imgUrl: "/partners/bartender.jpeg" },
   { name: "Waiter", price: "₹499+", value: "WAITER", imgUrl: "/partners/waiter.jpeg" },

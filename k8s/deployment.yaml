@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tastico-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tastico
+  template:
+    metadata:
+      labels:
+        app: tastico
+    spec:
+      containers:
+      - name: tastico
+        image: tastico-app
+        imagePullPolicy: Never   # 🔥 IMPORTANT
+        ports:
+        - containerPort: 3000

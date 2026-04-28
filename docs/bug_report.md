@@ -30,7 +30,7 @@
 
 ### 4. Asset Placeholder Inconsistency
 - **Location:** `src/components/home/BookingServicesSection.tsx` (Line 25)
-- **Issue:** The `Cook` service uses `chef.jpeg`.
+- **Issue:** The `Cook` service uses `chefs.jpeg`.
 - **Impact:** Visual confusion for users.
 - **Recommendation:** Assign a dedicated `cook.jpeg` (currently missing from `public/partners/`).
 

@@ -123,7 +123,9 @@ export async function POST(req: Request) {
         const emailHtml = getBookingConfirmationEmail(fullBooking, user);
         await transporter.sendMail({
           from: `"Tastico" <${process.env.EMAIL_USER}>`,
-          to: user.email,
+          //change
+          to: process.env.ADMIN_EMAIL,
+          // to: user.email,
           subject: `Booking Confirmed! - #${fullBooking.id.slice(-6).toUpperCase()}`,
           html: emailHtml,
         });
